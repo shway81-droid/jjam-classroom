@@ -12,4 +12,4 @@
 - `shared/jjam-switcher.js`, `scripts/check-font-coverage.mjs`, `assets/fonts/*` 다섯 파일은 **생성물이다. 손으로 고치지 마라.**
   루트에서 `node scripts/sync-shared.mjs` 로만 맞춘다.
 - 다른 사이트 폴더(`word/`·`game/`·`home/` 등)는 고치지 않는다. 줄바꿈은 LF.
-- 헤더 바로가기가 `data-site="photo"` 를 아직 모르는 것은 정상이다(2단계 작업).
+- 헤더 바로가기 자리는 `<div class="jjam-switch" data-site="photo">` 이다. 스위처가 `photo` 를 아직 모르는 것은 정상이다(2단계 작업).
