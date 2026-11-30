@@ -8,6 +8,7 @@ maker 폴더: 출처.csv, out/{cat}_{이름}_가림.png, norm/{cat}_{이름}.png
 """
 import argparse
 import csv
+import html
 import json
 import re
 import shutil
@@ -35,6 +36,7 @@ MAKER_LICENSE = '제조사 상품 이미지'
 
 def clean_author(raw):
     text = re.sub(r'<[^>]*>', '', raw or '')
+    text = html.unescape(text)
     return re.sub(r'\s+', ' ', text).strip()
 
 

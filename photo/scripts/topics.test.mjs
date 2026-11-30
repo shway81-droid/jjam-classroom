@@ -17,6 +17,7 @@ test('key 규칙과 group', () => {
 test('문제 문구', () => {
   assert.equal(promptOf('국내 랜드마크'), '어디일까요?');
   assert.equal(promptOf('가수'), '누구일까요?');
+  assert.equal(promptOf('없는 주제'), PROMPTS.thing);
   assert.equal(promptOf('악기'), '무엇일까요?');
   assert.equal(promptOf('과자'), '무엇일까요?');
   assert.equal(topicOf('없는 주제'), undefined);

@@ -83,6 +83,7 @@ test('값 오류: 주제·난이도·id·정답', () => {
   assert.ok(errs(free({ answer: '' })).length > 0);
   assert.ok(errs(free({ also: 'x' })).length > 0);
   assert.ok(errs(withPhoto(free(), { author: '' })).length > 0);
+  assert.ok(errs(withPhoto(free(), { author: 'A &amp; B' })).length > 0);
 });
 
 test('id 중복', () => {

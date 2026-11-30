@@ -522,6 +522,8 @@ function liveSend() {
 }
 
 if (live) {
+  // 칠판 탭을 닫거나 새로 고치면 정답 창이 옛 정답을 붙들지 않게 비운다.
+  window.addEventListener('pagehide', () => live.postMessage({ kind: 'idle' }));
   // 선생님 창을 문제 도중에 열면 "지금 무엇이 나와 있나"를 물어 온다.
   live.onmessage = (e) => { if (e.data && e.data.kind === 'hello') liveSend(); };
 }

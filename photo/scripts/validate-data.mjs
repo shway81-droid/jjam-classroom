@@ -55,6 +55,7 @@ export function checkItem(item, ctx) {
     else if (!ctx.exists(p.file)) bad(`photo.file 이 없는 파일: ${p.file}`);
     if (!isStr(p.author)) bad('photo.author 가 비었다');
     else if (/<[^>]*>/.test(p.author)) bad('photo.author 에 HTML 태그가 있다');
+    else if (/&[a-z#0-9]+;/i.test(p.author)) bad('photo.author 에 HTML 엔티티가 있다');
     if (reveals) {
       if (p.license !== MAKER_LICENSE) bad(`포장지 문항의 license 는 "${MAKER_LICENSE}" 여야 한다`);
       if (!isStr(p.source) || !p.source.startsWith('https://')) bad('photo.source 는 https:// 주소여야 한다');
