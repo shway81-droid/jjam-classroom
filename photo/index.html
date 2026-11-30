@@ -3,11 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>짬짬이 사진</title>
-  <meta name="description" content="사진을 보고 반 전체가 이름을 외치는 전자칠판 놀이.">
+  <title>짬짬이 사진 — 사진을 보고 반 전체가 외치는 놀이</title>
+  <meta name="description" content="사진을 보고 반 전체가 이름을 외치는 전자칠판 놀이. 먹을거리·장소·물건·사람 13주제 511장. 설치·로그인 없음.">
   <meta name="theme-color" content="#2B7BB9">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="짬짬이 교실">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="짬짬이 사진 — 사진을 보고 반 전체가 외치는 놀이">
+  <meta property="og:description" content="사진 한 장으로 반 전체의 입을 엽니다. 먹을거리·장소·물건·사람 13주제 511장. 설치·로그인 없음.">
+  <meta property="og:url" content="https://shway81-droid.github.io/jjam-photo/">
+  <meta property="og:image" content="https://shway81-droid.github.io/jjam-photo/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="짬짬이 사진 — 사진 보고 외치기">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="짬짬이 사진 — 사진을 보고 반 전체가 외치는 놀이">
+  <meta name="twitter:description" content="사진 한 장으로 반 전체의 입을 엽니다. 먹을거리·장소·물건·사람 13주제 511장. 설치·로그인 없음.">
+  <meta name="twitter:image" content="https://shway81-droid.github.io/jjam-photo/og-image.png">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
   <!-- 폰트는 css/style.css의 @font-face로 자가 호스팅한다(외부 CDN 없음 → 오프라인 동작). -->
   <link rel="preload" href="assets/fonts/PretendardVariable.subset.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
@@ -15,18 +30,113 @@
 <body>
   <header class="topbar">
     <a class="brand" href="#" id="brand-home">
-      <span class="brand-name">짬짬이 사진</span>
+      <span class="brand-icon"><img class="ic" src="favicon.svg" alt="" aria-hidden="true"></span>
+      <span class="brand-text">
+        <span class="brand-name">짬짬이 사진</span>
+        <span class="brand-sub">사진 보고 외치기</span>
+      </span>
     </a>
-    <!-- 자매 사이트 바로가기 — 내용·스타일은 shared/jjam-switcher.js 안에 있다(상류 jjam). -->
-    <div class="jjam-switch" data-site="photo"></div>
+    <div class="topbar-actions">
+      <!-- 음소거 토글 — 출제 화면 안이 아니라 상단바에 둔다(M 키와 같다). -->
+      <button id="btn-mute" class="icon-btn" type="button" aria-label="소리 켜고 끄기" aria-pressed="false">
+        <svg class="ic-line" viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9.5v5h3.2L12 19V5L7.2 9.5H4z"/><path class="spk-wave" d="M15.5 9c1.6 1.7 1.6 4.3 0 6M18 6.8c2.8 2.9 2.8 7.5 0 10.4"/><path class="spk-x" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg>
+      </button>
+      <!-- 전체화면 — 배율을 올린 칠판에서 주소창·탭 높이를 돌려받는다(낱말과 같은 버튼). -->
+      <button id="btn-fs" class="icon-btn" type="button" aria-label="전체화면" aria-pressed="false" title="전체화면">
+        <svg class="ic-line" viewBox="0 0 24 24" aria-hidden="true"><path class="fs-in" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="fs-out" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg>
+      </button>
+      <!-- 자매 사이트 바로가기 — 내용·스타일은 shared/jjam-switcher.js 안에 있다(상류 jjam). -->
+      <div class="jjam-switch" data-site="photo"></div>
+    </div>
   </header>
 
-  <main>
-    <section id="screen-home" class="screen"></section>
-    <section id="screen-setup" class="screen" hidden></section>
-    <section id="screen-quiz" class="screen" hidden></section>
-    <section id="screen-end" class="screen" hidden></section>
+  <main id="app">
+    <!-- 1. 홈 — 묶음별 주제 카드. 카드를 누르면 그 주제 하나가 골라진 채 설정으로 간다. -->
+    <section id="screen-home" class="screen">
+      <div class="cta-strip">
+        <p class="cta-copy">어떤 <b>사진</b>으로 시작할까요?</p>
+      </div>
+      <div id="home-groups"></div>
+      <p class="setup-count is-empty" id="home-error" hidden>사진 목록을 불러오지 못했어요. 인터넷에 연결한 뒤 새로고침해 주세요.</p>
+      <footer class="site-footer">
+        <p><kbd>H</kbd> 힌트 · <kbd>Space</kbd> 정답 · <kbd>→</kbd> 다음 · <kbd>←</kbd> 이전 · <kbd>M</kbd> 소리 · <kbd>Esc</kbd> 처음으로</p>
+      </footer>
+    </section>
+
+    <!-- 2. 설정 -->
+    <section id="screen-setup" class="screen" hidden>
+      <h1 class="setup-title">사진 놀이 준비</h1>
+      <div class="setup-card">
+        <div class="setup-group">
+          <h2>주제 <span class="setup-hint">여러 개를 함께 골라도 돼요</span></h2>
+          <div id="opt-topics" class="topic-groups"></div>
+        </div>
+        <div class="setup-group">
+          <h2 id="label-level">난이도</h2>
+          <div class="option-row" id="opt-level" role="radiogroup" aria-labelledby="label-level"></div>
+        </div>
+        <div class="setup-group">
+          <h2 id="label-size">문항 수</h2>
+          <div class="option-row" id="opt-size" role="radiogroup" aria-labelledby="label-size"></div>
+        </div>
+        <!-- 정답지(번호) 순서대로 10장씩 내면 선생님이 인쇄한 명단을 따라가며 판정한다(화면이 하나뿐인 교실용). -->
+        <div class="setup-group">
+          <h2 id="label-order">출제 순서</h2>
+          <div class="option-row" id="opt-order" role="radiogroup" aria-labelledby="label-order"></div>
+        </div>
+        <div class="setup-group" id="group-set" hidden>
+          <h2 id="label-set">세트 (정답지의 번호)</h2>
+          <div class="option-row" id="opt-set" role="radiogroup" aria-labelledby="label-set"></div>
+        </div>
+        <p class="setup-count" id="setup-count" role="status"></p>
+        <div class="setup-live">
+          <button class="btn btn-ghost" id="btn-live-setup" type="button">👀 선생님 정답 창 열기</button>
+          <span>칠판에 나온 사진의 정답이 새 창에 바로 떠요. 노트북 화면에 띄워 두세요.</span>
+        </div>
+      </div>
+      <div class="setup-actions">
+        <button class="btn btn-ghost" id="btn-setup-back" type="button">← 주제 다시 고르기</button>
+        <button class="btn btn-primary btn-big" id="btn-start" type="button">▶ 시작</button>
+      </div>
+    </section>
+
+    <!-- 3. 출제 — 전자칠판 전면. 버튼은 힌트·정답·다음뿐. -->
+    <section id="screen-quiz" class="screen quiz" hidden>
+      <p class="quiz-topic" id="quiz-topic"></p>
+      <!-- 대체 텍스트는 비워 둔다 — 이름을 적으면 화면 읽기 프로그램이 정답을 읽어 준다. -->
+      <img class="quiz-photo" id="quiz-photo" alt="">
+      <p class="quiz-prompt" id="quiz-prompt"></p>
+      <p class="quiz-hint" id="quiz-hint" hidden></p>
+      <div class="quiz-answer" id="quiz-answer" hidden>
+        <p class="answer-text" id="answer-text"></p>
+        <p class="answer-also" id="answer-also" hidden></p>
+        <p class="answer-credit" id="answer-credit"><a id="answer-credit-link" target="_blank" rel="noopener"></a></p>
+      </div>
+      <div class="quiz-actions">
+        <button class="btn btn-ghost btn-big" id="btn-hint" type="button">💡 힌트 <kbd>H</kbd></button>
+        <button class="btn btn-primary btn-big" id="btn-reveal" type="button">정답 보기 <kbd>Space</kbd></button>
+        <button class="btn btn-primary btn-big" id="btn-next" type="button" hidden>다음 사진 <kbd>→</kbd></button>
+      </div>
+      <div class="quiz-corner">
+        <span class="quiz-count" id="quiz-count" aria-label="몇 번째 문항"></span>
+        <button class="btn btn-ghost btn-sm" id="btn-prev" type="button">← 이전</button>
+        <button class="btn btn-ghost btn-sm" id="btn-quit" type="button">마치기</button>
+        <button class="btn btn-ghost btn-sm" id="btn-live-quiz" type="button">👀 선생님 정답 창</button>
+      </div>
+    </section>
+
+    <!-- 4. 끝 -->
+    <section id="screen-end" class="screen done" hidden>
+      <div class="done-emoji" aria-hidden="true">🎉</div>
+      <h1 id="done-text">다 했어요</h1>
+      <div class="done-actions">
+        <button class="btn btn-primary btn-big" id="btn-again" type="button">다시 하기</button>
+        <button class="btn btn-ghost btn-big" id="btn-change" type="button">주제 바꾸기</button>
+      </div>
+    </section>
   </main>
+
   <script src="shared/jjam-switcher.js" defer></script>
+  <script type="module" src="js/app.js"></script>
 </body>
 </html>
