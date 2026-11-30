@@ -1,0 +1,429 @@
+// 사이트별 1분 사용법 영상에 쓸 **진짜 화면**을 찍는다 → intro/public/guides/<사이트>/*.png
+//
+//   cd intro && node scripts/capture-guides.mjs            (여덟 곳 모두)
+//   cd intro && node scripts/capture-guides.mjs game draw  (몇 곳만)
+//
+// 전체 소개 영상의 capture.mjs 와 같은 원칙이다.
+//  · 그리지 않는다 — 저장소를 띄워 선생님이 누르는 순서 그대로 눌러 들어가며 찍는다.
+//  · 누를 단추의 **자리와 이름도 찍을 때 잰다**(guides.json). 영상은 그 자리에 동그라미를
+//    띄우고, 자막의 [단추 이름]도 거기서 가져온다. 사이트가 바뀌면 다시 찍기만 하면 된다.
+//  · 누를 곳을 못 찾거나 자바스크립트 오류가 나면 **조용히 넘어가지 않고 멈춘다.**
+//
+// 찍는 순서(어느 화면에서 무엇을 누르는지)는 아래 FLOWS 에 사이트마다 적는다.
+// 영상 쪽 자막은 src/guide/guides.ts 에 있고, 둘은 화면 이름(home, intro …)으로 이어진다.
+import { createRequire } from 'node:module';
+import { mkdirSync, readFileSync, rmSync, writeFileSync, existsSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { startServer } from './serve.mjs';
+
+const require = createRequire(import.meta.url);
+let chromium;
+try {
+  ({ chromium } = require('playwright'));
+} catch {
+  throw new Error('playwright 를 찾지 못했습니다. intro/ 에서 `npm install` 을 먼저 하세요.');
+}
+
+const PUB = join(dirname(fileURLToPath(import.meta.url)), '..', 'public');
+const OUT = join(PUB, 'guides');
+const W = 1920;
+const H = 1080;
+
+// ── 도우미 ─────────────────────────────────────────────────────────────
+
+/** 사이트 하나를 찍는 동안 쓰는 도구 묶음 */
+function kit(ctx, base, key, record, problems) {
+  const dir = join(OUT, key);
+  rmSync(dir, { recursive: true, force: true });
+  mkdirSync(dir, { recursive: true });
+
+  const g = {
+    /** 새 탭으로 연다. 자바스크립트 오류는 모아 두었다가 끝에 멈춘다. */
+    async open(url, { wait = 1200 } = {}) {
+      const page = await ctx.newPage();
+      page.on('pageerror', (e) => problems.push(`${key} ${url}: 자바스크립트 오류 ${e}`));
+      page.on('dialog', (d) => d.dismiss().catch(() => {}));
+      await page.goto(base + url, { waitUntil: 'networkidle', timeout: 45000 });
+      await page.evaluate(() => document.fonts.ready);
+      await page.waitForTimeout(wait);
+      return page;
+    },
+
+    /** 보여야 할 것이 없으면 멈춘다 — 빈 화면이 영상에 박히는 것보다 낫다 */
+    async must(page, selector, what, timeout = 10000) {
+      const el = page.locator(selector).first();
+      try {
+        await el.waitFor({ state: 'visible', timeout });
+      } catch {
+        throw new Error(`[${key}] ${what}: '${selector}' 를 찾지 못했습니다 — 사이트가 바뀌었으면 scripts/capture-guides.mjs 를 고쳐야 합니다.`);
+      }
+      return el;
+    },
+
+    /**
+     * 한 장 찍는다.
+     *  target — 이 화면에서 **누를 곳**. 자리(화면 비율)와 글자를 재어 남긴다.
+     *  click  — true 면 찍은 뒤 실제로 누른다(다음 화면으로 넘어간다).
+     *  mark   — 누르지는 않고 테두리만 칠할 곳(꿀팁 장면용).
+     */
+    async shot(page, name, { target, click = false, mark, wait = 900 } = {}) {
+      const entry = { file: `${name}.png` };
+      const measure = async (sel, what) => {
+        const el = await g.must(page, sel, what);
+        await el.scrollIntoViewIfNeeded().catch(() => {});
+        const b = await el.boundingBox();
+        if (!b) throw new Error(`[${key}] ${what}: '${sel}' 의 자리를 재지 못했습니다.`);
+        const text = (await el.innerText().catch(() => '')).replace(/\s+/g, ' ').trim();
+        // 창 밖으로 넘친 부분은 잘라 낸다(학생 뽑기 판처럼 화면보다 긴 것) — 영상 테두리가 화면 밖으로 나가지 않게
+        const x0 = Math.max(0, b.x), y0 = Math.max(0, b.y);
+        const x1 = Math.min(W, b.x + b.width), y1 = Math.min(H, b.y + b.height);
+        if (x1 <= x0 || y1 <= y0) throw new Error(`[${key}] ${what}: '${sel}' 이 화면 밖에 있습니다.`);
+        return { x: x0 / W, y: y0 / H, w: (x1 - x0) / W, h: (y1 - y0) / H, text };
+      };
+      if (target) entry.target = await measure(target, `${name} 의 누를 곳`);
+      if (mark) entry.mark = await measure(mark, `${name} 의 표시할 곳`);
+      await page.mouse.move(W - 4, H - 4); // 마우스가 단추 위에 있으면 hover 색이 찍힌다
+      await page.waitForTimeout(250);
+      await page.screenshot({ path: join(dir, entry.file) });
+      record.push({ name, ...entry });
+      console.log(`  · ${key}/${entry.file}${entry.target ? `  → [${entry.target.text}]` : ''}${entry.mark ? `  ◇ [${entry.mark.text}]` : ''}`);
+      if (click && target) {
+        await page.locator(target).first().click();
+        await page.waitForTimeout(wait);
+      }
+      return entry;
+    },
+  };
+  return g;
+}
+
+// ── 사이트별 순서 ──────────────────────────────────────────────────────
+// 화면 이름을 바꾸면 src/guide/guides.ts 도 같이 바꾼다.
+
+const FLOWS = {
+  // 짬짬이 게임: 고르기 → PLAY → 겨루기 → 결과 / 꿀팁: 룰렛 · 학생 뽑기
+  async game(g) {
+    const p = await g.open('game/');
+    await g.must(p, 'a.game-card', '게임 카드');
+    await g.shot(p, 'home', { target: 'a.game-card[data-name="풍선 터트리기"]', click: true, wait: 1500 });
+    await g.must(p, '#introScreen.active', '게임 첫 화면');
+    await g.shot(p, 'intro', { target: '#playBtn', click: true, wait: 400 });
+    await g.must(p, '#gameScreen.active', '게임 화면', 8000);
+    // 풍선이 화면에 여럿 떠오를 때까지 둔다(터뜨리면 텅 빈 화면이 찍힌다). 점수는 둘째 장면에서 오른다.
+    await p.waitForTimeout(3500);
+    await g.shot(p, 'play');
+    // 남은 시간 동안 양쪽 풍선을 터뜨린다 — 0:0 무승부가 결과로 찍히지 않게(왼쪽을 조금 더)
+    for (let i = 0; i < 60; i++) {
+      if (await p.locator('#resultScreen.active').count()) break;
+      const zone = i % 3 === 2 ? 1 : 0;
+      await p.locator(`.player-zone:nth-child(${zone + 1}) .balloon:not(.popping):not(.missing)`).first().click({ timeout: 600, force: true }).catch(() => {});
+      await p.waitForTimeout(250);
+    }
+    await g.must(p, '#resultScreen.active', '결과 화면', 45000);
+    await p.waitForTimeout(1200);
+    await g.shot(p, 'result', { target: '#retryBtn' });
+    await p.close();
+
+    const h = await g.open('game/');
+    await g.must(h, 'a.game-card', '게임 카드');
+    await (await g.must(h, '#rouletteCta', '룰렛 단추')).click();
+    await g.must(h, '#rouletteWindow.landed', '룰렛 멈춤', 8000);
+    await h.waitForTimeout(700);
+    await g.shot(h, 'roulette', { mark: '#rouletteStart' });
+    await (await g.must(h, '#rouletteClose', '룰렛 닫기')).click();
+    await h.waitForTimeout(500);
+    // 학생 뽑기: 오른쪽에 붙어 있는 판
+    const confirm = h.locator('#totalConfirm');
+    if (await confirm.isVisible().catch(() => false)) await confirm.click();
+    await h.waitForTimeout(300);
+    await (await g.must(h, '#drawBtn', '학생 [뽑기!] 단추')).click();
+    await h.waitForTimeout(1800);
+    await g.shot(h, 'student', { mark: '#studentPanel' });
+    await h.close();
+  },
+
+  // 짬짬이 퀴즈: 고르기 → 혼자(로봇)·PLAY → 문제 풀기 → 결과 / 꿀팁: 종류 탭 · 초성 검색
+  async quiz(g) {
+    const p = await g.open('quiz/');
+    await g.must(p, 'a.game-card', '퀴즈 카드');
+    await g.shot(p, 'home', { target: 'a.game-card[data-name="국기 맞히기"]', click: true, wait: 1500 });
+    await g.must(p, '#introScreen.active', '퀴즈 첫 화면');
+    await g.shot(p, 'intro', { target: '.player-btn[data-bot="1"]', click: true, wait: 600 });
+    await g.shot(p, 'bot', { target: '#playBtn', click: true, wait: 400 });
+    await g.must(p, '#gameScreen.active', '퀴즈 화면', 8000);
+    await p.waitForTimeout(1600);
+    await g.shot(p, 'play');
+    // 끝까지: 왼쪽 칸의 보기를 차례로 누른다
+    for (let i = 0; i < 80; i++) {
+      if (await p.locator('#resultScreen.active').count()) break;
+      await p.locator('.zone[data-player="0"] .answer-btn:not([disabled])').first().click({ timeout: 800 }).catch(() => {});
+      await p.waitForTimeout(900);
+    }
+    await g.must(p, '#resultScreen.active', '결과 화면', 60000);
+    await p.waitForTimeout(1200);
+    await g.shot(p, 'result', { target: '#retryBtn' });
+    await p.close();
+
+    const h = await g.open('quiz/');
+    await g.must(h, 'a.game-card', '퀴즈 카드');
+    const tab = h.locator('#catFilter .cat-btn').nth(4);
+    await tab.click();
+    await h.waitForTimeout(600);
+    await g.shot(h, 'tabs', { mark: '#catFilter' });
+    await h.locator('#catFilter .cat-btn').first().click();
+    await h.fill('#searchInput', 'ㄱㄱ');
+    await h.waitForTimeout(700);
+    await g.shot(h, 'search', { mark: '#searchInput' });
+    await h.close();
+  },
+
+  // 짬짬이 낱말: 말놀이 고르기 → 조건·시작 → 문제 → 힌트 → 정답 / 꿀팁: 수업 타이머 · 단축키
+  async word(g) {
+    const p = await g.open('word/');
+    await g.must(p, '.type-card', '말놀이 카드');
+    await g.shot(p, 'home', { target: '#type-grid-quiz > :nth-child(1)', click: true });
+    await g.must(p, '#btn-start', '[시작] 단추');
+    await p.locator('#opt-level .option-btn', { hasText: '쉬움' }).first().click();
+    const animal = p.locator('#opt-topic .option-btn', { hasText: '동물' }).first();
+    if (await animal.count()) await animal.click();
+    await p.waitForTimeout(400);
+    await g.shot(p, 'setup', { target: '#btn-start', click: true, wait: 1000 });
+    await g.must(p, '#quiz-prompt', '문제');
+    await g.shot(p, 'prompt', { target: '#btn-hint', click: true, wait: 700 });
+    await g.shot(p, 'hint', { target: '#btn-reveal', click: true, wait: 800 });
+    await g.shot(p, 'answer', { target: '#btn-next' });
+    await p.close();
+
+    const h = await g.open('word/');
+    await g.must(h, '.type-card', '말놀이 카드');
+    await (await g.must(h, '#clock-picks [data-min="3"]', '수업 타이머 3분')).click();
+    await h.waitForTimeout(1500);
+    await g.shot(h, 'clock', { mark: '#clock-picks' });
+    await h.close();
+  },
+
+  // 짬짬이 이야기: 활동 고르기 → 학년·시간·시작 → 이야기 읽기 → 생각하기(힌트) → 발표자 뽑기 → 마침
+  async story(g) {
+    const p = await g.open('story/');
+    await g.must(p, '.type-card', '활동 카드');
+    await g.shot(p, 'home', { target: '#type-grid > :nth-child(3)', click: true });
+    await g.must(p, '#btn-start', '[이야기 시작] 단추');
+    await p.locator('#opt-grade .opt-btn').nth(1).click();
+    await p.locator('#opt-duration .opt-btn', { hasText: '5분' }).first().click();
+    await p.waitForTimeout(400);
+    await g.shot(p, 'setup', { target: '#btn-start', click: true, wait: 1200 });
+    await g.must(p, '#stage-body', '이야기 본문');
+    await p.keyboard.press('Space'); // 타이머를 멈춰 두면 숫자가 흔들리지 않는다
+    await p.waitForTimeout(400);
+    await g.shot(p, 'read', { target: '#btn-next', click: true, wait: 900 });
+    const hint = p.locator('#btn-hint');
+    if (await hint.isVisible().catch(() => false)) {
+      await hint.click();
+      await p.waitForTimeout(700);
+    }
+    await g.shot(p, 'think', { target: '#btn-next' });
+    // 발표하기 단계까지
+    for (let i = 0; i < 4; i++) {
+      if (await p.locator('#btn-pick').isVisible().catch(() => false)) break;
+      await p.locator('#btn-next').click();
+      await p.waitForTimeout(900);
+    }
+    await (await g.must(p, '#btn-pick', '[발표자 뽑기] 단추')).click();
+    await p.waitForTimeout(1600);
+    await g.shot(p, 'pick', { mark: '#btn-pick' });
+    for (let i = 0; i < 4; i++) {
+      if (await p.locator('#screen-done').isVisible().catch(() => false)) break;
+      await p.locator('#btn-next').click();
+      await p.waitForTimeout(900);
+    }
+    await g.must(p, '#screen-done', '마침 화면');
+    await p.waitForTimeout(800);
+    await g.shot(p, 'done', { target: '#btn-again' });
+    await p.close();
+  },
+
+  // 짬짬이 영상: 주제 고르기 → 영상 고르기 → 보기·저장 → 저장함 / 꿀팁: 룰렛 · 계기 달력
+  async video(g) {
+    const p = await g.open('video/', { wait: 2500 });
+    await g.must(p, '#grid .card', '영상 카드');
+    await g.shot(p, 'home', { target: '#topicChips .chip:text-is("독도")', click: true, wait: 1500 });
+    await p.evaluate(() => window.scrollTo(0, 0));
+    await p.locator('#grid').scrollIntoViewIfNeeded();
+    await p.evaluate(() => window.scrollBy(0, -160));
+    await p.waitForTimeout(2000);
+    await g.shot(p, 'list', { target: '#grid .card', click: true, wait: 2500 });
+    await g.must(p, '#modal', '영상 창');
+    await g.shot(p, 'player', { target: '#mSaveBtn', click: true, wait: 800 });
+    await p.keyboard.press('Escape');
+    await p.waitForTimeout(600);
+    await p.evaluate(() => window.scrollTo(0, 0));
+    await p.waitForTimeout(400);
+    await (await g.must(p, '#savedBtn', '[저장함] 단추')).click();
+    await p.waitForTimeout(1500);
+    await g.shot(p, 'saved', { mark: '#savedBtn' });
+    await p.close();
+
+    const h = await g.open('video/', { wait: 2500 });
+    await (await g.must(h, '#calBtn', '[달력] 단추')).click();
+    await g.must(h, '#calModal', '계기 달력');
+    await h.waitForTimeout(1200);
+    await g.shot(h, 'calendar');
+    await h.close();
+  },
+
+  // 짬짬이 수업영상: 출판사·학년 → 단원 → 차시 영상 → 이어 보기 / 꿀팁: 낱말 사전
+  async '1min'(g) {
+    const p = await g.open('1min/', { wait: 2500 });
+    await g.must(p, '#pubSelect', '출판사 고르기');
+    // 고르기 칸의 글자는 '비상교육 (123차시)' 꼴이라, 앞부분으로 찾는다
+    const pick = async (sel, starts) => {
+      const v = await p.$eval(sel, (s, st) => [...s.options].find((o) => o.textContent.startsWith(st))?.value, starts);
+      if (v == null) throw new Error(`[1min] '${sel}' 에 '${starts}' 로 시작하는 항목이 없습니다.`);
+      await p.selectOption(sel, v);
+      await p.waitForTimeout(500);
+    };
+    await pick('#pubSelect', '비상교육');
+    await pick('#gradeSelect', '5');
+    await p.waitForTimeout(1200);
+    await g.shot(p, 'pick', { target: '#unitChips .chip:has-text("1단원")', click: true, wait: 1500 });
+    await p.locator('#units').scrollIntoViewIfNeeded();
+    await p.evaluate(() => window.scrollBy(0, -330));
+    await p.waitForTimeout(2000);
+    const row = '#units .row:has-text("청동기를 바탕으로") .go-btn';
+    await g.shot(p, 'list', { target: row, click: true, wait: 3000 });
+    await g.must(p, '#modal', '영상 창');
+    await g.shot(p, 'player', { target: '#mNext' });
+    await p.close();
+
+    const h = await g.open('1min/#words', { wait: 2500 });
+    await g.must(h, '.wcard', '낱말 카드');
+    await g.shot(h, 'words', { mark: '#tabWords' });
+    await h.close();
+  },
+
+  // 짬짬이 그리기: 그림 고르기 → 설정·시작 → 한 획씩 → 완성·색칠 / 꿀팁: 수동 넘기기 · 완성본
+  async draw(g) {
+    const p = await g.open('draw/');
+    await g.must(p, '#cardGrid button.card', '그림 카드');
+    await g.shot(p, 'home', { target: '#cardGrid button.card:has(.name:text-is("고양이"))', click: true, wait: 1200 });
+    await g.must(p, '[data-act="start"]', '[시작] 단추');
+    await g.shot(p, 'ready', { target: '[data-act="start"]', click: true, wait: 1800 });
+    await g.must(p, '#canvas', '그리는 화면');
+    // 셋째 획까지 넘긴다(자동으로 넘어가기 전에)
+    for (let i = 0; i < 2; i++) {
+      await p.keyboard.press('ArrowRight');
+      await p.waitForTimeout(400);
+    }
+    await p.waitForTimeout(1900);
+    await g.shot(p, 'step'); // 그림이 보이게 — 단추를 당겨 보이면 그림이 화면 밖으로 밀린다
+    for (let i = 0; i < 4; i++) {
+      await p.keyboard.press('ArrowRight');
+      await p.waitForTimeout(400);
+    }
+    await p.waitForTimeout(1900);
+    await g.shot(p, 'step2');
+    for (let i = 0; i < 12; i++) {
+      if (await p.locator('#s-done').isVisible().catch(() => false)) break;
+      await p.keyboard.press('ArrowRight');
+      await p.waitForTimeout(700);
+    }
+    await g.must(p, '#s-done', '완성 화면');
+    await p.waitForTimeout(1200);
+    await g.shot(p, 'done', { mark: '#colorTime' });
+    await p.close();
+  },
+
+  // 짬짬이 그림책: 책 고르기 → 읽기 방법·시작 → 넘겨 읽기 → 생각해 볼까요 → 다 읽었어요
+  async picturebook(g) {
+    const p = await g.open('picturebook/');
+    await g.must(p, '#shelfGrid button.book', '그림책');
+    await g.shot(p, 'shelf', { target: '#shelfGrid button.book:has(.name:text-is("금도끼 은도끼"))', click: true, wait: 1500 });
+    await g.must(p, '#startBtn', '[읽어 주기 시작] 단추');
+    await g.shot(p, 'cover', { target: '#startBtn', click: true, wait: 1500 });
+    for (let i = 0; i < 2; i++) {
+      await p.keyboard.press('ArrowRight');
+      await p.waitForTimeout(500);
+    }
+    await p.waitForTimeout(1800);
+    await g.shot(p, 'page');
+    await p.mouse.move(960, 600);
+    await p.mouse.move(980, 620);
+    await p.waitForTimeout(500);
+    const bar = await g.must(p, '#controls', '아래 조작 줄');
+    const b = await bar.boundingBox();
+    const entry = { file: 'controls.png', mark: { x: b.x / W, y: b.y / H, w: b.width / W, h: b.height / H, text: '' } };
+    await p.screenshot({ path: join(OUT, 'picturebook', entry.file) });
+    g.record.push({ name: 'controls', ...entry });
+    console.log('  · picturebook/controls.png');
+    for (let i = 0; i < 14; i++) {
+      if (await p.locator('#questionCard').isVisible().catch(() => false)) break;
+      await p.keyboard.press('ArrowRight');
+      await p.waitForTimeout(500);
+    }
+    await g.must(p, '#questionCard', '생각해 볼까요 카드');
+    await p.waitForTimeout(1000);
+    await g.shot(p, 'question', { target: '#questionCard [data-act="next"]' });
+    await p.close();
+  },
+};
+
+// ── 실행 ───────────────────────────────────────────────────────────────
+
+const want = process.argv.slice(2);
+const keys = want.length ? want : Object.keys(FLOWS);
+for (const k of keys) if (!FLOWS[k]) throw new Error(`'${k}' 사이트의 찍는 순서가 없습니다. (${Object.keys(FLOWS).join(', ')})`);
+
+mkdirSync(OUT, { recursive: true });
+const manifestPath = join(OUT, 'guides.json');
+const manifest = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, 'utf8')) : {};
+
+const server = await startServer(0);
+const base = `http://127.0.0.1:${server.address().port}/`;
+const browser = await chromium.launch({
+  ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}),
+  args: ['--autoplay-policy=no-user-gesture-required'],
+});
+
+const problems = [];
+try {
+  for (const key of keys) {
+    console.log(`${key}:`);
+    // 사이트마다 깨끗한 창 — 즐겨찾기·최근·이어서 하기 같은 기억이 섞이지 않게.
+    // 서비스 워커는 막는다(옛 캐시가 찍히거나 수백 개 파일을 미리 받느라 느려진다).
+    const ctx = await browser.newContext({
+      viewport: { width: W, height: H },
+      deviceScaleFactor: 2,
+      reducedMotion: 'no-preference',
+      serviceWorkers: 'block',
+      locale: 'ko-KR',
+    });
+    // 무작위(오늘의 추천·문제 고르기)를 고정한다 — 다시 찍어도 같은 화면이 나오게
+    await ctx.addInitScript(() => {
+      let s = 20261124;
+      Math.random = () => {
+        s = (s + 0x6d2b79f5) | 0;
+        let t = Math.imul(s ^ (s >>> 15), 1 | s);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    });
+    const record = [];
+    const g = kit(ctx, base, key, record, problems);
+    g.record = record;
+    await FLOWS[key](g);
+    await ctx.close();
+    manifest[key] = record;
+  }
+} finally {
+  writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n');
+  await browser.close();
+  server.close();
+}
+
+if (problems.length) {
+  console.error('\n⚠ 찍는 중에 걸린 것:');
+  for (const p of problems) console.error(`  - ${p}`);
+  process.exit(1);
+}
+console.log(`\n찍음: ${OUT}`);

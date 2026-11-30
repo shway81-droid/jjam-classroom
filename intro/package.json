@@ -33,7 +33,9 @@
     "render": "remotion render IntroVideo jjam-classroom-intro.mp4 --crf=20",
     "build": "remotion bundle",
     "upgrade": "remotion upgrade",
-    "lint": "eslint src && tsc"
+    "lint": "eslint src && tsc",
+    "capture:guides": "node scripts/capture-guides.mjs",
+    "render:guides": "node scripts/render-guides.mjs"
   },
   "allowScripts": {
     "esbuild": false

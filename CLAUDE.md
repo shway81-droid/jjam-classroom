@@ -19,6 +19,11 @@ picturebook/ 짬짬이 그림책 — 옛이야기를 넘기며 읽어 주는 그
 이름·한 줄·개수는 모아보기와 `sync-counts.mjs` 에서 가져온다(손으로 적지 않는다).
 자세한 것은 `intro/README.md`, 만들어지는 과정 전체는 `intro/docs/소개영상_만드는_법.md` 에 있다.
 CI 는 걸지 않았다(크로미움과 캡처가 있어야 검사가 된다).
+같은 폴더에 **사이트별 1분 사용법 영상 8편**(2026-11-24, `intro/guides/jjam-<사이트>-guide.mp4`)도 있다.
+한 틀(`src/guide/`)에 자막만 사이트마다 다르고, 화면은 `scripts/capture-guides.mjs` 가 선생님이
+누르는 순서대로 눌러 가며 찍는다 — 누를 단추의 자리·글자까지 그때 잰다. **사이트의 단추·화면 순서를
+바꾸면 그 사이트 편이 낡는다** — `capture-guides.mjs <사이트>` 와 `render-guides.mjs <사이트>` 로 다시 굽는다.
+설계는 `intro/docs/사이트별_사용법_영상_설계.md`.
 
 **`picturebook/` 은 2026-11-14 부터 발행한다(사용자 결정, MVP 6권으로 먼저 공개).** 발행 저장소
 `shway81-droid/jjam-picturebook`(Pages = GitHub Actions) — 첫 발행·확인 끝. 발행 신호·깨워 두기·

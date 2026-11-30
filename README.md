@@ -115,3 +115,7 @@ cd intro && npm install && npm run prep && npm run render
 모아보기와 `scripts/sync-counts.mjs` 에서 가져옵니다.
 짧은 사용법은 `intro/README.md`, 만들어지는 과정 전체는
 `intro/docs/소개영상_만드는_법.md` 에 있습니다.
+
+같은 폴더에 **사이트별 1분 사용법 영상 8편**(`intro/guides/`)도 있습니다. 처음 온 선생님이
+영상만 보고 그 사이트를 바로 쓰도록, 실제 화면에서 누를 곳을 짚어 가며 보여 줍니다.
+만드는 법은 `intro/README.md` 의 "사이트별 1분 사용법 영상" 절에 있습니다.

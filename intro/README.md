@@ -92,6 +92,40 @@ cd intro && npm run render
 
 - 올린 영상: (아직 올리지 않음)
 
+## 사이트별 1분 사용법 영상 (8편)
+
+처음 온 선생님이 **영상만 보고 그 사이트를 바로 쓰게** 하는 영상입니다. 유튜브에 올려
+딸깍 보결 첫 화면의 "처음이신가요? 1분 소개 영상 보기"처럼 각 사이트에 링크를 걸 생각입니다.
+설계와 사이트별 순서: [`docs/사이트별_사용법_영상_설계.md`](docs/사이트별_사용법_영상_설계.md)
+
+완성본: `guides/jjam-<사이트>-guide.mp4` — game · quiz · word · story · video · 1min · draw · picturebook
+
+- 같은 틀(`src/guide/GuideVideo.tsx`)에 사이트마다 자막(`src/guide/guides.ts`)만 다릅니다.
+  고민 한 줄 → 사이트 이름 → 사용 순서 ①②③ → 꿀팁 → 마무리, 약 40~45초.
+- 화면은 `scripts/capture-guides.mjs` 가 **선생님이 누르는 순서 그대로 눌러 가며** 찍습니다.
+  누를 단추의 **자리와 글자도 그때 잽니다** — 영상의 동그라미·손가락과 자막의 `[PLAY]` 같은
+  단추 이름이 거기서 옵니다. 사이트가 바뀌면 다시 찍기만 하면 영상이 따라옵니다.
+- 사이트 이름·한 줄 소개·시간·개수는 전체 소개 영상과 같이 `public/sites.json`(모아보기)에서 옵니다.
+
+```bash
+cd intro && npm run prep
+```
+
+```bash
+cd intro && npm run capture:guides
+```
+
+```bash
+cd intro && npm run render:guides
+```
+
+몇 사이트만: `node scripts/capture-guides.mjs game draw`, `node scripts/render-guides.mjs game draw`.
+미리 보기: `npm run dev` 에서 `Guide-game` … 을 고릅니다.
+
+| 사이트 | 올린 영상 |
+| --- | --- |
+| 게임 · 퀴즈 · 낱말 · 이야기 · 영상 · 수업영상 · 그리기 · 그림책 | (아직 올리지 않음) |
+
 ## 저작권
 
 - 글꼴: Pretendard, SIL Open Font License 1.1
