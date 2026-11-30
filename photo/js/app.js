@@ -52,6 +52,8 @@ function show(screen) {
   const wasQuiz = state.screen === 'quiz';
   state.screen = screen;
   for (const [key, id] of Object.entries(SCREENS)) $(id).hidden = key !== screen;
+  // 출제 화면은 창 높이에 딱 맞춘다(css body.on-quiz) — 사진이 남은 높이를 다 쓴다.
+  document.body.classList.toggle('on-quiz', screen === 'quiz');
   if (wasQuiz || screen === 'quiz') liveSend();
   window.scrollTo(0, 0);
 }
@@ -311,14 +313,32 @@ function renderPhoto(it) {
   state.revealToken += 1;
   state.photoFailed = false;
   img.onerror = null;
-  img.hidden = false;
+  $('photo-box').hidden = false;
+  // 다 받을 때까지 지난 사진을 띄우지 않는다. 크기는 받은 뒤에 맞춘다(fitPhoto).
+  img.style.visibility = 'hidden';
   img.onerror = () => {
     if (state.item !== it) return;
     state.photoFailed = true;
-    img.hidden = true;
+    $('photo-box').hidden = true;
     if (state.stage === 'question') setStage('hint');
   };
   img.src = it.photo.file;
+}
+
+/* 사진은 남은 자리(.photo-box)를 다 쓴다 — 가로로 긴 사진은 폭에, 세로로 긴 사진(에펠탑)은
+   높이에 맞춘다. CSS 만으로는 작은 원본을 키우면서 비율·둥근 모서리를 함께 지킬 수 없어
+   자리 크기와 원본 비율로 직접 잰다. 자리가 바뀔 때(단계·창 크기)마다 다시 잰다. */
+function fitPhoto() {
+  const img = $('quiz-photo');
+  const box = $('photo-box');
+  if (box.hidden || !img.naturalWidth || !img.naturalHeight) return;
+  const bw = box.clientWidth;
+  const bh = box.clientHeight;
+  if (!bw || !bh) return;
+  const k = Math.min(bw / img.naturalWidth, bh / img.naturalHeight);
+  img.style.width = `${Math.floor(img.naturalWidth * k)}px`;
+  img.style.height = `${Math.floor(img.naturalHeight * k)}px`;
+  img.style.visibility = '';
 }
 
 /* 과자·아이스크림 — 정답 때 이름을 가린 포장지가 원본으로 바뀐다.
@@ -329,7 +349,10 @@ function swapReveal(it) {
   const pre = new Image();
   pre.onload = () => {
     if (token !== state.revealToken || state.item !== it || state.stage !== 'answer') return;
-    $('quiz-photo').src = it.reveal.file;
+    const img = $('quiz-photo');
+    // 바꾼 뒤의 오류로 가린 사진까지 숨기지 않게 — 원본은 이미 다 받아 둔 것이다.
+    img.onerror = null;
+    img.src = it.reveal.file;
   };
   pre.onerror = () => { /* 가린 사진을 그대로 둔다 */ };
   pre.src = it.reveal.file;
@@ -356,6 +379,7 @@ function setStage(stage) {
   if (entering && answer) sound.reveal();
   if (answer) swapReveal(state.item);
 
+  fitPhoto();
   if (state.screen === 'quiz') liveSend();
 }
 
@@ -433,6 +457,10 @@ function wire() {
 
   bindFullscreen();
 
+  $('quiz-photo').addEventListener('load', fitPhoto);
+  if (typeof ResizeObserver === 'function') new ResizeObserver(fitPhoto).observe($('photo-box'));
+  else window.addEventListener('resize', fitPhoto);
+
   // 버튼에 포커스가 남으면 Space·Enter 가 두 번 먹는다(클릭 + 키보드). 눌린 뒤 포커스를 뗀다.
   document.addEventListener('click', (e) => {
     const b = e.target.closest('button');
@@ -457,6 +485,8 @@ function wire() {
     }
 
     if (state.screen !== 'quiz') return;
+    // 키를 누르고 있으면 반복 입력이 온다 — 한 번 누름이 여러 문항을 넘기지 않게 막는다.
+    if (e.repeat && [' ', 'Enter', 'ArrowRight', 'ArrowLeft', 'h', 'H', 'ㅗ'].includes(e.key)) { e.preventDefault(); return; }
 
     if (e.key === ' ' || e.code === 'Space' || e.key === 'Enter') {
       e.preventDefault();       // 스크롤·버튼 클릭 방지
