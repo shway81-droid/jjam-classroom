@@ -86,11 +86,9 @@ const TARGET = {
   choseong: { easy: 90, normal: 90, hard: 60 },   // 240
   proverb:  { easy: 70, normal: 80, hard: 50 },   // 200
   idiom:    { easy: 50, normal: 70, hard: 60 },   // 180
-  riddle:   { easy: 70, normal: 70, hard: 40 },   // 180
-  // 외쳐라 말놀이 뒤쪽 넷 (2026-09-28). 글자 뒤섞기는 초성퀴즈의 세 글자 이상 낱말에서 나왔다.
+  // 외쳐라 말놀이 뒤쪽 셋 (2026-09-28, 맞춤법 고치기는 2026-11-30 에 지웠다). 글자 뒤섞기는 초성퀴즈의 세 글자 이상 낱말에서 나왔다.
   opposite: { easy: 25, normal: 20, hard: 15 },   // 60
   mimetic:  { easy: 25, normal: 21, hard: 16 },   // 62
-  spelling: { easy: 22, normal: 24, hard: 22 },   // 68
   scramble: { easy: 32, normal: 65, hard: 27 },   // 124
   // 우리말 퀴즈 (2026-11-09) — 선생님이 주신 목록 101 은 normal, 낱말이 어렵다고 하셔서 같은 날 더한
   // 쉬운 낱말 100 은 easy. 어려움은 없다 — 설정 화면은 문항이 있는 난이도만 보여 준다.
@@ -300,10 +298,6 @@ data.items.forEach((it, i) => {
     // 흉내 내는 말은 문장 속 빈칸을 채운다 — 정답을 열면 그 자리에 들어간다.
     if (it.type === 'mimetic' && !it.prompt.includes('______')) {
       err(`${where}: 흉내 내는 말 prompt 에 빈칸(______, 언더바 6개)이 없습니다.`);
-    }
-    // 맞춤법 — 틀린 말과 바른 말이 같으면 고칠 것이 없다.
-    if (it.type === 'spelling' && it.prompt === it.answer) {
-      err(`${where}: 맞춤법 문제와 정답이 같습니다 — '${it.prompt}'`);
     }
     // 글자 뒤섞기 — 문제는 정답의 글자를 순서만 바꾼 것이어야 한다(띄어쓰기는 무시).
     if (it.type === 'scramble' && nonEmpty(it.prompt) && nonEmpty(it.answer)) {
