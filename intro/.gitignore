@@ -15,3 +15,6 @@ public/bgm.wav
 # 로고도 home/ 에서 복사해 온다
 public/logo.svg
 public/sites.json
+
+# 사이트별 사용법 영상의 화면(scripts/capture-guides.mjs 가 찍는다)
+public/guides

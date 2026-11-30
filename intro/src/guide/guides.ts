@@ -1,0 +1,123 @@
+// 사이트별 1분 사용법 영상의 **자막과 장면 순서**.
+//
+// 화면은 scripts/capture-guides.mjs 가 찍은 것(public/guides/<사이트>/<화면>.png)이고,
+// 장면은 화면 이름(home, intro …)으로 그 사진과 이어진다.
+//
+// 손으로 적는 것은 장면을 잇는 말과 "~하기" 같은 안내뿐이다.
+//  · 사이트 이름 · 한 줄 소개 · 시간 · 개수 → 모아보기에서 읽은 public/sites.json
+//  · 단추 이름 → 찍을 때 실제 단추에서 읽은 글자. 자막에 `{btn}` 으로 쓴다.
+//    (예: "[{btn}] 누르기" → "[PLAY] 누르기". 단추 글자가 바뀌면 다시 찍기만 하면 자막도 바뀐다)
+//  · `{btn}` 뒤에는 조사를 붙이지 않는다 — 단추 이름에 따라 을/를이 갈리기 때문이다.
+
+export type Scene = {
+  shot: string; // 화면 이름 (public/guides/<사이트>/<shot>.png)
+  title: string; // 큰 자막
+  sub: string; // 작은 자막(존댓말)
+};
+
+export type Guide = {
+  hook: [string, string]; // 첫 장면 두 줄: 작은 줄 · 큰 줄
+  steps: Scene[]; // 사용 순서 — ① ② ③ 번호가 붙는다
+  tips: Scene[]; // 쓸 만한 기능 — '꿀팁' 이 붙는다
+};
+
+export const GUIDES: Record<string, Guide> = {
+  game: {
+    hook: ["수업이 5분 남았어요", "반 전체가 함께 놀고 싶다면"],
+    steps: [
+      { shot: "home", title: "게임 고르기", sub: "종류 탭이나 검색으로도 찾을 수 있어요" },
+      { shot: "intro", title: "인원 고르고 [{btn}]", sub: "2~4명이 화면을 나눠 겨뤄요" },
+      { shot: "play", title: "전자칠판에서 겨루기", sub: "3·2·1 소리가 끝나면 바로 시작해요" },
+      { shot: "result", title: "결과 보고 [{btn}]", sub: "한 판 더 하거나 다른 게임으로 넘어가요" },
+    ],
+    tips: [
+      { shot: "roulette", title: "고르기 어려우면 룰렛", sub: "룰렛이 오늘의 게임을 골라 줘요" },
+      { shot: "student", title: "학생 뽑기", sub: "번호만으로 발표할 학생을 뽑아요 · 이름은 적지 않아요" },
+    ],
+  },
+
+  quiz: {
+    hook: ["쉬는 시간 전 5분", "문제 풀며 머리도 깨우고 싶다면"],
+    steps: [
+      { shot: "home", title: "퀴즈 고르기", sub: "국어·수학·과학·우리나라… 종류별로 모여 있어요" },
+      { shot: "intro", title: "인원 고르기 · [{btn}]", sub: "2~4명이 겨루거나, 혼자서 로봇과 겨뤄요" },
+      { shot: "bot", title: "[{btn}] 누르기", sub: "로봇 빠르기도 고를 수 있어요" },
+      { shot: "play", title: "보기를 눌러 맞히기", sub: "먼저 맞힌 쪽이 점수를 얻어요" },
+      { shot: "result", title: "결과 보고 [{btn}]", sub: "문제마다 누가 맞혔는지 한눈에 보여요" },
+    ],
+    tips: [
+      { shot: "tabs", title: "과목별로 골라 보기", sub: "위쪽 탭을 누르면 그 과목 퀴즈만 모여요" },
+      { shot: "search", title: "초성으로도 찾기", sub: "ㄱㄱ 처럼 첫소리만 쳐도 찾아 줘요" },
+    ],
+  },
+
+  word: {
+    hook: ["준비물 없이 3분", "반 전체가 입으로 외치는 말놀이"],
+    steps: [
+      { shot: "home", title: "말놀이 고르기", sub: "초성퀴즈·속담·수수께끼·끝말잇기…" },
+      { shot: "setup", title: "난이도·주제 고르고 [{btn}]", sub: "고른 조건에 맞는 문제만 나와요" },
+      { shot: "prompt", title: "문제 보고 다 함께 외치기", sub: "막히면 [{btn}] — 키보드 H 도 돼요" },
+      { shot: "hint", title: "[{btn}]", sub: "스페이스 바로도 정답을 열어요" },
+      { shot: "answer", title: "[{btn}]", sub: "스페이스 바를 누를 때마다 한 단계씩 넘어가요" },
+    ],
+    tips: [{ shot: "clock", title: "수업 타이머", sub: "1~5분을 누르면 오른쪽 위에서 시간이 줄어들어요" }],
+  },
+
+  story: {
+    hook: ["이야기 한 편으로 5분", "아이들 생각을 꺼내고 싶다면"],
+    steps: [
+      { shot: "home", title: "활동 고르기", sub: "다음 이야기·마음 읽기·선택 이야기…" },
+      { shot: "setup", title: "학년·시간 고르고 [{btn}]", sub: "이야기는 학년에 맞춰 골라져요" },
+      { shot: "read", title: "이야기 함께 읽기", sub: "다 읽으면 [{btn}]" },
+      { shot: "think", title: "혼자 생각하기", sub: "막히면 힌트를 열어 보세요" },
+      { shot: "pick", title: "[{btn}]", sub: "우리 반 인원에 맞춰 번호를 뽑아요" },
+      { shot: "done", title: "마치기", sub: "같은 조건으로 한 편 더 — [{btn}]" },
+    ],
+    tips: [],
+  },
+
+  video: {
+    hook: ["오늘이 무슨 날인지", "영상 한 편으로 이야기하고 싶다면"],
+    steps: [
+      { shot: "home", title: "주제·학년·시간 고르기", sub: "검색 칸에 낱말을 쳐도 돼요" },
+      { shot: "list", title: "영상 고르기", sub: "영상마다 길이와 학년이 적혀 있어요" },
+      { shot: "player", title: "바로 보기 · [{btn}]", sub: "이렇게 써 보세요 — 수업 아이디어도 함께 나와요" },
+      { shot: "saved", title: "저장함에서 다시 보기", sub: "저장한 영상은 이 컴퓨터에 남아요" },
+    ],
+    tips: [{ shot: "calendar", title: "계기교육 달력", sub: "기념일마다 맞는 영상을 골라 두었어요" }],
+  },
+
+  "1min": {
+    hook: ["오늘 사회 수업", "차시에 딱 맞는 영상이 필요하다면"],
+    steps: [
+      { shot: "pick", title: "출판사·학년 고르고 단원", sub: "고른 것은 다음에 열 때도 그대로예요" },
+      { shot: "list", title: "차시 찾아 이어 보기", sub: "설명 영상과 낱말 영상을 차례로 이어 봐요" },
+      { shot: "player", title: "영상 보며 [{btn}]", sub: "키보드 ← → 로도 넘길 수 있어요" },
+    ],
+    tips: [{ shot: "words", title: "[{btn}]", sub: "고인돌·석굴암… 낱말 하나를 1분 영상으로" }],
+  },
+
+  draw: {
+    hook: ["종이 한 장만 있으면", "반 전체가 같은 그림을 완성해요"],
+    steps: [
+      { shot: "home", title: "그림 고르기", sub: "쉬움·보통·도전, 동물·음식·탈것…" },
+      { shot: "ready", title: "[{btn}]", sub: "빠르기·목소리·자동 넘기기를 고를 수 있어요" },
+      { shot: "step", title: "한 획씩 따라 그리기", sub: "목소리가 읽어 주고 저절로 넘어가요" },
+      { shot: "step2", title: "그린 획은 흐리게 남아요", sub: "어디까지 왔는지 한눈에 보여요" },
+      { shot: "done", title: "완성 · 색칠 시간", sub: "색칠 시간도 재 줘요" },
+    ],
+    tips: [],
+  },
+
+  picturebook: {
+    hook: ["그림책 한 권", "화면 가득 넘기며 읽어 주고 싶다면"],
+    steps: [
+      { shot: "shelf", title: "책 고르기", sub: "날마다 오늘의 그림책도 골라 줘요" },
+      { shot: "cover", title: "읽기 방법 고르고 [{btn}]", sub: "목소리가 읽어 주거나, 선생님이 읽거나" },
+      { shot: "page", title: "그림 보며 듣기", sub: "읽는 줄이 굵게 바뀌고 저절로 넘어가요" },
+      { shot: "controls", title: "마우스를 움직이면 조작 줄", sub: "앞 장·멈춤·다시 듣기·전체화면" },
+      { shot: "question", title: "생각해 볼까요?", sub: "정답이 없는 질문으로 이야기를 나눠요" },
+    ],
+    tips: [],
+  },
+};

@@ -149,6 +149,9 @@ for (const [name, url] of FRONTS) {
         document.documentElement.style.background = 'transparent';
         document.body.style.background = 'transparent';
         document.getElementById('shot-icon')?.remove();
+        // 아이콘 뒤에 깔린 머리띠·글자가 모서리로 비쳐 들어오지 않게 나머지는 모두 숨긴다
+        // (사용법 영상처럼 아이콘을 200px 넘게 띄우면 그 얼룩이 보인다)
+        for (const el of document.body.children) el.style.visibility = 'hidden';
         const box = document.createElement('div');
         box.id = 'shot-icon';
         box.style.cssText = `position:fixed;left:0;top:0;width:${size}px;height:${size}px;z-index:9999`;
@@ -163,6 +166,7 @@ for (const [name, url] of FRONTS) {
     }
     await page.evaluate(() => {
       document.getElementById('shot-icon')?.remove();
+      for (const el of document.body.children) el.style.visibility = '';
       document.documentElement.style.background = '';
       document.body.style.background = '';
     });
