@@ -29,6 +29,7 @@ on:
       - '1min/**'
       - 'draw/**'
       - 'picturebook/**'
+      - 'photo/**'
       - 'home/**'
       - '.github/workflows/home.yml'
       - 'scripts/sync-counts.mjs'
@@ -91,6 +92,7 @@ jobs:
               1min)  echo "jjam-1min" ;;
               draw)  echo "jjam-draw" ;;
               picturebook) echo "jjam-picturebook" ;;
+              photo) echo "jjam-photo" ;;
             esac
           }
           for f in ${{ steps.first.outputs.bad }}; do

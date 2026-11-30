@@ -36,6 +36,7 @@ const SITES = [
   { folder: '1min', name: '수업영상', repo: 'jjam-1min' },
   { folder: 'draw', name: '그리기', repo: 'jjam-draw' },
   { folder: 'picturebook', name: '그림책', repo: 'jjam-picturebook' },
+  { folder: 'photo', name: '사진', repo: 'jjam-photo' },
   {
     folder: 'home', name: '모아보기', repo: 'jjam-classroom',
     // 2026-11-21 부터 자기 도메인 짬짬이.com(퓨니코드 xn--hu5b58ba.com)으로 발행한다.
@@ -45,7 +46,7 @@ const SITES = [
       'home', '.github/workflows/home.yml', 'scripts/sync-counts.mjs',
       'game/games/**/game.json', 'quiz/games/**/game.json',
       'word/data/words.json', 'story/data/stories.json', 'video/data/videos.json',
-      'draw/data/drawings.json', 'picturebook/data/books.json',
+      'draw/data/drawings.json', 'picturebook/data/books.json', 'photo/data/photos.json',
     ],
   },
 ];
