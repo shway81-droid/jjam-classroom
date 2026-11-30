@@ -9,6 +9,7 @@ word/   입으로 외치는 말놀이          1min/   수업영상 — 차시 �
 draw/   한 획씩 따라 그리기 (2026-10-01 합류)
 home/   짬짬이 교실 모아보기 — 사이트들을 모은 첫 화면 (2026-10-01)
 picturebook/ 짬짬이 그림책 — 옛이야기를 넘기며 읽어 주는 그림책 (2026-11-14 발행)
+photo/  짬짬이 사진 — 사진을 보고 이름을 외치는 놀이 (2026-11-30 뼈대, 발행 전)
 ```
 
 **`intro/` 만 사이트가 아니다 (2026-11-23).** 여덟 사이트를 보여 주는 **1분 소개 영상**의
@@ -92,6 +93,7 @@ CI 는 걸지 않았다(크로미움과 캡처가 있어야 검사가 된다).
 | `1min/` | `shway81-droid/jjam-1min` | Pages Source = **GitHub Actions** (`publish.yml` → `actions/deploy-pages`) |
 | `draw/` | `shway81-droid/jjam-draw` | Pages Source = **GitHub Actions** (`publish.yml` → `actions/deploy-pages`). 2026-10-01 합류 — 예전 `pages.yml`(자기 main 발행)은 지웠다. 배포 목록은 `publish.yml` 에 적혀 있다(`tools/`·`drawings/`·`refs/`·`scripts/` 는 배포하지 않는다), sw.js 의 `VERSION` 을 커밋 번호로 |
 | `picturebook/` | `shway81-droid/jjam-picturebook` | Pages Source = **GitHub Actions** (`publish.yml` → `actions/deploy-pages`). 2026-11-14 첫 발행. `docs/`·`scripts/`·`books/*/book.json` 은 배포하지 않는다, sw.js 의 `VERSION` 을 커밋 번호로 |
+| `photo/` | `shway81-droid/jjam-photo` | Pages Source = **GitHub Actions** (`publish.yml` → `actions/deploy-pages`). 2026-12 합류, 바로가기·모아보기는 2단계. 발행 저장소를 만들기 전에는 신호가 가도 받을 곳이 없다(`verify-publish` 의 사진 줄은 `?`), sw.js 의 `CACHE` 를 커밋 번호로 |
 
 **`home/` 만 예외다 — 이 저장소가 직접 발행한다.** 주소 **`https://짬짬이.com/`**(퓨니코드 `xn--hu5b58ba.com`,
 2026-11-21 연결 — 도메인은 호스팅케이알, DNS 는 A 4개 185.199.108~111.153 + `www` CNAME `shway81-droid.github.io`,
@@ -173,9 +175,10 @@ cd story && node scripts/validate-data.mjs && node scripts/check-font-coverage.m
 cd 1min  && node scripts/validate-data.mjs && node scripts/gen-data.mjs --check && node scripts/check-font-coverage.mjs
 cd 1min  && node scripts/check-sources.mjs   # 출처 검증 — 인터넷 필요
 cd draw  && npm test && node scripts/check-font-coverage.mjs
+cd photo && npm test
 ```
 
-CI 는 `.github/workflows/{game,quiz,video,story,word,1min,draw,picturebook}.yml` 여덟 벌이고 각각
+CI 는 `.github/workflows/{game,quiz,video,story,word,1min,draw,picturebook,photo}.yml` 아홉 벌이고 각각
 **경로 필터**가 걸려 있다. 필터를 지우지 마라 — 지우면 낱말 문항 하나를 고쳐도
 게임 105종 검증이 따라 돌아 커밋 하나에 수십 분이 걸린다.
 

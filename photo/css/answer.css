@@ -1,0 +1,104 @@
+/* 선생님 정답 창 (answer.html) — 색·버튼은 style.css 를 그대로 쓰고 배치만 더한다. */
+
+.answer-page { padding: 1.4rem var(--gutter) 2.4rem; max-width: var(--maxw); margin: 0 auto; width: 100%; }
+
+.answer-head { margin-bottom: 1rem; }
+.answer-head h1 { font-size: 1.9rem; font-weight: 900; }
+.answer-lead { color: var(--ink-soft); font-size: 1rem; margin-top: 0.25rem; }
+.answer-lead strong { color: var(--accent-deep); }
+
+/* 지금 칠판 문제의 정답 — 목록을 내려도 맨 위에 붙어 있다. */
+.live {
+  position: sticky;
+  top: 0.5rem;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  min-height: 11rem;
+  padding: 1.1rem 1.4rem;
+  background: var(--card);
+  border: 3px solid var(--accent);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+.live[data-state="idle"] { border-style: dashed; border-color: var(--outline-variant); box-shadow: none; }
+.live-photo { width: 12rem; height: 9rem; object-fit: contain; border-radius: 10px; background: var(--surface); flex: 0 0 auto; }
+.live-body { min-width: 0; }
+.live-label { font-size: 1rem; font-weight: 800; color: var(--accent-deep); }
+.live-answer { font-size: clamp(2.6rem, 7vw, 4.6rem); font-weight: 900; line-height: 1.1; }
+.live-answer[data-len="long"] { font-size: clamp(2rem, 4.6vw, 3.2rem); }
+.live[data-state="idle"] .live-answer { font-size: 1.6rem; color: var(--ink-soft); }
+.live-also { font-size: 1.15rem; font-weight: 700; color: var(--ink-soft); }
+.live-meta { font-size: 1rem; color: var(--ink-soft); margin-top: 0.15rem; }
+
+/* 전체 명단 */
+.roster { margin-top: 2rem; }
+.roster-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+.roster-title { font-size: 1.45rem; font-weight: 900; }
+.roster-note {
+  margin-left: 0.4rem;
+  padding: 0.1rem 0.55rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  vertical-align: 0.2em;
+  color: var(--ink-soft);
+  background: var(--surface);
+  border-radius: var(--radius-pill);
+}
+.answer-sub { color: var(--ink-soft); font-size: 0.95rem; margin-top: 0.2rem; }
+.answer-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+
+.answer-filter { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.2rem; }
+
+.table-wrap { overflow-x: auto; }
+.roster-table { width: 100%; border-collapse: collapse; background: var(--card); }
+.roster-table th {
+  text-align: left;
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--ink-soft);
+  background: var(--surface);
+  padding: 0.5rem 0.7rem;
+}
+.roster-table td { padding: 0.45rem 0.7rem; border-bottom: 1px solid var(--outline-variant); vertical-align: middle; }
+.roster-table tr { break-inside: avoid; }
+.col-no { font-weight: 900; color: var(--accent-deep); white-space: nowrap; }
+.col-photo img { display: block; width: 4.4rem; height: 3.3rem; object-fit: cover; border-radius: 8px; background: var(--surface); }
+.col-name { font-size: 1.1rem; font-weight: 900; }
+.col-also, .col-hint { font-size: 0.88rem; color: var(--ink-soft); }
+.col-level { font-size: 0.82rem; font-weight: 700; white-space: nowrap; }
+.roster-table tr.is-live td { background: var(--accent-soft); }
+.roster-table tr.is-live .col-name { color: var(--accent-deep); }
+
+.answer-foot { margin-top: 1rem; font-size: 0.8rem; color: var(--ink-soft); }
+
+@media (max-width: 560px) {
+  .answer-page { padding: 1rem 16px 2rem; }
+  .answer-head h1 { font-size: 1.5rem; }
+  .live { flex-direction: column; align-items: flex-start; }
+  .live-photo { width: 100%; }
+  .answer-actions, .answer-actions .btn { width: 100%; }
+}
+
+/* 인쇄 · PDF 저장 — 실시간 칸·버튼·주제 단추는 빼고 명단만. */
+@media print {
+  @page { margin: 12mm; }
+  body { background: #fff; }
+  .answer-page { padding: 0; max-width: none; }
+  .answer-head, .live, .answer-actions, .answer-filter, .roster-note, .answer-foot { display: none; }
+  .roster { margin-top: 0; }
+  .roster-table th { background: #eee; }
+  .roster-table td { padding: 0.25rem 0.5rem; border-color: #ccc; }
+  .col-photo img { width: 3rem; height: 2.3rem; }
+  .col-name { font-size: 0.95rem; }
+  .col-also, .col-hint { font-size: 0.72rem; }
+  .roster-table tr.is-live td { background: none; }
+}

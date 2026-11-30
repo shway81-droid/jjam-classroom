@@ -69,7 +69,7 @@ jobs:
           BODY=$(printf '발행 워크플로가 60일 비활동으로 꺼지지 않도록 %s/%s 의 publish-keepalive.yml 이 매달 갱신한다.\n마지막 갱신: %s\n' "$OWNER" "jjam-classroom" "$NOW" | base64 -w0)
 
           FAILED=0
-          for REPO in jjam jjam-quiz jjam-video jjam-story jjam-word jjam-1min jjam-draw jjam-picturebook; do
+          for REPO in jjam jjam-quiz jjam-video jjam-story jjam-word jjam-1min jjam-draw jjam-picturebook jjam-photo; do
             # 파일이 이미 있으면 그 sha 를 줘야 덮어쓸 수 있다
             SHA=$(api "https://api.github.com/repos/$OWNER/$REPO/contents/$FILE" | jq -r '.sha // empty')
             if [ -n "$SHA" ]; then
@@ -99,7 +99,7 @@ jobs:
           TOKEN: ${{ secrets.PUBLISH_TOKEN }}
           OWNER: ${{ github.repository_owner }}
         run: |
-          REPOS="jjam jjam-quiz jjam-video jjam-story jjam-word jjam-1min jjam-draw jjam-picturebook"
+          REPOS="jjam jjam-quiz jjam-video jjam-story jjam-word jjam-1min jjam-draw jjam-picturebook jjam-photo"
 
           dispatch() {
             for REPO in $1; do
