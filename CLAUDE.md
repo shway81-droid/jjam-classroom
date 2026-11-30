@@ -9,6 +9,7 @@ word/   입으로 외치는 말놀이          1min/   수업영상 — 차시 �
 draw/   한 획씩 따라 그리기 (2026-10-01 합류)
 home/   짬짬이 교실 모아보기 — 사이트들을 모은 첫 화면 (2026-10-01)
 picturebook/ 짬짬이 그림책 — 옛이야기를 넘기며 읽어 주는 그림책 (2026-11-14 발행)
+photo/  짬짬이 사진 — 사진을 보고 이름을 외치는 놀이 (2026-11-30 뼈대, 발행 전)
 ```
 
 **`intro/` 만 사이트가 아니다 (2026-11-23).** 여덟 사이트를 보여 주는 **1분 소개 영상**의
@@ -173,9 +174,10 @@ cd story && node scripts/validate-data.mjs && node scripts/check-font-coverage.m
 cd 1min  && node scripts/validate-data.mjs && node scripts/gen-data.mjs --check && node scripts/check-font-coverage.mjs
 cd 1min  && node scripts/check-sources.mjs   # 출처 검증 — 인터넷 필요
 cd draw  && npm test && node scripts/check-font-coverage.mjs
+cd photo && npm test
 ```
 
-CI 는 `.github/workflows/{game,quiz,video,story,word,1min,draw,picturebook}.yml` 여덟 벌이고 각각
+CI 는 `.github/workflows/{game,quiz,video,story,word,1min,draw,picturebook,photo}.yml` 아홉 벌이고 각각
 **경로 필터**가 걸려 있다. 필터를 지우지 마라 — 지우면 낱말 문항 하나를 고쳐도
 게임 105종 검증이 따라 돌아 커밋 하나에 수십 분이 걸린다.
 

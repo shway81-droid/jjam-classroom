@@ -1,0 +1,13 @@
+{
+  "name": "짬짬이 사진",
+  "short_name": "짬짬이 사진",
+  "description": "사진을 보고 반 전체가 이름을 외치는 전자칠판 놀이",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#F4F9FD",
+  "theme_color": "#2B7BB9",
+  "lang": "ko",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>짬짬이 사진</title>
+  <meta name="description" content="사진을 보고 반 전체가 이름을 외치는 전자칠판 놀이.">
+  <meta name="theme-color" content="#2B7BB9">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.json">
+  <!-- 폰트는 css/style.css의 @font-face로 자가 호스팅한다(외부 CDN 없음 → 오프라인 동작). -->
+  <link rel="preload" href="assets/fonts/PretendardVariable.subset.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" id="brand-home">
+      <span class="brand-name">짬짬이 사진</span>
+    </a>
+    <!-- 자매 사이트 바로가기 — 내용·스타일은 shared/jjam-switcher.js 안에 있다(상류 jjam). -->
+    <script src="shared/jjam-switcher.js" data-site="photo" defer></script>
+  </header>
+
+  <main>
+    <section id="screen-home" class="screen"></section>
+    <section id="screen-setup" class="screen" hidden></section>
+    <section id="screen-quiz" class="screen" hidden></section>
+    <section id="screen-end" class="screen" hidden></section>
+  </main>
+</body>
+</html>
