@@ -406,7 +406,7 @@ body.is-over .topbar { background: var(--accent-deep); }
   --prompt-fs: clamp(3rem, min(13vw, 22vh), 11rem);
   font-size: var(--prompt-fs);
 }
-/* 긴 문제(속담·수수께끼)는 한 화면에 담기도록 단계적으로 줄인다 */
+/* 긴 문제(속담·사자성어 뜻)는 한 화면에 담기도록 단계적으로 줄인다 */
 .quiz-prompt[data-len="mid"]  { --prompt-fs: clamp(2.4rem, min(8vw, 14vh), 7rem); letter-spacing: 0; }
 .quiz-prompt[data-len="long"] { --prompt-fs: clamp(2rem, min(5.5vw, 9vh), 4.6rem); letter-spacing: 0; line-height: 1.28; }
 

@@ -37,7 +37,7 @@ export function pickNext(pool, { recentIds = [], recentTopics = [], rng = Math.r
     exhausted = true;
   }
 
-  // 같은 주제 3연속 회피. topic 이 null 인 유형(속담·사자성어·수수께끼)은 규칙 대상이 아니다.
+  // 같은 주제 3연속 회피. topic 이 null 인 유형(속담·사자성어 등)은 규칙 대상이 아니다.
   const lastTopic = recentTopics.length ? recentTopics[recentTopics.length - 1] : null;
   const blocked = lastTopic != null && tailRun(recentTopics) >= 2 ? lastTopic : null;
 

@@ -18,12 +18,10 @@ const TYPES = {
   choseong: { label: 'ㄱㄴㄷ 초성퀴즈', emoji: '🔤', kind: 'quiz', topics: true, blurb: '초성을 보고 낱말을 외쳐요' },
   proverb: { label: '속담 이어말하기', emoji: '🗣', kind: 'quiz', topics: false, blurb: '앞부분을 보고 뒷부분을 외쳐요' },
   idiom: { label: '사자성어', emoji: '🀄', kind: 'quiz', topics: false, blurb: '뜻을 보고 사자성어를 외쳐요' },
-  riddle: { label: '수수께끼', emoji: '❓', kind: 'quiz', topics: false, blurb: '수수께끼의 답을 외쳐요' },
-  // 외쳐라 말놀이 묶음의 뒤쪽 넷 (2026-09-28). cue 는 문제 위에 작게 띄우는 물음이다 —
+  // 외쳐라 말놀이 묶음의 뒤쪽 셋 (2026-09-28, 맞춤법 고치기는 2026-11-30 에 지웠다). cue 는 문제 위에 작게 띄우는 물음이다 —
   // '뜨겁다' 한 낱말만 띄우면 무엇을 외칠지 화면만 보고는 모른다.
   opposite: { label: '반대말 외치기', emoji: '🔄', kind: 'quiz', topics: false, cue: '반대말은?', blurb: '낱말을 보고 반대말을 외쳐요' },
   mimetic: { label: '흉내 내는 말', emoji: '🐸', kind: 'quiz', topics: false, blurb: '빈칸에 어울리는 소리·모양을 외쳐요' },
-  spelling: { label: '맞춤법 고치기', emoji: '📝', kind: 'quiz', topics: false, cue: '바르게 고치면?', blurb: '틀린 말을 바르게 고쳐 외쳐요' },
   scramble: { label: '글자 뒤섞기', emoji: '🔀', kind: 'quiz', topics: true, cue: '글자를 바로 놓으면?', blurb: '뒤섞인 글자를 바로 놓아 외쳐요' },
   // 우리말 퀴즈 (2026-11-09) — 한 글자 초성(○ㄴ)과 힌트 셋(30·20·10점). 규칙은 urimal.js.
   urimal: { label: '우리말 퀴즈', emoji: '🧩', kind: 'quiz', topics: false, cue: '숨은 낱말은?', blurb: '힌트를 보고 숨은 낱말을 외쳐요' },
@@ -57,7 +55,7 @@ const LEN_WORDS = 5;
 function lenClass(text) {
   if (text.length > LEN_LONG) return 'long';
   if (text.length > LEN_MID) return 'mid';
-  // 띄어 쓴 여러 낱말(맞춤법 '틈틈히 연습해요')은 8자 이하여도 가장 큰 글자로는 두 줄로 접혀
+  // 띄어 쓴 여러 낱말(예: '틈틈이 연습해요')은 8자 이하여도 가장 큰 글자로는 두 줄로 접혀
   // 1920×950 칠판에서 [다음 문제] 를 밀어냈다. 한 글자씩 띄운 글자 뒤섞기('스 크 레 파')는
   // 한 줄에 들어가므로 그대로 둔다.
   if (text.length > LEN_WORDS && text.split(' ').filter((w) => w.length > 1).length > 1) return 'mid';
