@@ -48,7 +48,8 @@
    원래 두지 않은 이유가 "고쳤을 때 새로 고침 없이 바로 보이게"였는데, 네트워크 우선이면
    그 성질은 그대로이고 인터넷이 끊겼을 때만 캐시가 일한다. 일곱 칸은 각자 캐시가 있는데
    그리로 들어가는 이 문만 없어서 더했다.
-   2026-11-24: 카드마다 오른쪽 아래에 '1분 사용법' 영상 단추를 더했다(시안 B '알약 단추'). */
+   2026-11-24: 카드마다 오른쪽 아래에 '1분 사용법' 영상 단추를 더했다(시안 B '알약 단추').
+   2026-12-01: 사진 카드가 들어와 카드가 여덟(4×2)이 되었고, '처음 오셨나요?' 시간별 추천 칸은 뺐다(사용자 요청). */
 :root {
   --ink: #152447;
   --ink-soft: #55607A;
@@ -128,27 +129,6 @@ p { margin: 0; }
 .guide svg { display: block; margin-left: 2px; }
 .guide:hover { background: color-mix(in oklab, var(--c) 22%, var(--tint)); }
 
-/* 시간별 추천 — 카드 다음 칸(2026-11-24 수업영상 카드를 빼고 되살림, 옛 '처음 오셨나요?').
-   2026-12-01 사진 카드가 들어와 카드가 여덟(4×2)이 되어, 이 칸은 셋째 줄을 가로로 다 쓴다 —
-   넓은 화면에서는 제목 · 3분 · 5분 · 10분을 옆으로 나란히 둔다. */
-.tip { grid-column: 1 / -1; }
-.tip { background: var(--tint); border-radius: 22px; padding: 22px; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
-.tip h3 { font-size: 1.15rem; font-weight: 900; }
-.tip-head { display: grid; gap: 6px; }
-.tip-head p { font-size: 14px; color: var(--ink-soft); }
-.tip-list { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 5px; }
-.tip-list li { display: grid; gap: 4px; padding-top: 5px; border-top: 1px solid var(--line); }
-.tip-list li:first-child { border-top: 0; padding-top: 2px; }
-.when { font-size: 13px; font-weight: 800; color: var(--ink-soft); }
-.picks { display: flex; flex-wrap: wrap; gap: 6px; }
-.pick { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 3px; border-radius: 10px; background: var(--paper); text-decoration: none; font-size: 14px; font-weight: 800; transition: transform .15s ease; }
-.pick:hover { transform: translateY(-1px); }
-.pick .icon { border-radius: 8px; }
-@media (min-width: 1041px) {
-  .tip { display: grid; grid-template-columns: minmax(170px, auto) 1fr; align-items: center; column-gap: 28px; }
-  .tip-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 0; }
-  .tip-list li, .tip-list li:first-child { border-top: 0; padding: 0 0 0 20px; border-left: 1px solid var(--line); }
-}
 
 /* 아래 줄 */
 .foot { padding-bottom: 56px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
@@ -282,17 +262,6 @@ p { margin: 0; }
         <a class="guide" href="https://youtu.be/rzgJEgzTC8g" target="_blank" rel="noopener" style="--c:#6A9A1F;--c-on:#FFFFFF" aria-label="짬짬이 그림책 1분 사용법 영상 보기(유튜브, 새 창)"><i aria-hidden="true"><svg width="9" height="10"><use href="#i-play"/></svg></i>1분 사용법</a>
       </div>
     </div>
-    <section class="tip" aria-labelledby="tip-title">
-      <div class="tip-head">
-        <h3 id="tip-title">처음 오셨나요?</h3>
-        <p>남은 시간에 맞춰 먼저 열어 보세요.</p>
-      </div>
-      <ul class="tip-list">
-        <li><span class="when">3분 남았을 때</span><span class="picks"><a class="pick" href="https://shway81-droid.github.io/jjam-video/"><svg class="icon" width="26" height="26" aria-hidden="true"><use href="#i-video"/></svg><span>영상</span></a><a class="pick" href="https://shway81-droid.github.io/jjam-word/"><svg class="icon" width="26" height="26" aria-hidden="true"><use href="#i-word"/></svg><span>낱말</span></a><a class="pick" href="https://shway81-droid.github.io/jjam-photo/"><svg class="icon" width="26" height="26" aria-hidden="true"><use href="#i-photo"/></svg><span>사진</span></a></span></li>
-        <li><span class="when">5분 남았을 때</span><span class="picks"><a class="pick" href="https://shway81-droid.github.io/jjam/"><svg class="icon" width="26" height="26" aria-hidden="true"><use href="#i-game"/></svg><span>게임</span></a><a class="pick" href="https://shway81-droid.github.io/jjam-quiz/"><svg class="icon" width="26" height="26" aria-hidden="true"><use href="#i-quiz"/></svg><span>퀴즈</span></a><a class="pick" href="https://shway81-droid.github.io/jjam-picturebook/"><svg class="icon" width="26" height="26" aria-hidden="true"><use href="#i-picturebook"/></svg><span>그림책</span></a></span></li>
-        <li><span class="when">10분 남았을 때</span><span class="picks"><a class="pick" href="https://shway81-droid.github.io/jjam-story/"><svg class="icon" width="26" height="26" aria-hidden="true"><use href="#i-story"/></svg><span>이야기</span></a><a class="pick" href="https://shway81-droid.github.io/jjam-draw/"><svg class="icon" width="26" height="26" aria-hidden="true"><use href="#i-draw"/></svg><span>그리기</span></a></span></li>
-      </ul>
-    </section>
   </div>
   <div class="foot">
     <div class="promise"><span>모두 무료</span><span>설치 없음</span><span>로그인 없음</span><span>전자칠판에 맞춘 큰 화면</span></div>
