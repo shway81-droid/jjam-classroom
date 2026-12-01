@@ -15,23 +15,60 @@ import * as clock from './clock.js';
 import { POINTS, hintsOf, tilesOf } from './urimal.js';
 
 const TYPES = {
-  choseong: { label: 'ㄱㄴㄷ 초성퀴즈', tile: 'ㄱㄴ', tone: 'rose', wide: true, kind: 'quiz', topics: true, blurb: '초성을 보고 낱말을 외쳐요' },
-  proverb: { label: '속담 이어말하기', tile: '속담', tone: 'teal', kind: 'quiz', topics: false, blurb: '앞부분을 보고 뒷부분을 외쳐요' },
-  idiom: { label: '사자성어', tile: '성어', tone: 'violet', kind: 'quiz', topics: false, blurb: '뜻을 보고 사자성어를 외쳐요' },
+  choseong: { label: 'ㄱㄴㄷ 초성퀴즈', icon: 'type', tone: 'rose', wide: true, kind: 'quiz', topics: true, blurb: '초성을 보고 낱말을 외쳐요' },
+  proverb: { label: '속담 이어말하기', icon: 'message-square-quote', tone: 'teal', kind: 'quiz', topics: false, blurb: '앞부분을 보고 뒷부분을 외쳐요' },
+  idiom: { label: '사자성어', icon: 'scroll-text', tone: 'violet', kind: 'quiz', topics: false, blurb: '뜻을 보고 사자성어를 외쳐요' },
   // 외쳐라 말놀이 묶음의 뒤쪽 셋 (2026-09-28, 맞춤법 고치기는 2026-11-30 에 지웠다). cue 는 문제 위에 작게 띄우는 물음이다 —
   // '뜨겁다' 한 낱말만 띄우면 무엇을 외칠지 화면만 보고는 모른다.
-  opposite: { label: '반대말 외치기', tile: '↔', tone: 'blue', kind: 'quiz', topics: false, cue: '반대말은?', blurb: '낱말을 보고 반대말을 외쳐요' },
-  mimetic: { label: '흉내 내는 말', tile: '쿵', tone: 'green', kind: 'quiz', topics: false, blurb: '빈칸에 어울리는 소리·모양을 외쳐요' },
-  scramble: { label: '글자 뒤섞기', tile: '섞', tone: 'amber', kind: 'quiz', topics: true, cue: '글자를 바로 놓으면?', blurb: '뒤섞인 글자를 바로 놓아 외쳐요' },
+  opposite: { label: '반대말 외치기', icon: 'arrow-left-right', tone: 'blue', kind: 'quiz', topics: false, cue: '반대말은?', blurb: '낱말을 보고 반대말을 외쳐요' },
+  mimetic: { label: '흉내 내는 말', icon: 'audio-lines', tone: 'green', kind: 'quiz', topics: false, blurb: '빈칸에 어울리는 소리·모양을 외쳐요' },
+  scramble: { label: '글자 뒤섞기', icon: 'shuffle', tone: 'amber', kind: 'quiz', topics: true, cue: '글자를 바로 놓으면?', blurb: '뒤섞인 글자를 바로 놓아 외쳐요' },
   // 우리말 퀴즈 (2026-11-09) — 한 글자 초성(○ㄴ)과 힌트 셋(30·20·10점). 규칙은 urimal.js.
-  urimal: { label: '우리말 퀴즈', tile: '○ㄴ', tone: 'rose', kind: 'quiz', topics: false, cue: '숨은 낱말은?', blurb: '힌트를 보고 숨은 낱말을 외쳐요' },
-  chain: { label: '끝말잇기 도우미', tile: '끝', tone: 'blue', wide: true, kind: 'tool', topics: false, blurb: '차례와 시간을 화면이 맡아요' },
-  gesture: { label: '몸으로 말해요', tile: '몸', tone: 'green', wide: true, kind: 'tool', topics: true, blurb: '단어 카드를 크게 띄워요' },
+  urimal: { label: '우리말 퀴즈', icon: 'puzzle', tone: 'rose', kind: 'quiz', topics: false, cue: '숨은 낱말은?', blurb: '힌트를 보고 숨은 낱말을 외쳐요' },
+  chain: { label: '끝말잇기 도우미', icon: 'link', tone: 'blue', wide: true, kind: 'tool', topics: false, blurb: '차례와 시간을 화면이 맡아요' },
+  gesture: { label: '몸으로 말해요', icon: 'person-standing', tone: 'green', wide: true, kind: 'tool', topics: true, blurb: '단어 카드를 크게 띄워요' },
   // 지구오락실 말놀이 — 예능에서 본 놀이를 교실로. 홈에서 두 번째 묶음에 선다(arcade).
-  fourword: { label: '4글자 이어말하기', tile: '4자', tone: 'amber', kind: 'quiz', topics: false, arcade: true, blurb: '앞 두 글자를 보고 뒤 두 글자를 외쳐요' },
-  person: { label: '인물퀴즈', tile: '누구', tone: 'violet', wide: true, kind: 'quiz', topics: true, arcade: true, blurb: '사진을 보고 누구인지 외쳐요' },
-  relay: { label: '줄줄이 말해요', tile: '줄', tone: 'teal', kind: 'tool', topics: false, arcade: true, blurb: '그 글자로 시작하는 말을 차례로 외쳐요' },
+  fourword: { label: '4글자 이어말하기', icon: 'grid-2x2', tone: 'amber', kind: 'quiz', topics: false, arcade: true, blurb: '앞 두 글자를 보고 뒤 두 글자를 외쳐요' },
+  person: { label: '인물퀴즈', icon: 'user-round-search', tone: 'violet', wide: true, kind: 'quiz', topics: true, arcade: true, blurb: '사진을 보고 누구인지 외쳐요' },
+  relay: { label: '줄줄이 말해요', icon: 'repeat', tone: 'teal', kind: 'tool', topics: false, arcade: true, blurb: '그 글자로 시작하는 말을 차례로 외쳐요' },
 };
+
+/* 놀이 아이콘 — Lucide 0.469.0 (https://lucide.dev) 의 선 그림을 그대로 옮겨 적었다(2026-12-01).
+   외부 라이브러리·CDN 을 쓰지 않는 규칙이라 필요한 열두 개의 SVG 속만 여기 둔다.
+   바깥 <svg> 의 viewBox·선 굵기는 iconSvg() 가 붙인다. 아래는 Lucide 의 라이선스 원문이다.
+
+   ISC License
+
+   Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT).
+   All other copyright (c) for Lucide are held by Lucide Contributors 2022.
+
+   Permission to use, copy, modify, and/or distribute this software for any
+   purpose with or without fee is hereby granted, provided that the above
+   copyright notice and this permission notice appear in all copies.
+
+   THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+   WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+   MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+   ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+   WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+   ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+   OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE. */
+const ICONS = {
+  'type': '<polyline points="4 7 4 4 20 4 20 7"/><line x1="9" x2="15" y1="20" y2="20"/><line x1="12" x2="12" y1="4" y2="20"/>',
+  'message-square-quote': '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 12a2 2 0 0 0 2-2V8H8"/><path d="M14 12a2 2 0 0 0 2-2V8h-2"/>',
+  'scroll-text': '<path d="M15 12h-5"/><path d="M15 8h-5"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/>',
+  'arrow-left-right': '<path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/>',
+  'audio-lines': '<path d="M2 10v3"/><path d="M6 6v11"/><path d="M10 3v18"/><path d="M14 8v7"/><path d="M18 5v13"/><path d="M22 10v3"/>',
+  'shuffle': '<path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"/><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"/><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/>',
+  'puzzle': '<path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"/>',
+  'link': '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+  'person-standing': '<circle cx="12" cy="5" r="1"/><path d="m9 20 3-6 3 6"/><path d="m6 8 6 2 6-2"/><path d="M12 10v4"/>',
+  'grid-2x2': '<path d="M12 3v18"/><path d="M3 12h18"/><rect x="3" y="3" width="18" height="18" rx="2"/>',
+  'user-round-search': '<circle cx="10" cy="8" r="5"/><path d="M2 21a8 8 0 0 1 10.434-7.62"/><circle cx="18" cy="18" r="3"/><path d="m22 22-1.9-1.9"/>',
+  'repeat': '<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>',
+};
+const iconSvg = (name) =>
+  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`;
 
 const LEVELS = ['easy', 'normal', 'hard'];
 const TOPICS = ['동물', '음식', '학교물건', '직업', '나라', '자연', '탈것', '운동'];
@@ -239,16 +276,15 @@ function todayStr() {
 
 /* —— 홈 —————————————————————————————————————————————————————— */
 
-// 놀이마다 이모지 대신 그 놀이를 대표하는 글자 한두 개를 색 타일에 얹는다(2026-12-01).
+// 놀이마다 이모지 대신 그 놀이를 나타내는 선 아이콘(Lucide, 위 ICONS)을 색 타일에 얹는다(2026-12-01).
 // 이모지는 기기마다 그림이 달라 화면이 어수선했고, 칠판 뒷자리에서는 흐릿했다.
-// 글자는 웹폰트에 있어야 한다(폰트 검사가 소스를 읽는다) — 한자는 없어서 사자성어는 '성어'로 썼다.
+// 처음에는 대표 글자(ㄱㄴ·속담…)를 얹었다가 같은 날 아이콘으로 바꿨다(선생님 결정).
 function tileEl(t, extra = '') {
   const el = document.createElement('span');
   el.className = `type-tile${extra}`;
   el.dataset.tone = t.tone;
-  el.dataset.len = String([...t.tile].length);
   el.setAttribute('aria-hidden', 'true');
-  el.textContent = t.tile;
+  el.innerHTML = iconSvg(t.icon);
   return el;
 }
 
