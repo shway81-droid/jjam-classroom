@@ -15,22 +15,22 @@ import * as clock from './clock.js';
 import { POINTS, hintsOf, tilesOf } from './urimal.js';
 
 const TYPES = {
-  choseong: { label: 'ㄱㄴㄷ 초성퀴즈', emoji: '🔤', kind: 'quiz', topics: true, blurb: '초성을 보고 낱말을 외쳐요' },
-  proverb: { label: '속담 이어말하기', emoji: '🗣', kind: 'quiz', topics: false, blurb: '앞부분을 보고 뒷부분을 외쳐요' },
-  idiom: { label: '사자성어', emoji: '🀄', kind: 'quiz', topics: false, blurb: '뜻을 보고 사자성어를 외쳐요' },
+  choseong: { label: 'ㄱㄴㄷ 초성퀴즈', tile: 'ㄱㄴ', tone: 'rose', wide: true, kind: 'quiz', topics: true, blurb: '초성을 보고 낱말을 외쳐요' },
+  proverb: { label: '속담 이어말하기', tile: '속담', tone: 'teal', kind: 'quiz', topics: false, blurb: '앞부분을 보고 뒷부분을 외쳐요' },
+  idiom: { label: '사자성어', tile: '성어', tone: 'violet', kind: 'quiz', topics: false, blurb: '뜻을 보고 사자성어를 외쳐요' },
   // 외쳐라 말놀이 묶음의 뒤쪽 셋 (2026-09-28, 맞춤법 고치기는 2026-11-30 에 지웠다). cue 는 문제 위에 작게 띄우는 물음이다 —
   // '뜨겁다' 한 낱말만 띄우면 무엇을 외칠지 화면만 보고는 모른다.
-  opposite: { label: '반대말 외치기', emoji: '🔄', kind: 'quiz', topics: false, cue: '반대말은?', blurb: '낱말을 보고 반대말을 외쳐요' },
-  mimetic: { label: '흉내 내는 말', emoji: '🐸', kind: 'quiz', topics: false, blurb: '빈칸에 어울리는 소리·모양을 외쳐요' },
-  scramble: { label: '글자 뒤섞기', emoji: '🔀', kind: 'quiz', topics: true, cue: '글자를 바로 놓으면?', blurb: '뒤섞인 글자를 바로 놓아 외쳐요' },
+  opposite: { label: '반대말 외치기', tile: '↔', tone: 'blue', kind: 'quiz', topics: false, cue: '반대말은?', blurb: '낱말을 보고 반대말을 외쳐요' },
+  mimetic: { label: '흉내 내는 말', tile: '쿵', tone: 'green', kind: 'quiz', topics: false, blurb: '빈칸에 어울리는 소리·모양을 외쳐요' },
+  scramble: { label: '글자 뒤섞기', tile: '섞', tone: 'amber', kind: 'quiz', topics: true, cue: '글자를 바로 놓으면?', blurb: '뒤섞인 글자를 바로 놓아 외쳐요' },
   // 우리말 퀴즈 (2026-11-09) — 한 글자 초성(○ㄴ)과 힌트 셋(30·20·10점). 규칙은 urimal.js.
-  urimal: { label: '우리말 퀴즈', emoji: '🧩', kind: 'quiz', topics: false, cue: '숨은 낱말은?', blurb: '힌트를 보고 숨은 낱말을 외쳐요' },
-  chain: { label: '끝말잇기 도우미', emoji: '🔗', kind: 'tool', topics: false, blurb: '차례와 시간을 화면이 맡아요' },
-  gesture: { label: '몸으로 말해요', emoji: '🎭', kind: 'tool', topics: true, blurb: '단어 카드를 크게 띄워요' },
+  urimal: { label: '우리말 퀴즈', tile: '○ㄴ', tone: 'rose', kind: 'quiz', topics: false, cue: '숨은 낱말은?', blurb: '힌트를 보고 숨은 낱말을 외쳐요' },
+  chain: { label: '끝말잇기 도우미', tile: '끝', tone: 'blue', wide: true, kind: 'tool', topics: false, blurb: '차례와 시간을 화면이 맡아요' },
+  gesture: { label: '몸으로 말해요', tile: '몸', tone: 'green', wide: true, kind: 'tool', topics: true, blurb: '단어 카드를 크게 띄워요' },
   // 지구오락실 말놀이 — 예능에서 본 놀이를 교실로. 홈에서 두 번째 묶음에 선다(arcade).
-  fourword: { label: '4글자 이어말하기', emoji: '🔠', kind: 'quiz', topics: false, arcade: true, blurb: '앞 두 글자를 보고 뒤 두 글자를 외쳐요' },
-  person: { label: '인물퀴즈', emoji: '🧑', kind: 'quiz', topics: true, arcade: true, blurb: '사진을 보고 누구인지 외쳐요' },
-  relay: { label: '줄줄이 말해요', emoji: '🔁', kind: 'tool', topics: false, arcade: true, blurb: '그 글자로 시작하는 말을 차례로 외쳐요' },
+  fourword: { label: '4글자 이어말하기', tile: '4자', tone: 'amber', kind: 'quiz', topics: false, arcade: true, blurb: '앞 두 글자를 보고 뒤 두 글자를 외쳐요' },
+  person: { label: '인물퀴즈', tile: '누구', tone: 'violet', wide: true, kind: 'quiz', topics: true, arcade: true, blurb: '사진을 보고 누구인지 외쳐요' },
+  relay: { label: '줄줄이 말해요', tile: '줄', tone: 'teal', kind: 'tool', topics: false, arcade: true, blurb: '그 글자로 시작하는 말을 차례로 외쳐요' },
 };
 
 const LEVELS = ['easy', 'normal', 'hard'];
@@ -239,6 +239,19 @@ function todayStr() {
 
 /* —— 홈 —————————————————————————————————————————————————————— */
 
+// 놀이마다 이모지 대신 그 놀이를 대표하는 글자 한두 개를 색 타일에 얹는다(2026-12-01).
+// 이모지는 기기마다 그림이 달라 화면이 어수선했고, 칠판 뒷자리에서는 흐릿했다.
+// 글자는 웹폰트에 있어야 한다(폰트 검사가 소스를 읽는다) — 한자는 없어서 사자성어는 '성어'로 썼다.
+function tileEl(t, extra = '') {
+  const el = document.createElement('span');
+  el.className = `type-tile${extra}`;
+  el.dataset.tone = t.tone;
+  el.dataset.len = String([...t.tile].length);
+  el.setAttribute('aria-hidden', 'true');
+  el.textContent = t.tile;
+  return el;
+}
+
 function renderHome() {
   const quiz = $('type-grid-quiz');
   const tool = $('type-grid-tool');
@@ -250,11 +263,13 @@ function renderHome() {
   for (const [key, t] of Object.entries(TYPES)) {
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = 'type-card btn';
+    // wide — 벤토 배치에서 두 칸을 차지하는 카드. 묶음마다 줄이 꽉 차도록 골랐다
+    // (외쳐라 2+6, 지구오락실 2+1+1, 진행 도우미 2+2 — 넉 칸 줄 기준).
+    btn.className = `type-card btn${t.wide ? ' is-wide' : ''}`;
     btn.innerHTML =
-      `<span class="type-emoji" aria-hidden="true">${t.emoji}</span>` +
       `<span class="type-body"><span class="type-label"></span>` +
       `<span class="type-blurb"></span></span>`;
+    btn.prepend(tileEl(t));
     btn.querySelector('.type-label').textContent = t.label;
     btn.querySelector('.type-blurb').textContent = t.blurb;
     btn.addEventListener('click', () => openSetup(key));
@@ -286,7 +301,8 @@ function openSetup(type) {
   state.recentTopics = [];
 
   const t = TYPES[type];
-  $('setup-title').textContent = `${t.emoji} ${t.label}`;
+  $('setup-title').textContent = t.label;
+  $('setup-title').prepend(tileEl(t, ' is-small'));
 
   // 끝말잇기 시작 단어는 난이도가 없다. 줄줄이 말해요는 글자에 따라 쉽고 어렵다.
   // 우리말 퀴즈는 쉬움·보통 둘뿐이라 아래에서 문항이 있는 난이도만 보여 준다.
@@ -984,7 +1000,8 @@ function paintTickButton() {
   const b = $('btn-clock-tick');
   b.setAttribute('aria-pressed', on ? 'true' : 'false');
   b.setAttribute('aria-label', on ? '재깍재깍 소리 끄기' : '재깍재깍 소리 켜기');
-  b.textContent = on ? '🔔 재깍재깍' : '🔕 재깍재깍';
+  // 종 그림도 이모지 대신 상단바 아이콘과 같은 선 그림으로 — 켜짐은 버튼 색(aria-pressed)이 말한다.
+  b.innerHTML = `<svg class="ic-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/>${on ? '' : '<path d="M4 4l16 16"/>'}</svg> 재깍재깍`;
 }
 
 /* 걸어 둔 시간이 없거나 이미 끝났으면 아무 일도 하지 않는다 —
