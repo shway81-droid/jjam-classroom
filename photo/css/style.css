@@ -152,6 +152,7 @@ kbd {
 }
 .cta-copy { font-size: 1.05rem; color: var(--ink-soft); }
 .cta-copy b { color: var(--accent-deep); font-weight: 800; }
+.cta-copy kbd { background: var(--surface-high); }
 
 /* —— 홈 칠판 — 주제마다 폴라로이드 사진 한 장을 핀으로 꽂는다 —— */
 #home-groups {
