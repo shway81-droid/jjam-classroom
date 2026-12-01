@@ -87,7 +87,9 @@ kbd {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  max-width: var(--maxw);
+  /* 아래 본문(.screen 안쪽, 좌우 gutter 를 뺀 폭)과 같은 너비로 맞춘다. */
+  width: calc(100% - 2 * var(--gutter));
+  max-width: calc(var(--maxw) - 2 * var(--gutter));
   margin: 0 auto;
   padding: 0.9rem var(--gutter);
   background: var(--accent);
