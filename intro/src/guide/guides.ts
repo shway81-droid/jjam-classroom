@@ -54,7 +54,7 @@ export const GUIDES: Record<string, Guide> = {
   word: {
     hook: ["준비물 없이 3분", "반 전체가 입으로 외치는 말놀이"],
     steps: [
-      { shot: "home", title: "말놀이 고르기", sub: "초성퀴즈·속담·수수께끼·끝말잇기…" },
+      { shot: "home", title: "말놀이 고르기", sub: "초성퀴즈·속담·인물퀴즈·끝말잇기…" },
       { shot: "setup", title: "난이도·주제 고르고 [{btn}]", sub: "고른 조건에 맞는 문제만 나와요" },
       { shot: "prompt", title: "문제 보고 다 함께 외치기", sub: "막히면 [{btn}] — 키보드 H 도 돼요" },
       { shot: "hint", title: "[{btn}]", sub: "스페이스 바로도 정답을 열어요" },

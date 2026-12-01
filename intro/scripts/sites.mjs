@@ -29,7 +29,9 @@ try {
   const html = readFileSync(tmp, 'utf8');
 
   const sites = [];
-  const card = /<a class="card" href="([^"]+)">([\s\S]*?)<\/a>/g;
+  // 2026-11-24(#89)부터 카드는 <div class="card"> 이고 링크는 그 안의 투명한 .card-link 다
+  // (사용법 단추를 링크 안에 넣을 수 없어서). 예전 <a class="card"> 모양만 읽던 것을 2026-12-01 에 고쳤다.
+  const card = /<div class="card">\s*<a class="card-link" href="([^"]+)"[^>]*><\/a>([\s\S]*?)<div class="card-foot">/g;
   let m;
   while ((m = card.exec(html))) {
     const [, url, inner] = m;
@@ -50,8 +52,16 @@ try {
     });
   }
 
+  // 수업영상(1min)은 2026-11-24 모아보기 카드에서 빠졌다(사이트 발행은 그대로). 영상에는 여덟 곳이
+  // 다 나오므로, 모아보기에 없는 곳은 앞서 만든 sites.json 의 항목을 그대로 이어 쓴다.
+  if (sites.length < 7) {
+    throw new Error(`일곱 사이트 이상 나와야 하는데 ${sites.length}개를 읽었습니다. home/index.html 의 카드 모양이 바뀌었나요?`);
+  }
+  let prev = [];
+  try { prev = JSON.parse(readFileSync(OUT, 'utf8')); } catch {}
+  for (const p of prev) if (!sites.some((x) => x.key === p.key)) sites.push(p);
   if (sites.length !== 8) {
-    throw new Error(`여덟 사이트가 나와야 하는데 ${sites.length}개를 읽었습니다. home/index.html 의 카드 모양이 바뀌었나요?`);
+    throw new Error(`여덟 사이트가 나와야 하는데 ${sites.length}개입니다(모아보기 + 앞선 sites.json).`);
   }
 
   writeFileSync(OUT, JSON.stringify(sites, null, 2) + '\n');
