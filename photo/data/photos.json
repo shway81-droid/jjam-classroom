@@ -362,6 +362,366 @@
    }
   },
   {
+   "id": "snack-21",
+   "topic": "과자",
+   "level": "normal",
+   "answer": "감자깡",
+   "also": [],
+   "hint": "ㄱㅈㄲ · 감자로 만든 길쭉한 막대 과자",
+   "photo": {
+    "file": "assets/photos/snack-21.webp",
+    "author": "농심",
+    "license": "제조사 상품 이미지",
+    "source": "https://image.nongshim.com/non/pro/1529458238593.jpg",
+    "modified": "이름을 가림"
+   },
+   "reveal": {
+    "file": "assets/photos/snack-21-reveal.webp"
+   }
+  },
+  {
+   "id": "snack-22",
+   "topic": "과자",
+   "level": "normal",
+   "answer": "고구마깡",
+   "also": [],
+   "hint": "ㄱㄱㅁㄲ · 고구마로 만든 길쭉한 막대 과자",
+   "photo": {
+    "file": "assets/photos/snack-22.webp",
+    "author": "농심",
+    "license": "제조사 상품 이미지",
+    "source": "https://image.nongshim.com/non/pro/1661932422286.jpg",
+    "modified": "이름을 가림"
+   },
+   "reveal": {
+    "file": "assets/photos/snack-22-reveal.webp"
+   }
+  },
+  {
+   "id": "snack-23",
+   "topic": "과자",
+   "level": "normal",
+   "answer": "자갈치",
+   "also": [],
+   "hint": "ㅈㄱㅊ · 문어 모양이 그려진 동글동글 해물맛 과자",
+   "photo": {
+    "file": "assets/photos/snack-23.webp",
+    "author": "농심",
+    "license": "제조사 상품 이미지",
+    "source": "https://image.nongshim.com/non/pro/1602806081967.jpg",
+    "modified": "이름을 가림"
+   },
+   "reveal": {
+    "file": "assets/photos/snack-23-reveal.webp"
+   }
+  },
+  {
+   "id": "snack-24",
+   "topic": "과자",
+   "level": "normal",
+   "answer": "인디안밥",
+   "also": [],
+   "hint": "ㅇㄷㅇㅂ · 우유에 말아 먹어도 맛있는 옥수수 과자",
+   "photo": {
+    "file": "assets/photos/snack-24.webp",
+    "author": "농심",
+    "license": "제조사 상품 이미지",
+    "source": "https://image.nongshim.com/non/pro/1435560157729.jpg",
+    "modified": "이름을 가림"
+   },
+   "reveal": {
+    "file": "assets/photos/snack-24-reveal.webp"
+   }
+  },
+  {
+   "id": "snack-25",
+   "topic": "과자",
+   "level": "normal",
+   "answer": "오징어집",
+   "also": [],
+   "hint": "ㅇㅈㅇㅈ · 오징어 모양을 닮은 바삭한 과자",
+   "photo": {
+    "file": "assets/photos/snack-25.webp",
+    "author": "농심",
+    "license": "제조사 상품 이미지",
+    "source": "https://image.nongshim.com/non/pro/o_gif.gif",
+    "modified": "이름을 가림"
+   },
+   "reveal": {
+    "file": "assets/photos/snack-25-reveal.webp"
+   }
+  },
+  {
+   "id": "snack-26",
+   "topic": "과자",
+   "level": "hard",
+   "answer": "조청유과",
+   "also": [],
+   "hint": "ㅈㅊㅇㄱ · 조청을 발라 달콤한 한과 맛 과자",
+   "photo": {
+    "file": "assets/photos/snack-26.webp",
+    "author": "농심",
+    "license": "제조사 상품 이미지",
+    "source": "https://image.nongshim.com/non/pro/1495610654553.jpg",
+    "modified": "이름을 가림"
+   },
+   "reveal": {
+    "file": "assets/photos/snack-26-reveal.webp"
+   }
+  },
+  {
+   "id": "snack-27",
+   "topic": "과자",
+   "level": "normal",
+   "answer": "꽃게랑",
+   "also": [],
+   "hint": "ㄲㄱㄹ · 꽃게 모양의 바삭한 과자",
+   "photo": {
+    "file": "assets/photos/snack-27.webp",
+    "author": "빙그레",
+    "license": "제조사 상품 이미지",
+    "source": "https://www.bing.co.kr/upload/product/2024/04/8a1a018a-30eb-4a9f-9788-73b9b0369e4f.png",
+    "modified": "이름을 가림"
+   },
+   "reveal": {
+    "file": "assets/photos/snack-27-reveal.webp"
+   }
+  },
+  {
+   "id": "snack-28",
+   "topic": "과자",
+   "level": "easy",
+   "answer": "초코송이",
+   "also": [],
+   "hint": "ㅊㅋㅅㅇ · 버섯 모양 과자 머리에 초콜릿을 씌운 과자",
+   "photo": {
+    "file": "assets/photos/snack-28.webp",
+    "author": "오리온",
+    "license": "제조사 상품 이미지",
+    "source": "https://www.orionworld.com/upload/goods/3b66ce871a3c28b43b27756cfdb3004c.png",
+    "modified": "이름을 가림"
+   },
+   "reveal": {
+    "file": "assets/photos/snack-28-reveal.webp"
+   }
+  },
+  {
+   "id": "snack-29",
+   "topic": "과자",
+   "level": "normal",
+   "answer": "오감자",
+   "also": [],
+   "hint": "ㅇㄱㅈ · 소스에 콕 찍어 먹는 감자 과자",
+   "photo": {
+    "file": "assets/photos/snack-29.webp",
+    "author": "오리온",
+    "license": "제조사 상품 이미지",
+    "source": "https://www.orionworld.com/upload/goods/1f9531b5d6a398306769a53d260d3702.png",
+    "modified": "이름을 가림"
+   },
+   "reveal": {
+    "file": "assets/photos/snack-29-reveal.webp"
+   }
+  },
+  {
+   "id": "snack-30",
+   "topic": "과자",
+   "level": "normal",
+   "answer": "예감",
+   "also": [],
+   "hint": "ㅇㄱ · 기름에 튀기지 않고 구운 얇은 감자칩",
+   "photo": {
+    "file": "assets/photos/snack-30.webp",
+    "author": "오리온",
+    "license": "제조사 상품 이미지",
+    "source": "https://www.orionworld.com/upload/goods/55052910c5d21cda9ffd190d62edb3e5.png",
+    "modified": "이름을 가림"
+   },
+   "reveal": {
+    "file": "assets/photos/snack-30-reveal.webp"
+   }
+  },
+  {
+   "id": "snack-31",
+   "topic": "과자",
+   "level": "normal",
+   "answer": "다이제",
+   "also": [],
+   "hint": "ㄷㅇㅈ · 통밀로 구운 둥근 비스킷",
+   "photo": {
+    "file": "assets/photos/snack-31.webp",
+    "author": "오리온",
+    "license": "제조사 상품 이미지",
+    "source": "https://www.orionworld.com/upload/goods/8c1b2d32a8878bf7056b4e4a71133ca2.png",
+    "modified": "이름을 가림"
+   },
+   "reveal": {
+    "file": "assets/photos/snack-31-reveal.webp"
+   }
+  },
+  {
+   "id": "snack-32",
+   "topic": "과자",
+   "level": "easy",
+   "answer": "참붕어빵",
+   "also": [],
+   "hint": "ㅊㅂㅇㅃ · 붕어빵 모양 빵 속에 초코 크림이 든 과자",
+   "photo": {
+    "file": "assets/photos/snack-32.webp",
+    "author": "오리온",
+    "license": "제조사 상품 이미지",
+    "source": "https://www.orionworld.com/upload/goods/29585b5ab29ae75400f5311fae7f22b9.png",
+    "modified": "이름을 가림"
+   },
+   "reveal": {
+    "file": "assets/photos/snack-32-reveal.webp"
+   }
+  },
+  {
+   "id": "snack-33",
+   "topic": "과자",
+   "level": "normal",
+   "answer": "몽쉘",
+   "also": [],
+   "hint": "ㅁㅅ · 초콜릿을 입힌 빵 속에 크림이 든 케이크 과자",
+   "photo": {
+    "file": "assets/photos/snack-33.webp",
+    "author": "롯데웰푸드",
+    "license": "제조사 상품 이미지",
+    "source": "https://webimage.ldcc.co.kr/upload/conf/upload/2025/11/12/2025111235d188666e594bc.png",
+    "modified": "이름을 가림"
+   },
+   "reveal": {
+    "file": "assets/photos/snack-33-reveal.webp"
+   }
+  },
+  {
+   "id": "snack-34",
+   "topic": "과자",
+   "level": "normal",
+   "answer": "칙촉",
+   "also": [],
+   "hint": "ㅊㅊ · 초콜릿 덩어리가 콕콕 박힌 쿠키",
+   "photo": {
+    "file": "assets/photos/snack-34.webp",
+    "author": "롯데웰푸드",
+    "license": "제조사 상품 이미지",
+    "source": "https://webimage.ldcc.co.kr/upload/conf/upload/2022/09/15/2022091559ca4852cadf45e.png",
+    "modified": "이름을 가림"
+   },
+   "reveal": {
+    "file": "assets/photos/snack-34-reveal.webp"
+   }
+  },
+  {
+   "id": "snack-35",
+   "topic": "과자",
+   "level": "hard",
+   "answer": "빈츠",
+   "also": [],
+   "hint": "ㅂㅊ · 비스킷 한쪽에 초콜릿을 입힌 과자",
+   "photo": {
+    "file": "assets/photos/snack-35.webp",
+    "author": "롯데웰푸드",
+    "license": "제조사 상품 이미지",
+    "source": "https://webimage.ldcc.co.kr/upload/conf/upload/2020/12/16/202012168143b05391414b3.png",
+    "modified": "이름을 가림"
+   },
+   "reveal": {
+    "file": "assets/photos/snack-35-reveal.webp"
+   }
+  },
+  {
+   "id": "snack-36",
+   "topic": "과자",
+   "level": "normal",
+   "answer": "마가렛트",
+   "also": [],
+   "hint": "ㅁㄱㄹㅌ · 땅콩이 들어간 부드러운 쿠키",
+   "photo": {
+    "file": "assets/photos/snack-36.webp",
+    "author": "롯데웰푸드",
+    "license": "제조사 상품 이미지",
+    "source": "https://webimage.ldcc.co.kr/upload/conf/upload/2022/09/16/20220916dd7e3a80d5f2427.png",
+    "modified": "이름을 가림"
+   },
+   "reveal": {
+    "file": "assets/photos/snack-36-reveal.webp"
+   }
+  },
+  {
+   "id": "snack-37",
+   "topic": "과자",
+   "level": "easy",
+   "answer": "치토스",
+   "also": [],
+   "hint": "ㅊㅌㅅ · 치타가 그려진 봉지의 옥수수 과자",
+   "photo": {
+    "file": "assets/photos/snack-37.webp",
+    "author": "롯데웰푸드",
+    "license": "제조사 상품 이미지",
+    "source": "https://webimage.ldcc.co.kr/upload/conf/upload/2020/12/16/2020121612849d8c21d3442.png",
+    "modified": "이름을 가림"
+   },
+   "reveal": {
+    "file": "assets/photos/snack-37-reveal.webp"
+   }
+  },
+  {
+   "id": "snack-38",
+   "topic": "과자",
+   "level": "easy",
+   "answer": "오예스",
+   "also": [],
+   "hint": "ㅇㅇㅅ · 초콜릿을 입힌 촉촉한 케이크 과자",
+   "photo": {
+    "file": "assets/photos/snack-38.webp",
+    "author": "해태제과",
+    "license": "제조사 상품 이미지",
+    "source": "https://www.ht.co.kr/api/external/product/list/fileId?thumbnailFileId=207158",
+    "modified": "이름을 가림"
+   },
+   "reveal": {
+    "file": "assets/photos/snack-38-reveal.webp"
+   }
+  },
+  {
+   "id": "snack-39",
+   "topic": "과자",
+   "level": "hard",
+   "answer": "사브레",
+   "also": [],
+   "hint": "ㅅㅂㄹ · 버터 향이 나는 동그란 프랑스식 쿠키",
+   "photo": {
+    "file": "assets/photos/snack-39.webp",
+    "author": "해태제과",
+    "license": "제조사 상품 이미지",
+    "source": "https://www.ht.co.kr/api/external/product/list/fileId?thumbnailFileId=207179",
+    "modified": "이름을 가림"
+   },
+   "reveal": {
+    "file": "assets/photos/snack-39-reveal.webp"
+   }
+  },
+  {
+   "id": "snack-40",
+   "topic": "과자",
+   "level": "normal",
+   "answer": "산도",
+   "also": [],
+   "hint": "ㅅㄷ · 두 쿠키 사이에 딸기 크림을 넣은 과자",
+   "photo": {
+    "file": "assets/photos/snack-40.webp",
+    "author": "크라운제과",
+    "license": "제조사 상품 이미지",
+    "source": "https://www.crown.co.kr/upload/system/product/d39ba71c5d124481820dc17a91d1b18c_%C3%AC%C2%82%C2%B0%C3%AB%C2%8F%C2%84%20%C3%AB%C2%94%C2%B8%C3%AA%C2%B8%C2%B0%20%C3%AC%C2%9E%C2%85%C3%AC%C2%B2%C2%B4%C3%AC%C2%9D%C2%B4%C3%AB%C2%AF%C2%B8%C3%AC%C2%A7%C2%80%20%C3%AC%C2%A0%C2%84%C3%AB%C2%A9%C2%B4.jpeg",
+    "modified": "이름을 가림"
+   },
+   "reveal": {
+    "file": "assets/photos/snack-40-reveal.webp"
+   }
+  },
+  {
    "id": "icecream-01",
    "topic": "아이스크림",
    "level": "normal",
@@ -722,6 +1082,366 @@
    }
   },
   {
+   "id": "icecream-21",
+   "topic": "아이스크림",
+   "level": "normal",
+   "answer": "찰떡아이스",
+   "also": [],
+   "hint": "ㅊㄸㅇㅇㅅ · 쫄깃한 떡 속에 아이스크림이 든 것",
+   "photo": {
+    "file": "assets/photos/icecream-21.webp",
+    "author": "롯데웰푸드",
+    "license": "제조사 상품 이미지",
+    "source": "https://webimage.ldcc.co.kr/upload/conf/upload/2022/06/30/202206308fb81403a5924dc.png",
+    "modified": "이름을 가림"
+   },
+   "reveal": {
+    "file": "assets/photos/icecream-21-reveal.webp"
+   }
+  },
+  {
+   "id": "icecream-22",
+   "topic": "아이스크림",
+   "level": "normal",
+   "answer": "옥동자",
+   "also": [],
+   "hint": "ㅇㄷㅈ · 초콜릿 속에 과자와 우유 아이스크림이 든 막대",
+   "photo": {
+    "file": "assets/photos/icecream-22.webp",
+    "author": "롯데웰푸드",
+    "license": "제조사 상품 이미지",
+    "source": "https://webimage.ldcc.co.kr/upload/conf/upload/2022/06/30/2022063095355185be30467.png",
+    "modified": "이름을 가림"
+   },
+   "reveal": {
+    "file": "assets/photos/icecream-22-reveal.webp"
+   }
+  },
+  {
+   "id": "icecream-23",
+   "topic": "아이스크림",
+   "level": "hard",
+   "answer": "와일드바디",
+   "also": [],
+   "hint": "ㅇㅇㄷㅂㄷ · 커피 맛 아이스크림에 초콜릿을 입힌 막대",
+   "photo": {
+    "file": "assets/photos/icecream-23.webp",
+    "author": "롯데웰푸드",
+    "license": "제조사 상품 이미지",
+    "source": "https://webimage.ldcc.co.kr/upload/conf/upload/2022/06/30/20220630763937f38abc435.png",
+    "modified": "이름을 가림"
+   },
+   "reveal": {
+    "file": "assets/photos/icecream-23-reveal.webp"
+   }
+  },
+  {
+   "id": "icecream-24",
+   "topic": "아이스크림",
+   "level": "hard",
+   "answer": "아맛나",
+   "also": [],
+   "hint": "ㅇㅁㄴ · 팥이 든 우유 맛 막대 아이스크림",
+   "photo": {
+    "file": "assets/photos/icecream-24.webp",
+    "author": "롯데웰푸드",
+    "license": "제조사 상품 이미지",
+    "source": "https://webimage.ldcc.co.kr/upload/conf/upload/2022/07/05/2022070569b08ea4e648445.png",
+    "modified": "이름을 가림"
+   },
+   "reveal": {
+    "file": "assets/photos/icecream-24-reveal.webp"
+   }
+  },
+  {
+   "id": "icecream-25",
+   "topic": "아이스크림",
+   "level": "normal",
+   "answer": "보석바",
+   "also": [],
+   "hint": "ㅂㅅㅂ · 하얀 얼음 속에 알록달록 젤리가 박힌 막대",
+   "photo": {
+    "file": "assets/photos/icecream-25.webp",
+    "author": "롯데웰푸드",
+    "license": "제조사 상품 이미지",
+    "source": "https://webimage.ldcc.co.kr/upload/conf/upload/2022/07/05/202207055f2c403314324a4.png",
+    "modified": "이름을 가림"
+   },
+   "reveal": {
+    "file": "assets/photos/icecream-25-reveal.webp"
+   }
+  },
+  {
+   "id": "icecream-26",
+   "topic": "아이스크림",
+   "level": "hard",
+   "answer": "거북알",
+   "also": [],
+   "hint": "ㄱㅂㅇ · 동그란 알 모양의 초콜릿 아이스크림",
+   "photo": {
+    "file": "assets/photos/icecream-26.webp",
+    "author": "롯데웰푸드",
+    "license": "제조사 상품 이미지",
+    "source": "https://webimage.ldcc.co.kr/upload/conf/upload/2022/07/05/20220705036783e51c31414.png",
+    "modified": "이름을 가림"
+   },
+   "reveal": {
+    "file": "assets/photos/icecream-26-reveal.webp"
+   }
+  },
+  {
+   "id": "icecream-27",
+   "topic": "아이스크림",
+   "level": "normal",
+   "answer": "빵빠레",
+   "also": [],
+   "hint": "ㅃㅃㄹ · 플라스틱 콘에 소프트아이스크림을 담은 것",
+   "photo": {
+    "file": "assets/photos/icecream-27.webp",
+    "author": "롯데웰푸드",
+    "license": "제조사 상품 이미지",
+    "source": "https://webimage.ldcc.co.kr/upload/conf/upload/2022/07/05/20220705502633d1e1ed465.png",
+    "modified": "이름을 가림"
+   },
+   "reveal": {
+    "file": "assets/photos/icecream-27-reveal.webp"
+   }
+  },
+  {
+   "id": "icecream-28",
+   "topic": "아이스크림",
+   "level": "normal",
+   "answer": "티코",
+   "also": [],
+   "hint": "ㅌㅋ · 한입 크기 초콜릿 아이스크림 여러 개가 든 상자",
+   "photo": {
+    "file": "assets/photos/icecream-28.webp",
+    "author": "롯데웰푸드",
+    "license": "제조사 상품 이미지",
+    "source": "https://webimage.ldcc.co.kr/upload/conf/upload/2025/11/26/2025112616d998f2f0d64f0.png",
+    "modified": "이름을 가림"
+   },
+   "reveal": {
+    "file": "assets/photos/icecream-28-reveal.webp"
+   }
+  },
+  {
+   "id": "icecream-29",
+   "topic": "아이스크림",
+   "level": "hard",
+   "answer": "위즐",
+   "also": [],
+   "hint": "ㅇㅈ · 통에 담긴 바닐라 아이스크림",
+   "photo": {
+    "file": "assets/photos/icecream-29.webp",
+    "author": "롯데웰푸드",
+    "license": "제조사 상품 이미지",
+    "source": "https://webimage.ldcc.co.kr/upload/conf/upload/2025/11/26/202511266a66065f4e8d454.png",
+    "modified": "이름을 가림"
+   },
+   "reveal": {
+    "file": "assets/photos/icecream-29-reveal.webp"
+   }
+  },
+  {
+   "id": "icecream-30",
+   "topic": "아이스크림",
+   "level": "hard",
+   "answer": "메가톤바",
+   "also": [],
+   "hint": "ㅁㄱㅌㅂ · 캐러멜 맛 아이스크림에 과자 조각을 입힌 막대",
+   "photo": {
+    "file": "assets/photos/icecream-30.webp",
+    "author": "롯데웰푸드",
+    "license": "제조사 상품 이미지",
+    "source": "https://webimage.ldcc.co.kr/upload/conf/upload/2024/08/08/2024080854a37348fa7c4e3.png",
+    "modified": "이름을 가림"
+   },
+   "reveal": {
+    "file": "assets/photos/icecream-30-reveal.webp"
+   }
+  },
+  {
+   "id": "icecream-31",
+   "topic": "아이스크림",
+   "level": "normal",
+   "answer": "쮸쮸바",
+   "also": [],
+   "hint": "ㅉㅉㅂ · 비닐 튜브를 짜서 먹는 아이스크림",
+   "photo": {
+    "file": "assets/photos/icecream-31.webp",
+    "author": "롯데웰푸드",
+    "license": "제조사 상품 이미지",
+    "source": "https://webimage.ldcc.co.kr/upload/conf/upload/2024/08/08/20240808fadfef85954d47a.png",
+    "modified": "이름을 가림"
+   },
+   "reveal": {
+    "file": "assets/photos/icecream-31-reveal.webp"
+   }
+  },
+  {
+   "id": "icecream-32",
+   "topic": "아이스크림",
+   "level": "easy",
+   "answer": "탱크보이",
+   "also": [],
+   "hint": "ㅌㅋㅂㅇ · 배 맛 슬러시를 짜 먹는 아이스크림",
+   "photo": {
+    "file": "assets/photos/icecream-32.webp",
+    "author": "빙그레",
+    "license": "제조사 상품 이미지",
+    "source": "https://www.bing.co.kr/upload/product/2026/03/c8c0e6af-e0bf-4e67-9728-bf5f71a1827d.png",
+    "modified": "이름을 가림"
+   },
+   "reveal": {
+    "file": "assets/photos/icecream-32-reveal.webp"
+   }
+  },
+  {
+   "id": "icecream-33",
+   "topic": "아이스크림",
+   "level": "normal",
+   "answer": "호두마루",
+   "also": [],
+   "hint": "ㅎㄷㅁㄹ · 호두가 콕콕 박힌 막대 아이스크림",
+   "photo": {
+    "file": "assets/photos/icecream-33.webp",
+    "author": "빙그레",
+    "license": "제조사 상품 이미지",
+    "source": "https://www.bing.co.kr/upload/product/2026/05/07a9777d-287d-4492-b282-c315d1f74596.png",
+    "modified": "이름을 가림"
+   },
+   "reveal": {
+    "file": "assets/photos/icecream-33-reveal.webp"
+   }
+  },
+  {
+   "id": "icecream-34",
+   "topic": "아이스크림",
+   "level": "normal",
+   "answer": "체리마루",
+   "also": [],
+   "hint": "ㅊㄹㅁㄹ · 체리 조각이 든 막대 아이스크림",
+   "photo": {
+    "file": "assets/photos/icecream-34.webp",
+    "author": "빙그레",
+    "license": "제조사 상품 이미지",
+    "source": "https://www.bing.co.kr/upload/product/2026/05/d81992da-804a-4e7c-9e2f-c2a2e4407332.png",
+    "modified": "이름을 가림"
+   },
+   "reveal": {
+    "file": "assets/photos/icecream-34-reveal.webp"
+   }
+  },
+  {
+   "id": "icecream-35",
+   "topic": "아이스크림",
+   "level": "normal",
+   "answer": "캔디바",
+   "also": [],
+   "hint": "ㅋㄷㅂ · 겉은 얼음 속은 우유 아이스크림인 막대",
+   "photo": {
+    "file": "assets/photos/icecream-35.webp",
+    "author": "빙그레",
+    "license": "제조사 상품 이미지",
+    "source": "https://www.bing.co.kr/upload/product/2025/11/b1679db9-1a43-43ea-ba01-ae09704f4a0e.png",
+    "modified": "이름을 가림"
+   },
+   "reveal": {
+    "file": "assets/photos/icecream-35-reveal.webp"
+   }
+  },
+  {
+   "id": "icecream-36",
+   "topic": "아이스크림",
+   "level": "hard",
+   "answer": "시모나",
+   "also": [],
+   "hint": "ㅅㅁㄴ · 꿀과 과자가 든 부드러운 아이스크림",
+   "photo": {
+    "file": "assets/photos/icecream-36.webp",
+    "author": "빙그레",
+    "license": "제조사 상품 이미지",
+    "source": "https://www.bing.co.kr/upload/product/2026/08/51e4a859-43ba-40ee-8059-7f3e2c4782c2.png",
+    "modified": "이름을 가림"
+   },
+   "reveal": {
+    "file": "assets/photos/icecream-36-reveal.webp"
+   }
+  },
+  {
+   "id": "icecream-37",
+   "topic": "아이스크림",
+   "level": "easy",
+   "answer": "뽕따",
+   "also": [],
+   "hint": "ㅃㄸ · 병 모양 튜브를 따서 먹는 소다 맛 아이스크림",
+   "photo": {
+    "file": "assets/photos/icecream-37.webp",
+    "author": "빙그레",
+    "license": "제조사 상품 이미지",
+    "source": "https://www.bing.co.kr/upload/product/2024/05/1fa21d28-1e61-457d-8f6c-dddf1f675c9b.png",
+    "modified": "이름을 가림"
+   },
+   "reveal": {
+    "file": "assets/photos/icecream-37-reveal.webp"
+   }
+  },
+  {
+   "id": "icecream-38",
+   "topic": "아이스크림",
+   "level": "normal",
+   "answer": "요맘때",
+   "also": [],
+   "hint": "ㅇㅁㄸ · 요구르트 맛 떠먹는 아이스크림",
+   "photo": {
+    "file": "assets/photos/icecream-38.webp",
+    "author": "빙그레",
+    "license": "제조사 상품 이미지",
+    "source": "https://www.bing.co.kr/upload/product/2024/05/16f8a28f-d62e-426a-a604-30dcc667e9c7.png",
+    "modified": "이름을 가림"
+   },
+   "reveal": {
+    "file": "assets/photos/icecream-38-reveal.webp"
+   }
+  },
+  {
+   "id": "icecream-39",
+   "topic": "아이스크림",
+   "level": "hard",
+   "answer": "생귤탱귤",
+   "also": [],
+   "hint": "ㅅㄱㅌㄱ · 귤 맛 얼음 속에 귤 알갱이가 든 막대",
+   "photo": {
+    "file": "assets/photos/icecream-39.webp",
+    "author": "빙그레",
+    "license": "제조사 상품 이미지",
+    "source": "https://www.bing.co.kr/upload/product/2024/07/121b876b-1b7d-4d09-9cd8-357b381cdf96.png",
+    "modified": "이름을 가림"
+   },
+   "reveal": {
+    "file": "assets/photos/icecream-39-reveal.webp"
+   }
+  },
+  {
+   "id": "icecream-40",
+   "topic": "아이스크림",
+   "level": "normal",
+   "answer": "엔초",
+   "also": [],
+   "hint": "ㅇㅊ · 초콜릿을 입힌 커피 맛 막대 아이스크림",
+   "photo": {
+    "file": "assets/photos/icecream-40.webp",
+    "author": "빙그레",
+    "license": "제조사 상품 이미지",
+    "source": "https://www.bing.co.kr/upload/product/2025/11/f866975a-b095-4b8d-acef-3f74e7480bf8.png",
+    "modified": "이름을 가림"
+   },
+   "reveal": {
+    "file": "assets/photos/icecream-40-reveal.webp"
+   }
+  },
+  {
    "id": "food-01",
    "topic": "음식",
    "level": "easy",
@@ -1009,6 +1729,303 @@
     "author": "Startandstar",
     "license": "CC0",
     "source": "https://commons.wikimedia.org/wiki/File:Korean_fried_chicken_240206.jpg"
+   }
+  },
+  {
+   "id": "food-21",
+   "topic": "음식",
+   "level": "easy",
+   "answer": "된장찌개",
+   "also": [],
+   "hint": "ㄷㅈㅉㄱ · 된장을 풀고 두부와 애호박을 넣어 끓인 찌개",
+   "photo": {
+    "file": "assets/photos/food-21.webp",
+    "author": "jyleen21",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Doenjang-jjigae.jpg"
+   }
+  },
+  {
+   "id": "food-22",
+   "topic": "음식",
+   "level": "easy",
+   "answer": "김치찌개",
+   "also": [],
+   "hint": "ㄱㅊㅉㄱ · 신 김치와 돼지고기를 넣어 끓인 빨간 찌개",
+   "photo": {
+    "file": "assets/photos/food-22.webp",
+    "author": "한국농수산식품유통공사",
+    "license": "KOGL Type 1",
+    "source": "https://commons.wikimedia.org/wiki/File:Korean_stew_dish_-_Kimchi-jjigae_Kimchi_Stew_2019_(01).jpg"
+   }
+  },
+  {
+   "id": "food-23",
+   "topic": "음식",
+   "level": "normal",
+   "answer": "순대",
+   "also": [],
+   "hint": "ㅅㄷ · 돼지 창자에 당면을 채워 찐 분식",
+   "photo": {
+    "file": "assets/photos/food-23.webp",
+    "author": "SauceSupreme",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Korean_blood_sausage-Sundae-01.jpg"
+   }
+  },
+  {
+   "id": "food-24",
+   "topic": "음식",
+   "level": "easy",
+   "answer": "어묵",
+   "also": [
+    "오뎅"
+   ],
+   "hint": "ㅇㅁ · 생선 살을 갈아 만들어 꼬치에 꽂아 국물에 끓인 것",
+   "photo": {
+    "file": "assets/photos/food-24.webp",
+    "author": "anokarina",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kkochi-eomuk.jpg"
+   }
+  },
+  {
+   "id": "food-25",
+   "topic": "음식",
+   "level": "easy",
+   "answer": "만두",
+   "also": [],
+   "hint": "ㅁㄷ · 얇은 피 속에 고기와 채소를 넣어 빚은 음식",
+   "photo": {
+    "file": "assets/photos/food-25.webp",
+    "author": "Raven9722",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:%EB%A7%8C%EB%91%90.jpg"
+   }
+  },
+  {
+   "id": "food-26",
+   "topic": "음식",
+   "level": "normal",
+   "answer": "짬뽕",
+   "also": [],
+   "hint": "ㅉㅃ · 해물이 든 빨갛고 얼큰한 중국집 국수",
+   "photo": {
+    "file": "assets/photos/food-26.webp",
+    "author": "Alfpooh",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Jjampong.JPG"
+   }
+  },
+  {
+   "id": "food-27",
+   "topic": "음식",
+   "level": "normal",
+   "answer": "탕수육",
+   "also": [],
+   "hint": "ㅌㅅㅇ · 튀긴 고기에 새콤달콤한 소스를 부어 먹는 요리",
+   "photo": {
+    "file": "assets/photos/food-27.webp",
+    "author": "최광모",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tangsuyuk.jpg"
+   }
+  },
+  {
+   "id": "food-28",
+   "topic": "음식",
+   "level": "normal",
+   "answer": "칼국수",
+   "also": [],
+   "hint": "ㅋㄱㅅ · 밀가루 반죽을 칼로 썰어 만든 국수",
+   "photo": {
+    "file": "assets/photos/food-28.webp",
+    "author": "행복한 초록개구리",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Haemul-kal-guksu.jpg"
+   }
+  },
+  {
+   "id": "food-29",
+   "topic": "음식",
+   "level": "normal",
+   "answer": "갈비",
+   "also": [
+    "돼지갈비",
+    "소갈비"
+   ],
+   "hint": "ㄱㅂ · 뼈에 붙은 고기를 양념해 구운 음식",
+   "photo": {
+    "file": "assets/photos/food-29.webp",
+    "author": "star5112 (a flickr user)",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Korean.food-Galbi-01.jpg"
+   }
+  },
+  {
+   "id": "food-30",
+   "topic": "음식",
+   "level": "normal",
+   "answer": "파전",
+   "also": [
+    "해물파전"
+   ],
+   "hint": "ㅍㅈ · 파를 듬뿍 넣어 넓적하게 부친 음식",
+   "photo": {
+    "file": "assets/photos/food-30.webp",
+    "author": "by Tales of an LA Addict (Abby) at <a href=\"//commons.wikimedia.org/wiki/Flickr\" class=\"mw-redirect\" title=\"",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Korean_pancake-Pajeon-05.jpg"
+   }
+  },
+  {
+   "id": "food-31",
+   "topic": "음식",
+   "level": "easy",
+   "answer": "계란말이",
+   "also": [
+    "달걀말이"
+   ],
+   "hint": "ㄱㄹㅁㅇ · 달걀을 얇게 부쳐 돌돌 말아 썬 반찬",
+   "photo": {
+    "file": "assets/photos/food-31.webp",
+    "author": "Hyeon-Jeong Suk",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Gyeran-mari.jpg"
+   }
+  },
+  {
+   "id": "food-32",
+   "topic": "음식",
+   "level": "hard",
+   "answer": "약과",
+   "also": [],
+   "hint": "ㅇㄱ · 꿀을 넣어 반죽해 기름에 지진 전통 과자",
+   "photo": {
+    "file": "assets/photos/food-32.webp",
+    "author": "Korea.net / Korean Culture and Information Service",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:KOCIS_yakgwa,_honey_cookies_(4646996556).jpg"
+   }
+  },
+  {
+   "id": "food-33",
+   "topic": "음식",
+   "level": "normal",
+   "answer": "인절미",
+   "also": [],
+   "hint": "ㅇㅈㅁ · 콩고물을 묻힌 쫄깃한 떡",
+   "photo": {
+    "file": "assets/photos/food-33.webp",
+    "author": "LeeSeungHwan",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Injeolmi_(tteok)_(rice_cake).jpg"
+   }
+  },
+  {
+   "id": "food-34",
+   "topic": "음식",
+   "level": "easy",
+   "answer": "돈가스",
+   "also": [
+    "돈까스"
+   ],
+   "hint": "ㄷㄱㅅ · 돼지고기에 빵가루를 입혀 튀긴 음식",
+   "photo": {
+    "file": "assets/photos/food-34.webp",
+    "author": "ＫｏＺ",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%22Amai-Yuwaku%22_Special_Loin_Pork_Cutlet1.jpg"
+   }
+  },
+  {
+   "id": "food-35",
+   "topic": "음식",
+   "level": "easy",
+   "answer": "카레라이스",
+   "also": [
+    "카레"
+   ],
+   "hint": "ㅋㄹㄹㅇㅅ · 노란 소스를 밥에 부어 먹는 음식",
+   "photo": {
+    "file": "assets/photos/food-35.webp",
+    "author": "Ocdp",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Beef_curry_rice_003.jpg"
+   }
+  },
+  {
+   "id": "food-36",
+   "topic": "음식",
+   "level": "easy",
+   "answer": "스파게티",
+   "also": [
+    "파스타"
+   ],
+   "hint": "ㅅㅍㄱㅌ · 가늘고 긴 면에 토마토 소스를 버무린 음식",
+   "photo": {
+    "file": "assets/photos/food-36.webp",
+    "author": "Friedrich Haag",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:004_2015_06_07_Kurven_und_Spiralen.jpg"
+   }
+  },
+  {
+   "id": "food-37",
+   "topic": "음식",
+   "level": "easy",
+   "answer": "샌드위치",
+   "also": [],
+   "hint": "ㅅㄷㅇㅊ · 빵 사이에 채소와 햄을 끼운 음식",
+   "photo": {
+    "file": "assets/photos/food-37.webp",
+    "author": "Jami430",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bacon,_lettuce,_tomato,_and_avocado.jpg"
+   }
+  },
+  {
+   "id": "food-38",
+   "topic": "음식",
+   "level": "easy",
+   "answer": "핫도그",
+   "also": [],
+   "hint": "ㅎㄷㄱ · 긴 빵 사이에 소시지를 넣고 소스를 뿌린 음식",
+   "photo": {
+    "file": "assets/photos/food-38.webp",
+    "author": "Czar, original photographed by Renee Comet",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Hot_dog_with_mustard.png"
+   }
+  },
+  {
+   "id": "food-39",
+   "topic": "음식",
+   "level": "easy",
+   "answer": "도넛",
+   "also": [
+    "도너츠"
+   ],
+   "hint": "ㄷㄴ · 가운데 구멍이 뚫린 둥근 빵",
+   "photo": {
+    "file": "assets/photos/food-39.webp",
+    "author": "Evan-Amos",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Glazed-Donut.jpg"
+   }
+  },
+  {
+   "id": "food-40",
+   "topic": "음식",
+   "level": "easy",
+   "answer": "감자튀김",
+   "also": [],
+   "hint": "ㄱㅈㅌㄱ · 감자를 길쭉하게 썰어 기름에 튀긴 것",
+   "photo": {
+    "file": "assets/photos/food-40.webp",
+    "author": "StockSnap",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:French_Fries.JPG"
    }
   },
   {
@@ -1316,6 +2333,280 @@
    }
   },
   {
+   "id": "korea-21",
+   "topic": "국내 랜드마크",
+   "level": "normal",
+   "answer": "숭례문",
+   "also": [
+    "남대문"
+   ],
+   "hint": "ㅅㄹㅁ · 국보 제1호였던 서울의 옛 남쪽 큰 문",
+   "photo": {
+    "file": "assets/photos/korea-21.webp",
+    "author": "DoulosCore",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sungnyemun_Gate,_front,_2013.jpg"
+   }
+  },
+  {
+   "id": "korea-22",
+   "topic": "국내 랜드마크",
+   "level": "hard",
+   "answer": "창덕궁",
+   "also": [
+    "인정전"
+   ],
+   "hint": "ㅊㄷㄱ · 자연과 잘 어울려 세계유산이 된 서울의 궁궐",
+   "photo": {
+    "file": "assets/photos/korea-22.webp",
+    "author": "kallerna",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Changdeokgung_Seoul_3.jpg"
+   }
+  },
+  {
+   "id": "korea-23",
+   "topic": "국내 랜드마크",
+   "level": "hard",
+   "answer": "덕수궁",
+   "also": [
+    "중화전"
+   ],
+   "hint": "ㄷㅅㄱ · 시청 앞 돌담길로 유명한 서울의 궁궐",
+   "photo": {
+    "file": "assets/photos/korea-23.webp",
+    "author": "Mobius6",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Deoksugung_Palace_20240409_037.jpg"
+   }
+  },
+  {
+   "id": "korea-24",
+   "topic": "국내 랜드마크",
+   "level": "hard",
+   "answer": "종묘",
+   "also": [],
+   "hint": "ㅈㅁ · 조선 임금들의 제사를 지내던 긴 건물",
+   "photo": {
+    "file": "assets/photos/korea-24.webp",
+    "author": "문화재청",
+    "license": "KOGL Type 1",
+    "source": "https://commons.wikimedia.org/wiki/File:Jeongjeon,_Jongmyo_(Autumn,_2012).jpg"
+   }
+  },
+  {
+   "id": "korea-25",
+   "topic": "국내 랜드마크",
+   "level": "normal",
+   "answer": "대릉원",
+   "also": [],
+   "hint": "ㄷㄹㅇ · 경주에 있는 신라 왕들의 둥근 무덤 동산",
+   "photo": {
+    "file": "assets/photos/korea-25.webp",
+    "author": "dokaspar",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Gyeongju_-_King_Tomb_Park_-_panoramio.jpg"
+   }
+  },
+  {
+   "id": "korea-26",
+   "topic": "국내 랜드마크",
+   "level": "normal",
+   "answer": "석가탑",
+   "also": [],
+   "hint": "ㅅㄱㅌ · 불국사 마당에 다보탑과 함께 선 돌탑",
+   "photo": {
+    "file": "assets/photos/korea-26.webp",
+    "author": "Bernard Gagnon",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Seokgatap_Pagoda.jpg"
+   }
+  },
+  {
+   "id": "korea-27",
+   "topic": "국내 랜드마크",
+   "level": "easy",
+   "answer": "남산서울타워",
+   "also": [
+    "N서울타워",
+    "남산타워",
+    "서울타워"
+   ],
+   "hint": "ㄴㅅㅅㅇㅌㅇ · 서울 남산 꼭대기에 선 하얀 전망 탑",
+   "photo": {
+    "file": "assets/photos/korea-27.webp",
+    "author": "Matt Kieffer from London, United Kingdom",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Namsan_Seoul_Tower_(49174492933).jpg"
+   }
+  },
+  {
+   "id": "korea-28",
+   "topic": "국내 랜드마크",
+   "level": "normal",
+   "answer": "한라산",
+   "also": [
+    "백록담"
+   ],
+   "hint": "ㅎㄹㅅ · 꼭대기에 백록담이 있는 제주도의 산",
+   "photo": {
+    "file": "assets/photos/korea-28.webp",
+    "author": "LG전자",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hallasan_Above.jpg"
+   }
+  },
+  {
+   "id": "korea-29",
+   "topic": "국내 랜드마크",
+   "level": "easy",
+   "answer": "동대문",
+   "also": [
+    "흥인지문"
+   ],
+   "hint": "ㄷㄷㅁ · 서울 옛 성곽의 동쪽 큰 문",
+   "photo": {
+    "file": "assets/photos/korea-29.webp",
+    "author": "Dwxn",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:20240601_144028_Heunginjimun,_Seoul_07.jpg"
+   }
+  },
+  {
+   "id": "korea-30",
+   "topic": "국내 랜드마크",
+   "level": "normal",
+   "answer": "주상절리",
+   "also": [
+    "주상절리대"
+   ],
+   "hint": "ㅈㅅㅈㄹ · 용암이 식어 생긴 육각 돌기둥 바닷가 절벽",
+   "photo": {
+    "file": "assets/photos/korea-30.webp",
+    "author": "Marcella Astrid",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%EC%A0%9C%EC%A3%BC_%EC%A4%91%EB%AC%B8%EB%8C%80%ED%8F%AC%ED%95%B4%EC%95%88%EC%A3%BC%EC%83%81%EC%A0%88%EB%A6%AC%EB%8C%80_(Jeju_Jungmun_Daepo_Jusangjeolli_Cliff).jpg"
+   }
+  },
+  {
+   "id": "korea-31",
+   "topic": "국내 랜드마크",
+   "level": "hard",
+   "answer": "만장굴",
+   "also": [],
+   "hint": "ㅁㅈㄱ · 용암이 흘러 만든 제주도의 긴 동굴",
+   "photo": {
+    "file": "assets/photos/korea-31.webp",
+    "author": "AhmadElq",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Manjanggul_lava_column,_largest_in_the_world.jpg"
+   }
+  },
+  {
+   "id": "korea-32",
+   "topic": "국내 랜드마크",
+   "level": "normal",
+   "answer": "보성 녹차밭",
+   "also": [
+    "녹차밭"
+   ],
+   "hint": "ㅂㅅ ㄴㅊㅂ · 초록 찻잎이 줄지어 자라는 전라남도의 밭",
+   "photo": {
+    "file": "assets/photos/korea-32.webp",
+    "author": "lumoplank",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Boseong_-_Boseong3032.jpg"
+   }
+  },
+  {
+   "id": "korea-33",
+   "topic": "국내 랜드마크",
+   "level": "normal",
+   "answer": "전주 한옥마을",
+   "also": [
+    "한옥마을"
+   ],
+   "hint": "ㅈㅈ ㅎㅇㅁㅇ · 기와집이 수백 채 모여 있는 전주의 마을",
+   "photo": {
+    "file": "assets/photos/korea-33.webp",
+    "author": "Bernard Gagnon",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Jeonju_Hanok_Maeul_02.jpg"
+   }
+  },
+  {
+   "id": "korea-34",
+   "topic": "국내 랜드마크",
+   "level": "easy",
+   "answer": "해운대",
+   "also": [
+    "해운대 해수욕장"
+   ],
+   "hint": "ㅎㅇㄷ · 부산에서 가장 유명한 해수욕장",
+   "photo": {
+    "file": "assets/photos/korea-34.webp",
+    "author": "Brit in Seoul",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Haeundae_Beach_May_2024.jpg"
+   }
+  },
+  {
+   "id": "korea-35",
+   "topic": "국내 랜드마크",
+   "level": "normal",
+   "answer": "마이산",
+   "also": [],
+   "hint": "ㅁㅇㅅ · 말의 두 귀처럼 솟은 진안의 산",
+   "photo": {
+    "file": "assets/photos/korea-35.webp",
+    "author": "Joachim Dirauf",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Maisan.jpg"
+   }
+  },
+  {
+   "id": "korea-36",
+   "topic": "국내 랜드마크",
+   "level": "easy",
+   "answer": "청와대",
+   "also": [],
+   "hint": "ㅊㅇㄷ · 파란 기와지붕으로 유명한 옛 대통령의 집",
+   "photo": {
+    "file": "assets/photos/korea-36.webp",
+    "author": "Rtflakfizer",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Blue_House,_Seoul_(cropped).jpg"
+   }
+  },
+  {
+   "id": "korea-37",
+   "topic": "국내 랜드마크",
+   "level": "easy",
+   "answer": "돌하르방",
+   "also": [],
+   "hint": "ㄷㅎㄹㅂ · 구멍 숭숭 현무암으로 만든 제주도 할아버지 석상",
+   "photo": {
+    "file": "assets/photos/korea-37.webp",
+    "author": "Bernard Gagnon",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dol_Hareubang_in_Spirited_Garden_01.jpg"
+   }
+  },
+  {
+   "id": "korea-38",
+   "topic": "국내 랜드마크",
+   "level": "normal",
+   "answer": "용두암",
+   "also": [],
+   "hint": "ㅇㄷㅇ · 용의 머리를 닮은 제주 바닷가 바위",
+   "photo": {
+    "file": "assets/photos/korea-38.webp",
+    "author": "Bohao Zhao",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%EC%A0%9C%EC%A3%BC_%ED%95%B4%EC%95%88_Yongduam_Rock_-_panoramio.jpg"
+   }
+  },
+  {
    "id": "world-01",
    "topic": "세계 랜드마크",
    "level": "easy",
@@ -1613,6 +2904,309 @@
    }
   },
   {
+   "id": "world-21",
+   "topic": "세계 랜드마크",
+   "level": "normal",
+   "answer": "루브르 박물관",
+   "also": [
+    "루브르",
+    "루브르 피라미드"
+   ],
+   "hint": "ㄹㅂㄹ ㅂㅁㄱ · 유리 피라미드 입구가 있는 파리의 박물관",
+   "photo": {
+    "file": "assets/photos/world-21.webp",
+    "author": "Ank kumar",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Louvre_(Ank_kumar_Infosys)_05.jpg"
+   }
+  },
+  {
+   "id": "world-22",
+   "topic": "세계 랜드마크",
+   "level": "normal",
+   "answer": "노이슈반슈타인 성",
+   "also": [
+    "노이슈반슈타인"
+   ],
+   "hint": "ㄴㅇㅅㅂㅅㅌㅇ ㅅ · 동화 속 성의 본보기가 된 독일의 하얀 성",
+   "photo": {
+    "file": "assets/photos/world-22.webp",
+    "author": "AuHaidhausen",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Schloss_Neuschwanstein_(45_mm).jpg"
+   }
+  },
+  {
+   "id": "world-23",
+   "topic": "세계 랜드마크",
+   "level": "easy",
+   "answer": "개선문",
+   "also": [],
+   "hint": "ㄱㅅㅁ · 파리 한가운데 선 큰 아치 모양의 문",
+   "photo": {
+    "file": "assets/photos/world-23.webp",
+    "author": "ZeusUpsistos",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Arc_de_Triomphe_-_Ao%C3%BBt_2026.jpg"
+   }
+  },
+  {
+   "id": "world-24",
+   "topic": "세계 랜드마크",
+   "level": "normal",
+   "answer": "자금성",
+   "also": [],
+   "hint": "ㅈㄱㅅ · 중국 베이징에 있는 황제의 궁궐",
+   "photo": {
+    "file": "assets/photos/world-24.webp",
+    "author": "EditQ",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hall_of_Supreme_Harmony_(Forbidden_City)_1.jpg"
+   }
+  },
+  {
+   "id": "world-25",
+   "topic": "세계 랜드마크",
+   "level": "easy",
+   "answer": "후지산",
+   "also": [],
+   "hint": "ㅎㅈㅅ · 꼭대기에 눈이 덮인 일본에서 가장 높은 산",
+   "photo": {
+    "file": "assets/photos/world-25.webp",
+    "author": "Suicasmo",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:View_of_Mount_Fuji_from_%C5%8Cwakudani_20211202.jpg"
+   }
+  },
+  {
+   "id": "world-26",
+   "topic": "세계 랜드마크",
+   "level": "easy",
+   "answer": "나이아가라 폭포",
+   "also": [
+    "나이아가라"
+   ],
+   "hint": "ㄴㅇㅇㄱㄹ ㅍㅍ · 미국과 캐나다 사이의 거대한 폭포",
+   "photo": {
+    "file": "assets/photos/world-26.webp",
+    "author": "Saffron Blaze",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:3Falls_Niagara.jpg"
+   }
+  },
+  {
+   "id": "world-27",
+   "topic": "세계 랜드마크",
+   "level": "normal",
+   "answer": "그랜드 캐니언",
+   "also": [
+    "그랜드캐니언"
+   ],
+   "hint": "ㄱㄹㄷ ㅋㄴㅇ · 강물이 깎아 만든 미국의 거대한 협곡",
+   "photo": {
+    "file": "assets/photos/world-27.webp",
+    "author": "Lennart Sikkema",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Canyon_River_Tree_(165872763).jpeg"
+   }
+  },
+  {
+   "id": "world-28",
+   "topic": "세계 랜드마크",
+   "level": "hard",
+   "answer": "성 바실리 대성당",
+   "also": [
+    "바실리 대성당"
+   ],
+   "hint": "ㅅ ㅂㅅㄹ ㄷㅅㄷ · 양파 모양 알록달록 지붕이 있는 모스크바의 성당",
+   "photo": {
+    "file": "assets/photos/world-28.webp",
+    "author": "Tsy1980",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Saint_Basil%27s_Cathedral_in_Moscow.jpg"
+   }
+  },
+  {
+   "id": "world-29",
+   "topic": "세계 랜드마크",
+   "level": "normal",
+   "answer": "버킹엄 궁전",
+   "also": [],
+   "hint": "ㅂㅋㅇ ㄱㅈ · 영국 왕이 사는 런던의 궁전",
+   "photo": {
+    "file": "assets/photos/world-29.webp",
+    "author": "Julian Herzog (Website)",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Buckingham_Palace_London_Morning_2020_01_(cropped).jpg"
+   }
+  },
+  {
+   "id": "world-30",
+   "topic": "세계 랜드마크",
+   "level": "normal",
+   "answer": "런던 아이",
+   "also": [],
+   "hint": "ㄹㄷ ㅇㅇ · 템스강 가에 선 커다란 대관람차",
+   "photo": {
+    "file": "assets/photos/world-30.webp",
+    "author": "Khamtran",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:London-Eye-2009.JPG"
+   }
+  },
+  {
+   "id": "world-31",
+   "topic": "세계 랜드마크",
+   "level": "normal",
+   "answer": "엠파이어 스테이트 빌딩",
+   "also": [
+    "엠파이어스테이트 빌딩"
+   ],
+   "hint": "ㅇㅍㅇㅇ ㅅㅌㅇㅌ ㅂㄷ · 뉴욕의 뾰족한 옛 초고층 빌딩",
+   "photo": {
+    "file": "assets/photos/world-31.webp",
+    "author": "Sam Valadi",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Empire_State_Building_(aerial_view).jpg"
+   }
+  },
+  {
+   "id": "world-32",
+   "topic": "세계 랜드마크",
+   "level": "normal",
+   "answer": "트레비 분수",
+   "also": [],
+   "hint": "ㅌㄹㅂ ㅂㅅ · 동전을 던지면 다시 온다는 로마의 분수",
+   "photo": {
+    "file": "assets/photos/world-32.webp",
+    "author": "NikonZ7II",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Trevi_Fountain_-_Roma.jpg"
+   }
+  },
+  {
+   "id": "world-33",
+   "topic": "세계 랜드마크",
+   "level": "hard",
+   "answer": "브란덴부르크 문",
+   "also": [],
+   "hint": "ㅂㄹㄷㅂㄹㅋ ㅁ · 독일 베를린을 상징하는 기둥 많은 문",
+   "photo": {
+    "file": "assets/photos/world-33.webp",
+    "author": "Thomas Wolf, www.foto-",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Brandenburger_Tor_abends.jpg"
+   }
+  },
+  {
+   "id": "world-34",
+   "topic": "세계 랜드마크",
+   "level": "hard",
+   "answer": "몽생미셸",
+   "also": [],
+   "hint": "ㅁㅅㅁㅅ · 바다 위 섬에 수도원이 솟은 프랑스의 명소",
+   "photo": {
+    "file": "assets/photos/world-34.webp",
+    "author": "Amaustan",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mont-Saint-Michel_vu_du_ciel.jpg"
+   }
+  },
+  {
+   "id": "world-35",
+   "topic": "세계 랜드마크",
+   "level": "hard",
+   "answer": "페트라",
+   "also": [],
+   "hint": "ㅍㅌㄹ · 붉은 바위를 깎아 만든 요르단의 옛 도시",
+   "photo": {
+    "file": "assets/photos/world-35.webp",
+    "author": "Azurfrog",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Al_Deir_Petra.JPG"
+   }
+  },
+  {
+   "id": "world-36",
+   "topic": "세계 랜드마크",
+   "level": "normal",
+   "answer": "마리나 베이 샌즈",
+   "also": [
+    "마리나베이샌즈"
+   ],
+   "hint": "ㅁㄹㄴ ㅂㅇ ㅅㅈ · 세 건물 위에 배 모양 지붕을 얹은 싱가포르 호텔",
+   "photo": {
+    "file": "assets/photos/world-36.webp",
+    "author": "<a href=\"//commons.wikimedia.org/wiki/File:Flag_of_Thailand.s",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Marina_Bay_Sands_(I).jpg"
+   }
+  },
+  {
+   "id": "world-37",
+   "topic": "세계 랜드마크",
+   "level": "normal",
+   "answer": "페트로나스 트윈 타워",
+   "also": [
+    "페트로나스 타워"
+   ],
+   "hint": "ㅍㅌㄹㄴㅅ ㅌㅇ ㅌㅇ · 다리로 이어진 말레이시아의 쌍둥이 빌딩",
+   "photo": {
+    "file": "assets/photos/world-37.webp",
+    "author": "Wee Hong",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Petronas_Twin_Towers_(230715-1406).jpg"
+   }
+  },
+  {
+   "id": "world-38",
+   "topic": "세계 랜드마크",
+   "level": "hard",
+   "answer": "치첸이트사",
+   "also": [
+    "쿠쿨칸 피라미드"
+   ],
+   "hint": "ㅊㅊㅇㅌㅅ · 멕시코 정글의 계단 모양 마야 피라미드",
+   "photo": {
+    "file": "assets/photos/world-38.webp",
+    "author": "Daniel Schwen",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chichen_Itza_3.jpg"
+   }
+  },
+  {
+   "id": "world-39",
+   "topic": "세계 랜드마크",
+   "level": "normal",
+   "answer": "우유니 소금사막",
+   "also": [
+    "우유니"
+   ],
+   "hint": "ㅇㅇㄴ ㅅㄱㅅㅁ · 하늘이 거울처럼 비치는 볼리비아의 소금 땅",
+   "photo": {
+    "file": "assets/photos/world-39.webp",
+    "author": "Christopher Crouzet",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Reflection_on_the_Salar_de_Uyuni,_bolivia.jpg"
+   }
+  },
+  {
+   "id": "world-40",
+   "topic": "세계 랜드마크",
+   "level": "hard",
+   "answer": "알함브라 궁전",
+   "also": [
+    "알함브라"
+   ],
+   "hint": "ㅇㅎㅂㄹ ㄱㅈ · 스페인 그라나다 언덕 위의 이슬람 궁전",
+   "photo": {
+    "file": "assets/photos/world-40.webp",
+    "author": "Jebulon",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dawn_Charles_V_Palace_Alhambra_Granada_Andalusia_Spain.jpg"
+   }
+  },
+  {
    "id": "instrument-01",
    "topic": "악기",
    "level": "easy",
@@ -1900,6 +3494,292 @@
     "author": "Sguastevi",
     "license": "CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Kkwaenggwari,_exposat_a_Eolssigu!_Els_sons_de_Corea.jpg"
+   }
+  },
+  {
+   "id": "instrument-21",
+   "topic": "악기",
+   "level": "easy",
+   "answer": "단소",
+   "also": [],
+   "hint": "ㄷㅅ · 음악 시간에 부는 짧은 대나무 피리",
+   "photo": {
+    "file": "assets/photos/instrument-21.webp",
+    "author": "국립중앙박물관 e뮤지엄",
+    "license": "KOGL Type 1",
+    "source": "https://commons.wikimedia.org/wiki/File:Okdanso.jpg"
+   }
+  },
+  {
+   "id": "instrument-22",
+   "topic": "악기",
+   "level": "easy",
+   "answer": "소고",
+   "also": [],
+   "hint": "ㅅㄱ · 손잡이를 쥐고 채로 치는 작은 북",
+   "photo": {
+    "file": "assets/photos/instrument-22.webp",
+    "author": "국립중앙박물관 e뮤지엄",
+    "license": "KOGL Type 1",
+    "source": "https://commons.wikimedia.org/wiki/File:Sogo_with_Taegeuk_Pattern_-_Korean_Hand_Drum_(02).jpg"
+   }
+  },
+  {
+   "id": "instrument-23",
+   "topic": "악기",
+   "level": "easy",
+   "answer": "북",
+   "also": [],
+   "hint": "ㅂ · 가죽을 씌워 채로 둥둥 치는 악기",
+   "photo": {
+    "file": "assets/photos/instrument-23.webp",
+    "author": "by nagyman",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Korea-Buk-01.jpg"
+   }
+  },
+  {
+   "id": "instrument-24",
+   "topic": "악기",
+   "level": "normal",
+   "answer": "징",
+   "also": [],
+   "hint": "ㅈ · 채로 치면 '지잉' 길게 울리는 둥근 쇠 악기",
+   "photo": {
+    "file": "assets/photos/instrument-24.webp",
+    "author": "HeungSoon",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Jing.jpg"
+   }
+  },
+  {
+   "id": "instrument-25",
+   "topic": "악기",
+   "level": "normal",
+   "answer": "해금",
+   "also": [],
+   "hint": "ㅎㄱ · 두 줄을 활로 켜는 우리 현악기",
+   "photo": {
+    "file": "assets/photos/instrument-25.webp",
+    "author": "국립중앙박물관 e뮤지엄",
+    "license": "KOGL Type 1",
+    "source": "https://commons.wikimedia.org/wiki/File:Traditional_Korean_string_instrument,_Haegeum.jpg"
+   }
+  },
+  {
+   "id": "instrument-26",
+   "topic": "악기",
+   "level": "hard",
+   "answer": "대금",
+   "also": [],
+   "hint": "ㄷㄱ · 옆으로 들고 부는 긴 대나무 우리 악기",
+   "photo": {
+    "file": "assets/photos/instrument-26.webp",
+    "author": "Badagnani (<a href=\"https://en.wikipedia.org/wiki/User_talk:Badagnani\" class=\"extiw\" title=\"en:User t",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Daegeum_player.jpg"
+   }
+  },
+  {
+   "id": "instrument-27",
+   "topic": "악기",
+   "level": "hard",
+   "answer": "거문고",
+   "also": [],
+   "hint": "ㄱㅁㄱ · 술대로 줄을 튕기는 여섯 줄 우리 현악기",
+   "photo": {
+    "file": "assets/photos/instrument-27.webp",
+    "author": "국립중앙박물관 e뮤지엄",
+    "license": "KOGL Type 1",
+    "source": "https://commons.wikimedia.org/wiki/File:Geomungo_%EA%B1%B0%EB%AC%B8%EA%B3%A0.jpg"
+   }
+  },
+  {
+   "id": "instrument-28",
+   "topic": "악기",
+   "level": "easy",
+   "answer": "우쿨렐레",
+   "also": [],
+   "hint": "ㅇㅋㄹㄹ · 기타를 닮은 네 줄짜리 작은 악기",
+   "photo": {
+    "file": "assets/photos/instrument-28.webp",
+    "author": "Olav Nyhus",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ukulele_-_SMV_-_X5218_01.tif"
+   }
+  },
+  {
+   "id": "instrument-29",
+   "topic": "악기",
+   "level": "normal",
+   "answer": "콘트라베이스",
+   "also": [
+    "더블베이스"
+   ],
+   "hint": "ㅋㅌㄹㅂㅇㅅ · 서서 연주하는 가장 큰 현악기",
+   "photo": {
+    "file": "assets/photos/instrument-29.webp",
+    "author": "User:AndrewKepert",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:AGK_bass1_full.jpg"
+   }
+  },
+  {
+   "id": "instrument-30",
+   "topic": "악기",
+   "level": "normal",
+   "answer": "튜바",
+   "also": [],
+   "hint": "ㅌㅂ · 낮은 소리를 내는 가장 큰 금관악기",
+   "photo": {
+    "file": "assets/photos/instrument-30.webp",
+    "author": "Yamaha Corporation",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Yamaha_Bass_tuba_YFB-822.tif"
+   }
+  },
+  {
+   "id": "instrument-31",
+   "topic": "악기",
+   "level": "normal",
+   "answer": "트롬본",
+   "also": [],
+   "hint": "ㅌㄹㅂ · 관을 앞뒤로 밀고 당기며 부는 금관악기",
+   "photo": {
+    "file": "assets/photos/instrument-31.webp",
+    "author": "Yamaha Corporation",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Yamaha_Tenor_trombone_YSL-891Z_(re-crop).jpg"
+   }
+  },
+  {
+   "id": "instrument-32",
+   "topic": "악기",
+   "level": "hard",
+   "answer": "호른",
+   "also": [
+    "프렌치 호른"
+   ],
+   "hint": "ㅎㄹ · 동그랗게 감긴 관 끝이 나팔처럼 벌어진 금관악기",
+   "photo": {
+    "file": "assets/photos/instrument-32.webp",
+    "author": "Yamaha Corporation",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Yamaha_Horn_YHR-667V.tif"
+   }
+  },
+  {
+   "id": "instrument-33",
+   "topic": "악기",
+   "level": "hard",
+   "answer": "오보에",
+   "also": [],
+   "hint": "ㅇㅂㅇ · 리드 두 장을 물고 부는 검은 목관악기",
+   "photo": {
+    "file": "assets/photos/instrument-33.webp",
+    "author": "Fratelli Patricola, Editor/Bearbeiter User:Gisbert K",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Oboe_Patricola_Artista_PT1.jpg"
+   }
+  },
+  {
+   "id": "instrument-34",
+   "topic": "악기",
+   "level": "hard",
+   "answer": "팀파니",
+   "also": [],
+   "hint": "ㅌㅍㄴ · 오케스트라 뒤쪽의 큰 솥 모양 북",
+   "photo": {
+    "file": "assets/photos/instrument-34.webp",
+    "author": "Reinhold Möller Ermell",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Burgwindheim_Pauken-20180909-RM-150632.jpg"
+   }
+  },
+  {
+   "id": "instrument-35",
+   "topic": "악기",
+   "level": "easy",
+   "answer": "심벌즈",
+   "also": [],
+   "hint": "ㅅㅂㅈ · 두 장을 맞부딪쳐 '챙' 소리를 내는 쇠 접시",
+   "photo": {
+    "file": "assets/photos/instrument-35.webp",
+    "author": "Andrew Alder",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Aaclashcymbals.jpg"
+   }
+  },
+  {
+   "id": "instrument-36",
+   "topic": "악기",
+   "level": "easy",
+   "answer": "마라카스",
+   "also": [],
+   "hint": "ㅁㄹㅋㅅ · 흔들면 안에서 '착착' 소리가 나는 악기",
+   "photo": {
+    "file": "assets/photos/instrument-36.webp",
+    "author": "Axel Heymann",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Maracas.jpg"
+   }
+  },
+  {
+   "id": "instrument-37",
+   "topic": "악기",
+   "level": "easy",
+   "answer": "멜로디언",
+   "also": [
+    "멜로디카"
+   ],
+   "hint": "ㅁㄹㄷㅇ · 건반을 누르며 입으로 부는 악기",
+   "photo": {
+    "file": "assets/photos/instrument-37.webp",
+    "author": "Laubrau",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Melodica.jpg"
+   }
+  },
+  {
+   "id": "instrument-38",
+   "topic": "악기",
+   "level": "normal",
+   "answer": "오카리나",
+   "also": [],
+   "hint": "ㅇㅋㄹㄴ · 구멍 뚫린 흙으로 빚은 동그란 피리",
+   "photo": {
+    "file": "assets/photos/instrument-38.webp",
+    "author": "0x010C",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2016-01_Ocarina_front.jpg"
+   }
+  },
+  {
+   "id": "instrument-39",
+   "topic": "악기",
+   "level": "normal",
+   "answer": "핸드벨",
+   "also": [],
+   "hint": "ㅎㄷㅂ · 손에 쥐고 흔들어 소리 내는 종",
+   "photo": {
+    "file": "assets/photos/instrument-39.webp",
+    "author": "User Oosoom on <a class=\"external text\" data-mw-original-href=\"http://en.wikipedia.org\" href=\"https://en.wi",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Handbells_Whitechapel.jpg"
+   }
+  },
+  {
+   "id": "instrument-40",
+   "topic": "악기",
+   "level": "normal",
+   "answer": "우드블록",
+   "also": [],
+   "hint": "ㅇㄷㅂㄹ · 채로 치면 '똑똑' 소리가 나는 나무 악기",
+   "photo": {
+    "file": "assets/photos/instrument-40.webp",
+    "author": "Ferbr1",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dos_bloques.JPG"
    }
   },
   {
