@@ -14,7 +14,7 @@
      <div class="jjam-switch" data-site="game"></div>
      <script src="shared/jjam-switcher.js" defer></script>
 
-   data-site 는 "지금 있는 곳"이다(game | quiz | video | story | word | 1min | draw | picturebook).
+   data-site 는 "지금 있는 곳"이다(game | quiz | video | story | word | 1min | draw | picturebook | photo).
    그 항목은 빠지고 SITES 의 나머지가 그려진 뒤, 맨 끝에 '전체 보기'(모아보기)가 붙는다.
 
    이 파일은 여섯 저장소에서 글자 하나까지 같아야 한다.
@@ -30,13 +30,13 @@
   // label — 화면에 보이는 이름. 폭을 맞추려고 띄어쓰기를 넣지 않았다.
   // go    — 화면 낭독기가 읽는 문장. 조사(으로/로)가 이름마다 달라 통째로 적는다.
   //
-  // 헤더에 거는 것은 **일곱**이다 — 게임·퀴즈·영상·이야기·낱말·그리기·그림책.
+  // 헤더에 거는 것은 **여덟**이다 — 게임·퀴즈·영상·이야기·낱말·사진·그리기·그림책.
   // 수업영상(1min, 옛 1분사회)은 발행은 계속하지만 2026-11-24 바로가기·모아보기 카드에서 뺐다(사용자 요청).
   // 수업영상 사이트 안에서는 여전히 나머지 일곱 + '전체 보기'가 보인다. 되살릴 때는 아래 한 벌을 SITES 에 다시 넣는다
   // (아이콘은 ART['1min'] 에 그대로 있다).
   //   { key: '1min',  label: '짬짬이수업영상', go: '짬짬이 수업영상으로 가기',
   //     url: 'https://shway81-droid.github.io/jjam-1min/' },
-  // (그리기는 2026-10-01, 그림책은 2026-11-14 에 더했다.) 쉼·스트레칭은 저장소는 있지만 아직 작업 중이라 넣지 않는다.
+  // (그리기는 2026-10-01, 그림책은 2026-11-14, 사진은 2026-12-01 에 더했다.) 쉼·스트레칭은 저장소는 있지만 아직 작업 중이라 넣지 않는다.
   // (완성되면 여기에 한 벌씩 더하면 된다.)
   //
   // 나중에 쉼을 걸 때는 아래 한 벌만 되살리면 된다(아이콘은 ART.rest 에 그대로 있다).
@@ -53,6 +53,8 @@
       url: 'https://shway81-droid.github.io/jjam-story/' },
     { key: 'word',  label: '짬짬이낱말',   go: '짬짬이 낱말로 가기',
       url: 'https://shway81-droid.github.io/jjam-word/' },
+    { key: 'photo', label: '짬짬이사진',   go: '짬짬이 사진으로 가기',
+      url: 'https://shway81-droid.github.io/jjam-photo/' },
     { key: 'draw',  label: '짬짬이그리기', go: '짬짬이 그리기로 가기',
       url: 'https://shway81-droid.github.io/jjam-draw/' },
     { key: 'picturebook', label: '짬짬이그림책', go: '짬짬이 그림책으로 가기',
@@ -120,6 +122,12 @@
       '<circle cx="27" cy="55" r="5" fill="#FFB703"/>' +
       '<path d="M20 77Q31 60 45 73V77Z" fill="#6A9A1F"/>' +
       '<path d="M58 56H77M58 63H77M58 70H71" stroke="#B9C99E" stroke-width="3.2" stroke-linecap="round"/>' + BADGE,
+    // jjam-photo 의 favicon.svg 와 같은 사진기(2026-12-01). 그 그림에 시계 배지가 없어 여기도 넣지 않았다.
+    photo:
+      '<rect width="100" height="100" rx="24" fill="#2B7BB9"/>' +
+      '<path d="M30 30l5-8h30l5 8h8a8 8 0 0 1 8 8v32a8 8 0 0 1-8 8H22a8 8 0 0 1-8-8V38a8 8 0 0 1 8-8z" fill="#FFFFFF"/>' +
+      '<circle cx="50" cy="54" r="15" fill="#2B7BB9"/>' +
+      '<circle cx="50" cy="54" r="8" fill="#FFFFFF"/>',
     // 모아보기(짬짬이 교실) 로고 — home/favicon.svg 와 같은 그림. 흰 타일이라 네이비 헤더 위에서 구분된다.
     home:
       '<rect width="100" height="100" rx="24" fill="#FFFFFF"/>' +

@@ -9,7 +9,7 @@ word/   입으로 외치는 말놀이          1min/   수업영상 — 차시 �
 draw/   한 획씩 따라 그리기 (2026-10-01 합류)
 home/   짬짬이 교실 모아보기 — 사이트들을 모은 첫 화면 (2026-10-01)
 picturebook/ 짬짬이 그림책 — 옛이야기를 넘기며 읽어 주는 그림책 (2026-11-14 발행)
-photo/  짬짬이 사진 — 사진을 보고 이름을 외치는 놀이 (2026-11-30 뼈대, 발행 전)
+photo/  짬짬이 사진 — 사진을 보고 이름을 외치는 놀이 (2026-12-01 발행)
 ```
 
 **`intro/` 만 사이트가 아니다 (2026-11-23).** 여덟 사이트를 보여 주는 **1분 소개 영상**의
@@ -93,7 +93,7 @@ CI 는 걸지 않았다(크로미움과 캡처가 있어야 검사가 된다).
 | `1min/` | `shway81-droid/jjam-1min` | Pages Source = **GitHub Actions** (`publish.yml` → `actions/deploy-pages`) |
 | `draw/` | `shway81-droid/jjam-draw` | Pages Source = **GitHub Actions** (`publish.yml` → `actions/deploy-pages`). 2026-10-01 합류 — 예전 `pages.yml`(자기 main 발행)은 지웠다. 배포 목록은 `publish.yml` 에 적혀 있다(`tools/`·`drawings/`·`refs/`·`scripts/` 는 배포하지 않는다), sw.js 의 `VERSION` 을 커밋 번호로 |
 | `picturebook/` | `shway81-droid/jjam-picturebook` | Pages Source = **GitHub Actions** (`publish.yml` → `actions/deploy-pages`). 2026-11-14 첫 발행. `docs/`·`scripts/`·`books/*/book.json` 은 배포하지 않는다, sw.js 의 `VERSION` 을 커밋 번호로 |
-| `photo/` | `shway81-droid/jjam-photo` | Pages Source = **GitHub Actions** (`publish.yml` → `actions/deploy-pages`). 2026-12 합류, 바로가기·모아보기는 2단계. 발행 저장소를 만들기 전에는 신호가 가도 받을 곳이 없다(`verify-publish` 의 사진 줄은 `?`), sw.js 의 `CACHE` 를 커밋 번호로 |
+| `photo/` | `shway81-droid/jjam-photo` | Pages Source = **GitHub Actions** (`publish.yml` → `actions/deploy-pages`). 2026-12-01 발행. 바로가기(`jjam-switcher.js`)·모아보기 카드도 2026-12-01 에 걸었다, sw.js 의 `CACHE` 를 커밋 번호로 |
 
 **`home/` 만 예외다 — 이 저장소가 직접 발행한다.** 주소 **`https://짬짬이.com/`**(퓨니코드 `xn--hu5b58ba.com`,
 2026-11-21 연결 — 도메인은 호스팅케이알, DNS 는 A 4개 185.199.108~111.153 + `www` CNAME `shway81-droid.github.io`,
@@ -242,7 +242,7 @@ node scripts/sync-shared.mjs --check   # 어긋난 곳만 알려 준다 (CI 가 
 `game/shared/style.css` 와 `game/shared/engine.js` 는 **공통이 아니다** — 게임 전용이고
 `SHARED` 목록에 없다.
 
-바로가기에 걸린 곳은 일곱이다 — 게임·퀴즈·영상·이야기·낱말·그리기(2026-10-01)·그림책(2026-11-14).
+바로가기에 걸린 곳은 여덟이다 — 게임·퀴즈·영상·이야기·낱말·그리기(2026-10-01)·그림책(2026-11-14)·사진(2026-12-01).
 **수업영상(`1min/`, 옛 1분사회)은 2026-11-24 바로가기와 모아보기 카드에서 뺐다(사용자 요청).** 사이트 발행(jjam-1min)·
 발행 확인·깨워 두기는 그대로다 — 화면에서 링크만 뺀 것이다. 되살릴 때는 `jjam-switcher.js` 의 주석 한 벌,
 `sync-counts.mjs` 의 주석 한 줄, `home.yml`·`verify-publish.mjs` 의 `1min/data/lessons.json` 을 함께 되살린다.
