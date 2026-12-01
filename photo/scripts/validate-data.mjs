@@ -11,7 +11,9 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const MAKER_LICENSE = '제조사 상품 이미지';
 export const FREE_LICENSE = /^(CC0|Public domain|CC BY(-SA)? [1-4]\.[05]( [a-z]{2})?|KOGL Type 1)$/;
 export const COMMONS_PREFIX = 'https://commons.wikimedia.org/wiki/File:';
-export const NEW_TOPIC_COUNT = 20;
+export const NEW_TOPIC_COUNTS = {
+  '과자': 40, '아이스크림': 40, '음식': 40, '국내 랜드마크': 38, '세계 랜드마크': 40, '악기': 40,
+};
 const CHECKED_DIRS = ['assets/photos/', 'assets/people/'];
 
 const isStr = (v) => typeof v === 'string' && v.trim() !== '';
@@ -110,10 +112,10 @@ export function validate(items, ctx) {
   ];
 }
 
-/** 새 6주제는 각 20, 인물 주제는 낱말 words.json 의 person 수와 같게. */
+/** 사물 6주제는 NEW_TOPIC_COUNTS 대로, 인물 주제는 낱말 words.json 의 person 수와 같게. */
 export function expectedCounts(words) {
   const counts = {};
-  for (const t of TOPICS) if (t.group !== 'people') counts[t.label] = NEW_TOPIC_COUNT;
+  for (const t of TOPICS) if (t.group !== 'people') counts[t.label] = NEW_TOPIC_COUNTS[t.label];
   const people = words.items.filter((w) => w.type === 'person');
   for (const t of TOPICS) if (t.group === 'people') counts[t.label] = people.filter((w) => w.topic === t.label).length;
   return counts;
