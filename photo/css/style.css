@@ -87,7 +87,9 @@ kbd {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  max-width: var(--maxw);
+  /* 아래 본문(.screen 안쪽, 좌우 gutter 를 뺀 폭)과 같은 너비로 맞춘다. */
+  width: calc(100% - 2 * var(--gutter));
+  max-width: calc(var(--maxw) - 2 * var(--gutter));
   margin: 0 auto;
   padding: 0.9rem var(--gutter);
   background: var(--accent);
@@ -151,42 +153,92 @@ kbd {
 .cta-copy { font-size: 1.05rem; color: var(--ink-soft); }
 .cta-copy b { color: var(--accent-deep); font-weight: 800; }
 
-.group-title {
-  font-size: 1.05rem;
-  font-weight: 800;
-  color: var(--ink-soft);
-  margin: 1.5rem 0 0.7rem;
+/* —— 홈 칠판 — 주제마다 폴라로이드 사진 한 장을 핀으로 꽂는다 —— */
+#home-groups {
+  --gap: 1.1rem;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr)); /* 가장 큰 묶음(사람 7주제)에 맞춘다 */
+  gap: 0.6rem var(--gap);
+  padding: 1.1rem 1.4rem 1.5rem;
+  background:
+    radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.07), transparent 45%),
+    #2f4f3e;
+  border: 14px solid #8a5a33;
+  border-radius: var(--radius-sm);
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.35), 0 10px 24px rgba(0, 0, 0, 0.18);
 }
-.group-title:first-child { margin-top: 0.4rem; }
+.home-group { grid-column: span var(--span, 1); min-width: 0; }
+.home-group[data-group="food"]   { --pin: #ff6b3d; }
+.home-group[data-group="place"]  { --pin: #2e86de; }
+.home-group[data-group="thing"]  { --pin: #a66be0; }
+.home-group[data-group="people"] { --pin: #16a085; }
 
-/* —— 주제 카드 —— */
+.group-title {
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: #f8e27a;
+  margin: 0.2rem 0 0.7rem;
+  letter-spacing: 0.02em;
+}
+
 .type-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-  gap: 0.9rem;
+  grid-template-columns: repeat(var(--span, 1), minmax(0, 1fr));
+  gap: var(--gap);
 }
 
-.type-card {
+#home-groups .type-card {
+  position: relative;
   display: flex;
-  align-items: center;
-  gap: 0.9rem;
-  text-align: left;
-  padding: 1.15rem 1.25rem;
-  background: var(--card);
-  border: 2px solid var(--outline-variant);
-  border-radius: var(--radius);
-  transition: transform 0.1s, border-color 0.12s, box-shadow 0.12s;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.35rem;
+  padding: 0.55rem 0.55rem 0.5rem;
+  background: #fff;
+  border: 0;
+  border-radius: 3px;
+  text-align: center;
+  transform: rotate(var(--tilt, 0deg));
+  box-shadow: 0 8px 14px rgba(0, 0, 0, 0.35);
+  transition: transform 0.12s, box-shadow 0.12s;
 }
-.type-card:hover {
-  border-color: var(--accent);
-  box-shadow: 0 8px 20px color-mix(in srgb, var(--accent) 18%, transparent);
+#home-groups .type-card:hover {
+  transform: rotate(0deg) scale(1.05);
+  box-shadow: 0 14px 24px rgba(0, 0, 0, 0.45);
+  z-index: 1;
 }
-.type-card:active { transform: translateY(1px); }
-.type-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-.type-emoji { font-size: 2.1rem; line-height: 1; flex: 0 0 auto; }
-.type-body { display: flex; flex-direction: column; gap: 0.15rem; }
-.type-label { font-size: 1.16rem; font-weight: 800; color: var(--ink); }
-.type-blurb { font-size: 0.86rem; color: var(--ink-soft); }
+#home-groups .type-card:active { transform: rotate(0deg) scale(1.02); }
+#home-groups .type-card:focus-visible { outline: 4px solid #f8e27a; outline-offset: 3px; }
+#home-groups .type-pin {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  width: 18px;
+  height: 18px;
+  margin-left: -9px;
+  border-radius: 50%;
+  background: var(--pin, #e74c3c);
+  box-shadow: inset -3px -3px 0 rgba(0, 0, 0, 0.2), 0 2px 3px rgba(0, 0, 0, 0.4);
+}
+#home-groups .type-photo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  background: #eef1f4;
+  overflow: hidden;
+}
+#home-groups .type-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#home-groups .type-emoji { font-size: 2.6rem; line-height: 1; }
+#home-groups .type-body { display: flex; flex-direction: column; gap: 0.05rem; }
+#home-groups .type-label { font-size: 1.12rem; font-weight: 800; color: #1d2a3a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#home-groups .type-blurb { font-size: 0.8rem; color: #7a8796; }
+
+/* 좁은 화면 — 묶음을 한 줄씩, 사진은 자리에 맞춰 늘어놓는다. */
+@media (max-width: 1000px) {
+  #home-groups { display: flex; flex-direction: column; border-width: 10px; padding: 1rem; }
+  .type-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+}
 
 /* —— 설정 —— */
 .setup-title { font-size: 1.9rem; font-weight: 900; margin-bottom: 1.1rem; }
