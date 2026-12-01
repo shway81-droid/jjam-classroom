@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: superpowers:executing-plans (Native — 사용자가 "진행해"로 바로 구현을 맡김). Steps use checkbox (`- [ ]`) syntax.
 
-**Goal:** 설정에서 모둠 대항(4~8모둠)을 켜면 차례제로 별을 주고, 반 전체 별 합계를 목표와 함께 보여 준다.
+**Goal:** 설정에서 모둠 대항(3~8모둠)을 켜면 차례제로 별을 주고, 반 전체 별 합계를 목표와 함께 보여 준다.
 
 **Architecture:** 별·차례 계산은 DOM 을 모르는 순수 모듈 `js/team.js`. `app.js` 는 그 상태를 그려 주고 버튼·키를 연결한다. 끄면 지금 흐름과 똑같다.
 
@@ -11,7 +11,7 @@
 **Spec:** `photo/docs/superpowers/specs/2026-12-01-jjam-photo-team-stars-design.md`
 
 ## Global Constraints
-- 모둠 수 선택지: 끄기(0), 4, 5, 6, 7, 8. 기본 0.
+- 모둠 수 선택지: 끄기(0), 3, 4, 5, 6, 7, 8. 기본 0.
 - 목표 기본값 `Math.round(size * 0.7)` (10→7, 20→14), 최소 1, 최대 size.
 - 키: Enter 맞혔어요, N(ㅜ) 다음 모둠에게, Z(ㅋ) 되돌리기, Space 정답 보기 → 다음. 끄면 Enter 는 지금처럼 Space 와 같다.
 - 순위·1등 표시 금지. 새 문구는 Pretendard 부분 글꼴에 있는 글자만(`npm test` 의 글꼴 검사).
@@ -31,7 +31,7 @@
 **Files:** Create `photo/js/team.js`, Test `photo/scripts/team.test.mjs`
 
 **Produces:**
-- `TEAM_SIZES = [4,5,6,7,8]`
+- `TEAM_SIZES = [3,4,5,6,7,8]`
 - `goalDefault(size) -> number`, `clampGoal(goal, size) -> number`
 - `createGame(teams, goal)` → 객체:
   - `enter(at)` 사진 at 에 들어감(처음이면 시작 모둠 = 다음 차례, 다시 오면 기억한 상태)

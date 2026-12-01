@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { TEAM_SIZES, goalDefault, clampGoal, createGame } from '../js/team.js';
 
 test('모둠 수 선택지와 목표 기본값', () => {
-  assert.deepEqual(TEAM_SIZES, [4, 5, 6, 7, 8]);
+  assert.deepEqual(TEAM_SIZES, [3, 4, 5, 6, 7, 8]);
   assert.equal(goalDefault(10), 7);
   assert.equal(goalDefault(20), 14);
   assert.equal(goalDefault(5), 4);

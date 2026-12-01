@@ -3,7 +3,7 @@
 // 차례: 사진마다 한 모둠씩 기회를 받는다. 못 맞히면 '다음 모둠에게'로 넘기고,
 // 맞히면 그 모둠이 별 하나. 새 사진은 바로 앞 사진의 마지막 차례 다음 모둠부터.
 
-export const TEAM_SIZES = [4, 5, 6, 7, 8];
+export const TEAM_SIZES = [3, 4, 5, 6, 7, 8];
 
 export function goalDefault(size) {
   return Math.max(1, Math.round(size * 0.7));
