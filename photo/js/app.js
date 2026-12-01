@@ -11,6 +11,7 @@ import { candidates, levelsWith, pickNext } from './pick.js';
 import { numberItems, setsOf, nextInOrder } from './roster.js';
 import { store } from './store.js';
 import { sound } from './sound.js';
+import { TEAM_SIZES, goalDefault, clampGoal, createGame } from './team.js';
 
 // 홈 카드 그림. 이모지는 시스템 이모지 폰트가 그린다(웹폰트 서브셋과 무관).
 const EMOJI = {
@@ -34,6 +35,8 @@ const state = {
   size: ROUND_SIZES[0],
   order: 'random',      // 'random' | 'sheet'
   setStart: 0,          // 정답지 순서 — 고른 세트의 첫 자리(후보 안에서)
+  teams: 0,             // 모둠 대항 모둠 수(0 = 끄기, 다 같이 외치기)
+  goal: goalDefault(ROUND_SIZES[0]),  // 반 목표 별
   // 한 판
   pool: [],
   seqPos: -1,           // 정답지 순서 출제에서 지금 자리
@@ -41,6 +44,8 @@ const state = {
   at: -1,               // history 안의 지금 자리
   item: null,
   stage: 'question',
+  game: null,           // 모둠 대항 별·차례(team.js) — 끄면 null
+  celebrated: false,    // 반 목표 축하를 이미 했다
   photoFailed: false,   // 문제 사진을 못 불러왔다 — 사진 자리를 숨긴다
   revealToken: 0,       // 늦게 끝난 원본 사진 받기가 다른 문항에 끼어들지 않게
 };
@@ -157,12 +162,22 @@ function openSetup(topics) {
   state.size = ROUND_SIZES.includes(saved.size) ? saved.size : ROUND_SIZES[0];
   state.order = saved.order === 'sheet' ? 'sheet' : 'random';
   state.setStart = 0;
+  state.teams = TEAM_SIZES.includes(saved.teams) ? saved.teams : 0;
+  state.goal = clampGoal(saved.goal, state.size);
 
   const sizeRow = $('opt-size');
   sizeRow.textContent = '';
   for (const n of ROUND_SIZES) {
-    optionButton(sizeRow, `${n}문항`, n === state.size, () => { state.size = n; });
+    // 문항 수를 바꾸면 목표도 그 70% 로 다시 잡는다 — 10문항 목표 7 이 20문항에 남으면 너무 쉽다.
+    optionButton(sizeRow, `${n}문항`, n === state.size, () => { state.size = n; state.goal = goalDefault(n); renderGoal(); });
   }
+  const teamRow = $('opt-team');
+  teamRow.textContent = '';
+  optionButton(teamRow, '끄기(다 같이 외치기)', state.teams === 0, () => { state.teams = 0; renderGoal(); });
+  for (const n of TEAM_SIZES) {
+    optionButton(teamRow, `${n}모둠`, state.teams === n, () => { state.teams = n; renderGoal(); });
+  }
+  renderGoal();
   const orderRow = $('opt-order');
   orderRow.textContent = '';
   optionButton(orderRow, '무작위', state.order === 'random', () => { state.order = 'random'; updateCount(); });
@@ -170,6 +185,18 @@ function openSetup(topics) {
 
   renderSetup();
   show('setup');
+}
+
+function renderGoal() {
+  $('group-goal').hidden = state.teams === 0;
+  $('goal-value').textContent = `★ ${state.goal}개`;
+  $('btn-goal-down').disabled = state.goal <= 1;
+  $('btn-goal-up').disabled = state.goal >= state.size;
+}
+
+function stepGoal(d) {
+  state.goal = clampGoal(state.goal + d, state.size);
+  renderGoal();
 }
 
 /* 주제·난이도는 서로 걸려 있다 — 주제를 바꾸면 고를 수 있는 난이도가 바뀐다. 그래서 둘을 함께 다시 그린다. */
@@ -269,7 +296,12 @@ function start() {
   sound.ensure();
   state.pool = poolNow();
   if (state.pool.length === 0) return;
-  store.saveSetup({ topics: state.topics, level: state.level, size: state.size, order: state.order });
+  store.saveSetup({
+    topics: state.topics, level: state.level, size: state.size, order: state.order,
+    teams: state.teams, goal: state.goal,
+  });
+  state.game = state.teams ? createGame(state.teams, state.goal) : null;
+  state.celebrated = false;
   state.seqPos = state.setStart - 1;
   state.history = [];
   state.at = -1;
@@ -310,6 +342,7 @@ function goPrev() {
 function present(item) {
   state.item = item;
   state.stage = 'question';
+  if (state.game) state.game.enter(state.at);
   renderItem();
   setStage('question');
   if (state.screen !== 'quiz') show('quiz');
@@ -411,21 +444,116 @@ function setStage(stage) {
   if (entering && answer) sound.reveal();
   if (answer) swapReveal(state.item);
 
+  renderTeams();
   fitPhoto();
   if (state.screen === 'quiz') liveSend();
+}
+
+/* —— 모둠 대항 ——
+   차례 모둠만 답한다. [맞혔어요] 는 차례 모둠에 별 하나를 주고 정답을 연다.
+   [다음 모둠에게] 는 기회만 넘긴다 — 모든 모둠이 한 번씩 받으면 정답 보기만 남는다.
+   별은 반 전체 합계를 목표로 모은다. 모둠 순위는 보여 주지 않는다. */
+function renderTeams() {
+  const g = state.game;
+  $('team-goal').hidden = !g;
+  $('team-list').hidden = !g;
+  $('btn-award').hidden = !g || !g.canAward();
+  $('btn-pass').hidden = !g || !g.canPass() || state.stage === 'answer';
+  $('btn-undo').hidden = !g || g.total() === 0;
+  if (!g) return;
+  const total = g.total();
+  $('team-total').textContent = `우리 반 ★ ${total} / ${g.goal}`;
+  $('goal-fill').style.width = `${Math.min(100, (total / g.goal) * 100)}%`;
+  $('team-goal').classList.toggle('is-reached', g.reached());
+  const list = $('team-list');
+  list.textContent = '';
+  const turn = g.turn();
+  const scored = g.awardedAt(state.at);
+  g.stars().forEach((n, i) => {
+    const li = document.createElement('li');
+    li.className = 'team-chip';
+    // 별을 받기 전에는 차례 모둠을, 받은 뒤에는 받은 모둠을 밝힌다.
+    if (scored === null && i === turn) li.classList.add('is-turn');
+    if (scored === i) li.classList.add('is-scored');
+    const name = document.createElement('span');
+    name.className = 'team-name';
+    name.textContent = `${i + 1}모둠`;
+    const st = document.createElement('span');
+    st.className = 'team-stars';
+    st.textContent = `★ ${n}`;
+    li.append(name, st);
+    list.appendChild(li);
+  });
+}
+
+function award() {
+  const g = state.game;
+  if (!g || !g.award()) return;
+  if (state.stage !== 'answer') setStage('answer');
+  else renderTeams();
+  if (g.reached() && !state.celebrated) {
+    state.celebrated = true;
+    celebrate();
+  }
+}
+
+function passTurn() {
+  const g = state.game;
+  if (!g || state.stage === 'answer' || !g.pass()) return;
+  sound.tick();
+  renderTeams();
+}
+
+function undoStar() {
+  const g = state.game;
+  if (!g || g.undo() === null) return;
+  // 목표 아래로 내려가면 다시 닿을 때 또 축하한다.
+  if (!g.reached()) state.celebrated = false;
+  renderTeams();
+}
+
+/* 반 목표에 닿은 순간 — 막대 둘레로 별이 터지고 끝 소리가 난다. 움직임 줄이기 설정이면 소리만. */
+function celebrate() {
+  sound.sessionEnd();
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const burst = document.createElement('span');
+  burst.className = 'star-burst';
+  burst.setAttribute('aria-hidden', 'true');
+  for (let i = 0; i < 14; i += 1) {
+    const s = document.createElement('span');
+    s.textContent = '★';
+    const a = (i / 14) * Math.PI * 2;
+    s.style.setProperty('--dx', `${Math.round(Math.cos(a) * 150)}px`);
+    s.style.setProperty('--dy', `${Math.round(Math.sin(a) * 70)}px`);
+    burst.appendChild(s);
+  }
+  $('team-goal').appendChild(burst);
+  setTimeout(() => burst.remove(), 1400);
 }
 
 function openHint() {
   if (state.item && state.stage === 'question') setStage('hint');
 }
 
-/* Space·Enter 한 번의 뜻 — 정답을 열고, 이미 열려 있으면 다음 사진. */
+/* Space·Enter 한 번의 뜻 — 정답을 열고, 이미 열려 있으면 다음 사진.
+   모둠 대항에서는 Enter 가 [맞혔어요] 다(이미 별을 준 사진이면 Space 와 같다). */
 function advanceStage() {
   if (state.stage === 'answer') goNext();
   else setStage('answer');
 }
 
 function finish() {
+  const g = state.game;
+  const goalLine = $('done-goal');
+  if (g) {
+    $('done-text').textContent = `오늘 우리 반 별 ${g.total()}개!`;
+    const left = g.goal - g.total();
+    goalLine.textContent = left <= 0 ? `목표 ${g.goal}개 달성!` : `목표까지 ${left}개 남았어요. 다음엔 꼭!`;
+    goalLine.classList.toggle('is-reached', left <= 0);
+  } else {
+    $('done-text').textContent = '다 했어요';
+  }
+  goalLine.hidden = !g;
   show('end');
 }
 
@@ -479,7 +607,13 @@ function wire() {
   $('btn-reveal').addEventListener('click', () => setStage('answer'));
   $('btn-next').addEventListener('click', goNext);
   $('btn-prev').addEventListener('click', goPrev);
-  $('btn-quit').addEventListener('click', () => show('home'));
+  // 모둠 대항 중에 마치면 모은 별을 보여 주고 끝낸다 — 그냥 홈으로 가면 반이 모은 별이 사라진다.
+  $('btn-quit').addEventListener('click', () => (state.game ? finish() : show('home')));
+  $('btn-award').addEventListener('click', award);
+  $('btn-pass').addEventListener('click', passTurn);
+  $('btn-undo').addEventListener('click', undoStar);
+  $('btn-goal-down').addEventListener('click', () => stepGoal(-1));
+  $('btn-goal-up').addEventListener('click', () => stepGoal(1));
   $('btn-again').addEventListener('click', start);
   $('btn-change').addEventListener('click', () => openSetup(state.topics));
 
@@ -518,11 +652,21 @@ function wire() {
 
     if (state.screen !== 'quiz') return;
     // 키를 누르고 있으면 반복 입력이 온다 — 한 번 누름이 여러 문항을 넘기지 않게 막는다.
-    if (e.repeat && [' ', 'Enter', 'ArrowRight', 'ArrowLeft', 'h', 'H', 'ㅗ'].includes(e.key)) { e.preventDefault(); return; }
+    if (e.repeat && [' ', 'Enter', 'ArrowRight', 'ArrowLeft', 'h', 'H', 'ㅗ', 'n', 'N', 'ㅜ', 'z', 'Z', 'ㅋ'].includes(e.key)) { e.preventDefault(); return; }
 
-    if (e.key === ' ' || e.code === 'Space' || e.key === 'Enter') {
+    // 한글 자판이면 N 자리에서 'ㅜ', Z 자리에서 'ㅋ' 가 온다.
+    if (e.key === 'Enter' && state.game && state.game.canAward()) {
+      e.preventDefault();
+      award();
+    } else if (e.key === ' ' || e.code === 'Space' || e.key === 'Enter') {
       e.preventDefault();       // 스크롤·버튼 클릭 방지
       advanceStage();
+    } else if (state.game && (e.key === 'n' || e.key === 'N' || e.key === 'ㅜ')) {
+      e.preventDefault();
+      passTurn();
+    } else if (state.game && (e.key === 'z' || e.key === 'Z' || e.key === 'ㅋ')) {
+      e.preventDefault();
+      undoStar();
     } else if (e.key === 'h' || e.key === 'H' || e.key === 'ㅗ') {
       e.preventDefault();
       openHint();
