@@ -32,6 +32,7 @@ on:
       - 'video/data/videos.json'
       - 'draw/data/drawings.json'
       - 'picturebook/data/books.json'
+      - 'photo/data/photos.json'
   push:
     branches: [main]
     paths:
@@ -46,6 +47,7 @@ on:
       - 'video/data/videos.json'
       - 'draw/data/drawings.json'
       - 'picturebook/data/books.json'
+      - 'photo/data/photos.json'
   workflow_dispatch:
 
 permissions:

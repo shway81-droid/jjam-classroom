@@ -76,6 +76,8 @@ const SITES = [
   { key: 'draw',  label: '그림',      count: () => rows('draw/data/drawings.json', 'drawings') },
   // 그림책은 2026-11-14 발행. books.json 은 books/*/book.json 에서 나온 생성물이다(gen-books.mjs).
   { key: 'picturebook', label: '그림책', count: () => rows('picturebook/data/books.json', 'books') },
+  // 사진은 2026-12-01 모아보기에 들어왔다. photos.json 의 items 한 줄이 사진 한 장이다.
+  { key: 'photo', label: '사진', count: () => rows('photo/data/photos.json', 'items') },
 ];
 
 const fmt = (n) => n.toLocaleString('ko-KR'); // 1944 → 1,944
