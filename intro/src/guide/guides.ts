@@ -120,4 +120,16 @@ export const GUIDES: Record<string, Guide> = {
     ],
     tips: [],
   },
+
+  photo: {
+    hook: ["쉬는 시간 전 3분", "사진 보고 다 함께 외치고 싶다면"],
+    steps: [
+      { shot: "home", title: "주제 고르기", sub: "먹을거리·장소·물건·사람 — 여러 주제를 섞어도 돼요" },
+      { shot: "setup", title: "난이도·문항 수 고르고 [{btn}]", sub: "고른 것은 다음에 열 때도 그대로예요" },
+      { shot: "prompt", title: "사진 보고 다 함께 외치기", sub: "막히면 [{btn}] — 키보드 H 도 돼요" },
+      { shot: "hint", title: "[{btn}]", sub: "스페이스 바로도 정답을 열어요" },
+      { shot: "answer", title: "[{btn}]", sub: "← → 키로 앞뒤 사진을 오가요" },
+    ],
+    tips: [{ shot: "team", title: "모둠 대항", sub: "차례 모둠이 맞히면 별 하나 — 반 전체 별로 목표를 채워요" }],
+  },
 };

@@ -10,6 +10,7 @@ export type Site = {
   line: string; // 전자칠판으로 즐기는 미니게임
   min: string; // 3~10분
   amt: string; // 미니게임 105
+  home?: boolean; // 모아보기 카드에 있나(수업영상은 2026-11-24 빠짐) — 없으면 있는 것으로 본다
   color: string; // 아이콘 색 (모아보기와 같다)
   on: string; // 그 색 위에 올릴 글자색
   shot: string; // 첫 화면
@@ -27,6 +28,8 @@ const LOOK: Record<string, Pick<Site, "color" | "on" | "shot"> & { deep?: string
   "1min": { color: "#E8590C", on: "#FFFFFF", shot: "1min" },
   draw: { color: "#E4572E", on: "#FFFFFF", shot: "draw", deep: "draw-step" },
   picturebook: { color: "#6A9A1F", on: "#FFFFFF", shot: "picturebook", deep: "book-page" },
+  // 2026-12-01 합류. 1분 사용법 영상에만 나온다(전체 소개 영상은 여덟 곳일 때 구운 것).
+  photo: { color: "#2B7BB9", on: "#FFFFFF", shot: "photo" },
 };
 
 export const SITES: Site[] = (raw as Omit<Site, "color" | "on" | "shot" | "deep">[]).map((s) => {
@@ -35,6 +38,6 @@ export const SITES: Site[] = (raw as Omit<Site, "color" | "on" | "shot" | "deep"
   return { ...s, ...look };
 });
 
-if (SITES.length !== 8) {
-  throw new Error(`여덟 사이트가 와야 하는데 ${SITES.length}개입니다. npm run prep 을 다시 돌리세요.`);
+if (SITES.length !== 9) {
+  throw new Error(`아홉 사이트가 와야 하는데 ${SITES.length}개입니다. npm run prep 을 다시 돌리세요.`);
 }
