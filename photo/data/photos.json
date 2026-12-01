@@ -1045,34 +1045,30 @@
    "id": "korea-03",
    "topic": "국내 랜드마크",
    "level": "normal",
-   "answer": "숭례문",
-   "also": [
-    "남대문"
-   ],
-   "hint": "ㅅㄹㅁ · 서울 한가운데 있는 국보 성문",
+   "answer": "경회루",
+   "also": [],
+   "hint": "ㄱㅎㄹ · 경복궁 연못 위에 지은 큰 누각",
    "photo": {
     "file": "assets/photos/korea-03.webp",
-    "author": "DoulosCore",
-    "license": "CC BY-SA 3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Sungnyemun_Gate,_front,_2013.jpg"
+    "author": "Frank Schulenburg",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Gyeonghoeru_(Royal_Banquet_Hall)_at_Gyeongbokgung_Palace,_Seoul.jpg"
    }
   },
   {
    "id": "korea-04",
    "topic": "국내 랜드마크",
-   "level": "easy",
-   "answer": "남산서울타워",
+   "level": "normal",
+   "answer": "국회의사당",
    "also": [
-    "남산타워",
-    "N서울타워",
-    "서울타워"
+    "국회"
    ],
-   "hint": "ㄴㅅㅅㅇㅌㅇ · 서울 남산 꼭대기의 높은 탑",
+   "hint": "ㄱㅎㅇㅅㄷ · 여의도에 있는 초록 둥근 지붕 건물",
    "photo": {
     "file": "assets/photos/korea-04.webp",
-    "author": "Matt Kieffer from London, United Kingdom",
-    "license": "CC BY-SA 2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Namsan_Seoul_Tower_(49174492933).jpg"
+    "author": "Cjb8293",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Republic_of_Korea_capitol.jpg"
    }
   },
   {
@@ -1110,17 +1106,15 @@
   {
    "id": "korea-07",
    "topic": "국내 랜드마크",
-   "level": "hard",
-   "answer": "동대문디자인플라자",
-   "also": [
-    "DDP"
-   ],
-   "hint": "ㄷㄷㅁㄷㅈㅇㅍㄹㅈ · 은빛 우주선처럼 생긴 동대문의 건물",
+   "level": "normal",
+   "answer": "독립문",
+   "also": [],
+   "hint": "ㄷㄹㅁ · 서대문에 있는 돌로 쌓은 아치 문",
    "photo": {
     "file": "assets/photos/korea-07.webp",
-    "author": "lumoplank",
-    "license": "CC0",
-    "source": "https://commons.wikimedia.org/wiki/File:Dongdaemun_Design_Plaza_-_DDP2369.jpg"
+    "author": "문화재청",
+    "license": "KOGL Type 1",
+    "source": "https://commons.wikimedia.org/wiki/File:%EB%8F%85%EB%A6%BD%EB%AC%B8_%EC%A0%95%EB%A9%B4_(2020).jpg"
    }
   },
   {
@@ -1141,33 +1135,33 @@
    "id": "korea-09",
    "topic": "국내 랜드마크",
    "level": "easy",
-   "answer": "세종대왕 동상",
+   "answer": "고인돌",
    "also": [
-    "세종대왕"
+    "강화 고인돌"
    ],
-   "hint": "ㅅㅈㄷㅇ ㄷㅅ · 광화문 광장에 앉아 있는 한글을 만든 임금",
+   "hint": "ㄱㅇㄷ · 큰 돌을 얹어 만든 아주 옛날 무덤",
    "photo": {
     "file": "assets/photos/korea-09.webp",
-    "author": "Republic of Korea",
-    "license": "CC BY-SA 2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Statue_of_King_Sejong.jpg"
+    "author": "Taewangkorea",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dolmen_at_Ganghwa_Island.jpg"
    }
   },
   {
    "id": "korea-10",
    "topic": "국내 랜드마크",
-   "level": "easy",
-   "answer": "이순신 장군 동상",
+   "level": "hard",
+   "answer": "동궁과 월지",
    "also": [
-    "이순신 동상",
-    "이순신"
+    "안압지",
+    "월지"
    ],
-   "hint": "ㅇㅅㅅ ㅈㄱ ㄷㅅ · 광화문 광장에 칼을 들고 선 장군",
+   "hint": "ㄷㄱㄱ ㅇㅈ · 경주 연못에 불빛이 비치는 신라 궁궐 터",
    "photo": {
     "file": "assets/photos/korea-10.webp",
-    "author": "Kani",
+    "author": "Basile Morin",
     "license": "CC BY-SA 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Statuo_de_Yi_Sunshin.jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:Water_reflection_of_Donggung_Palace_in_Wolji_Pond_at_blue_hour_in_Gyeongju_South_Korea.jpg"
    }
   },
   {
@@ -1248,16 +1242,16 @@
    "id": "korea-16",
    "topic": "국내 랜드마크",
    "level": "hard",
-   "answer": "하회마을",
+   "answer": "감천문화마을",
    "also": [
-    "안동 하회마을"
+    "감천마을"
    ],
-   "hint": "ㅎㅎㅁㅇ · 안동에 있는 초가집과 기와집 옛 마을",
+   "hint": "ㄱㅊㅁㅎㅁㅇ · 부산 산비탈의 알록달록한 마을",
    "photo": {
     "file": "assets/photos/korea-16.webp",
-    "author": "Julie",
-    "license": "CC BY-SA 2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Korea-Andong-Hahoe_Folk_Village-10.jpg"
+    "author": "Basile Morin",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Colorful_houses_in_Gamcheon_Culture_Village_at_sunset_in_Busan_South_Korea.jpg"
    }
   },
   {
@@ -1293,17 +1287,18 @@
   {
    "id": "korea-19",
    "topic": "국내 랜드마크",
-   "level": "easy",
-   "answer": "한라산",
+   "level": "hard",
+   "answer": "울산바위",
    "also": [
-    "백록담"
+    "설악산",
+    "설악산 울산바위"
    ],
-   "hint": "ㅎㄹㅅ · 제주도 한가운데 있는 우리나라에서 가장 높은 산",
+   "hint": "ㅇㅅㅂㅇ · 설악산에 우뚝 솟은 거대한 바위",
    "photo": {
     "file": "assets/photos/korea-19.webp",
-    "author": "Yoo Chung",
-    "license": "CC BY-SA 2.5",
-    "source": "https://commons.wikimedia.org/wiki/File:Baengnokdam_on_top_of_Hallasan.jpg"
+    "author": "kallerna",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Seoraksan_National_Park_panorama_3.jpg"
    }
   },
   {
