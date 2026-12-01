@@ -366,6 +366,46 @@ const FLOWS = {
     await g.shot(p, 'question', { target: '#questionCard [data-act="next"]' });
     await p.close();
   },
+
+  // 짬짬이 사진: 주제 고르기 → 난이도·문항 수·시작 → 사진 → 힌트 → 정답 / 꿀팁: 모둠 대항
+  async photo(g) {
+    const topic = '#home-groups .type-card:has(.type-label:text-is("세계 랜드마크"))';
+    // 사진이 다 뜰 때까지 — 빈 액자가 찍히지 않게
+    const loaded = (p) => p.waitForFunction(() => {
+      const img = document.getElementById('quiz-photo');
+      return img && img.complete && img.naturalWidth > 0;
+    }, null, { timeout: 15000 });
+    const p = await g.open('photo/', { wait: 2000 });
+    await g.must(p, topic, '주제 카드');
+    await g.shot(p, 'home', { target: topic, click: true, wait: 900 });
+    await g.must(p, '#btn-start', '[시작] 단추');
+    await g.shot(p, 'setup', { target: '#btn-start', click: true, wait: 1200 });
+    await g.must(p, '#quiz-photo', '사진');
+    await loaded(p);
+    await p.waitForTimeout(600);
+    await g.shot(p, 'prompt', { target: '#btn-hint', click: true, wait: 800 });
+    await g.shot(p, 'hint', { target: '#btn-reveal', click: true, wait: 900 });
+    await g.shot(p, 'answer', { target: '#btn-next' });
+    await p.close();
+
+    // 꿀팁: 모둠 대항 — 4모둠으로 시작해 첫 사진은 1모둠이 맞히고, 둘째 사진은 2모둠 차례
+    const t = await g.open('photo/', { wait: 2000 });
+    await (await g.must(t, topic, '주제 카드')).click();
+    await t.waitForTimeout(700);
+    await (await g.must(t, '#opt-team .option-btn:text-is("4모둠")', '[4모둠] 단추')).click();
+    await t.waitForTimeout(300);
+    await (await g.must(t, '#btn-start', '[시작] 단추')).click();
+    await t.waitForTimeout(1200);
+    await loaded(t);
+    await (await g.must(t, '#btn-award', '[맞혔어요] 단추')).click();
+    await t.waitForTimeout(1600); // 축하가 끝나고
+    await (await g.must(t, '#btn-next', '[다음 사진] 단추')).click();
+    await t.waitForTimeout(1200);
+    await loaded(t);
+    await t.waitForTimeout(500);
+    await g.shot(t, 'team', { mark: '#team-list' });
+    await t.close();
+  },
 };
 
 // ── 실행 ───────────────────────────────────────────────────────────────

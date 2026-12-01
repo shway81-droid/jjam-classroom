@@ -40,6 +40,16 @@ function fill(text: string, key: string, sc: Scene): string {
   return text.split("{btn}").join(box.text);
 }
 
+// 마무리 장면의 아이콘 줄과 'N 사이트를 한곳에서' — 모아보기(짬짬이.com)에 카드가 있는 곳만 센다.
+// 손으로 '여덟'이라 적어 두었더니 사진이 들어와(2026-12-01) 아이콘은 아홉인데 글은 여덟이 되었다.
+const ON_HOME = SITES.filter((x) => x.home !== false);
+const KO_NUM: Record<number, string> = { 6: "여섯", 7: "일곱", 8: "여덟", 9: "아홉", 10: "열" };
+function homeCount(): string {
+  const n = KO_NUM[ON_HOME.length];
+  if (!n) throw new Error(`모아보기 사이트 수 ${ON_HOME.length} 를 우리말로 바꾸지 못했습니다 — KO_NUM 에 더하세요.`);
+  return n;
+}
+
 export function guideLength(key: string) {
   const g = GUIDES[key];
   const n = 3 + g.steps.length + g.tips.length; // 고민·이름·마무리 + 장면들
@@ -308,11 +318,11 @@ const Outro: React.FC<{ s: Site }> = ({ s }) => {
       <div style={{ fontSize: 50, fontWeight: 800, color: C.accent, ...enter(frame, 24) }}>모두 무료 · 설치 없음 · 로그인 없음</div>
 
       <div style={{ display: "flex", alignItems: "center", gap: 18, marginTop: 40, ...enter(frame, 40) }}>
-        <span style={{ fontSize: 38, fontWeight: 700, color: "rgba(255,255,255,0.75)" }}>여덟 사이트를 한곳에서</span>
+        <span style={{ fontSize: 38, fontWeight: 700, color: "rgba(255,255,255,0.75)" }}>{homeCount()} 사이트를 한곳에서</span>
         <span style={{ fontSize: 50, fontWeight: 900 }}>짬짬이.com</span>
       </div>
       <div style={{ display: "flex", gap: 18, ...enter(frame, 50) }}>
-        {SITES.map((x) => (
+        {ON_HOME.map((x) => (
           <SiteIcon key={x.key} site={x.key} size={68} style={{ opacity: x.key === s.key ? 1 : 0.55 }} />
         ))}
       </div>

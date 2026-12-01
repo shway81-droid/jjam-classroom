@@ -49,19 +49,20 @@ try {
       line: pick(/<p class="line">([^<]+)<\/p>/, '한 줄 소개'),
       min: pick(/<span class="min">([^<]+)<\/span>/, '걸리는 시간'),
       amt: amt[2].trim(),
+      home: true, // 모아보기 카드에 있다(마무리 장면의 'N 사이트를 한곳에서'가 이것만 센다)
     });
   }
 
-  // 수업영상(1min)은 2026-11-24 모아보기 카드에서 빠졌다(사이트 발행은 그대로). 영상에는 여덟 곳이
-  // 다 나오므로, 모아보기에 없는 곳은 앞서 만든 sites.json 의 항목을 그대로 이어 쓴다.
-  if (sites.length < 7) {
-    throw new Error(`일곱 사이트 이상 나와야 하는데 ${sites.length}개를 읽었습니다. home/index.html 의 카드 모양이 바뀌었나요?`);
+  // 모아보기 카드는 여덟(2026-12-01 사진이 들어옴). 수업영상(1min)은 2026-11-24 카드에서 빠졌지만
+  // (사이트 발행은 그대로) 영상에는 나오므로, 모아보기에 없는 곳은 앞서 만든 sites.json 의 항목을 이어 쓴다.
+  if (sites.length !== 8) {
+    throw new Error(`모아보기 카드 여덟이 나와야 하는데 ${sites.length}개를 읽었습니다. home/index.html 의 카드 모양이 바뀌었나요?`);
   }
   let prev = [];
   try { prev = JSON.parse(readFileSync(OUT, 'utf8')); } catch {}
-  for (const p of prev) if (!sites.some((x) => x.key === p.key)) sites.push(p);
-  if (sites.length !== 8) {
-    throw new Error(`여덟 사이트가 나와야 하는데 ${sites.length}개입니다(모아보기 + 앞선 sites.json).`);
+  for (const p of prev) if (!sites.some((x) => x.key === p.key)) sites.push({ ...p, home: false });
+  if (sites.length !== 9) {
+    throw new Error(`아홉 사이트가 나와야 하는데 ${sites.length}개입니다(모아보기 + 앞선 sites.json 의 수업영상).`);
   }
 
   writeFileSync(OUT, JSON.stringify(sites, null, 2) + '\n');
