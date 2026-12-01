@@ -264,8 +264,8 @@ body.is-over .topbar { background: var(--accent-deep); }
 }
 .group-title:first-of-type { margin-top: 0.4rem; }
 
-/* —— 유형 카드 — 글자 타일 + 벤토 (2026-12-01) ——
-   이모지 대신 놀이마다 대표 글자를 색 타일에 얹고(js/app.js 의 tile·tone), 넉 칸 줄에
+/* —— 유형 카드 — 아이콘 타일 + 벤토 (2026-12-01) ——
+   이모지 대신 놀이마다 Lucide 선 아이콘을 색 타일에 얹고(js/app.js 의 icon·tone), 넉 칸 줄에
    자주 쓰는 놀이만 두 칸(.is-wide)을 준다. 묶음마다 줄이 꽉 차도록 wide 를 골랐다.
    타일 색은 놀이를 구분하는 표지일 뿐이라 브랜드 색(--accent)과 따로 둔다. */
 .type-grid {
@@ -316,17 +316,15 @@ body.is-over .topbar { background: var(--accent-deep); }
   letter-spacing: -0.04em;
   line-height: 1;
 }
-.type-tile[data-len="2"] { font-size: 1.18rem; }
 .type-tile[data-tone="rose"]   { --tone: var(--accent); }
 .type-tile[data-tone="teal"]   { --tone: #1a9a7a; }
 .type-tile[data-tone="violet"] { --tone: #6a5acd; }
 .type-tile[data-tone="blue"]   { --tone: #2f80d0; }
 .type-tile[data-tone="green"]  { --tone: #4f9a2a; }
 .type-tile[data-tone="amber"]  { --tone: #d9861a; }
+.type-tile svg { width: 58%; height: 58%; stroke-width: 2.2; }
 .type-card.is-wide .type-tile { width: 5.2rem; height: 5.2rem; border-radius: 20px; font-size: 2.5rem; }
-.type-card.is-wide .type-tile[data-len="2"] { font-size: 2rem; }
 .type-tile.is-small { width: 2.6rem; height: 2.6rem; border-radius: 12px; font-size: 1.25rem; }
-.type-tile.is-small[data-len="2"] { font-size: 1rem; }
 
 .type-body { display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; }
 .type-label { font-size: 1.12rem; font-weight: 800; color: var(--ink); line-height: 1.3; }
