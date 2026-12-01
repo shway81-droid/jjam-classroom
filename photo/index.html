@@ -84,6 +84,19 @@
           <h2 id="label-order">출제 순서</h2>
           <div class="option-row" id="opt-order" role="radiogroup" aria-labelledby="label-order"></div>
         </div>
+        <!-- 모둠 대항 — 차례 모둠만 답하고, 맞히면 그 모둠에 별. 모든 모둠의 별을 합쳐 반 목표를 채운다. -->
+        <div class="setup-group">
+          <h2 id="label-team">모둠 대항 <span class="setup-hint">차례대로 맞히고, 반 전체 별을 모아요</span></h2>
+          <div class="option-row" id="opt-team" role="radiogroup" aria-labelledby="label-team"></div>
+        </div>
+        <div class="setup-group" id="group-goal" hidden>
+          <h2 id="label-goal">반 목표 별</h2>
+          <div class="goal-stepper" role="group" aria-labelledby="label-goal">
+            <button class="option-btn goal-step" id="btn-goal-down" type="button" aria-label="목표 줄이기">−</button>
+            <span class="goal-value" id="goal-value" aria-live="polite"></span>
+            <button class="option-btn goal-step" id="btn-goal-up" type="button" aria-label="목표 늘리기">+</button>
+          </div>
+        </div>
         <div class="setup-group" id="group-set" hidden>
           <h2 id="label-set">세트 (정답지의 번호)</h2>
           <div class="option-row" id="opt-set" role="radiogroup" aria-labelledby="label-set"></div>
@@ -102,7 +115,16 @@
 
     <!-- 3. 출제 — 전자칠판 전면. 버튼은 힌트·정답·다음뿐. -->
     <section id="screen-quiz" class="screen quiz" hidden>
-      <p class="quiz-topic" id="quiz-topic"></p>
+      <!-- 모둠 대항일 때만 반 목표 막대가 주제 옆에, 모둠 칸(차례 모둠 강조)이 그 아래 붙는다.
+           사진 자리를 한 줄만 내준다. 순위는 보여 주지 않는다. -->
+      <div class="quiz-head">
+        <p class="quiz-topic" id="quiz-topic"></p>
+        <div class="team-goal" id="team-goal" hidden>
+          <span class="team-total" id="team-total"></span>
+          <span class="goal-track" aria-hidden="true"><span class="goal-fill" id="goal-fill"></span></span>
+        </div>
+      </div>
+      <ol class="team-list" id="team-list" hidden></ol>
       <!-- 대체 텍스트는 비워 둔다 — 이름을 적으면 화면 읽기 프로그램이 정답을 읽어 준다. -->
       <div class="photo-box" id="photo-box"><img class="quiz-photo" id="quiz-photo" alt=""></div>
       <p class="quiz-prompt" id="quiz-prompt"></p>
@@ -114,12 +136,15 @@
       </div>
       <div class="quiz-actions">
         <button class="btn btn-ghost btn-big" id="btn-hint" type="button">💡 힌트 <kbd>H</kbd></button>
+        <button class="btn btn-award btn-big" id="btn-award" type="button" hidden>✓ 맞혔어요 <kbd>Enter</kbd></button>
+        <button class="btn btn-ghost btn-big" id="btn-pass" type="button" hidden>다음 모둠에게 <kbd>N</kbd></button>
         <button class="btn btn-primary btn-big" id="btn-reveal" type="button">정답 보기 <kbd>Space</kbd></button>
         <button class="btn btn-primary btn-big" id="btn-next" type="button" hidden>다음 사진 <kbd>→</kbd></button>
       </div>
       <div class="quiz-corner">
         <span class="quiz-count" id="quiz-count" aria-label="몇 번째 문항"></span>
         <button class="btn btn-ghost btn-sm" id="btn-prev" type="button">← 이전</button>
+        <button class="btn btn-ghost btn-sm" id="btn-undo" type="button" hidden>별 되돌리기 <kbd>Z</kbd></button>
         <button class="btn btn-ghost btn-sm" id="btn-quit" type="button">마치기</button>
         <button class="btn btn-ghost btn-sm" id="btn-live-quiz" type="button">👀 선생님 정답 창</button>
       </div>
@@ -129,6 +154,7 @@
     <section id="screen-end" class="screen done" hidden>
       <div class="done-emoji" aria-hidden="true">🎉</div>
       <h1 id="done-text">다 했어요</h1>
+      <p class="done-goal" id="done-goal" hidden></p>
       <div class="done-actions">
         <button class="btn btn-primary btn-big" id="btn-again" type="button">다시 하기</button>
         <button class="btn btn-ghost btn-big" id="btn-change" type="button">주제 바꾸기</button>
