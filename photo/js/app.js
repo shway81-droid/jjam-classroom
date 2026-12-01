@@ -60,12 +60,31 @@ function show(screen) {
 
 /* —— 홈 —————————————————————————————————————————————————————— */
 
+// 홈 폴라로이드의 대표 사진. 없는 주제는 그 주제의 첫 사진을 쓴다.
+const COVER = {
+  과자: 'snack-08', 아이스크림: 'icecream-05', 음식: 'food-01',
+  '국내 랜드마크': 'korea-03', '세계 랜드마크': 'world-03', 악기: 'instrument-02',
+};
+
+function coverFile(topic) {
+  const item = state.items.find((it) => it.id === COVER[topic]) ||
+    state.items.find((it) => it.topic === topic);
+  if (!item) return '';
+  // 과자·아이스크림은 이름을 가리지 않은 원본 — 홈에서는 무엇인지 보여 주는 게 목적이다.
+  return (item.reveal || item.photo).file;
+}
+
 function renderHome() {
   const box = $('home-groups');
   box.textContent = '';
+  let tilt = 0;
   for (const g of GROUPS) {
     const topics = TOPICS.filter((t) => t.group === g.key && state.count.get(t.label));
     if (topics.length === 0) continue;
+    const group = document.createElement('section');
+    group.className = 'home-group';
+    group.dataset.group = g.key;
+    group.style.setProperty('--span', String(topics.length));
     const title = document.createElement('h2');
     title.className = 'group-title';
     title.textContent = g.label;
@@ -76,16 +95,29 @@ function renderHome() {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'type-card btn';
+      btn.style.setProperty('--tilt', `${[-3, 2, -1.5, 3, -2.5, 1.5, -3.5][tilt++ % 7]}deg`);
       btn.innerHTML =
-        '<span class="type-emoji" aria-hidden="true"></span>' +
+        '<span class="type-pin" aria-hidden="true"></span>' +
+        '<span class="type-photo"><span class="type-emoji" aria-hidden="true"></span></span>' +
         '<span class="type-body"><span class="type-label"></span><span class="type-blurb"></span></span>';
       btn.querySelector('.type-emoji').textContent = EMOJI[t.label] || '📷';
+      const file = coverFile(t.label);
+      if (file) {
+        const img = document.createElement('img');
+        img.alt = '';
+        img.decoding = 'async';
+        // 사진은 오프라인 캐시에 없다 — 못 불러오면 이모지가 그대로 보인다.
+        img.onerror = () => img.remove();
+        img.src = file;
+        btn.querySelector('.type-photo').appendChild(img);
+      }
       btn.querySelector('.type-label').textContent = t.label;
       btn.querySelector('.type-blurb').textContent = `${state.count.get(t.label)}장`;
       btn.addEventListener('click', () => openSetup([t.label]));
       grid.appendChild(btn);
     }
-    box.append(title, grid);
+    group.append(title, grid);
+    box.appendChild(group);
   }
 }
 
