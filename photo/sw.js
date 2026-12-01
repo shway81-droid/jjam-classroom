@@ -21,6 +21,7 @@ var ASSETS = [
   './js/roster.js',
   './js/store.js',
   './js/sound.js',
+  './js/team.js',
   './shared/jjam-switcher.js',
   './data/photos.json',
   './favicon.svg',
