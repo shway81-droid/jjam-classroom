@@ -122,12 +122,13 @@
       '<circle cx="27" cy="55" r="5" fill="#FFB703"/>' +
       '<path d="M20 77Q31 60 45 73V77Z" fill="#6A9A1F"/>' +
       '<path d="M58 56H77M58 63H77M58 70H71" stroke="#B9C99E" stroke-width="3.2" stroke-linecap="round"/>' + BADGE,
-    // jjam-photo 의 favicon.svg 와 같은 사진기(2026-12-01). 그 그림에 시계 배지가 없어 여기도 넣지 않았다.
+    // jjam-photo 의 favicon.svg 와 같은 사진기(2026-12-01). 배지 자리를 비우려고 0.84배로 줄여 왼쪽 아래로 옮겼다.
     photo:
       '<rect width="100" height="100" rx="24" fill="#2B7BB9"/>' +
+      '<g transform="translate(0.24 19.52) scale(0.84)">' +
       '<path d="M30 30l5-8h30l5 8h8a8 8 0 0 1 8 8v32a8 8 0 0 1-8 8H22a8 8 0 0 1-8-8V38a8 8 0 0 1 8-8z" fill="#FFFFFF"/>' +
       '<circle cx="50" cy="54" r="15" fill="#2B7BB9"/>' +
-      '<circle cx="50" cy="54" r="8" fill="#FFFFFF"/>',
+      '<circle cx="50" cy="54" r="8" fill="#FFFFFF"/></g>' + BADGE,
     // 모아보기(짬짬이 교실) 로고 — home/favicon.svg 와 같은 그림. 흰 타일이라 네이비 헤더 위에서 구분된다.
     home:
       '<rect width="100" height="100" rx="24" fill="#FFFFFF"/>' +
