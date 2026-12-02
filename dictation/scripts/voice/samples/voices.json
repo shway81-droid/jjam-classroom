@@ -1,0 +1,7 @@
+[
+ {"name": "V1_여자_젊은_보통", "engine": "voxcpm2", "instruct": "A calm young woman, a clear and gentle teacher dictating words to young children, pronouncing each word distinctly at a moderate, steady pace", "seed": 7},
+ {"name": "V2_여자_젊은_느린", "engine": "voxcpm2", "instruct": "A calm young woman, a clear and gentle teacher dictating words to young children, pronouncing each word distinctly and slowly with a patient, unhurried pace", "seed": 7},
+ {"name": "V3_여자_중년_보통", "engine": "voxcpm2", "instruct": "A calm middle-aged woman, a clear and kind teacher dictating words to young children, pronouncing each word distinctly at a moderate, steady pace", "seed": 7},
+ {"name": "V4_남자_젊은_보통", "engine": "voxcpm2", "instruct": "A calm young man, a clear and friendly teacher dictating words to young children, pronouncing each word distinctly at a moderate, steady pace", "seed": 7},
+ {"name": "V5_남자_중년_느린", "engine": "voxcpm2", "instruct": "A calm middle-aged man, a clear and warm teacher dictating words to young children, pronouncing each word distinctly and slowly with a patient, unhurried pace", "seed": 7}
+]
