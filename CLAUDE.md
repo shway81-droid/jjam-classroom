@@ -53,15 +53,15 @@ CI 는 걸지 않았다(크로미움과 캡처가 있어야 검사가 된다).
 4. **사고가 나면 먼저 되돌린다.** 여덟 곳에 발행 신호를 다시 보내 최신으로 덮어쓰고
    (jjam-classroom `발행 신호 보내기` 수동 실행, 또는 각 저장소 발행 워크플로 Run workflow),
    여덟 사이트 sw.js 의 커밋 번호가 jjam-classroom main 과 같은지 확인한 다음 원인을 고친다.
-5. 확인 명령(아홉 사이트의 발행 버전):
-   `for r in jjam jjam-quiz jjam-video jjam-story jjam-word jjam-1min jjam-draw jjam-picturebook jjam-classroom; do curl -sL https://shway81-droid.github.io/$r/sw.js | grep -oE "(CACHE(_NAME)?|VERSION) = '[^']*'"; done`
+5. 확인 명령(아홉 사이트와 모아보기, 열 곳의 발행 버전):
+   `for r in jjam jjam-quiz jjam-video jjam-story jjam-word jjam-1min jjam-draw jjam-picturebook jjam-photo jjam-classroom; do curl -sL https://shway81-droid.github.io/$r/sw.js | grep -oE "(CACHE(_NAME)?|VERSION) = '[^']*'"; done`
    — 커밋 번호 없이 `jjamquiz-v3` 같은 이름이 나오면 옛 내용이 발행된 것이다.
-   **줄 수를 세라. 아홉 줄이 나와야 한다.** 어느 사이트가 `sw.js` 를 안 돌려주면 그 자리는
+   **줄 수를 세라. 열 줄이 나와야 한다**(2026-12-01 사진이 더해져 아홉에서 열). 어느 사이트가 `sw.js` 를 안 돌려주면 그 자리는
    **빈 줄이 아니라 아예 빠진 채** 결과가 짧아진다. `grep` 은 못 찾아도 0 으로 끝나기 때문에
    **"조용하다"가 "정상이다"로 보인다** — 9/30 사고와 같은 종류의 함정이다.
    줄이 모자라면 그 사이트는 "정상"도 "고장"도 아니라 **판정 불가**이니 따로 열어 봐야 한다.
    **같은 확인을 판정까지 해 주는 명령**(2026-11-14): `node scripts/verify-publish.mjs`
-   — 아홉 줄을 늘 다 찍고(`?` 판정 불가도 줄로 남김), 커밋 번호가 main 과 달라도 그 뒤로 **그 사이트
+   — 열 줄을 늘 다 찍고(`?` 판정 불가도 줄로 남김), 커밋 번호가 main 과 달라도 그 뒤로 **그 사이트
    파일이 안 바뀌었으면 ✓** 로 본다(사이트는 자기 폴더가 바뀔 때만 다시 발행되므로). `--wait 900` 이면
    다 맞을 때까지 기다린다. 이 명령을 `발행 확인`(`publish-verify.yml`)이 머지 뒤와 매일 아침 돌린다(아래 '반영은 자동이다').
 6. **`home/`(모아보기)은 서비스워커의 성격이 다르다.** 여덟 발행 사이트는 캐시 우선인데
@@ -264,6 +264,21 @@ node scripts/sync-shared.mjs --check   # 어긋난 곳만 알려 준다 (CI 가 
 '전체 보기' 하나만 남기고, 1280px 이하에서는 아이콘의 이름만 숨긴다 — 영상·1분사회 헤더가 눌리지 않게 잡은 폭이다.
 쉼·스트레칭은 작업 중이라 넣지 않는다. 사이트를 더 걸 때는
 `game/shared/jjam-switcher.js` 의 `SITES`·`ART` 에 한 벌 더하고 `sync-shared` 를 돌린다.
+
+## 사이트를 더하거나 뺄 때 — 명부부터 (2026-12-02)
+
+사이트 목록은 열 몇 군데(발행 신호·발행 확인·깨워 두기 워크플로, `verify-publish`·`sync-shared`·`gen-og`·`sync-counts`,
+바로가기, 모아보기 카드·`home.yml`, 위 5절 확인 명령, 사이트별 CI)에 따로 적혀 있다. 워크플로는 스크립트를 읽을 수
+없고 빌드 단계도 없어서 한 곳으로 모으지 못했다. 대신 **`scripts/sites.mjs` 가 명부**이고,
+
+```bash
+node scripts/check-sites.mjs   # 명부와 어긋난 자리를 이름으로 알려 준다 (CI '공통 파일 일치 확인'이 돌린다)
+```
+
+가 나머지를 하나씩 맞대어 본다. 사이트를 더할 때는 명부에 한 줄(폴더·발행 저장소·캐시 접두어·화면에 거는지)을 더하고,
+이 검사가 가리키는 자리를 모두 채운다. 서비스 워커의 캐시 접두어가 다른 사이트의 앞부분이 되지 않는지,
+activate 가 자기 접두어만 지우는지도 여기서 본다(위 '서비스 워커는 자기 캐시만 지운다' 참고). 사진은 공유 카드 목록에서만 빠져 손으로 만든
+카드로 하루를 지냈다 — 이 검사가 생긴 까닭이다.
 
 ## 공유 카드 — `favicon.svg` 에서 나온다
 
