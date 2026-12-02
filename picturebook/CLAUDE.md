@@ -106,6 +106,8 @@
   **연 책만**. [읽어 주기 시작]과 표지 [이 책 미리 받기]가 그 책의 그림 전부와 두 목소리를 받아 둡니다.
   **localhost 에서는 등록하지 않습니다**(고친 것이 바로 보이게) — 시험할 때는 `?sw=1`. 2026-11-13 서버 폴더를 비운 채로
   서가·표지·그림·음성이 캐시에서 열리는 것을 확인했습니다. 브라우저 창(Claude 앱)은 launch.json 이 아닌 포트에서는 등록이 안 됩니다.
+  activate 는 `jjam-picturebook-` 로 시작하는 자기 캐시만 지웁니다 — 짬짬이 사이트들이 모두 같은 주소의 폴더라 캐시 저장소를 함께 쓰기 때문입니다
+  (2026-12-02, `scripts/sw.test.mjs` 가 막아 줍니다). 다른 사이트도 같은 규칙으로 고쳐져야 받아 둔 책이 지워지지 않습니다.
 - 미리보기: `python -m http.server 8767 --directory picturebook` (저장소 루트에서). `.claude/launch.json` 의 `picturebook` 도 같습니다.
 - 웹폰트·`check-font-coverage.mjs` 는 루트 `scripts/sync-shared.mjs` 가 넣는 **생성물**입니다. `shared/jjam-switcher.js` 도 들어오고,
   2026-11-14 부터 화면에서 불러옵니다(`index.html` 맨 아래 — 자매 사이트 바로가기 연결 끝).

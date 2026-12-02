@@ -5,7 +5,7 @@
   "type": "module",
   "description": "짬짬이 그리기 — 전자칠판용 따라 그리기 웹서비스",
   "scripts": {
-    "test": "node scripts/validate.mjs",
+    "test": "node scripts/validate.mjs && node --test scripts/sw.test.mjs",
     "bundle": "node scripts/bundle.mjs",
     "dev": "node scripts/serve.mjs",
     "draw": "node scripts/draw/build.mjs",
