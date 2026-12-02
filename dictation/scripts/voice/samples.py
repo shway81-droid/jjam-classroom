@@ -16,8 +16,8 @@ TEST_TEXTS = _CONF['texts']
 METHODS = _CONF['methods']
 
 # 1단계에서 읽을 글 — 문항이 아닌 일상 문단입니다(10~15초).
-VOICE_TEXT = ('아침에 학교에 가면 친구들과 인사를 나누어요. 선생님께서 오늘 배울 내용을 천천히 읽어 주세요. '
-              '우리는 연필을 잡고 공책에 바른 글씨로 또박또박 적어요. 쉬는 시간에는 운동장에서 함께 뛰어놀아요.')
+VOICE_TEXT = ('쉬는 시간에는 친구들과 함께 운동장에 나가요. 공을 굴리며 즐겁게 웃고 떠들어요. '
+              '종이 울리면 교실로 돌아와 자리에 앉아요.')
 
 _END_MARK = re.compile(r'[.?!…]+$')
 
@@ -107,11 +107,13 @@ def run_voices(args):
     out = _out_dir('voices', args.out)
     out.mkdir(parents=True, exist_ok=True)
     rows = []
-    for v in json.loads((HERE / 'samples' / 'voices.json').read_text(encoding='utf-8')):
-        kw = dict(engine=v['engine'], seed=v['seed'], instruct=v['instruct'])
-        rows.append(_make(studio, out, v['name'], VOICE_TEXT[:20] + '…', '목소리 설계',
-                          f'{v["engine"]} seed {v["seed"]} · {v["instruct"]}', VOICE_TEXT, kw))
-    _finish(out, '받아쓰기 목소리 견본', rows)
+    try:
+        for v in json.loads((HERE / 'samples' / 'voices.json').read_text(encoding='utf-8')):
+            kw = dict(engine=v['engine'], seed=v['seed'], instruct=v['instruct'])
+            rows.append(_make(studio, out, v['name'], VOICE_TEXT[:20] + '…', '목소리 설계',
+                              f'{v["engine"]} seed {v["seed"]} · {v["instruct"]}', VOICE_TEXT, kw))
+    finally:  # 중간에 멈춰도(Ctrl-C) 만든 것까지는 표로 남깁니다
+        _finish(out, '받아쓰기 목소리 견본', rows)
 
 
 def run_methods(args):
@@ -123,25 +125,32 @@ def run_methods(args):
     ref_text = Path(args.ref_text).read_text(encoding='utf-8').strip()
     base = dict(engine=args.engine, seed=args.seed, ref=args.ref, ref_text=ref_text)
     rows = []
-    for i, text in enumerate(TEST_TEXTS, 1):
-        for method, conf in METHODS.items():
-            name = f'T{i:02d}_{method}'
-            say_text, kw, post, twice = text, dict(base), None, False
-            if method == 'twice':
-                say_text, twice = twice_text(text), True
-            elif method == 'slow_speed':
-                kw['speed'] = conf['speed']
-            elif method in ('slow_comma', 'slow_comma_norm'):
-                say_text = comma_words(text)
+    try:
+        for i, text in enumerate(TEST_TEXTS, 1):
+            for method, conf in METHODS.items():
+                name = f'T{i:02d}_{method}'
+                say_text, kw, post, twice = text, dict(base), None, False
+                if method == 'twice':
+                    say_text, twice = twice_text(text), True
+                elif method == 'slow_speed':
+                    kw['speed'] = conf['speed']
+                elif method in ('slow_comma', 'slow_comma_norm'):
+                    say_text = comma_words(text)
+                    if method == 'slow_comma_norm':
+                        post = lambda w, sr, p=conf['pause']: audio.set_pauses(w, sr, p)  # noqa: E731
+                settings = f'{args.engine} seed {args.seed} · 보낸 글 "{say_text}"'
+                if 'speed' in kw:
+                    settings += f' · speed {kw["speed"]}'
                 if method == 'slow_comma_norm':
-                    post = lambda w, sr, p=conf['pause']: audio.set_pauses(w, sr, p)  # noqa: E731
-            settings = f'{args.engine} seed {args.seed} · 보낸 글 "{say_text}"'
-            if 'speed' in kw:
-                settings += f' · speed {kw["speed"]}'
-            if method == 'slow_comma_norm':
-                settings += f' · 쉼 {conf["pause"]}초'
-            rows.append(_make(studio, out, name, text, method, settings, say_text, kw, post, twice))
-    _finish(out, '받아쓰기 읽는 방식 견본', rows)
+                    settings += f' · 쉼 {conf["pause"]}초'
+                rows.append(_make(studio, out, name, text, method, settings, say_text, kw, post, twice))
+    finally:  # 중간에 멈춰도(Ctrl-C) 만든 것까지는 표로 남깁니다
+        _finish(out, '받아쓰기 읽는 방식 견본', rows)
+        if args.engine == 'omnivoice':  # 맥 메모리를 비웁니다(실패해도 무시)
+            try:
+                studio.unload(args.engine)
+            except Exception:  # noqa: BLE001
+                pass
 
 
 def main(argv=None):
