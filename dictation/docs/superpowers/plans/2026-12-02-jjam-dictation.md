@@ -135,15 +135,22 @@ dictation/
     시험 글(스펙 6.3): `밖`, `값`, `학교`, `있다`, `같이`, `좋아요`, `닭을 잡아요.`, `읽고 써요.`, `꽃 위에 나비가 앉아요.`, `어디 가요?`, `나무가 커요.`(2어절 짧은 문장).
     방식: `plain`(그대로), `twice`(글을 두 번 이어 읽혀 `split_twice`; `None` 이면 "실패"로 표에 적음), 천천히 후보 `slow_speed`(speed 0.8), `slow_comma`(어절 사이에 `, `), `slow_comma_norm`(`slow_comma` + `set_pauses(0.7)`).
     엔진은 `voxcpm2`(고른 목소리) 하나. OmniVoice 는 비상업 라이선스라 기본으로 돌리지 않고 `--engine omnivoice` 로만.
-- [ ] **Step 1:** `samples.py` 를 쓴다. 테스트 없음(바깥 앱 호출뿐 — A1 의 손질 함수는 이미 시험됨). `python samples.py --help` 가 두 명령을 보여 준다.
-- [ ] **Step 2:** 커밋 `feat(dictation): 견본 만들기`. PR 을 열어 CI(아직 없음 — 파이썬만)와 상관없이 머지해도 발행되지 않음을 PR 본문에 적는다.
-- [ ] **Step 3 [맥]:** VoiceStudio 켜기, 설정 → 개인정보 보호에서 워터마크가 켜져 있는지 확인. `python samples.py voices` → `index.html` 을 연다.
-- [ ] **Step 4 [사용자]:** 목소리 하나(많으면 둘)를 고른다. 고른 mp3 를 wav 로 바꿔 `dictation/scripts/voice/refs/teacher.wav`, 읽은 글을 `refs/teacher.txt` 로 둔다.
-- [ ] **Step 5 [맥]:** `python samples.py methods --ref refs/teacher.wav --ref-text refs/teacher.txt` → `index.html`.
-- [ ] **Step 6 [사용자]:** 잘림 대책(`plain`/`twice`)과 천천히 방식(셋 중 하나)을 고른다. 고른 것을 `engine.py` 의 상수로 적는다:
+- [x] **Step 1:** `samples.py` 를 쓴다. 테스트 없음(바깥 앱 호출뿐 — A1 의 손질 함수는 이미 시험됨). `python samples.py --help` 가 두 명령을 보여 준다.
+- [x] **Step 2:** 커밋 `feat(dictation): 견본 만들기`. PR 을 열어 CI(아직 없음 — 파이썬만)와 상관없이 머지해도 발행되지 않음을 PR 본문에 적는다.
+- [x] **Step 3 [맥]:** VoiceStudio 켜기, 설정 → 개인정보 보호에서 워터마크가 켜져 있는지 확인. `python samples.py voices` → `index.html` 을 연다.
+- [x] **Step 4 [사용자]:** 목소리 하나(많으면 둘)를 고른다. 고른 mp3 를 wav 로 바꿔 `dictation/scripts/voice/refs/teacher.wav`, 읽은 글을 `refs/teacher.txt` 로 둔다.
+- [x] **Step 5 [맥]:** `python samples.py methods --ref refs/teacher.wav --ref-text refs/teacher.txt` → `index.html`.
+- [x] **Step 6 [사용자]:** 잘림 대책(`plain`/`twice`)과 천천히 방식(셋 중 하나)을 고른다. 고른 것을 `engine.py` 의 상수로 적는다:
   `VOICE = {'engine': 'voxcpm2', 'ref': 'refs/teacher.wav', 'seed': <고른 seed>}`, `TWICE = <True|False>`, `SLOW = {'method': '<slow_speed|slow_comma|slow_comma_norm>', 'speed': .., 'pause': ..}`, `CREDIT = 'AI 음성 — VoxCPM2(OpenBMB, Apache-2.0) · VoiceStudio'`.
   **어느 방식도 들을 만하지 않으면 여기서 멈추고 사용자님과 다시 정한다**(B 이후를 시작하지 않는다).
-- [ ] **Step 7:** 커밋 `feat(dictation): 받아쓰기 목소리와 읽는 방식 확정` (`refs/teacher.wav`·`teacher.txt`·`engine.py`).
+> **A2 결정 (2026-12-02, 사용자가 "추천대로" 정함)** — 목소리 V4 남자·젊은·보통(voxcpm2 seed 7), `TWICE = True`, 천천히 `slow_comma_norm`(0.7초).
+> 견본을 재 보니: ① voxcpm2 는 `speed` 를 **무시**한다(`slow_speed` 가 `plain` 과 바이트까지 같음 — 같은 seed 는 늘 같은 소리).
+> ② 그대로 읽힌 낱말 6개 중 4개(밖·학교·있다·같이)가 끝소리에서 뚝 끊기고, 두 번 읽힌 쪽은 잦아든다. 11개 모두 `split_twice` 성공.
+> ③ 쉼표만 넣으면 쉼이 0.25~0.39초로 짧고 `닭을 잡아요.` 는 쉼이 아예 없었다 — `set_pauses` 는 있는 쉼만 늘리므로 **D2 에서 천천히 take 는 쉼 개수가 `어절 수 - 1` 보다 적으면 실패로 친다.**
+> ④ 한 낱말에 `set_pauses` 를 쓰면 낱말 속 막힘소리 틈이 0.7초로 벌어진다(학…교) — 낱말에는 천천히가 없으니 문제없지만 다른 데 쓰지 않는다.
+> 견본(저장소 밖): `$TMPDIR/jjam-dictation-samples/{voices,methods}/index.html`. 비교용으로 `plain` 을 atempo 0.8 로 늘린 `slow_stretch` 도 들어 보았으나 어절 사이 쉼이 생기지 않아(스펙 6.1) 고르지 않았다.
+
+- [x] **Step 7:** 커밋 `feat(dictation): 받아쓰기 목소리와 읽는 방식 확정` (`refs/teacher.wav`·`teacher.txt`·`engine.py`).
 
 ---
 
@@ -338,7 +345,7 @@ C1 과 같은 단계. 낱말로 쓸 말이 모자란 주제(10·11)는 문장을
   - `text_hash(text, say) -> str` — B3 과 같은 값(`test_build.py` 가 B3 테스트의 고정값을 그대로 비교).
   - `build_hash(item, variant, settings, ref_sha) -> str` — sha1(`text`, `say`, `variant`, 엔진·`ref` 파일 sha1·seed·speed·천천히 방법과 값·`trim_pad` 값·목표 크기·비트레이트)을 JSON(키 정렬)으로 묶어 앞 10자. 만드는 횟수·받아쓰기 모델은 넣지 않는다.
   - `say_text(item, variant) -> str` — `say ?? text`, 천천히-쉼표 방식이면 어절 사이 `, `(이미 쉼표가 있는 자리는 그대로).
-  - `python build.py [--only id ...] [--topic key] [--kind word|sentence] [--redo]` — 문항·변형마다: `build_hash` 가 `voice.json` 과 같고 파일이 있으면 건너뜀 → 아니면 `TAKES = 4` 번(seed + take×101) 만들어 `cand/<id>-<variant>/take<k>.wav` 로 **모두** 남김(`TWICE` 면 `split_twice`, `None` 이면 그 take 실패) → `Judge.passes` 로 거르고, 통과한 것 중 첫 번째(또는 `voice-picks.json` 의 `"<id>:<variant>": k`)를 `trim_pad` → `loudness` → `to_mp3` → `audio/<id>-<variant>-<mp3 sha1 10자>.mp3`. 같은 `<id>-<variant>-` 로 시작하는 옛 파일만 지운다. 문항 하나 끝날 때마다 `voice.json` 을 다시 쓴다(중간에 멈춰도 이어서 됨). 통과한 take 가 없으면 그 문항을 건너뛰고 끝에 목록으로 보여 준다.
+  - `python build.py [--only id ...] [--topic key] [--kind word|sentence] [--redo]` — 문항·변형마다: `build_hash` 가 `voice.json` 과 같고 파일이 있으면 건너뜀 → 아니면 `TAKES = 4` 번(seed + take×101) 만들어 `cand/<id>-<variant>/take<k>.wav` 로 **모두** 남김(`TWICE` 면 `split_twice`, `None` 이면 그 take 실패; 천천히는 `set_pauses` 전에 `audio.pauses` 개수가 어절 수 - 1 보다 적으면 그 take 실패 — A2 결정 ③) → `Judge.passes` 로 거르고, 통과한 것 중 첫 번째(또는 `voice-picks.json` 의 `"<id>:<variant>": k`)를 `trim_pad` → `loudness` → `to_mp3` → `audio/<id>-<variant>-<mp3 sha1 10자>.mp3`. 같은 `<id>-<variant>-` 로 시작하는 옛 파일만 지운다. 문항 하나 끝날 때마다 `voice.json` 을 다시 쓴다(중간에 멈춰도 이어서 됨). 통과한 take 가 없으면 그 문항을 건너뛰고 끝에 목록으로 보여 준다.
   - `voice.json` 꼴: `{ "version":1, "credit": CREDIT, "app": Studio.versions(), "settings": {...}, "clips": { "<id>": { "normal": { "file", "dur", "text_hash", "build_hash", "take", "heard" }, "slow": {...} } } }`.
 - [ ] **Step 1: 실패하는 테스트** — `text_hash` 고정값 · `build_hash` 가 `speed` 를 바꾸면 달라지고 `TAKES` 를 바꿔도 같음 · `say_text` 천천히-쉼표: `'꽃 위에 나비가 앉아요.'` → `'꽃, 위에, 나비가, 앉아요.'` · 옛 파일 지우기: `liaison-s-03-normal-*.mp3` 를 지워도 `liaison-s-03-slow-*` 는 남음(임시 폴더).
 - [ ] **Step 2–4:** FAIL → 구현 → PASS. **Step 5:** 커밋 `feat(dictation): 문항별 소리 만들기`.
