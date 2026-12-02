@@ -169,14 +169,28 @@ main 에 얼어 있던 옛 내용이 발행됐다. 같은 날 세 저장소의 S
 cd game  && npm test
 cd quiz  && npm test
 cd word  && npm test
-cd video && node scripts/validate-data.mjs && node scripts/gen-data.mjs --check && node scripts/check-font-coverage.mjs
+cd video && node scripts/validate-data.mjs && node scripts/gen-data.mjs --check && node scripts/check-font-coverage.mjs && node --test scripts/sw-cache.test.mjs
 cd video && node scripts/check-sources.mjs   # 출처 검증 — 인터넷 필요
-cd story && node scripts/validate-data.mjs && node scripts/check-font-coverage.mjs
-cd 1min  && node scripts/validate-data.mjs && node scripts/gen-data.mjs --check && node scripts/check-font-coverage.mjs
+cd story && node scripts/validate-data.mjs && node scripts/check-font-coverage.mjs && node --test scripts/sw-cache.test.mjs
+cd 1min  && node scripts/validate-data.mjs && node scripts/gen-data.mjs --check && node scripts/check-font-coverage.mjs && node --test scripts/sw-cache.test.mjs
 cd 1min  && node scripts/check-sources.mjs   # 출처 검증 — 인터넷 필요
 cd draw  && npm test && node scripts/check-font-coverage.mjs
 cd photo && npm test
 ```
+
+### 서비스 워커는 자기 캐시만 지운다 (2026-12-02)
+
+아홉 사이트는 모두 `shway81-droid.github.io` 한 주소의 폴더라 **캐시 저장소(CacheStorage)를 함께 쓴다.**
+예전에는 각 `sw.js` 의 activate 가 "자기 것 말고 전부" 지워서, 아무 사이트나 새 버전으로 켜지면
+그림책이 미리 받아 둔 책·그리기 음성까지 날아갔다(main 에 무엇이 머지되든 다음 크론에서 아홉 곳이 모두 새 이름이 된다).
+지금은 아홉 곳 모두 `k.startsWith(PREFIX) && k !== <자기 캐시>` 로 **자기 접두어 캐시만** 지운다(#118·#119·이 규칙을 넣은 PR).
+
+- 접두어: `gyosil-noriplan-` `jjamquiz-` `jjamvideo-` `jjam-story-` `jjam-word-` `jjam1min-` `jjam-draw-` `jjam-picturebook-` `jjam-photo-`.
+  서로의 앞부분이 아니게 정했다. **새 사이트를 만들면 남의 접두어와 겹치지 않는 이름을 쓴다.**
+- 접두어 줄의 변수 이름은 `PREFIX` 다. **`CACHE…`·`VERSION` 으로 시작하는 이름을 쓰지 마라** — `verify-publish.mjs` 가
+  첫 `CACHE|CACHE_NAME|VERSION = '…'` 를 발행 버전으로 읽는다. 발행 sed 가 바꾸는 캐시 이름 줄의 모양도 그대로 둔다.
+- 각 사이트의 `scripts/sw-cache.test.mjs`(사진·그림책·그리기는 `sw.test.mjs`)가 `node:vm` 으로 activate 를 돌려 막아 준다.
+- 같은 주소의 이 저장소 밖 사이트(`jjam-rest`·`jjam-stretch`·`jjamjjami-gyosil`)는 아직 남의 캐시를 지운다.
 
 CI 는 `.github/workflows/{game,quiz,video,story,word,1min,draw,picturebook,photo}.yml` 아홉 벌이고 각각
 **경로 필터**가 걸려 있다. 필터를 지우지 마라 — 지우면 낱말 문항 하나를 고쳐도

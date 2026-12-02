@@ -10,6 +10,10 @@
 // 로컬 미리보기(localhost)에서는 고친 것이 바로 보이도록 등록하지 않습니다. 시험할 때는 주소에 ?sw=1.
 const VERSION = 'jjam-picturebook-v1';
 const BOOKS = 'jjam-picturebook-books';
+// 짬짬이 사이트들은 모두 같은 주소(shway81-droid.github.io)의 폴더라 캐시 저장소를 함께 씁니다.
+// 그래서 activate 는 이 접두어로 시작하는 그림책 자기 캐시만 지웁니다 — 사진·그리기 같은 다른 사이트의
+// 캐시를 지우지 않게. 발행 때 VERSION 은 'jjam-picturebook-<커밋 번호>' 가 되므로 접두어는 늘 같습니다.
+const PREFIX = 'jjam-picturebook-';
 const ASSETS = [
   './',
   'index.html',
@@ -32,7 +36,7 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil((async () => {
     const names = await caches.keys();
-    await Promise.all(names.filter((k) => k !== VERSION && k !== BOOKS).map((k) => caches.delete(k)));
+    await Promise.all(names.filter((k) => k.startsWith(PREFIX) && k !== VERSION && k !== BOOKS).map((k) => caches.delete(k)));
     await self.clients.claim();
   })());
 });
