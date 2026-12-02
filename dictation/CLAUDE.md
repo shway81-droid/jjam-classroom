@@ -45,4 +45,11 @@
 - **소리는 집 맥에서만 만든다**(VoiceStudio, localhost:3900). 목소리·읽는 방식은 2026-12-02 견본을 듣고 정했다 — `scripts/voice/engine.py` 의 상수.
 - 엔진은 VoxCPM2(Apache-2.0). **OmniVoice 를 쓰게 되면 비상업 라이선스다 — 광고·유료 기능 금지.** 견본 비교 말고는 쓰지 않는다.
 - 크레딧은 `'AI 음성 — '` 으로 시작한다(`voice.json` 의 `credit`, 홈 [정보]에 보인다). VoiceStudio AudioSeal 워터마크는 켜 둔다.
-- 파이썬 환경은 저장소 밖(Homebrew `python3.12` 가상환경). 시험: `cd scripts/voice && python -m unittest`.
+- 파이썬 환경은 저장소 밖 — 이 맥은 `~/.venvs/jjam-dictation`(Homebrew `python3.12`). 시험: `cd scripts/voice && ~/.venvs/jjam-dictation/bin/python -m unittest`.
+- 만들기 `build.py`(바뀐 것만, 문항마다 후보 4개 → `cand/`, 커밋 안 함) → 듣기 점검 `listen.py`(http://localhost:8792/, `.claude/launch.json` 의 `dictation-listen`).
+  후보 하나 약 13초 — 전체 373소리 × 4 ≈ 5시간. 맥이 잠들지 않게 `caffeinate -i` 로 감싸고 덮개를 연 채 둔다.
+  `build.py` 가 도는 동안 듣기 화면의 [이것으로](다시 굽기)는 누르지 않는다 — 둘이 `voice.json` 을 함께 쓴다. [통과]는 괜찮다.
+- 워터마크(2026-12-02 확인): VoiceStudio `/watermark/status` 는 `invisible_enabled: true`, 엔진이 낸 원본은 탐지 1.0.
+  그러나 1초 안팎의 소리에 앞뒤 무음 여백(0.25·0.35초)을 붙이고 MP3 로 바꾸면 `/watermark/detect` 가 찾지 못한다(0.4~0.6).
+  여백을 줄이거나 엔진의 조용한 소리로 채워도 나아지지 않았다. 여백을 빼면 첫소리가 잘릴 위험이 커서 그대로 둔다 —
+  AI 음성이라는 표시는 화면 [정보]의 크레딧이 맡는다.
