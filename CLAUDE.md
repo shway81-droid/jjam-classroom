@@ -85,7 +85,7 @@ CI 는 걸지 않았다(크로미움과 캡처가 있어야 검사가 된다).
 
 | 사이트 | 발행 중인 저장소 | 발행 방식 |
 |---|---|---|
-| `game/` | `shway81-droid/jjam` | `gh-pages` 브랜치 (`pages.yml`), 배포 시 `sw.js` 캐시 이름을 커밋 SHA 로 치환 |
+| `game/` | `shway81-droid/jjam` | Pages Source = **GitHub Actions** (`publish.yml` → `actions/deploy-pages`), 배포 시 `sw.js` 캐시 이름을 `game/` 의 마지막 커밋 번호로 치환 |
 | `quiz/` | `shway81-droid/jjam-quiz` | Pages Source = **GitHub Actions** (`publish.yml` → `actions/deploy-pages`) |
 | `video/` | `shway81-droid/jjam-video` | Pages Source = **GitHub Actions** (`publish.yml` → `actions/deploy-pages`) |
 | `story/` | `shway81-droid/jjam-story` | Pages Source = **GitHub Actions** (`publish.yml` → `actions/deploy-pages`) |
@@ -121,6 +121,13 @@ Pages Source = **GitHub Actions**, 워크플로 `.github/workflows/home.yml`. �
 사이트 폴더가 바뀐 채로 `main` 에 머지되면 `publish-dispatch.yml` 이 **바뀐 폴더의
 저장소에만** `repository_dispatch`(`classroom-published`)를 보내고, 각 저장소의
 `publish.yml` 이 받아 몇 분 안에 발행한다.
+
+**캐시 이름은 그 사이트 폴더를 마지막으로 바꾼 커밋 번호다(2026-12-02).** 발행 저장소 아홉 곳의 `publish.yml` 이
+`git log -1 --format=%h -- <폴더>` 로 이름을 만들고, 발행본에 이미 그 번호가 있으면 배포를 건너뛴다.
+예전에는 jjam-classroom main 의 **맨 끝 커밋**이라, 문서 한 줄만 머지해도 다음 새벽 크론에서 아홉 사이트가 모두
+새 이름으로 다시 발행됐고 교실 기기마다 캐시를 통째로 다시 받았다. `verify-publish.mjs`·`발행 확인`·`깨워 두기`도
+같은 기준(폴더 기준)으로 판정한다. 그래서 **사이트마다 캐시 이름의 커밋 번호가 서로 다른 것이 정상**이다.
+발행 저장소의 `publish.yml` 을 고칠 때는 이 두 줄(`fetch-depth: 0`, `SHA=$(git -C src log -1 … -- <폴더>)`)을 지킨다.
 
 신호를 보내려면 다른 저장소를 두드려야 하므로 `PUBLISH_TOKEN` 시크릿(저 여덟
 저장소에 대한 Contents 쓰기 권한만 가진 fine-grained PAT)이 필요하다.
@@ -182,7 +189,8 @@ cd photo && npm test
 
 아홉 사이트는 모두 `shway81-droid.github.io` 한 주소의 폴더라 **캐시 저장소(CacheStorage)를 함께 쓴다.**
 예전에는 각 `sw.js` 의 activate 가 "자기 것 말고 전부" 지워서, 아무 사이트나 새 버전으로 켜지면
-그림책이 미리 받아 둔 책·그리기 음성까지 날아갔다(main 에 무엇이 머지되든 다음 크론에서 아홉 곳이 모두 새 이름이 된다).
+그림책이 미리 받아 둔 책·그리기 음성까지 날아갔다(그때는 main 에 무엇이 머지되든 다음 크론에서 아홉 곳이 모두 새 이름이 됐다 —
+같은 날 캐시 이름을 '그 폴더의 마지막 커밋'으로 바꿔 이제는 그 폴더가 바뀐 사이트만 새 이름이 된다, 아래 '반영은 자동이다').
 지금은 아홉 곳 모두 `k.startsWith(PREFIX) && k !== <자기 캐시>` 로 **자기 접두어 캐시만** 지운다(#118·#119·이 규칙을 넣은 PR).
 
 - 접두어: `gyosil-noriplan-` `jjamquiz-` `jjamvideo-` `jjam-story-` `jjam-word-` `jjam1min-` `jjam-draw-` `jjam-picturebook-` `jjam-photo-`.
