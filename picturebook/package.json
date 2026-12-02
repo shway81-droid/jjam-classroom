@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "gen": "node scripts/gen-books.mjs",
-    "test": "node scripts/gen-books.mjs --check && node scripts/validate-data.mjs && node scripts/check-font-coverage.mjs",
+    "test": "node scripts/gen-books.mjs --check && node scripts/validate-data.mjs && node scripts/check-font-coverage.mjs && node --test scripts/sw.test.mjs",
     "validate": "node scripts/validate-data.mjs"
   }
 }

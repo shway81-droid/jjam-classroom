@@ -5,6 +5,10 @@ const VERSION = 'jjam-draw-v7'; // 상단바를 짬짬이 가족 디자인으로
 // 음성 파일은 따로 둡니다 — 앱을 고쳐 VERSION 이 바뀌어도 수 MB 를 다시 받지 않게 합니다.
 // 파일 이름에 문장 해시가 있어 문장이 바뀐 그림만 새 파일이 됩니다.
 const AUDIO = 'jjam-draw-audio';
+// 짬짬이 사이트들은 모두 같은 주소(shway81-droid.github.io)의 폴더라 캐시 저장소를 함께 씁니다.
+// 그래서 activate 는 이 접두어로 시작하는 그리기 자기 캐시만 지웁니다 — 그림책이 받아 둔 책 같은
+// 다른 사이트의 캐시를 지우지 않게. 발행 때 VERSION 은 'jjam-draw-<커밋 번호>' 가 되므로 접두어는 늘 같습니다.
+const PREFIX = 'jjam-draw-';
 const ASSETS = [
   './',
   'index.html',
@@ -30,7 +34,7 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil((async () => {
     const names = await caches.keys();
-    await Promise.all(names.filter((k) => k !== VERSION && k !== AUDIO).map((k) => caches.delete(k)));
+    await Promise.all(names.filter((k) => k.startsWith(PREFIX) && k !== VERSION && k !== AUDIO).map((k) => caches.delete(k)));
     await self.clients.claim();
   })());
 });
