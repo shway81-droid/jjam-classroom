@@ -178,7 +178,8 @@ const FLOWS = {
     await h.close();
   },
 
-  // 짬짬이 낱말: 말놀이 고르기 → 조건·시작 → 문제 → 힌트 → 정답 / 꿀팁: 수업 타이머 · 단축키
+  // 짬짬이 낱말: 말놀이 고르기 → 조건·시작 → 문제 → 힌트 → 정답 / 꿀팁: 실시간 정답 창
+  // (수업 타이머 꿀팁은 2026-12-02 사이트에서 타이머를 지우면서 바꿨다)
   async word(g) {
     const p = await g.open('word/');
     await g.must(p, '.type-card', '말놀이 카드');
@@ -197,9 +198,10 @@ const FLOWS = {
 
     const h = await g.open('word/');
     await g.must(h, '.type-card', '말놀이 카드');
-    await (await g.must(h, '#clock-picks [data-min="3"]', '수업 타이머 3분')).click();
-    await h.waitForTimeout(1500);
-    await g.shot(h, 'clock', { mark: '#clock-picks' });
+    await h.locator('#type-grid-quiz > :nth-child(1)').click();
+    await g.must(h, '#btn-live-setup', '[실시간 정답 창 열기] 단추');
+    await h.waitForTimeout(400);
+    await g.shot(h, 'live', { mark: '#group-live' });
     await h.close();
   },
 

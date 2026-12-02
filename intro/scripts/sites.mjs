@@ -61,6 +61,20 @@ try {
   let prev = [];
   try { prev = JSON.parse(readFileSync(OUT, 'utf8')); } catch {}
   for (const p of prev) if (!sites.some((x) => x.key === p.key)) sites.push({ ...p, home: false });
+  // 새로 받은 저장소에는 앞선 sites.json 이 없다(.gitignore) — 그러면 수업영상이 빠져 여기서 멈췄다(2026-12-02).
+  // 그때는 카드가 빠지기 전(2026-11-23) 모아보기 글귀로 채우고, 개수만 데이터에서 다시 센다.
+  if (!sites.some((x) => x.key === '1min')) {
+    const lessons = JSON.parse(readFileSync(join(REPO, '1min', 'data', 'lessons.json'), 'utf8'));
+    sites.push({
+      key: '1min',
+      url: 'https://shway81-droid.github.io/jjam-1min/',
+      name: '짬짬이 수업영상',
+      line: '차시마다, 수업에 바로 쓰는 영상',
+      min: '1~10분',
+      amt: `차시 영상 ${lessons.length.toLocaleString('en-US')}`,
+      home: false,
+    });
+  }
   if (sites.length !== 9) {
     throw new Error(`아홉 사이트가 나와야 하는데 ${sites.length}개입니다(모아보기 + 앞선 sites.json 의 수업영상).`);
   }
