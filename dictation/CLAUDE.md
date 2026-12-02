@@ -1,0 +1,48 @@
+# 짬짬이 받아쓰기 (jjam-dictation)
+
+1·2학년 교실에서 사이트가 **미리 녹음한 목소리**로 낱말·문장을 불러 주고, 아이들이 공책에 받아쓴 뒤
+정답을 보며 스스로 고치는 전자칠판용 받아쓰기. 정적 SPA. 사진(`photo/`)의 구조를 본떴다.
+설계는 `docs/superpowers/specs/2026-12-02-jjam-dictation-design.md`, 구현 계획은 `docs/superpowers/plans/2026-12-02-jjam-dictation.md`,
+교과서 조사는 `docs/교과서_맞춤법_범위.md`.
+
+**아직 발행하지 않는다.** 발행 저장소(`jjam-dictation`)도 없고, 발행 신호·발행 확인·깨워 두기·바로가기·모아보기 어디에도
+등록하지 않았다(루트 `scripts/sites.mjs` 의 `UPCOMING`). 그래서 이 폴더만 고친 PR 은 머지해도 아무 사이트도 다시 발행되지 않는다.
+발행은 계획서 부분 E·스펙 10절 순서대로 — 저장소 만들기는 사용자 허락 뒤에.
+
+## 규칙
+
+- 빌드 도구 없음. Vanilla HTML/CSS/JS(ES modules). 외부 CDN·라이브러리·폰트 의존 금지. `package.json` 에 dependencies 없음. 줄바꿈 LF.
+- `npm test` 필수 통과 = `node --test` + `validate-data` + `check-font-coverage`. PR·main 푸시마다 루트 `.github/workflows/dictation.yml` 이 돈다.
+- `shared/jjam-switcher.js`, `scripts/check-font-coverage.mjs`, `assets/fonts/*` 다섯 파일은 **생성물이다. 손으로 고치지 마라.**
+  루트에서 `node scripts/sync-shared.mjs` 로만 맞춘다. `game/` 의 공통 파일·폰트 서브셋도 고치지 않는다.
+- 다른 사이트 폴더·`home/`·루트 `scripts/gen-og.mjs` 는 발행 등록 PR 전까지 고치지 않는다.
+- localStorage 접두사 `jjam-dictation:`.
+- 주제 키·이름·순서는 스펙 4절 표 그대로(`js/topics.js`). 화면에 학년·학기를 적지 않는다.
+- 판 크기 3·5·10(기본 5). 저절로 읽기: 문항이 뜨고 1초 뒤 보통, 문장은 이어서 1.5초 쉬고 천천히. 낱말에는 천천히가 없다.
+- **브라우저 기본 음성(speechSynthesis)을 어디에서도 쓰지 않는다.** 소리를 못 받으면 "소리를 불러오지 못했어요"와 [다시 시도]만.
+- **아이들 화면에 `pron`(표준 발음)·틀린 표기를 띄우지 않는다.** 정답은 바른 표기만, `mark` 부분만 색으로.
+- 문항 글을 고치면 그 문항의 소리를 맥에서 다시 만들고 다시 들어야 한다. 틀린 정답 제보는 먼저 `hidden: true` 로 내린다.
+
+## 서비스워커
+
+- 틀 캐시 `var CACHE = 'jjam-dictation-v1';`(발행 때 커밋 번호로 치환) — network-first. 소리 캐시 `var SOUNDS = 'jjam-dictation-sounds';` — `audio/` 아래 cache-first.
+  소리 파일 이름에 소리 해시가 있어 cache-first 여도 옛 소리가 남지 않는다.
+- 소리 캐시 이름을 `CACHE…`·`VERSION` 으로 시작하게 짓지 마라 — 발행 확인(`verify-publish.mjs`)이 첫 `CACHE|CACHE_NAME|VERSION = '…'` 를 발행 버전으로 읽는다.
+- activate 는 `PREFIX = 'jjam-dictation-'` 로 시작하는 **자기 옛 캐시만** 지운다(SOUNDS 는 남긴다). 짬짬이 사이트들이 한 주소라 캐시 저장소를 함께 쓴다.
+- 모듈을 더하면 `ASSETS` 에도 — `scripts/sw.test.mjs` 가 막는다. `audio/` 는 미리 받지 않는다(판을 시작할 때 그 판의 소리를 다 받았는지 확인한다).
+- localhost 에서는 서비스워커를 등록하지 않는다(`?sw=1` 일 때만).
+
+## 데이터
+
+- `data/items.json` — 손으로 고치는 원본(id·topic·kind·text·pron·mark, 12번은 gloss, 선택 say·hidden). 한 번 정한 id 는 바꾸지 않는다.
+- `data/pairs.json` — 12번 짝(두 낱말의 `pron` 이 같아야 함)과 낱말 문항에서 피할 같은 소리 묶음.
+- `data/voice.json`·`audio/` — **생성물**(맥의 `scripts/voice/build.py`). 손으로 고치지 않는다.
+- `data/voice-picks.json`(사람이 고른 take)·`data/listened.json`(듣기 점검 통과한 소리 해시) — 듣기 점검 화면이 고친다.
+- 검증: `node scripts/validate-data.mjs`(발행 전에는 `--publish`). 주제별 검토 표: `node scripts/review-table.mjs` → `docs/문항_검토표.md`.
+
+## 소리 (`scripts/voice/`, 파이썬)
+
+- **소리는 집 맥에서만 만든다**(VoiceStudio, localhost:3900). 목소리·읽는 방식은 2026-12-02 견본을 듣고 정했다 — `scripts/voice/engine.py` 의 상수.
+- 엔진은 VoxCPM2(Apache-2.0). **OmniVoice 를 쓰게 되면 비상업 라이선스다 — 광고·유료 기능 금지.** 견본 비교 말고는 쓰지 않는다.
+- 크레딧은 `'AI 음성 — '` 으로 시작한다(`voice.json` 의 `credit`, 홈 [정보]에 보인다). VoiceStudio AudioSeal 워터마크는 켜 둔다.
+- 파이썬 환경은 저장소 밖(Homebrew `python3.12` 가상환경). 시험: `cd scripts/voice && python -m unittest`.

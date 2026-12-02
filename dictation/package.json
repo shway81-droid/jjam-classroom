@@ -1,0 +1,11 @@
+{
+  "name": "jjam-dictation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "짬짬이 받아쓰기 — 미리 녹음한 목소리로 낱말·문장을 불러 주고 정답을 보여 주는 1·2학년 전자칠판 받아쓰기",
+  "type": "module",
+  "scripts": {
+    "test": "node --test && node scripts/validate-data.mjs && node scripts/check-font-coverage.mjs",
+    "start": "npx http-server . -p 8791 -c-1"
+  }
+}

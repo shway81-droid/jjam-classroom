@@ -39,5 +39,13 @@ export const HOME = { folder: 'home', repo: 'jjam-classroom', name: '모아보�
 // (쉼·스트레칭·옛 교실은 2026-12-02 에 아직 남의 캐시를 모두 지운다 — 이 저장소 밖이라 여기서 고치지 못한다.)
 export const OUTSIDE_CACHES = ['jjam-rest-', 'jjam-stretch-', 'jjamjjami-gyosil-', 'ttalkkak-bogyul-'];
 
+// 만들고 있지만 아직 발행하지 않는 사이트. 공통 파일(sync-shared)은 미리 받고, 서비스 워커 캐시 규칙도
+// 미리 지킨다 — 그래서 3번(캐시)·5번(sync-shared) 검사는 이 목록도 본다. 발행 신호·발행 확인·깨워 두기·
+// 바로가기·모아보기·공유 카드에는 아직 없는 것이 정상이다. 발행할 때 이 줄을 SITES 로 옮기고
+// check-sites 가 가리키는 자리를 채운다(받아쓰기 계획서 부분 E·스펙 10절 등록 점검표).
+export const UPCOMING = [
+  { folder: 'dictation', repo: 'jjam-dictation', name: '받아쓰기', cache: 'jjam-dictation-' },
+];
+
 // 사이트처럼 생겼지만(폴더 바로 아래 index.html 이나 sw.js) 사이트가 아닌 폴더.
-export const NOT_SITES = ['intro', 'dictation', 'scripts', 'node_modules'];
+export const NOT_SITES = ['intro', 'scripts', 'node_modules'];
