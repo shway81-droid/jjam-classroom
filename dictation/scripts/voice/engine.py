@@ -1,5 +1,4 @@
 # VoiceStudio(localhost:3900) API 클라이언트 — 받아쓰기 음성을 미리 만들 때 씁니다. 맥에서 VoiceStudio 를 켜 두어야 합니다.
-# 목소리 상수(VOICE, TWICE, SLOW, CREDIT)는 사용자가 목소리를 고른 뒤 다음 작업에서 더합니다.
 import io
 import json
 import urllib.error
@@ -8,6 +7,20 @@ import uuid
 from pathlib import Path
 
 API = 'http://localhost:3900'
+
+# ── 받아쓰기 목소리와 읽는 방식 (2026-12-02 견본을 듣고 정함 — 계획 A2 Step 6) ──
+# 목소리: 견본 V4 '남자·젊은·보통'(voxcpm2 말로 설계, seed 7)을 refs/teacher.wav 로 두고 본뜹니다.
+VOICE = {'engine': 'voxcpm2', 'ref': 'refs/teacher.wav', 'ref_text': 'refs/teacher.txt', 'seed': 7}
+# 잘림 대책: 글을 두 번 이어 읽혀 앞의 것만 씁니다(audio.split_twice). 그대로 읽힌 낱말은
+# 6개 중 4개(밖·학교·있다·같이)가 끝소리에서 뚝 끊겼고, 두 번 읽힌 쪽은 끝이 자연스럽게 잦아들었습니다.
+TWICE = True
+# 천천히(문장만): 어절 사이에 ', ' 를 넣어 읽히고, 생긴 쉼을 모두 0.7초로 맞춥니다(audio.set_pauses).
+#   - speed 는 쓰지 않습니다 — voxcpm2 는 speed 를 무시합니다(0.8 을 보내도 1.0 과 같은 파일).
+#   - 쉼표만으로는 쉼이 0.25~0.39초로 짧고, 쉼을 아예 안 두기도 합니다('닭을 잡아요.').
+#     쉼이 어절 수보다 모자란 take 는 만들기 단계에서 걸러야 합니다.
+#   - 낱말에는 천천히가 없습니다. 한 낱말에 set_pauses 를 쓰면 '학…교'처럼 낱말 속 틈이 벌어집니다.
+SLOW = {'method': 'slow_comma_norm', 'speed': 1.0, 'pause': 0.7}
+CREDIT = 'AI 음성 — VoxCPM2(OpenBMB, Apache-2.0) · VoiceStudio'
 
 
 def _multipart(fields, files):
