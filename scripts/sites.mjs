@@ -1,0 +1,43 @@
+/* ===================================================================
+   짬짬이 사이트 명부 — 사이트를 더하거나 뺄 때 **여기부터** 고친다
+   ===================================================================
+   사이트 목록은 이 저장소 열 몇 군데에 따로 적혀 있다(워크플로 넷, 루트 스크립트 넷,
+   바로가기, 모아보기, CLAUDE.md …). 빌드 단계가 없고 워크플로는 이 파일을 읽을 수 없어서
+   한 곳으로 모으지는 못한다. 대신 이 명부를 기준으로 삼고, `check-sites.mjs` 가 나머지
+   목록이 명부와 같은지 본다 — 빠뜨린 곳이 있으면 CI(`공통 파일 일치 확인`)가 막는다.
+
+   2026-12-02 에 만들었다. 사진을 더할 때 `gen-og.mjs` 에서만 빠져 공유 카드가 손으로
+   만든 그림으로 남았고, 아홉 사이트의 서비스 워커가 같은 주소를 쓴다는 사실을 사이트마다
+   따로 몰라 서로의 캐시를 지웠다. 둘 다 "새 사이트가 손댈 곳 하나를 몰랐다"는 같은 꼴이다.
+
+   필드
+     folder      저장소 안 폴더 = 사이트 하나
+     repo        발행 저장소(주소 https://shway81-droid.github.io/<repo>/)
+     name        사람이 읽는 이름
+     cache       서비스 워커 캐시 이름의 접두어. 아홉 사이트가 한 주소라 캐시 저장소를 함께
+                 쓰므로 activate 는 이 접두어로 시작하는 자기 캐시만 지운다. 서로의 앞부분이면 안 된다.
+     listed      헤더 바로가기·모아보기 카드에 거는가. 수업영상(1min)은 2026-11-24 화면에서만 뺐다
+                 (발행·발행 확인·깨워 두기는 그대로).
+   =================================================================== */
+
+export const SITES = [
+  { folder: 'game',        repo: 'jjam',             name: '게임',     cache: 'gyosil-noriplan-',   listed: true },
+  { folder: 'quiz',        repo: 'jjam-quiz',        name: '퀴즈',     cache: 'jjamquiz-',          listed: true },
+  { folder: 'video',       repo: 'jjam-video',       name: '영상',     cache: 'jjamvideo-',         listed: true },
+  { folder: 'story',       repo: 'jjam-story',       name: '이야기',   cache: 'jjam-story-',        listed: true },
+  { folder: 'word',        repo: 'jjam-word',        name: '낱말',     cache: 'jjam-word-',         listed: true },
+  { folder: '1min',        repo: 'jjam-1min',        name: '수업영상', cache: 'jjam1min-',          listed: false },
+  { folder: 'draw',        repo: 'jjam-draw',        name: '그리기',   cache: 'jjam-draw-',         listed: true },
+  { folder: 'picturebook', repo: 'jjam-picturebook', name: '그림책',   cache: 'jjam-picturebook-',  listed: true },
+  { folder: 'photo',       repo: 'jjam-photo',       name: '사진',     cache: 'jjam-photo-',        listed: true },
+];
+
+// 모아보기는 사이트 폴더와 따로 간다 — 이 저장소가 짬짬이.com 으로 직접 발행한다(home.yml).
+export const HOME = { folder: 'home', repo: 'jjam-classroom', name: '모아보기', cache: 'jjam-classroom-' };
+
+// 같은 주소(shway81-droid.github.io)를 쓰는 이 저장소 밖의 사이트들. 접두어가 겹치면 안 된다.
+// (쉼·스트레칭·옛 교실은 2026-12-02 에 아직 남의 캐시를 모두 지운다 — 이 저장소 밖이라 여기서 고치지 못한다.)
+export const OUTSIDE_CACHES = ['jjam-rest-', 'jjam-stretch-', 'jjamjjami-gyosil-', 'ttalkkak-bogyul-'];
+
+// 사이트처럼 생겼지만(폴더 바로 아래 index.html 이나 sw.js) 사이트가 아닌 폴더.
+export const NOT_SITES = ['intro', 'dictation', 'scripts', 'node_modules'];
