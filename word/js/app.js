@@ -11,7 +11,6 @@ import { numberPeople, setsOf, nextInOrder, LIVE_CHANNEL } from './roster.js';
 import { store } from './store.js';
 import { sound } from './sound.js';
 import { createRound, advance, expire, checkWord, currentWord, nextHeads, okCount, hasWords } from './chain.js';
-import * as clock from './clock.js';
 import { POINTS, hintsOf, tilesOf } from './urimal.js';
 
 const TYPES = {
@@ -234,9 +233,6 @@ const state = {
   lastTick: 0,        // 초읽기를 초당 한 번만 울리기 위한 마지막 정수 초
   chainWarn: null,    // 끝말잇기 — 적은 낱말에 걸리는 점 { text, reason }
   cardCount: 0,       // 몸으로 말해요 — 이번에 넘긴 카드 수
-  clock: clock.createClock(),   // 수업 타이머 — 놀이를 바꿔도 이어서 흐른다
-  clockId: null,
-  clockSec: 0,        // 재깍재깍을 초당 한 번만 울리기 위한 마지막 정수 초
 };
 
 const $ = (id) => document.getElementById(id);
@@ -301,7 +297,7 @@ function renderHome() {
     btn.type = 'button';
     // wide — 벤토 배치에서 두 칸을 차지하는 카드. 묶음마다 줄이 꽉 차도록 골랐다
     // (외쳐라 2+6, 지구오락실 2+1+1, 진행 도우미 2+2 — 넉 칸 줄 기준).
-    btn.className = `type-card btn${t.wide ? ' is-wide' : ''}`;
+    btn.className = `type-card${t.wide ? ' is-wide' : ''}`;
     btn.innerHTML =
       `<span class="type-body"><span class="type-label"></span>` +
       `<span class="type-blurb"></span></span>`;
@@ -918,176 +914,6 @@ function bindFullscreen() {
   paint();
 }
 
-/* —— 수업 타이머 ———————————————————————————————————————————————
-   규칙(js/clock.js)은 DOM 을 모른다. 여기서는 그리고 듣기만 한다.
-   화면을 옮겨도 끊지 않는다 — show() 가 이 시계를 건드리지 않는 것이 핵심이다.
-   (끝말잇기 차례 타이머는 반대로 화면을 떠나면 끊는다. 다른 물건이다.) */
-
-const CLOCK_TICK_MS = 250;      // 숫자는 초 단위로만 바뀐다. 이보다 자주 볼 이유가 없다.
-const CLOCK_URGENT_MS = 10000;  // 마지막 10초부터 커진다
-const CLOCK_URGENT_SEC = CLOCK_URGENT_MS / 1000;
-
-function renderClock() {
-  const c = state.clock;
-  const left = clock.remaining(c, Date.now());
-  const urgent = c.running && left > 0 && left <= CLOCK_URGENT_MS;
-  const idle = clock.isIdle(c);
-
-  $('clock').dataset.state = idle ? 'idle'
-    : c.expired ? 'over'
-    : urgent ? 'urgent'
-    : c.running ? 'running' : 'paused';
-
-  $('clock-time').textContent = c.expired ? '시간 끝' : clock.format(left);
-
-  // 마지막 10초에는 상단바가 1초마다 밝아졌다 돌아온다 — 뒷자리에서는 이게
-  // 패널의 숫자보다 먼저 보인다. 본문은 건드리지 않는다.
-  document.body.classList.toggle('is-urgent', urgent);
-  document.body.classList.toggle('is-over', c.expired);
-
-  // 지금 걸려 있는 시간에 표시를 남긴다 — 3분을 걸어 뒀는지 5분인지 나중에 헷갈린다.
-  for (const b of $('clock-picks').children) {
-    b.setAttribute('aria-pressed', !idle && Number(b.dataset.min) === c.totalMs / 60000 ? 'true' : 'false');
-  }
-
-  const pause = $('btn-clock');
-  const canPause = !idle && !c.expired;
-  pause.disabled = !canPause;
-  pause.innerHTML = c.running || !canPause ? '‖ 잠깐 <kbd>P</kbd>' : '▶ 이어서 <kbd>P</kbd>';
-  // 눈으로 보이는 글자와 화면 낭독기가 읽는 말이 서로 어긋나지 않게 한다.
-  pause.setAttribute('aria-label', !canPause ? '잠깐 멈춤 — 걸어 둔 시간이 없어요'
-    : c.running ? `남은 시간 ${clock.format(left)}, 잠깐 멈추기`
-    : `${clock.format(left)} 남기고 멈춤. 이어서 하기`);
-
-  $('btn-clock-reset').disabled = idle;
-}
-
-function startClockTicking() {
-  stopClockTicking();
-  state.clockId = setInterval(clockTick, CLOCK_TICK_MS);
-}
-
-function stopClockTicking() {
-  if (state.clockId !== null) {
-    clearInterval(state.clockId);
-    state.clockId = null;
-  }
-}
-
-function clockTick() {
-  const now = Date.now();
-  const next = clock.tick(state.clock, now);
-  const justEnded = next.expired && !state.clock.expired;
-  const left = Math.ceil(clock.remaining(next, now) / 1000);
-
-  // 재깍재깍·심장박동은 정수 초가 내려간 순간에만. 인터벌은 그보다 훨씬 자주 돈다.
-  if (next.running && left > 0 && left !== state.clockSec) {
-    if (store.isTicking()) {
-      // 마지막 10초에 점점 커진다. 그 전에는 늘 같은 세기로 조용히 간다.
-      const urgency = left <= CLOCK_URGENT_SEC ? (CLOCK_URGENT_SEC - left + 1) / CLOCK_URGENT_SEC : 0;
-      sound.tock(urgency, left % 2 === 0);
-    }
-    if (left <= CLOCK_URGENT_SEC) beatClock();
-  }
-  state.clockSec = left;
-
-  state.clock = next;
-  if (justEnded) {
-    stopClockTicking();
-    sound.sessionEnd();
-  }
-  renderClock();
-}
-
-/* 1초마다 숫자가 한 번 부푼다. 클래스를 지웠다 다시 붙여야 애니메이션이 또 돈다. */
-function beatClock() {
-  const el = $('clock-time');
-  el.classList.remove('is-beat');
-  void el.offsetWidth;
-  el.classList.add('is-beat');
-}
-
-/* 고르는 순간이 곧 시작이다. 시간이 끝나도 놀이를 닫지 않는다 —
-   답을 외치는 중에 화면이 혼자 홈으로 돌아가 버리면 곤란하다. */
-function setClockMinutes(minutes) {
-  sound.ensure();     // 첫 사용자 조작 — 여기서 오디오를 깨워 둔다
-  state.clock = clock.start(state.clock, minutes, Date.now());
-  startClockTicking();
-  renderClock();
-}
-
-function resetClock() {
-  stopClockTicking();
-  state.clock = clock.createClock();
-  state.clockSec = 0;
-  renderClock();
-}
-
-function toggleTicking() {
-  sound.ensure();
-  const on = !store.isTicking();
-  store.setTicking(on);
-  paintTickButton();
-  if (on) sound.tock(0.2, false);   // 켜는 순간 한 번 들려 준다 — 어떤 소리인지 알고 켜야 한다
-}
-
-function paintTickButton() {
-  const on = store.isTicking();
-  const b = $('btn-clock-tick');
-  b.setAttribute('aria-pressed', on ? 'true' : 'false');
-  b.setAttribute('aria-label', on ? '재깍재깍 소리 끄기' : '재깍재깍 소리 켜기');
-  // 종 그림도 이모지 대신 상단바 아이콘과 같은 선 그림으로 — 켜짐은 버튼 색(aria-pressed)이 말한다.
-  b.innerHTML = `<svg class="ic-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/>${on ? '' : '<path d="M4 4l16 16"/>'}</svg> 재깍재깍`;
-}
-
-/* 걸어 둔 시간이 없거나 이미 끝났으면 아무 일도 하지 않는다 —
-   잠깐 멈춤은 "멈춤"이지 "타이머 켜기"가 아니다. */
-function pauseClockNow() {
-  const c = state.clock;
-  if (!c.running) return;
-  state.clock = clock.pause(c, Date.now());
-  stopClockTicking();
-  renderClock();
-}
-
-function resumeClockNow() {
-  const c = state.clock;
-  if (c.running || c.expired || clock.isIdle(c)) return;
-  state.clock = clock.resume(c, Date.now());
-  startClockTicking();
-  renderClock();
-}
-
-function toggleClockPause() {
-  if (state.clock.running) pauseClockNow(); else resumeClockNow();
-}
-
-/** `P` 와 끝말잇기의 [‖ 잠깐] 이 함께 부른다.
-    끝말잇기 화면에서는 차례 타이머와 수업 타이머가 한 번에 멈춘다 — 아이 말을
-    되물을 때 둘 중 하나만 멈추면 소용이 없다. 하나라도 흐르고 있으면 둘 다
-    멈추고, 아무것도 흐르지 않으면 둘 다 이어서 간다(따로 놀지 않게). */
-function togglePauseAll() {
-  const chainLive = state.screen === 'CHAIN' && state.round && !state.round.done && !state.round.expired;
-  const running = state.clock.running || (chainLive && !state.paused);
-  if (chainLive && state.paused !== running) toggleChainPause();
-  if (running) pauseClockNow(); else resumeClockNow();
-}
-
-/* 시간 버튼은 늘 펴 둔다. 접어 두면 3분을 걸려고 딸깍을 두 번 해야 하는데,
-   교실에서는 그 한 박자가 늦다 (교사 조작을 늘리지 않는다 — PRD 4절과 같은 뜻). */
-function buildClockPicks() {
-  const picks = $('clock-picks');
-  for (const m of clock.MINUTES) {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.dataset.min = String(m);
-    b.setAttribute('aria-pressed', 'false');
-    b.textContent = `${m}분`;
-    b.addEventListener('click', () => setClockMinutes(m));
-    picks.appendChild(b);
-  }
-}
-
 /* —— 부팅 ———————————————————————————————————————————————————— */
 
 // 선생님용 실시간 정답 창(새 창). 창 이름을 고정해 두면 여러 번 눌러도 창이 하나만 뜬다
@@ -1140,20 +966,13 @@ function wire() {
     }
   });
   $('btn-chain-out').addEventListener('click', () => chainAdvance(state.round.expired ? 'timeout' : 'out'));
-  $('btn-chain-pause').addEventListener('click', togglePauseAll);
+  $('btn-chain-pause').addEventListener('click', toggleChainPause);
   $('btn-chain-again').addEventListener('click', startChain);
   $('btn-chain-new').addEventListener('click', startChain);
   $('btn-chain-quit').addEventListener('click', () => show('HOME'));
 
   $('btn-gesture-next').addEventListener('click', nextCard);
   $('btn-gesture-quit').addEventListener('click', () => show('HOME'));
-
-  buildClockPicks();
-  paintTickButton();
-  renderClock();
-  $('btn-clock').addEventListener('click', togglePauseAll);
-  $('btn-clock-reset').addEventListener('click', resetClock);
-  $('btn-clock-tick').addEventListener('click', toggleTicking);
 
   const mute = $('btn-mute');
   const paintMute = () => mute.setAttribute('aria-pressed', store.isMuted() ? 'true' : 'false');
@@ -1187,12 +1006,11 @@ function wire() {
       return;
     }
 
-    // P 는 어느 화면에서든 "잠깐". 끝말잇기에서는 차례 타이머와 수업 타이머가
-    // 한 번에 멈춘다 — 아이 말을 되물을 때 둘 중 하나만 멈추면 소용이 없다.
+    // P 는 끝말잇기·줄줄이 말해요의 차례 타이머 "잠깐". 수업 타이머는 2026-12-02 에 지웠다(사용자 요청).
     // (한글 자판이 켜져 있으면 P 자리에서 'ㅔ' 가 온다 — 교실에서 흔한 상황이다.)
-    if (e.key === 'p' || e.key === 'P' || e.key === 'ㅔ') {
+    if (onChain && state.round && (e.key === 'p' || e.key === 'P' || e.key === 'ㅔ')) {
       e.preventDefault();
-      togglePauseAll();
+      toggleChainPause();
       return;
     }
 
