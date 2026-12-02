@@ -21,7 +21,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SITES, HOME, OUTSIDE_CACHES, NOT_SITES } from './sites.mjs';
+import { SITES, HOME, OUTSIDE_CACHES, NOT_SITES, UPCOMING } from './sites.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8').replace(/\r\n/g, '\n');
@@ -54,7 +54,7 @@ const listed = SITES.filter((s) => s.listed);
 
 /* ── 1. 사이트처럼 생긴 폴더가 모두 명부에 있는가 ───────────────── */
 {
-  const known = new Set([...folders, HOME.folder, ...NOT_SITES]);
+  const known = new Set([...folders, HOME.folder, ...UPCOMING.map((s) => s.folder), ...NOT_SITES]);
   const found = fs.readdirSync(ROOT, { withFileTypes: true })
     .filter((e) => e.isDirectory() && !e.name.startsWith('.'))
     .map((e) => e.name)
@@ -78,7 +78,7 @@ for (const s of SITES) {
 /* ── 3. 서비스 워커 캐시 이름 ──────────────────────────────────── */
 // verify-publish.mjs 와 CLAUDE.md 확인 명령이 읽는 모양과 같은 정규식으로 캐시 이름을 찾는다.
 const CACHE_RE = /(?:CACHE(?:_NAME)?|VERSION) = '([^']*)'/;
-for (const s of [...SITES, HOME]) {
+for (const s of [...SITES, HOME, ...UPCOMING]) {
   const rel = `${s.folder}/sw.js`;
   if (!exists(rel)) continue;
   const sw = read(rel);
@@ -91,7 +91,7 @@ for (const s of [...SITES, HOME]) {
     'activate 가 자기 접두어 캐시만 지우지 않습니다 — 같은 주소의 다른 짬짬이 사이트 캐시(받아 둔 그림책 등)를 지우게 됩니다');
 }
 {
-  const all = [...SITES.map((s) => s.cache), HOME.cache, ...OUTSIDE_CACHES];
+  const all = [...SITES.map((s) => s.cache), HOME.cache, ...UPCOMING.map((s) => s.cache), ...OUTSIDE_CACHES];
   for (const a of all) for (const b of all) {
     if (a !== b) must('scripts/sites.mjs', !b.startsWith(a), `캐시 접두어 '${a}' 가 '${b}' 의 앞부분입니다 — '${a}' 사이트가 '${b}' 캐시를 지웁니다`);
   }
@@ -140,7 +140,8 @@ const pairs = SITES.map((s) => `${s.folder}→${s.repo}`);
   const t = read(rel);
   const src = (t.match(/const SOURCE = '([\w-]+)'/) || [, ''])[1];
   const targets = [...((t.match(/const TARGETS = \[([^\]]*)\]/) || [, ''])[1].matchAll(/'([\w-]+)'/g))].map((m) => m[1]);
-  sameSet(rel, 'SOURCE + TARGETS', [src, ...targets].filter(Boolean), [...folders, HOME.folder]);
+  // 발행 전 사이트(UPCOMING)도 공통 파일은 미리 받는다.
+  sameSet(rel, 'SOURCE + TARGETS', [src, ...targets].filter(Boolean), [...folders, HOME.folder, ...UPCOMING.map((s) => s.folder)]);
 }
 {
   const rel = 'scripts/gen-og.mjs';
