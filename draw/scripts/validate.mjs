@@ -257,6 +257,27 @@ if (!existsSync(bundlePath)) {
 
 // 교사 멘트 음성이 지금 문장으로 만든 것인지 — 문장을 고치고 음성을 안 만들면 여기서 멈춥니다.
 // scripts/voice/build.py 와 같은 해시(준비 안내 + 단계 멘트를 줄바꿈으로 이은 sha1 앞 10자)입니다.
+// 음성 파일 이름과 소리 내용이 맞는지 — 서비스 워커(sw.js)는 받아 둔 음성을 주소로 기억하고 다시 받지 않습니다.
+// 이름은 그대로인 채 소리만 바뀌면, 받아 둔 기기는 새 구간표로 옛 소리를 틉니다(그림책 2026-11-25 실제 사례).
+//  · 새 이름: audio/<목소리>/<그림>-<소리 내용 sha1 10자>.mp3 (scripts/voice/build.py 의 place, 2026-12-02 부터)
+//  · 옛 이름: 그 전에 문장 해시로 지은 파일. 이름은 그대로 두고, scripts/voice/legacy-audio.json 에 적어 둔
+//    소리 지문과 같아야 합니다 — 다르면 옛 이름에 새 소리를 덮어쓴 것입니다.
+const legacyAudio = JSON.parse(readFileSync(join(ROOT, 'scripts', 'voice', 'legacy-audio.json'), 'utf8')).files;
+function checkAudioName(where, voiceId, id, file) {
+  const m = file.match(/^audio\/([^/]+)\/(.+)-([0-9a-f]{10})\.mp3$/);
+  if (!m || m[1] !== voiceId || m[2] !== id) {
+    fail(where, `파일 이름이 audio/${voiceId}/${id}-<해시 10자>.mp3 꼴이 아닙니다(${file})`);
+    return;
+  }
+  const sum = createHash('sha1').update(readFileSync(join(ROOT, file))).digest('hex').slice(0, 10);
+  if (m[3] === sum) return;
+  if (legacyAudio[file] === undefined) {
+    fail(where, `파일 이름의 해시 ${m[3]} 가 소리 내용 ${sum} 과 다릅니다 — npm run voice 로 만들면 이름이 맞춰집니다`);
+  } else if (legacyAudio[file] !== sum) {
+    fail(where, `옛 이름 파일 ${file} 의 소리가 바뀌었습니다 — 같은 이름이면 받아 둔 기기가 옛 소리를 틉니다. MP3 를 손으로 바꾸지 말고 npm run voice -- --force ${id} 로 다시 만들어 주세요`);
+  }
+}
+
 const voicePath = join(ROOT, 'data', 'voice.json');
 if (!existsSync(voicePath)) {
   fail('data/voice.json', '음성 목록이 없습니다 — npm run voice 를 돌려 주세요');
@@ -275,7 +296,10 @@ if (!existsSync(voicePath)) {
     for (const v of voice.voices) {
       const f = e[v.id];
       if (!f || !existsSync(join(ROOT, f.file))) fail(`${id} 음성`, `${v.id} 파일이 없습니다 — npm run voice 를 돌려 주세요`);
-      else if (f.parts.length !== texts.length) fail(`${id} 음성`, `${v.id} 구간이 ${f.parts.length}개입니다 — 문장은 ${texts.length}개`);
+      else {
+        if (f.parts.length !== texts.length) fail(`${id} 음성`, `${v.id} 구간이 ${f.parts.length}개입니다 — 문장은 ${texts.length}개`);
+        checkAudioName(`${id} 음성`, v.id, id, f.file);
+      }
     }
   }
 }

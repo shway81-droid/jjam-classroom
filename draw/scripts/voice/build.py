@@ -2,7 +2,13 @@
 #
 # 음성은 Supertonic 3(Supertone, OpenRAIL-M)으로 이 컴퓨터에서 만듭니다. 키·사용량 제한이 없습니다.
 # 그림 하나 · 목소리 하나가 MP3 파일 하나이고, 문장마다의 구간(시작·길이 초)을 data/voice.json 에 적습니다.
-# 파일 이름에 문장 해시가 들어 있어, 문장을 고친 그림만 다시 만들고 브라우저 캐시도 그 파일만 바뀝니다.
+# 문장을 고친 그림만 다시 만듭니다(voice.json 의 hash = 문장 해시로 판단).
+#
+# 파일 이름은 **소리 내용 해시**입니다(place, 2026-12-02). 서비스 워커(sw.js)는 받아 둔 음성을 주소로 기억하고
+# 다시 받지 않아서, 이름은 그대로인 채 소리만 바뀌면 받아 둔 기기는 새 구간표로 옛 소리를 틉니다 — 그림책에서
+# 실제로 그렇게 됐습니다(2026-11-25). 그 전에 만든 파일은 이름에 문장 해시가 들어 있고, 그 이름은 그대로 둡니다
+# (바꾸면 기기마다 음성을 다시 받아야 해서). 대신 그 파일들의 소리 지문을 scripts/voice/legacy-audio.json 에
+# 적어 두어, 옛 이름 파일의 소리가 바뀌면 npm test(validate.mjs)가 막습니다. 다시 만든 그림부터 새 이름이 됩니다.
 #
 #   pip install supertonic soundfile      (처음 한 번 — 모델은 첫 실행 때 받습니다)
 #   npm run voice                          → 바뀐 그림만 다시 만듭니다
@@ -12,6 +18,7 @@
 # 문장을 고치면 이것을 돌려야 npm test 가 통과합니다(통합본과 같은 단일 소스 원칙).
 import hashlib
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -42,6 +49,23 @@ def text_hash(texts):
     return hashlib.sha1('\n'.join(texts).encode('utf-8')).hexdigest()[:10]
 
 
+def place(mp3, voice, drawing_id):
+    """만든 MP3 를 audio/<목소리>/<그림>-<소리 내용 sha1 10자>.mp3 에 두고 그 경로(ROOT 기준)를 돌려줍니다.
+    같은 그림·목소리의 다른 파일은 지웁니다. picturebook/scripts/voice/build.py 의 place 와 같은 규칙입니다.
+
+    옛 파일은 `<그림>-<해시 10자>.mp3` 꼴만 지웁니다. 예전처럼 `<그림>-*.mp3` 로 찾으면 id 의 앞부분이 겹치는
+    다른 그림(mushroom 과 mushroom-house)의 음성까지 지웁니다."""
+    data = Path(mp3).read_bytes()
+    dst = AUDIO / voice / f'{drawing_id}-{hashlib.sha1(data).hexdigest()[:10]}.mp3'
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    dst.write_bytes(data)
+    mine = re.compile(re.escape(drawing_id) + r'-[0-9a-f]{10}\.mp3')
+    for f in dst.parent.glob('*.mp3'):
+        if f.name != dst.name and mine.fullmatch(f.name):
+            f.unlink()
+    return dst.relative_to(ROOT).as_posix()
+
+
 def main(argv):
     force_all = '--force' in argv
     force_ids = {a for a in argv if not a.startswith('--')}
@@ -64,9 +88,9 @@ def main(argv):
         entry = {'hash': h}
         prev = old.get('drawings', {}).get(d['id'], {})
         for v in VOICES:
-            rel = f'audio/{v}/{d["id"]}-{h}.mp3'
             forced = force_all and (not force_ids or d['id'] in force_ids)
-            keep = same_settings and prev.get('hash') == h and v in prev and (ROOT / rel).exists() and not forced
+            keep = (same_settings and prev.get('hash') == h and v in prev
+                    and (ROOT / prev[v]['file']).exists() and not forced)
             if keep:
                 entry[v] = prev[v]
                 continue
@@ -83,15 +107,12 @@ def main(argv):
                 parts.append([round(t, 3), round(len(wav) / sr, 3)])
                 chunks += [wav, gap]
                 t += len(wav) / sr + GAP
-            (ROOT / rel).parent.mkdir(parents=True, exist_ok=True)
-            with tempfile.NamedTemporaryFile(suffix='.wav') as tmp:
-                sf.write(tmp.name, np.concatenate(chunks), sr)
-                subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', tmp.name,
-                                '-ac', '1', '-ar', '24000', '-b:a', BITRATE, str(ROOT / rel)], check=True)
-            # 같은 그림의 옛 파일은 지웁니다.
-            for f in (ROOT / rel).parent.glob(f'{d["id"]}-*.mp3'):
-                if f.name != Path(rel).name:
-                    f.unlink()
+            with tempfile.TemporaryDirectory() as tmp:
+                wav, mp3 = Path(tmp) / 'take.wav', Path(tmp) / 'take.mp3'
+                sf.write(str(wav), np.concatenate(chunks), sr)
+                subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', str(wav),
+                                '-ac', '1', '-ar', '24000', '-b:a', BITRATE, str(mp3)], check=True)
+                rel = place(mp3, v, d['id'])   # 이름 = 소리 내용 해시, 같은 그림의 옛 파일은 지움
             entry[v] = {'file': rel, 'parts': parts}
             made += 1
             print(f'{d["id"]:<15} {v} {len(texts)}문장 {round(t, 1)}초')

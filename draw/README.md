@@ -60,7 +60,11 @@ npm run voice    # 교사 멘트 음성 → audio/<목소리>/*.mp3, data/voice.
 - 음성은 [Supertonic 3](https://huggingface.co/Supertone/supertonic-3)(Supertone, OpenRAIL-M)로 미리 만든 MP3입니다.
   이 컴퓨터에서 만들어 키·사용량 제한이 없습니다. 처음 한 번 `pip install supertonic soundfile`, `ffmpeg`가 필요합니다.
 - 그림 하나 · 목소리 하나가 파일 하나이고(문장 사이 무음), 문장 구간은 `data/voice.json`에 있습니다.
-  파일 이름에 멘트 해시가 들어 있어 멘트를 고친 그림만 다시 만들어집니다.
+  멘트를 고친 그림만 다시 만들어집니다(`voice.json` 의 `hash` = 멘트 해시).
+- **파일 이름은 소리 내용 해시입니다**(2026-12-02, `build.py` 의 `place`). 받아 둔 음성은 주소가 같으면 다시 받지 않으므로,
+  소리가 바뀌면 이름도 바뀌어야 기기가 새 소리를 받습니다. 그 전에 만든 180개는 이름(멘트 해시)을 그대로 두고
+  `scripts/voice/legacy-audio.json` 에 소리 지문을 적어 두었습니다 — 옛 이름 파일의 소리가 바뀌면 `npm test` 가 막습니다.
+  **MP3 를 손으로 바꾸지 말고** `npm run voice -- --force <그림 id>` 로 다시 만듭니다(그러면 새 이름이 됩니다).
 - **멘트를 고치면 `npm run voice`를 돌려야 `npm test`가 통과합니다.**
 - `python3 scripts/voice/verify.py`는 음성을 받아쓰기(Whisper)해 원문과 다르게 읽은 문장을 찾습니다.
 - 고른 목소리의 음성은 화면이 뜬 뒤 뒤에서 받아 저장합니다(약 3.8MB). 아직 못 받았으면 기기 음성으로 대신 읽습니다.
