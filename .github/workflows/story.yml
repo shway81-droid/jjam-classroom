@@ -24,3 +24,5 @@ jobs:
         run: node scripts/validate-data.mjs
       - name: 웹폰트 글자 커버리지 검증
         run: node scripts/check-font-coverage.mjs
+      - name: 서비스 워커가 다른 사이트 캐시를 지우지 않는지
+        run: node --test scripts/sw-cache.test.mjs

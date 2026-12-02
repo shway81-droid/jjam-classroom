@@ -43,6 +43,8 @@ jobs:
 
       - name: 웹폰트 글자 커버리지 검증
         run: node scripts/check-font-coverage.mjs
+      - name: 서비스 워커가 다른 사이트 캐시를 지우지 않는지
+        run: node --test scripts/sw-cache.test.mjs
 
       # ── 출처 검증 (유튜브 조회) ────────────────────────────────
       # 승인 채널 목록(validate-data.mjs)만으로는 승인된 채널명을 적어 두고

@@ -37,6 +37,8 @@ jobs:
 
       - name: 웹폰트 글자 커버리지 검증
         run: node scripts/check-font-coverage.mjs
+      - name: 서비스 워커가 다른 사이트 캐시를 지우지 않는지
+        run: node --test scripts/sw-cache.test.mjs
 
       # ── 출처 검증 (유튜브 조회) ────────────────────────────────
       # 이 사이트의 영상은 전부 내 채널에 올린 것이라, 승인 채널 목록 대신
