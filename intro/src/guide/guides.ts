@@ -60,7 +60,7 @@ export const GUIDES: Record<string, Guide> = {
       { shot: "hint", title: "[{btn}]", sub: "스페이스 바로도 정답을 열어요" },
       { shot: "answer", title: "[{btn}]", sub: "스페이스 바를 누를 때마다 한 단계씩 넘어가요" },
     ],
-    tips: [{ shot: "clock", title: "수업 타이머", sub: "1~5분을 누르면 오른쪽 위에서 시간이 줄어들어요" }],
+    tips: [{ shot: "live", title: "실시간 정답 창", sub: "정답이 새 창에 떠요 — 노트북 화면에 띄워 두세요" }],
   },
 
   story: {

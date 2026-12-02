@@ -131,7 +131,7 @@ for (const [name, url] of FRONTS) {
         else el.textContent = s.amt;
       }
       return left;
-    }, SITES);
+    }, SITES.filter((s) => s.home)); // 모아보기 카드가 없는 곳(수업영상, 2026-11-24 뺌)은 개수 칸도 없다
     if (missing.length) throw new Error(`모아보기에서 개수 칸을 찾지 못했습니다: ${missing.join(', ')}`);
     await page.waitForTimeout(200);
   }
@@ -142,7 +142,9 @@ for (const [name, url] of FRONTS) {
   // (<symbol id="i-게임키">)을 480px 로 한 번 더 그려 찍는다. 로고가 바뀌면 다시 찍기만 하면 된다.
   if (name === 'home') {
     const ICON = 480;
-    for (const s of SITES) {
+    // 아이콘도 모아보기 카드가 있는 곳만 — 수업영상은 카드와 함께 <symbol> 도 빠졌다(2026-11-24).
+    // 그 아이콘이 필요한 전체 소개 영상은 렌더할 때 icon-1min.png 가 없다고 멈춘다(조용히 빈 칸이 되지 않는다).
+    for (const s of SITES.filter((x) => x.home)) {
       const ok = await page.evaluate(({ key, size }) => {
         if (!document.getElementById(`i-${key}`)) return false;
         // 투명 배경으로 찍으려면 바탕을 그리는 것이 없어야 한다(omitBackground 는 그려진 색을 못 지운다)
@@ -170,7 +172,7 @@ for (const [name, url] of FRONTS) {
       document.documentElement.style.background = '';
       document.body.style.background = '';
     });
-    console.log(`  · icon-*.png  ${SITES.length}개 (${ICON}px)`);
+    console.log(`  · icon-*.png  ${SITES.filter((x) => x.home).length}개 (${ICON}px)`);
   }
   // 헤더의 자매 사이트 바로가기만 따로 한 장.
   // 이야기 화면에서 찍는다 — 사이트는 **자기 자신을 빼고** 거는지라, 게임 화면에서 찍으면
