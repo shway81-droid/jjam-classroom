@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>받아쓰기 듣기 점검</title>
+<style>
+  :root { --ink: #1d2b2a; --soft: #5b6b69; --line: #d6e0de; --accent: #0B7A75; --bad: #c0392b; --bg: #f5f8f7; --card: #fff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 17px/1.5 system-ui, -apple-system, "Apple SD Gothic Neo", sans-serif; color: var(--ink); background: var(--bg); }
+  header { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; padding: 0.8rem 1.2rem; background: var(--card); border-bottom: 1px solid var(--line); }
+  header h1 { font-size: 1.1rem; margin: 0; }
+  .bar { flex: 1 1 200px; height: 10px; background: var(--line); border-radius: 5px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--accent); }
+  main { max-width: 860px; margin: 1.2rem auto; padding: 0 1rem; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 1.4rem 1.6rem; }
+  .meta { color: var(--soft); font-size: 0.92rem; display: flex; gap: 0.8rem; flex-wrap: wrap; }
+  .variant { font-weight: 800; color: var(--accent); }
+  .text { font-size: 2.4rem; font-weight: 800; margin: 0.6rem 0 0.2rem; }
+  .pron { font-size: 1.7rem; color: var(--accent); margin: 0 0 0.4rem; }
+  .pron::before { content: "표준 발음 ["; font-size: 1rem; color: var(--soft); }
+  .pron::after { content: "]"; font-size: 1rem; color: var(--soft); }
+  .heard { color: var(--soft); font-size: 0.95rem; }
+  audio { width: 100%; margin: 0.8rem 0; }
+  .btns { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+  button { font: inherit; font-weight: 700; padding: 0.6rem 1.1rem; border-radius: 10px; border: 1px solid var(--line); background: #fff; cursor: pointer; }
+  button.ok { background: var(--accent); color: #fff; border-color: var(--accent); }
+  button.no { color: var(--bad); border-color: var(--bad); }
+  kbd { font-size: 0.8em; padding: 0 0.3em; border: 1px solid currentColor; border-radius: 4px; opacity: 0.7; margin-left: 0.3em; }
+  .takes { margin-top: 1rem; border-top: 1px dashed var(--line); padding-top: 0.8rem; }
+  .take { display: grid; grid-template-columns: 4rem 1fr auto; gap: 0.6rem; align-items: center; padding: 0.4rem 0; border-bottom: 1px solid var(--line); }
+  .take audio { margin: 0; }
+  .take small { grid-column: 2 / 4; color: var(--soft); }
+  .take.chosen { background: #e6f3f2; }
+  .why-bad { color: var(--bad); }
+  .note { color: var(--soft); font-size: 0.9rem; margin-top: 1rem; }
+  .redo { margin-top: 1.2rem; }
+  .redo code { display: block; background: #fff; border: 1px solid var(--line); padding: 0.5rem; border-radius: 8px; white-space: pre-wrap; }
+  .done { text-align: center; padding: 3rem 1rem; font-size: 1.3rem; }
+  select, label { font: inherit; }
+</style>
+</head>
+<body>
+<header>
+  <h1>받아쓰기 듣기 점검</h1>
+  <span id="count"></span>
+  <div class="bar"><i id="bar"></i></div>
+  <label><input type="checkbox" id="only-new" checked> 아직 안 들은 것만</label>
+  <select id="topic"><option value="">모든 주제</option></select>
+</header>
+<main>
+  <div id="view"></div>
+  <p class="note">글자가 아니라 <b>표준 발음</b>과 같은 소리인지 듣습니다(같이 → [가치]). 키: <kbd>Space</kbd> 다시 듣기 · <kbd>P</kbd> 통과 · <kbd>X</kbd> 아님(후보 보기) · <kbd>→</kbd> 건너뛰기 · <kbd>←</kbd> 앞으로</p>
+  <div class="redo" id="redo" hidden>
+    <b>후보가 모두 별로인 소리</b> — 터미널에서 새로 만듭니다(그래도 안 되면 items.json 에 say 를 적어 다시):
+    <code id="redo-cmd"></code>
+    <button id="redo-clear" type="button">목록 비우기</button>
+  </div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const VNAME = { normal: '보통', slow: '천천히' };
+let S = null;          // 서버 상태
+let queue = [];        // [{item, variant, clip}]
+let pos = 0;
+let showTakes = false;
+const REDO_KEY = 'jjam-dictation-listen:redo';
+const redo = new Set((() => { try { return JSON.parse(localStorage.getItem(REDO_KEY) || '[]'); } catch { return []; } })());
+const saveRedo = () => { try { localStorage.setItem(REDO_KEY, JSON.stringify([...redo])); } catch { /* 없어도 됨 */ } };
+const hashOf = (file) => (/-([0-9a-f]{10})\.mp3$/.exec(file || '') || [])[1];
+
+async function api(path, body) {
+  const res = await fetch(path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {});
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || res.status);
+  return data;
+}
+
+function allSounds() {
+  const out = [];
+  for (const item of S.items) {
+    const clip = S.clips[item.id];
+    if (!clip || item.hidden) continue;
+    for (const v of ['normal', 'slow']) if (clip[v] && clip[v].file) out.push({ item, variant: v, clip: clip[v] });
+  }
+  return out;
+}
+
+function rebuild(keepKey) {
+  const passed = new Set(S.passed);
+  const all = allSounds();
+  const done = all.filter((s) => passed.has(hashOf(s.clip.file))).length;
+  $('count').textContent = `통과 ${done} / 소리 ${all.length}`;
+  $('bar').style.width = all.length ? `${(100 * done) / all.length}%` : '0';
+  const topic = $('topic').value;
+  queue = all.filter((s) => (!topic || s.item.topic === topic) && (!$('only-new').checked || !passed.has(hashOf(s.clip.file))));
+  pos = Math.max(0, keepKey ? queue.findIndex((s) => `${s.item.id}:${s.variant}` === keepKey) : 0);
+  if (pos < 0) pos = 0;
+}
+
+function render(autoplay = true) {
+  const v = $('view');
+  showRedo();
+  if (!queue.length) {
+    v.innerHTML = '<div class="card done">들을 소리가 없어요 🎉</div>';
+    return;
+  }
+  if (pos >= queue.length) pos = queue.length - 1;
+  const { item, variant, clip } = queue[pos];
+  const key = `${item.id}:${variant}`;
+  const passed = S.passed.includes(hashOf(clip.file));
+  const takes = S.cands[`${item.id}-${variant}`] || [];
+  const pick = S.picks[key];
+  v.innerHTML = `
+    <div class="card">
+      <div class="meta"><span>${pos + 1} / ${queue.length}</span><span>${item.id}</span><span class="variant">${VNAME[variant]}</span>
+        <span>후보 ${clip.take}${pick !== undefined ? ' (사람이 고름)' : ''}</span>${passed ? '<span>✓ 통과함</span>' : ''}</div>
+      <p class="text">${esc(item.text)}</p>
+      <p class="pron">${esc(item.pron)}</p>
+      <p class="heard">받아쓰기 모델이 들은 것: ${esc(clip.heard || '')}</p>
+      <audio id="player" controls src="/${clip.file}"></audio>
+      <div class="btns">
+        <button class="ok" id="b-pass" type="button">통과<kbd>P</kbd></button>
+        <button class="no" id="b-no" type="button">아님 — 후보 보기<kbd>X</kbd></button>
+        <button id="b-next" type="button">건너뛰기<kbd>→</kbd></button>
+        ${passed ? '<button id="b-unpass" type="button">통과 취소</button>' : ''}
+      </div>
+      ${showTakes ? takesHtml(takes, clip.take) : ''}
+    </div>`;
+  $('b-pass').onclick = pass;
+  $('b-no').onclick = () => { showTakes = !showTakes; render(false); };
+  $('b-next').onclick = () => go(1);
+  if (passed) $('b-unpass').onclick = async () => { S = await api('/api/unpass', { hash: hashOf(clip.file) }); rebuild(key); render(false); };
+  v.querySelectorAll('[data-take]').forEach((b) => (b.onclick = () => choose(item.id, variant, Number(b.dataset.take))));
+  const r = v.querySelector('#b-redo');
+  if (r) r.onclick = () => { redo.add(item.id); saveRedo(); showTakes = false; go(1); };
+  if (autoplay) $('player').play().catch(() => {});
+}
+
+function takesHtml(takes, current) {
+  if (!takes.length) return '<div class="takes">후보 기록이 없어요(cand/). 터미널에서 build.py --only … --redo 로 다시 만듭니다.</div>';
+  const rows = takes.map((t) => `
+    <div class="take${t.take === current ? ' chosen' : ''}">
+      <b>후보 ${t.take}</b>
+      ${t.wav === false ? '<span class="why-bad">소리 없음</span>' : `<audio controls preload="none" src="/scripts/voice/cand/${queue[pos].item.id}-${queue[pos].variant}/take${t.take}.wav"></audio>`}
+      ${t.wav === false || t.take === current ? '<span></span>' : `<button type="button" data-take="${t.take}">이것으로</button>`}
+      <small>${t.ok ? '거르기 통과' : `<span class="why-bad">거르기: ${esc(t.why)}</span>`} · 들은 것: ${esc(t.heard || '')}</small>
+    </div>`).join('');
+  return `<div class="takes">${rows}<p><button id="b-redo" type="button">모두 별로 — 새로 만들 목록에 넣기</button></p></div>`;
+}
+
+function showRedo() {
+  $('redo').hidden = redo.size === 0;
+  $('redo-cmd').textContent = `cd dictation/scripts/voice\n~/.venvs/jjam-dictation/bin/python build.py --redo --only ${[...redo].join(' ')}`;
+}
+
+async function pass() {
+  const { item, variant, clip } = queue[pos];
+  S = await api('/api/pass', { hash: hashOf(clip.file) });
+  showTakes = false;
+  const nextKey = queue[pos + 1] ? `${queue[pos + 1].item.id}:${queue[pos + 1].variant}` : null;
+  rebuild(nextKey || `${item.id}:${variant}`);
+  render();
+}
+
+async function choose(id, variant, take) {
+  $('view').querySelector('.takes').insertAdjacentHTML('afterbegin', '<p>후보로 소리를 다시 굽는 중…</p>');
+  try {
+    S = await api('/api/pick', { id, variant, take });
+  } catch (e) {
+    alert(e.message);
+    return;
+  }
+  showTakes = false;
+  rebuild(`${id}:${variant}`);
+  render();
+}
+
+function go(d) {
+  showTakes = false;
+  pos = Math.min(Math.max(0, pos + d), Math.max(0, queue.length - 1));
+  render();
+}
+
+function esc(s) {
+  return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.target.tagName === 'SELECT' || e.metaKey || e.ctrlKey) return;
+  const k = e.key.toLowerCase();
+  if (k === ' ') { e.preventDefault(); const p = $('player'); if (p) { p.currentTime = 0; p.play().catch(() => {}); } }
+  else if (k === 'p' || k === 'ㅔ') pass();
+  else if (k === 'x' || k === 'ㅌ') { showTakes = !showTakes; render(false); }
+  else if (k === 'arrowright') go(1);
+  else if (k === 'arrowleft') go(-1);
+});
+$('only-new').onchange = () => { rebuild(); render(); };
+$('topic').onchange = () => { rebuild(); render(); };
+$('redo-clear').onclick = () => { redo.clear(); saveRedo(); showRedo(); };
+
+(async () => {
+  S = await api('/api/state');
+  const topics = [...new Set(S.items.map((i) => i.topic))];
+  $('topic').insertAdjacentHTML('beforeend', topics.map((t) => `<option value="${t}">${t}</option>`).join(''));
+  rebuild();
+  render(false);
+})();
+</script>
+</body>
+</html>
