@@ -30,7 +30,7 @@ class Studio:
         try:
             with urllib.request.urlopen(API + '/health', timeout=5) as r:
                 self._health = json.load(r)
-        except (urllib.error.URLError, OSError) as e:
+        except (urllib.error.URLError, OSError, ValueError) as e:
             raise SystemExit(f'VoiceStudio 를 켜 주세요({API} 에 닿지 않습니다). 앱을 켠 뒤 다시 실행하세요: {e}')
 
     def versions(self):
