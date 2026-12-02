@@ -18,7 +18,6 @@ var ASSETS = [
   './js/store.js',
   './js/sound.js',
   './js/chain.js',
-  './js/clock.js',
   './js/people.js',
   './js/roster.js',
   './js/urimal.js',
