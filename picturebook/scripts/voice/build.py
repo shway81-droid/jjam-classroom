@@ -5,7 +5,8 @@
 # (2026-11-13 까지는 Supertonic 3 F5·M2 였습니다. 사용자가 비교 청취로 바꿨습니다.) 키·사용량 제한이 없습니다.
 # 만들 때 VoiceStudio 를 켜 두어야 합니다.
 # 책 하나 · 목소리 하나가 MP3 파일 하나이고(PRD F3), 문장마다의 구간(시작·길이 초)을 data/voice.json 에 적습니다.
-# 파일 이름에 글 해시가 들어 있어, 글을 고친 책만 다시 만들고 브라우저 캐시도 그 파일만 바뀝니다.
+# 글을 고친 책만 다시 만듭니다(voice.json 의 hash = 글 해시). 파일 이름의 해시는 글이 아니라 소리 내용에서 나옵니다(place) —
+# 소리가 바뀌면 주소도 바뀌어, 그 책을 받아 둔 기기의 서비스 워커도 새 파일을 받습니다(2026-12-02, 아래 place 설명).
 #
 #   pip install soundfile imageio-ffmpeg faster-whisper "av<16"   (처음 한 번 — av 16 이상은 faster-whisper 1.2.1 과 안 맞음)
 #   python scripts/voice/build.py                         → 바뀐 책만 다시 만듭니다
@@ -26,6 +27,7 @@
 #   - ffmpeg 가 PATH 에 없으면 imageio-ffmpeg 에 든 실행 파일을 씁니다(이 컴퓨터가 그렇습니다).
 import hashlib
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -76,6 +78,25 @@ def segments_of(book):
 def text_hash(book):
     texts = [t for _, seg in segments_of(book) for t in seg]
     return hashlib.sha1('\n'.join(texts).encode('utf-8')).hexdigest()[:10]
+
+
+def place(mp3, voice, book_id):
+    """만든 MP3 를 audio/<목소리>/<책>-<소리 내용 해시>.mp3 에 두고 그 경로(ROOT 기준)를 돌려줍니다.
+    같은 책·목소리의 다른 파일은 지웁니다. build.py 와 retake.py 가 MP3 를 쓸 때는 늘 이것을 거칩니다.
+
+    예전에는 이름에 글 해시를 넣어, retake.py 나 --force 로 글은 그대로인 채 소리만 바꾸면 이름이 그대로였습니다.
+    서비스 워커(sw.js)는 받아 둔 음성을 다시 받지 않아서, 그 책을 받아 둔 기기는 새 구간표(voice.json)로 옛 소리를 틀었습니다
+    (2026-11-25 #92 제목 retake 뒤 브레멘은 장면마다 첫 말소리 약 0.34초, 도깨비는 약 0.15초가 잘림).
+    이름이 곧 내용이면 소리가 바뀔 때 주소도 바뀌어 그런 일이 없습니다. validate-data.mjs 가 이름과 내용이 맞는지 봅니다."""
+    data = Path(mp3).read_bytes()
+    dst = AUDIO / voice / f'{book_id}-{hashlib.sha1(data).hexdigest()[:10]}.mp3'
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    dst.write_bytes(data)
+    mine = re.compile(re.escape(book_id) + r'-[0-9a-f]+\.mp3')
+    for f in dst.parent.glob('*.mp3'):
+        if f.name != dst.name and mine.fullmatch(f.name):
+            f.unlink()
+    return dst.relative_to(ROOT).as_posix()
 
 
 # 읽을 때만 바꾸는 표기 — 화면 글은 그대로 두고, 음성 합성에 넘기는 글만 표준 발음대로 적습니다.
@@ -261,9 +282,9 @@ def main(argv):
         entry = {'hash': h}
         prev = old.get('books', {}).get(b['id'], {})
         for v in VOICES:
-            rel = f'audio/{v}/{b["id"]}-{h}.mp3'
             forced = force_all and (not force_ids or b['id'] in force_ids)
-            keep = same_settings and prev.get('hash') == h and v in prev and (ROOT / rel).exists() and not forced
+            keep = (same_settings and prev.get('hash') == h and v in prev
+                    and (ROOT / prev[v]['file']).exists() and not forced)
             if keep:
                 entry[v] = prev[v]
                 continue
@@ -271,17 +292,14 @@ def main(argv):
                 speaker = Speaker()
                 judge = Judge() if TAKES > 1 else None
             audio, sr, info, gain_db, scores = synthesize(speaker, judge, v, b)
-            (ROOT / rel).parent.mkdir(parents=True, exist_ok=True)
             # Windows 에서는 열어 둔 임시 파일을 ffmpeg 가 다시 열 수 없어, 임시 폴더를 씁니다.
             with tempfile.TemporaryDirectory() as tmp:
                 wav = Path(tmp) / 'voice.wav'
+                mp3 = Path(tmp) / 'voice.mp3'
                 sf.write(wav, audio, sr)
                 subprocess.run([exe, '-loglevel', 'error', '-y', '-i', str(wav),
-                                '-ac', '1', '-ar', '24000', '-b:a', BITRATE, str(ROOT / rel)], check=True)
-            # 같은 책의 옛 파일은 지웁니다.
-            for f in (ROOT / rel).parent.glob(f'{b["id"]}-*.mp3'):
-                if f.name != Path(rel).name:
-                    f.unlink()
+                                '-ac', '1', '-ar', '24000', '-b:a', BITRATE, str(mp3)], check=True)
+                rel = place(mp3, v, b['id'])  # 이름은 소리 내용에서 — 같은 책의 옛 파일은 지웁니다
             entry[v] = {'file': rel, **info}
             made += 1
             scenes = [round(sum(d for _, d in p) + GAP * (len(p) - 1), 1) for p in info['pages']]

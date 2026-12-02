@@ -99,7 +99,7 @@
 ## 화면 (2026-11-05 '금도끼 은도끼'로 끝까지 재생 확인)
 - 파일: `index.html` · `css/app.css` · `js/app.js` · `favicon.svg` · `sw.js`. 빌드 단계 없음.
 - 화면은 `data/books.json` 하나만 받습니다. **생성물**이니 `book.json` 을 고친 뒤 `node scripts/gen-books.mjs` 를 돌립니다.
-  `npm test` = books.json 대조 + `validate-data.mjs`(책·그림·음성 — 글 해시가 음성과 맞는지까지) + 폰트 커버리지. CI 도 이것을 돌립니다.
+  `npm test` = books.json 대조 + `validate-data.mjs`(책·그림·음성 — 글 해시가 음성과 맞는지, 음성 파일 이름의 해시가 소리 내용과 맞는지까지) + 폰트 커버리지. CI 도 이것을 돌립니다.
 - 서가: 필터 세 가지(시간 3·5분, 이야기 옛이야기·우화·명작(그림 형제+안데르센), 읽음)는 이 기기에 기억합니다(`jjam-picturebook:filter`).
   오늘의 그림책은 날짜(이 기기 시각)로 고르고 최근 읽은 5권(`read` 의 맨 뒤 5개)을 뺍니다. 책이 한 권뿐이면 숨깁니다.
 - 서비스 워커(`sw.js`): 틀은 첫 방문에 캐시(`VERSION` 은 발행 저장소 `jjam-picturebook` 의 `publish.yml` 이 커밋 번호로 바꿉니다), 그림·음성은 `jjam-picturebook-books` 에
@@ -108,6 +108,10 @@
   서가·표지·그림·음성이 캐시에서 열리는 것을 확인했습니다. 브라우저 창(Claude 앱)은 launch.json 이 아닌 포트에서는 등록이 안 됩니다.
   activate 는 `jjam-picturebook-` 로 시작하는 자기 캐시만 지웁니다 — 짬짬이 사이트들이 모두 같은 주소의 폴더라 캐시 저장소를 함께 쓰기 때문입니다
   (2026-12-02, `scripts/sw.test.mjs` 가 막아 줍니다). 다른 사이트도 같은 규칙으로 고쳐져야 받아 둔 책이 지워지지 않습니다.
+  - **받아 둔 음성은 다시 받지 않습니다** — 그래서 음성 파일 이름은 **소리 내용 해시**입니다(`build.py` 의 `place`, 2026-12-02).
+    `retake.py`·`--force` 로 소리가 바뀌면 이름도 바뀌고, `voice.json` 의 `file` 이 새 이름을 가리킵니다. MP3 를 손으로 바꾸지 않습니다
+    (바꾸면 `npm test` 가 '이름의 해시가 소리 내용과 다릅니다'로 막습니다). 2026-11-25 #92 는 이름을 그대로 둔 채 제목만 다시 만들어,
+    그 전에 책을 받아 둔 기기에서 새 구간표로 옛 소리가 나왔습니다(브레멘은 장면마다 첫 말소리 약 0.34초 잘림).
 - 미리보기: `python -m http.server 8767 --directory picturebook` (저장소 루트에서). `.claude/launch.json` 의 `picturebook` 도 같습니다.
 - 웹폰트·`check-font-coverage.mjs` 는 루트 `scripts/sync-shared.mjs` 가 넣는 **생성물**입니다. `shared/jjam-switcher.js` 도 들어오고,
   2026-11-14 부터 화면에서 불러옵니다(`index.html` 맨 아래 — 자매 사이트 바로가기 연결 끝).
