@@ -339,8 +339,8 @@ C1 과 같은 단계. 낱말로 쓸 말이 모자란 주제(10·11)는 문장을
 
 **Interfaces:**
 - Produces: `hangul_only(s) -> str`(한글 음절만) · `score(heard: str, text: str, pron: str) -> float` — `difflib.SequenceMatcher` 음절 비율의 `max(text 와, pron 과)` · `class Judge(model='deepdml/faster-whisper-large-v3-turbo-ct2')` 의 `hear(wav, sr) -> str` · `passes(heard, item, wav, sr) -> tuple[bool, str]` — 빈 결과, 음절 수가 `pron` 과 ±1 넘게 다름, `score < 0.6`, `audio.long_pause` 면 거짓과 까닭.
-- [ ] **Step 1: 실패하는 테스트**(모델 없이 `score`·음절 수만): `score('가치', '같이', '가치') == 1.0` · `score('같이', '같이', '가치') == 1.0` · `score('나비', '같이', '가치') < 0.6`.
-- [ ] **Step 2–4:** FAIL → 구현 → PASS. **Step 5:** 커밋 `feat(dictation): 소리 거르기`.
+- [x] **Step 1: 실패하는 테스트**(모델 없이 `score`·음절 수만): `score('가치', '같이', '가치') == 1.0` · `score('같이', '같이', '가치') == 1.0` · `score('나비', '같이', '가치') < 0.6`.
+- [x] **Step 2–4:** FAIL → 구현 → PASS. **Step 5:** 커밋 `feat(dictation): 소리 거르기`.
 
 ### Task D2: 문항별 소리 만들기
 
@@ -354,8 +354,8 @@ C1 과 같은 단계. 낱말로 쓸 말이 모자란 주제(10·11)는 문장을
   - `say_text(item, variant) -> str` — `say ?? text`, 천천히-쉼표 방식이면 어절 사이 `, `(이미 쉼표가 있는 자리는 그대로).
   - `python build.py [--only id ...] [--topic key] [--kind word|sentence] [--redo]` — 문항·변형마다: `build_hash` 가 `voice.json` 과 같고 파일이 있으면 건너뜀 → 아니면 `TAKES = 4` 번(seed + take×101) 만들어 `cand/<id>-<variant>/take<k>.wav` 로 **모두** 남김(`TWICE` 면 `split_twice`, `None` 이면 그 take 실패; 천천히는 `set_pauses` 전에 `audio.pauses` 개수가 어절 수 - 1 보다 적으면 그 take 실패 — A2 결정 ③) → `Judge.passes` 로 거르고, 통과한 것 중 첫 번째(또는 `voice-picks.json` 의 `"<id>:<variant>": k`)를 `trim_pad` → `loudness` → `to_mp3` → `audio/<id>-<variant>-<mp3 sha1 10자>.mp3`. 같은 `<id>-<variant>-` 로 시작하는 옛 파일만 지운다. 문항 하나 끝날 때마다 `voice.json` 을 다시 쓴다(중간에 멈춰도 이어서 됨). 통과한 take 가 없으면 그 문항을 건너뛰고 끝에 목록으로 보여 준다.
   - `voice.json` 꼴: `{ "version":1, "credit": CREDIT, "app": Studio.versions(), "settings": {...}, "clips": { "<id>": { "normal": { "file", "dur", "text_hash", "build_hash", "take", "heard" }, "slow": {...} } } }`.
-- [ ] **Step 1: 실패하는 테스트** — `text_hash` 고정값 · `build_hash` 가 `speed` 를 바꾸면 달라지고 `TAKES` 를 바꿔도 같음 · `say_text` 천천히-쉼표: `'꽃 위에 나비가 앉아요.'` → `'꽃, 위에, 나비가, 앉아요.'` · 옛 파일 지우기: `liaison-s-03-normal-*.mp3` 를 지워도 `liaison-s-03-slow-*` 는 남음(임시 폴더).
-- [ ] **Step 2–4:** FAIL → 구현 → PASS. **Step 5:** 커밋 `feat(dictation): 문항별 소리 만들기`.
+- [x] **Step 1: 실패하는 테스트** — `text_hash` 고정값 · `build_hash` 가 `speed` 를 바꾸면 달라지고 `TAKES` 를 바꿔도 같음 · `say_text` 천천히-쉼표: `'꽃 위에 나비가 앉아요.'` → `'꽃, 위에, 나비가, 앉아요.'` · 옛 파일 지우기: `liaison-s-03-normal-*.mp3` 를 지워도 `liaison-s-03-slow-*` 는 남음(임시 폴더).
+- [x] **Step 2–4:** FAIL → 구현 → PASS. **Step 5:** 커밋 `feat(dictation): 문항별 소리 만들기`.
 
 ### Task D3: 듣기 점검 화면
 
@@ -363,15 +363,25 @@ C1 과 같은 단계. 낱말로 쓸 말이 모자란 주제(10·11)는 문장을
 
 **Interfaces:**
 - Produces: `python listen.py` → `http://localhost:8792/`(저장소의 `dictation/` 을 내주는 작은 서버, 발행하지 않음). 화면: 아직 `listened.json` 에 없는 소리부터, 문항마다 글·**표준 발음(`pron`)**·보통/천천히 플레이어·[통과]·[아님]. [아님]이면 `cand/` 의 take 들을 들려주고 [이것으로] → `POST /pick {id, variant, take}` 가 `voice-picks.json` 에 적는다(그 뒤 `build.py --only <id>` 로 반영). [통과] → `POST /pass {hash}` 가 `listened.json` 의 `passed` 에 소리 해시를 더한다.
-- [ ] **Step 1:** 서버의 두 POST 처리를 함수(`add_pass(path, hash)`, `set_pick(path, key, take)`)로 빼고 `test_listen.py` 로 시험(중복 없이 더함, JSON 모양 유지).
-- [ ] **Step 2–4:** FAIL → 구현 → PASS. **Step 5:** 커밋 `feat(dictation): 듣기 점검 화면`.
+- [x] **Step 1:** 서버의 두 POST 처리를 함수(`add_pass(path, hash)`, `set_pick(path, key, take)`)로 빼고 `test_listen.py` 로 시험(중복 없이 더함, JSON 모양 유지).
+- [x] **Step 2–4:** FAIL → 구현 → PASS. **Step 5:** 커밋 `feat(dictation): 듣기 점검 화면`.
+
+> **D1~D3 메모(2026-12-02).** 파이썬 환경은 `~/.venvs/jjam-dictation`(Homebrew python3.12, `numpy soundfile imageio-ffmpeg faster-whisper "av<16" pyflakes`).
+> `TWICE` 는 천천히에도 쓴다(두 번 읽혀 앞쪽 → 어절 사이 쉼 개수 확인 → `set_pauses`). 천천히의 쉼표는 이미 있는 쉼표를 빼고 넣는다
+> ('와, 생일 축하해요!' 가 '와,, 생일'이 되던 것을 시험이 잡음). 듣기 점검의 [이것으로]는 고른 뒤 곧바로 `build.main(['--only', id])` 로
+> 다시 굽는다 — 후보가 그대로면 VoiceStudio 없이 끝난다. '모두 별로'는 화면 아래에 `--redo --only …` 명령으로 모인다.
 
 ### Task D4: 만들고 듣기 [맥]·[사용자]
 
-- [ ] **Step 1 [맥]:** VoiceStudio 켜기, 워터마크 켜짐 확인, 덮개 연 채 전원 연결. `python build.py --topic no-batchim` 으로 한 주제 먼저 → `python listen.py` 로 몇 개 들어 이상 없는지 본다.
-- [ ] **Step 2 [맥]:** `python build.py`(하룻밤, 2~5시간). 끝에 나온 '통과 못 한 문항' 은 `--only` 로 다시, 그래도 안 되면 `say` 를 적어 다시.
-- [ ] **Step 3 [사용자]:** `listen.py` 로 소리 약 370개를 모두 듣는다(30~60분). [아님] 은 후보를 골라 `build.py --only` 로 반영하고 다시 듣는다.
-- [ ] **Step 4:** `npm test` 와 `node scripts/validate-data.mjs --publish` → 오류 0. 커밋 `feat(dictation): 소리 <개수>개`(audio/·voice.json·voice-picks.json·listened.json). PR — CI 초록, 머지해도 발행되지 않음.
+- [x] **Step 1 [맥]:** VoiceStudio 켜기, 워터마크 켜짐 확인, 덮개 연 채 전원 연결. `python build.py --topic no-batchim` 으로 한 주제 먼저 → `python listen.py` 로 몇 개 들어 이상 없는지 본다.
+- [x] **Step 2 [맥]:** `python build.py`(하룻밤, 2~5시간). 끝에 나온 '통과 못 한 문항' 은 `--only` 로 다시, 그래도 안 되면 `say` 를 적어 다시.
+- [x] **Step 3 [사용자]:** `listen.py` 로 소리 약 370개를 모두 듣는다(30~60분). [아님] 은 후보를 골라 `build.py --only` 로 반영하고 다시 듣는다.
+- [x] **Step 4:** `npm test` 와 `node scripts/validate-data.mjs --publish` → 오류 0. 커밋 `feat(dictation): 소리 <개수>개`(audio/·voice.json·voice-picks.json·listened.json). PR — CI 초록, 머지해도 발행되지 않음.
+
+> **D4 결과(2026-12-03):** 전체 만들기 5시간 반(12-02 19:48~12-03 01:19) → 365/373. `--redo` 는 seed 가 같아 같은 소리를 내서
+> `--more`(다른 seed 로 4개 더)를 더함 → 6개 해결. 남은 8개는 사용자가 맡김: 짧은 낱말 5개는 후보를 세 번 이어 붙여 들려
+> 맞게 들린 것을 골랐고(`voice-picks.json`), 맏이·샅샅이·맏이가 동생을 돌봐요는 `say` 로 다시 만듦. 사용자 듣기 점검 끝 —
+> `listened.json` 373개, `--publish` 오류 0. 부분 D PR #130.
 
 ---
 

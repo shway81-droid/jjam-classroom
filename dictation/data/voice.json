@@ -1,1 +1,3358 @@
-{"version":1,"credit":"","clips":{}}
+{
+ "version": 1,
+ "credit": "AI 음성 — VoxCPM2(OpenBMB, Apache-2.0) · VoiceStudio",
+ "clips": {
+  "no-batchim-w-01": {
+   "normal": {
+    "file": "audio/no-batchim-w-01-normal-633499ffda.mp3",
+    "dur": 0.94,
+    "take": 0,
+    "heard": "나무",
+    "build_hash": "687fb8c513"
+   },
+   "text_hash": "04f202f3f6"
+  },
+  "no-batchim-w-02": {
+   "normal": {
+    "file": "audio/no-batchim-w-02-normal-ffc0ee2ada.mp3",
+    "dur": 1.04,
+    "take": 0,
+    "heard": "바다",
+    "build_hash": "9960b8f8f0"
+   },
+   "text_hash": "c56962b8f5"
+  },
+  "no-batchim-w-03": {
+   "normal": {
+    "file": "audio/no-batchim-w-03-normal-49a9f7df79.mp3",
+    "dur": 0.9,
+    "take": 0,
+    "heard": "오리!",
+    "build_hash": "44242188c5"
+   },
+   "text_hash": "32c2fb94f7"
+  },
+  "no-batchim-w-04": {
+   "normal": {
+    "file": "audio/no-batchim-w-04-normal-533f31b39e.mp3",
+    "dur": 1.06,
+    "take": 0,
+    "heard": "사자",
+    "build_hash": "1ebcf9d05f"
+   },
+   "text_hash": "11b1d4610f"
+  },
+  "no-batchim-w-05": {
+   "normal": {
+    "file": "audio/no-batchim-w-05-normal-86e1cb22bd.mp3",
+    "dur": 1.12,
+    "take": 0,
+    "heard": "너구리",
+    "build_hash": "63ab3f9666"
+   },
+   "text_hash": "213fb55540"
+  },
+  "no-batchim-w-06": {
+   "normal": {
+    "file": "audio/no-batchim-w-06-normal-799ead3db3.mp3",
+    "dur": 1.0,
+    "take": 0,
+    "heard": "우유",
+    "build_hash": "ad350e36bd"
+   },
+   "text_hash": "d309f73bbd"
+  },
+  "no-batchim-w-07": {
+   "normal": {
+    "file": "audio/no-batchim-w-07-normal-e248d21eec.mp3",
+    "dur": 1.08,
+    "take": 0,
+    "heard": "포도",
+    "build_hash": "c5528e65ed"
+   },
+   "text_hash": "b1b55bdc77"
+  },
+  "no-batchim-w-08": {
+   "normal": {
+    "file": "audio/no-batchim-w-08-normal-45d9367685.mp3",
+    "dur": 1.08,
+    "take": 0,
+    "heard": "고구마",
+    "build_hash": "be9fd1eb0b"
+   },
+   "text_hash": "709636e61e"
+  },
+  "no-batchim-w-09": {
+   "normal": {
+    "file": "audio/no-batchim-w-09-normal-284c582c52.mp3",
+    "dur": 1.1,
+    "take": 0,
+    "heard": "기차",
+    "build_hash": "d15edda846"
+   },
+   "text_hash": "12edf8e6a0"
+  },
+  "no-batchim-w-10": {
+   "normal": {
+    "file": "audio/no-batchim-w-10-normal-c018c89a97.mp3",
+    "dur": 1.0,
+    "take": 0,
+    "heard": "머리",
+    "build_hash": "dd53145e69"
+   },
+   "text_hash": "25f62a8519"
+  },
+  "no-batchim-s-01": {
+   "normal": {
+    "file": "audio/no-batchim-s-01-normal-b9dafc1f4b.mp3",
+    "dur": 1.4,
+    "take": 0,
+    "heard": "나무가 커요.",
+    "build_hash": "9121177b75"
+   },
+   "slow": {
+    "file": "audio/no-batchim-s-01-slow-a3c98369ff.mp3",
+    "dur": 2.28,
+    "take": 0,
+    "heard": "나무가 커요.",
+    "build_hash": "d1487e01d4"
+   },
+   "text_hash": "9ebf054a15"
+  },
+  "no-batchim-s-02": {
+   "normal": {
+    "file": "audio/no-batchim-s-02-normal-619018b467.mp3",
+    "dur": 1.52,
+    "take": 0,
+    "heard": "아기가 자요.",
+    "build_hash": "316bff173b"
+   },
+   "slow": {
+    "file": "audio/no-batchim-s-02-slow-3366027565.mp3",
+    "dur": 2.34,
+    "take": 0,
+    "heard": "아기가 자요.",
+    "build_hash": "0f11a3648e"
+   },
+   "text_hash": "70141b8620"
+  },
+  "no-batchim-s-03": {
+   "normal": {
+    "file": "audio/no-batchim-s-03-normal-38df4d33f0.mp3",
+    "dur": 1.96,
+    "take": 0,
+    "heard": "아기 하마가 자라요.",
+    "build_hash": "f0e5d853c8"
+   },
+   "slow": {
+    "file": "audio/no-batchim-s-03-slow-405472bb59.mp3",
+    "dur": 3.52,
+    "take": 0,
+    "heard": "아기 하마가 자라요.",
+    "build_hash": "7a0b8daeac"
+   },
+   "text_hash": "e2016d7ae9"
+  },
+  "no-batchim-s-04": {
+   "normal": {
+    "file": "audio/no-batchim-s-04-normal-d7b9091f72.mp3",
+    "dur": 1.78,
+    "take": 0,
+    "heard": "기차가 지나가요.",
+    "build_hash": "adbb495219"
+   },
+   "slow": {
+    "file": "audio/no-batchim-s-04-slow-b0988e19d7.mp3",
+    "dur": 2.66,
+    "take": 0,
+    "heard": "기차가 지나가요.",
+    "build_hash": "73079b4e3c"
+   },
+   "text_hash": "0842dff6c7"
+  },
+  "no-batchim-s-05": {
+   "normal": {
+    "file": "audio/no-batchim-s-05-normal-0125c88d5f.mp3",
+    "dur": 1.78,
+    "take": 0,
+    "heard": "소나기가 그쳐요.",
+    "build_hash": "8f276a82f7"
+   },
+   "slow": {
+    "file": "audio/no-batchim-s-05-slow-fe3c1a79f4.mp3",
+    "dur": 2.64,
+    "take": 0,
+    "heard": "소나기가 그쳐요.",
+    "build_hash": "214258a9df"
+   },
+   "text_hash": "4ce88f3cd2"
+  },
+  "no-batchim-s-06": {
+   "normal": {
+    "file": "audio/no-batchim-s-06-normal-3a22844a99.mp3",
+    "dur": 1.78,
+    "take": 0,
+    "heard": "모두 바다로 가요.",
+    "build_hash": "85cb97b5f2"
+   },
+   "slow": {
+    "file": "audio/no-batchim-s-06-slow-a1e42f06db.mp3",
+    "dur": 3.32,
+    "take": 0,
+    "heard": "모두 바다로 가요.",
+    "build_hash": "4e9982885b"
+   },
+   "text_hash": "a4c8be8dc7"
+  },
+  "no-batchim-s-07": {
+   "normal": {
+    "file": "audio/no-batchim-s-07-normal-e6b7fbc87b.mp3",
+    "dur": 2.26,
+    "take": 0,
+    "heard": "여우가 나무 사이로 가요.",
+    "build_hash": "1e71b70b20"
+   },
+   "slow": {
+    "file": "audio/no-batchim-s-07-slow-d513a27ec8.mp3",
+    "dur": 4.76,
+    "take": 0,
+    "heard": "여우가 나무 사이로 가요.",
+    "build_hash": "eae4054689"
+   },
+   "text_hash": "993d037661"
+  },
+  "no-batchim-s-08": {
+   "normal": {
+    "file": "audio/no-batchim-s-08-normal-990261d0ff.mp3",
+    "dur": 1.54,
+    "take": 0,
+    "heard": "두 다리로 서요.",
+    "build_hash": "27ddbf59f8"
+   },
+   "slow": {
+    "file": "audio/no-batchim-s-08-slow-82df7c22a4.mp3",
+    "dur": 3.36,
+    "take": 1,
+    "heard": "두 다리로 서요.",
+    "build_hash": "3b7c2fe301"
+   },
+   "text_hash": "4f1300a858"
+  },
+  "no-batchim-s-09": {
+   "normal": {
+    "file": "audio/no-batchim-s-09-normal-006ff14d82.mp3",
+    "dur": 1.9,
+    "take": 0,
+    "heard": "자두가 아주 쉬어요.",
+    "build_hash": "1d97bc0d38"
+   },
+   "slow": {
+    "file": "audio/no-batchim-s-09-slow-bf6d506de0.mp3",
+    "dur": 3.54,
+    "take": 0,
+    "heard": "자두가 아주 쉬어요.",
+    "build_hash": "48160c2534"
+   },
+   "text_hash": "f04dc64d4f"
+  },
+  "no-batchim-s-10": {
+   "normal": {
+    "file": "audio/no-batchim-s-10-normal-3e976a4343.mp3",
+    "dur": 1.94,
+    "take": 0,
+    "heard": "우리 모두 모여요.",
+    "build_hash": "4f81ea62d1"
+   },
+   "slow": {
+    "file": "audio/no-batchim-s-10-slow-fe2c3a5851.mp3",
+    "dur": 3.36,
+    "take": 2,
+    "heard": "우리 모두 모여요.",
+    "build_hash": "79a2e8c15d"
+   },
+   "text_hash": "43de857a42"
+  },
+  "vowels-w-01": {
+   "normal": {
+    "file": "audio/vowels-w-01-normal-d3d14be5df.mp3",
+    "dur": 1.0,
+    "take": 0,
+    "heard": "개미",
+    "build_hash": "8ca52272b1"
+   },
+   "text_hash": "56a599e5d9"
+  },
+  "vowels-w-02": {
+   "normal": {
+    "file": "audio/vowels-w-02-normal-18e37f002c.mp3",
+    "dur": 0.96,
+    "take": 0,
+    "heard": "돼지.",
+    "build_hash": "0bbb4d48b0"
+   },
+   "text_hash": "37b4cf8af8"
+  },
+  "vowels-w-03": {
+   "normal": {
+    "file": "audio/vowels-w-03-normal-08fec2b738.mp3",
+    "dur": 1.08,
+    "take": 0,
+    "heard": "사과",
+    "build_hash": "562b4d299e"
+   },
+   "text_hash": "7e87cc1b5c"
+  },
+  "vowels-w-04": {
+   "normal": {
+    "file": "audio/vowels-w-04-normal-6e03486472.mp3",
+    "dur": 1.06,
+    "take": 0,
+    "heard": "가위",
+    "build_hash": "e65ee189a2"
+   },
+   "text_hash": "329b5ef495"
+  },
+  "vowels-w-05": {
+   "normal": {
+    "file": "audio/vowels-w-05-normal-991359edd1.mp3",
+    "dur": 0.92,
+    "take": 0,
+    "heard": "의자",
+    "build_hash": "49cd5736dc"
+   },
+   "text_hash": "0fe2673630"
+  },
+  "vowels-w-06": {
+   "normal": {
+    "file": "audio/vowels-w-06-normal-532f74b9f4.mp3",
+    "dur": 1.06,
+    "take": 0,
+    "heard": "시계",
+    "build_hash": "557dbb3548"
+   },
+   "text_hash": "1fec7a2c2a"
+  },
+  "vowels-w-07": {
+   "normal": {
+    "file": "audio/vowels-w-07-normal-6338d54186.mp3",
+    "dur": 1.22,
+    "take": 0,
+    "heard": "무지개",
+    "build_hash": "be14c6bb1f"
+   },
+   "text_hash": "8e60019ba5"
+  },
+  "vowels-w-08": {
+   "normal": {
+    "file": "audio/vowels-w-08-normal-709840ce3f.mp3",
+    "dur": 0.96,
+    "take": 0,
+    "heard": "노래",
+    "build_hash": "6396e16ca1"
+   },
+   "text_hash": "b14e1c0883"
+  },
+  "vowels-w-09": {
+   "normal": {
+    "file": "audio/vowels-w-09-normal-8b1d8a02e7.mp3",
+    "dur": 1.0,
+    "take": 1,
+    "heard": "귀",
+    "build_hash": "5d41931660"
+   },
+   "text_hash": "6c4b629aa1"
+  },
+  "vowels-w-10": {
+   "normal": {
+    "file": "audio/vowels-w-10-normal-2f29da1388.mp3",
+    "dur": 1.3,
+    "take": 0,
+    "heard": "해바라기",
+    "build_hash": "b0a24157fe"
+   },
+   "text_hash": "3e2b0fb889"
+  },
+  "vowels-s-01": {
+   "normal": {
+    "file": "audio/vowels-s-01-normal-12b9455209.mp3",
+    "dur": 1.78,
+    "take": 0,
+    "heard": "개미가 기어가요.",
+    "build_hash": "1ba2620983"
+   },
+   "slow": {
+    "file": "audio/vowels-s-01-slow-51ade32231.mp3",
+    "dur": 2.52,
+    "take": 0,
+    "heard": "개미가 기어가요.",
+    "build_hash": "d94a4da426"
+   },
+   "text_hash": "2781b4c0d8"
+  },
+  "vowels-s-02": {
+   "normal": {
+    "file": "audio/vowels-s-02-normal-bbb76c5ae9.mp3",
+    "dur": 1.54,
+    "take": 0,
+    "heard": "새가 노래예요.",
+    "build_hash": "e4bbf958ef"
+   },
+   "slow": {
+    "file": "audio/vowels-s-02-slow-e6e1a71645.mp3",
+    "dur": 2.38,
+    "take": 0,
+    "heard": "새가 노래해요.",
+    "build_hash": "c11280ba76"
+   },
+   "text_hash": "4471ef1234"
+  },
+  "vowels-s-03": {
+   "normal": {
+    "file": "audio/vowels-s-03-normal-a267616db9.mp3",
+    "dur": 1.86,
+    "take": 0,
+    "heard": "사과가 아주 커요.",
+    "build_hash": "ae3a0187f6"
+   },
+   "slow": {
+    "file": "audio/vowels-s-03-slow-d6c5e4fa49.mp3",
+    "dur": 3.42,
+    "take": 0,
+    "heard": "사과가 아주 커요.",
+    "build_hash": "fc89578bc8"
+   },
+   "text_hash": "f2fecb3173"
+  },
+  "vowels-s-04": {
+   "normal": {
+    "file": "audio/vowels-s-04-normal-1d3a54d26e.mp3",
+    "dur": 1.94,
+    "take": 0,
+    "heard": "의자 두 개가 비어요.",
+    "build_hash": "ffa227aa4b"
+   },
+   "slow": {
+    "file": "audio/vowels-s-04-slow-3450cd3b18.mp3",
+    "dur": 4.62,
+    "take": 3,
+    "heard": "의자 두 개가 비어요.",
+    "build_hash": "5a937ec4d8"
+   },
+   "text_hash": "866fefc84e"
+  },
+  "vowels-s-05": {
+   "normal": {
+    "file": "audio/vowels-s-05-normal-743c16ef18.mp3",
+    "dur": 1.6,
+    "take": 0,
+    "heard": "가위로 오려요.",
+    "build_hash": "61fe01b49b"
+   },
+   "slow": {
+    "file": "audio/vowels-s-05-slow-161d123e62.mp3",
+    "dur": 2.24,
+    "take": 2,
+    "heard": "가위로 오려요.",
+    "build_hash": "f2fd543102"
+   },
+   "text_hash": "007e903518"
+  },
+  "vowels-s-06": {
+   "normal": {
+    "file": "audio/vowels-s-06-normal-77a1378105.mp3",
+    "dur": 1.74,
+    "take": 0,
+    "heard": "무지개가 보여요.",
+    "build_hash": "f59b21022b"
+   },
+   "slow": {
+    "file": "audio/vowels-s-06-slow-e4bfb04e39.mp3",
+    "dur": 2.52,
+    "take": 0,
+    "heard": "무지개가 보여요.",
+    "build_hash": "4ae1b159cf"
+   },
+   "text_hash": "42e4396ac1"
+  },
+  "vowels-s-07": {
+   "normal": {
+    "file": "audio/vowels-s-07-normal-95a8ca5cc5.mp3",
+    "dur": 1.64,
+    "take": 0,
+    "heard": "이 시계가 커요.",
+    "build_hash": "5688519146"
+   },
+   "slow": {
+    "file": "audio/vowels-s-07-slow-439c7634f9.mp3",
+    "dur": 3.14,
+    "take": 0,
+    "heard": "2. 시계가 커요.",
+    "build_hash": "e47b99b4a6"
+   },
+   "text_hash": "9e25e4f8f5"
+  },
+  "vowels-s-08": {
+   "normal": {
+    "file": "audio/vowels-s-08-normal-d900e03f6f.mp3",
+    "dur": 1.6,
+    "take": 0,
+    "heard": "귀가 가려워요.",
+    "build_hash": "92198134c1"
+   },
+   "slow": {
+    "file": "audio/vowels-s-08-slow-3a674c2dc1.mp3",
+    "dur": 2.38,
+    "take": 0,
+    "heard": "귀가 가려워요.",
+    "build_hash": "ab53ee7e6f"
+   },
+   "text_hash": "1924ce48fc"
+  },
+  "vowels-s-09": {
+   "normal": {
+    "file": "audio/vowels-s-09-normal-ad9612a18e.mp3",
+    "dur": 1.92,
+    "take": 0,
+    "heard": "배가 바다 위로 가요.",
+    "build_hash": "d24772dd16"
+   },
+   "slow": {
+    "file": "audio/vowels-s-09-slow-0805722a3d.mp3",
+    "dur": 4.56,
+    "take": 2,
+    "heard": "배가 바다 위로 가요.",
+    "build_hash": "d3508e721c"
+   },
+   "text_hash": "6af9477f22"
+  },
+  "vowels-s-10": {
+   "normal": {
+    "file": "audio/vowels-s-10-normal-dbf5aca53f.mp3",
+    "dur": 1.86,
+    "take": 0,
+    "heard": "돼지가 배가 고파요.",
+    "build_hash": "d8439138e2"
+   },
+   "slow": {
+    "file": "audio/vowels-s-10-slow-f1956c8f22.mp3",
+    "dur": 3.72,
+    "take": 0,
+    "heard": "돼지가 배가 고파요.",
+    "build_hash": "2cf7da1b45"
+   },
+   "text_hash": "98371bf55b"
+  },
+  "batchim-w-01": {
+   "normal": {
+    "file": "audio/batchim-w-01-normal-458d22a537.mp3",
+    "dur": 1.0,
+    "take": 1,
+    "heard": "수박",
+    "build_hash": "9ba06faaf1"
+   },
+   "text_hash": "a22cb7d511"
+  },
+  "batchim-w-02": {
+   "normal": {
+    "file": "audio/batchim-w-02-normal-ea57408a8e.mp3",
+    "dur": 1.06,
+    "take": 0,
+    "heard": "가방",
+    "build_hash": "f48dd41c3a"
+   },
+   "text_hash": "bfdbf894a4"
+  },
+  "batchim-w-03": {
+   "normal": {
+    "file": "audio/batchim-w-03-normal-ef167dcb5c.mp3",
+    "dur": 1.16,
+    "take": 1,
+    "heard": "연필",
+    "build_hash": "6881134408"
+   },
+   "text_hash": "92b0613023"
+  },
+  "batchim-w-04": {
+   "normal": {
+    "file": "audio/batchim-w-04-normal-efc9a55972.mp3",
+    "dur": 1.04,
+    "take": 0,
+    "heard": "구름",
+    "build_hash": "7b575cc6c4"
+   },
+   "text_hash": "3d38434865"
+  },
+  "batchim-w-05": {
+   "normal": {
+    "file": "audio/batchim-w-05-normal-37417bc533.mp3",
+    "dur": 1.06,
+    "take": 0,
+    "heard": "하늘",
+    "build_hash": "dfcf2cde3d"
+   },
+   "text_hash": "c4c907b06e"
+  },
+  "batchim-w-06": {
+   "normal": {
+    "file": "audio/batchim-w-06-normal-e050cad5c8.mp3",
+    "dur": 1.24,
+    "take": 1,
+    "heard": "고양이",
+    "build_hash": "bd2551d491"
+   },
+   "text_hash": "71966ee127"
+  },
+  "batchim-w-07": {
+   "normal": {
+    "file": "audio/batchim-w-07-normal-294b319f83.mp3",
+    "dur": 0.98,
+    "take": 0,
+    "heard": "장갑",
+    "build_hash": "007d376c32"
+   },
+   "text_hash": "6cfe4a822d"
+  },
+  "batchim-w-08": {
+   "normal": {
+    "file": "audio/batchim-w-08-normal-d20b6d0466.mp3",
+    "dur": 0.94,
+    "take": 0,
+    "heard": "그림",
+    "build_hash": "22ba8bf266"
+   },
+   "text_hash": "85895a64c1"
+  },
+  "batchim-w-09": {
+   "normal": {
+    "file": "audio/batchim-w-09-normal-d6ffff54a9.mp3",
+    "dur": 1.04,
+    "take": 0,
+    "heard": "기분",
+    "build_hash": "078ba3912b"
+   },
+   "text_hash": "b9f7892595"
+  },
+  "batchim-w-10": {
+   "normal": {
+    "file": "audio/batchim-w-10-normal-928ffa1f45.mp3",
+    "dur": 1.32,
+    "take": 0,
+    "heard": "운동장",
+    "build_hash": "66f2adc559"
+   },
+   "text_hash": "d6067a3a97"
+  },
+  "batchim-s-01": {
+   "normal": {
+    "file": "audio/batchim-s-01-normal-6b445cb8fb.mp3",
+    "dur": 2.04,
+    "take": 0,
+    "heard": "엄마랑 시장에 가요.",
+    "build_hash": "b682a6612c"
+   },
+   "text_hash": "a7fa8715a6",
+   "slow": {
+    "file": "audio/batchim-s-01-slow-e512fc0820.mp3",
+    "dur": 3.46,
+    "take": 4,
+    "heard": "엄마랑 시장에 가요.",
+    "build_hash": "f3306c96a3"
+   }
+  },
+  "batchim-s-02": {
+   "normal": {
+    "file": "audio/batchim-s-02-normal-5abc7c1946.mp3",
+    "dur": 2.2,
+    "take": 0,
+    "heard": "강아지가 공을 굴려요.",
+    "build_hash": "1ee23e85e9"
+   },
+   "slow": {
+    "file": "audio/batchim-s-02-slow-f5e5ad8b6c.mp3",
+    "dur": 3.8,
+    "take": 0,
+    "heard": "강아지가 공을 굴려요.",
+    "build_hash": "70e4709c05"
+   },
+   "text_hash": "8f313e5f30"
+  },
+  "batchim-s-03": {
+   "normal": {
+    "file": "audio/batchim-s-03-normal-f975872db7.mp3",
+    "dur": 1.94,
+    "take": 0,
+    "heard": "운동장에서 달려요.",
+    "build_hash": "c0b9f9c353"
+   },
+   "slow": {
+    "file": "audio/batchim-s-03-slow-13bce08619.mp3",
+    "dur": 2.98,
+    "take": 1,
+    "heard": "운동장에서 달려요.",
+    "build_hash": "c577025ba8"
+   },
+   "text_hash": "ec32668847"
+  },
+  "batchim-s-04": {
+   "normal": {
+    "file": "audio/batchim-s-04-normal-7f2239086d.mp3",
+    "dur": 1.86,
+    "take": 0,
+    "heard": "가방을 들고 가요.",
+    "build_hash": "6392351e8e"
+   },
+   "slow": {
+    "file": "audio/batchim-s-04-slow-7454980171.mp3",
+    "dur": 3.54,
+    "take": 0,
+    "heard": "가방을 들고 가요.",
+    "build_hash": "e3ebe436bb"
+   },
+   "text_hash": "5c9375761f"
+  },
+  "batchim-s-05": {
+   "normal": {
+    "file": "audio/batchim-s-05-normal-ca116f0f64.mp3",
+    "dur": 2.16,
+    "take": 0,
+    "heard": "동생과 노래를 불러요.",
+    "build_hash": "93acd856e5"
+   },
+   "slow": {
+    "file": "audio/batchim-s-05-slow-a5b74653e9.mp3",
+    "dur": 3.88,
+    "take": 2,
+    "heard": "동생과 노래를 불러요.",
+    "build_hash": "7cfd046814"
+   },
+   "text_hash": "a799af33e7"
+  },
+  "batchim-s-06": {
+   "normal": {
+    "file": "audio/batchim-s-06-normal-ae6d46d771.mp3",
+    "dur": 2.2,
+    "take": 0,
+    "heard": "연필로 동그라미 그려요.",
+    "build_hash": "1482c09343"
+   },
+   "slow": {
+    "file": "audio/batchim-s-06-slow-2f84d6d0ac.mp3",
+    "dur": 3.96,
+    "take": 0,
+    "heard": "연필로 동그라미 그려요.",
+    "build_hash": "575fc6d74b"
+   },
+   "text_hash": "db53f3072c"
+  },
+  "batchim-s-07": {
+   "normal": {
+    "file": "audio/batchim-s-07-normal-60138a6a75.mp3",
+    "dur": 2.16,
+    "take": 0,
+    "heard": "선생님과 공부해요.",
+    "build_hash": "cde4540100"
+   },
+   "slow": {
+    "file": "audio/batchim-s-07-slow-f96a9f96f8.mp3",
+    "dur": 2.86,
+    "take": 0,
+    "heard": "선생님과 공부해요.",
+    "build_hash": "995ccf661f"
+   },
+   "text_hash": "dc691607a8"
+  },
+  "batchim-s-08": {
+   "normal": {
+    "file": "audio/batchim-s-08-normal-39c896c25a.mp3",
+    "dur": 2.1,
+    "take": 0,
+    "heard": "고양이가 방에서 자요.",
+    "build_hash": "96a600dcea"
+   },
+   "slow": {
+    "file": "audio/batchim-s-08-slow-a1eefef496.mp3",
+    "dur": 3.64,
+    "take": 2,
+    "heard": "고양이가 방에서 자요.",
+    "build_hash": "35c6a9c67c"
+   },
+   "text_hash": "358b2778bd"
+  },
+  "batchim-s-09": {
+   "normal": {
+    "file": "audio/batchim-s-09-normal-5b7bb72d0a.mp3",
+    "dur": 1.78,
+    "take": 0,
+    "heard": "바람 소리가 들려요.",
+    "build_hash": "da01b24a9a"
+   },
+   "slow": {
+    "file": "audio/batchim-s-09-slow-99426ceb1f.mp3",
+    "dur": 3.42,
+    "take": 0,
+    "heard": "바람, 소리가 들려요.",
+    "build_hash": "edbee07bd5"
+   },
+   "text_hash": "0405312224"
+  },
+  "batchim-s-10": {
+   "normal": {
+    "file": "audio/batchim-s-10-normal-4cdf4b67e8.mp3",
+    "dur": 1.86,
+    "take": 0,
+    "heard": "사탕 하나 주세요.",
+    "build_hash": "bb62c9690d"
+   },
+   "slow": {
+    "file": "audio/batchim-s-10-slow-88a4b21a16.mp3",
+    "dur": 3.4,
+    "take": 0,
+    "heard": "사탕 하나 주세요.",
+    "build_hash": "cbb55f1294"
+   },
+   "text_hash": "0724e14ee8"
+  },
+  "double-initial-w-01": {
+   "normal": {
+    "file": "audio/double-initial-w-01-normal-c06f89f27b.mp3",
+    "dur": 0.94,
+    "take": 0,
+    "heard": "꼬리",
+    "build_hash": "bfd28ae0b2"
+   },
+   "text_hash": "c403ffed73"
+  },
+  "double-initial-w-02": {
+   "normal": {
+    "file": "audio/double-initial-w-02-normal-fa52c2d300.mp3",
+    "dur": 1.04,
+    "take": 0,
+    "heard": "딸기",
+    "build_hash": "a24eda6ebe"
+   },
+   "text_hash": "223cf4ff74"
+  },
+  "double-initial-w-03": {
+   "normal": {
+    "file": "audio/double-initial-w-03-normal-765a195ae5.mp3",
+    "dur": 1.02,
+    "take": 0,
+    "heard": "아빠",
+    "build_hash": "dd868c7d3f"
+   },
+   "text_hash": "8cde5333a8"
+  },
+  "double-initial-w-04": {
+   "normal": {
+    "file": "audio/double-initial-w-04-normal-bd8f340362.mp3",
+    "dur": 1.2,
+    "take": 0,
+    "heard": "토끼",
+    "build_hash": "e148bd881f"
+   },
+   "text_hash": "11ea616a0a"
+  },
+  "double-initial-w-05": {
+   "normal": {
+    "file": "audio/double-initial-w-05-normal-a4e75ee452.mp3",
+    "dur": 1.18,
+    "take": 3,
+    "heard": "까치",
+    "build_hash": "dc3419a89c"
+   },
+   "text_hash": "cd991742f0"
+  },
+  "double-initial-w-06": {
+   "normal": {
+    "file": "audio/double-initial-w-06-normal-c6036a65ed.mp3",
+    "dur": 0.98,
+    "take": 0,
+    "heard": "뿌리",
+    "build_hash": "36e839e4ca"
+   },
+   "text_hash": "d0d1228126"
+  },
+  "double-initial-w-07": {
+   "normal": {
+    "file": "audio/double-initial-w-07-normal-b3031b471d.mp3",
+    "dur": 1.16,
+    "take": 0,
+    "heard": "쓰레기",
+    "build_hash": "f075b9c3e7"
+   },
+   "text_hash": "ce288de618"
+  },
+  "double-initial-w-08": {
+   "normal": {
+    "file": "audio/double-initial-w-08-normal-e8b5b7f1e1.mp3",
+    "dur": 1.06,
+    "take": 0,
+    "heard": "코끼리",
+    "build_hash": "6d1fcb4d33"
+   },
+   "text_hash": "a8cbb65ca2"
+  },
+  "double-initial-w-09": {
+   "normal": {
+    "file": "audio/double-initial-w-09-normal-b7d12eb3bf.mp3",
+    "dur": 1.06,
+    "take": 3,
+    "heard": "빵",
+    "build_hash": "89733ac3c8"
+   },
+   "text_hash": "f4fc275881"
+  },
+  "double-initial-w-10": {
+   "normal": {
+    "file": "audio/double-initial-w-10-normal-40a2c38601.mp3",
+    "dur": 0.9,
+    "take": 0,
+    "heard": "꿈",
+    "build_hash": "d86533c853"
+   },
+   "text_hash": "fd797fbcb7"
+  },
+  "double-initial-s-01": {
+   "normal": {
+    "file": "audio/double-initial-s-01-normal-a61c8d72c7.mp3",
+    "dur": 1.86,
+    "take": 0,
+    "heard": "토끼가 깡충 뛰어요.",
+    "build_hash": "07b7780854"
+   },
+   "slow": {
+    "file": "audio/double-initial-s-01-slow-6d691fe6af.mp3",
+    "dur": 3.4,
+    "take": 1,
+    "heard": "토끼가 깡충 뛰어요.",
+    "build_hash": "216956702b"
+   },
+   "text_hash": "db721e1d09"
+  },
+  "double-initial-s-02": {
+   "normal": {
+    "file": "audio/double-initial-s-02-normal-6afd59cf73.mp3",
+    "dur": 1.66,
+    "take": 0,
+    "heard": "딸기가 빨개요.",
+    "build_hash": "1f868d7d97"
+   },
+   "slow": {
+    "file": "audio/double-initial-s-02-slow-4f1f62a491.mp3",
+    "dur": 2.46,
+    "take": 0,
+    "heard": "딸기가 빨개요.",
+    "build_hash": "2b36086369"
+   },
+   "text_hash": "82dd6a6cb1"
+  },
+  "double-initial-s-03": {
+   "normal": {
+    "file": "audio/double-initial-s-03-normal-dcf328204f.mp3",
+    "dur": 1.76,
+    "take": 0,
+    "heard": "아빠가 빵을 사요.",
+    "build_hash": "7a40ba550d"
+   },
+   "slow": {
+    "file": "audio/double-initial-s-03-slow-b2b01e6027.mp3",
+    "dur": 3.26,
+    "take": 1,
+    "heard": "아빠가 빵을 사요.",
+    "build_hash": "f9aa789c03"
+   },
+   "text_hash": "27ccf9661f"
+  },
+  "double-initial-s-04": {
+   "normal": {
+    "file": "audio/double-initial-s-04-normal-78e026bd89.mp3",
+    "dur": 2.38,
+    "take": 0,
+    "heard": "코끼리가 코로 물 뿌려요.",
+    "build_hash": "93f5e929e5"
+   },
+   "slow": {
+    "file": "audio/double-initial-s-04-slow-ee410a9622.mp3",
+    "dur": 4.62,
+    "take": 0,
+    "heard": "코끼리가 코로 물 뿌려요.",
+    "build_hash": "5cd55f9157"
+   },
+   "text_hash": "994eec37b5"
+  },
+  "double-initial-s-05": {
+   "normal": {
+    "file": "audio/double-initial-s-05-normal-8145c7f99a.mp3",
+    "dur": 1.78,
+    "take": 0,
+    "heard": "쓰레기를 주워요.",
+    "build_hash": "85e378be85"
+   },
+   "slow": {
+    "file": "audio/double-initial-s-05-slow-9709e0bb2e.mp3",
+    "dur": 2.44,
+    "take": 0,
+    "heard": "쓰레기를 주어요.",
+    "build_hash": "a8920677b1"
+   },
+   "text_hash": "7d9278c2d8"
+  },
+  "double-initial-s-06": {
+   "normal": {
+    "file": "audio/double-initial-s-06-normal-8017628e8f.mp3",
+    "dur": 1.82,
+    "take": 0,
+    "heard": "까치 소리가 들려요.",
+    "build_hash": "e74bcf4d0a"
+   },
+   "slow": {
+    "file": "audio/double-initial-s-06-slow-e0a4758daa.mp3",
+    "dur": 3.54,
+    "take": 1,
+    "heard": "같이 소리가 들려요.",
+    "build_hash": "26e12a228f"
+   },
+   "text_hash": "577e0b9377"
+  },
+  "double-initial-s-07": {
+   "normal": {
+    "file": "audio/double-initial-s-07-normal-553479ce65.mp3",
+    "dur": 2.26,
+    "take": 0,
+    "heard": "고양이가 꼬리를 세워요.",
+    "build_hash": "12d52667ce"
+   },
+   "slow": {
+    "file": "audio/double-initial-s-07-slow-3efddfa7fc.mp3",
+    "dur": 3.72,
+    "take": 0,
+    "heard": "고양이가 꼬리를 세워요.",
+    "build_hash": "3e33a3ee49"
+   },
+   "text_hash": "3f49d7200d"
+  },
+  "double-initial-s-08": {
+   "normal": {
+    "file": "audio/double-initial-s-08-normal-e0aea05512.mp3",
+    "dur": 1.8,
+    "take": 0,
+    "heard": "마른 빨래를 개요.",
+    "build_hash": "69718abb6d"
+   },
+   "slow": {
+    "file": "audio/double-initial-s-08-slow-456742bbfe.mp3",
+    "dur": 3.22,
+    "take": 0,
+    "heard": "말은 빨래를 개요.",
+    "build_hash": "0c222d822f"
+   },
+   "text_hash": "1369a44f9c"
+  },
+  "double-initial-s-09": {
+   "normal": {
+    "file": "audio/double-initial-s-09-normal-04fe82cf8c.mp3",
+    "dur": 1.86,
+    "take": 0,
+    "heard": "친구랑 씨름해요.",
+    "build_hash": "30bc82615b"
+   },
+   "slow": {
+    "file": "audio/double-initial-s-09-slow-f01ff77203.mp3",
+    "dur": 2.58,
+    "take": 0,
+    "heard": "친구랑 씨름해요.",
+    "build_hash": "0feeae32ce"
+   },
+   "text_hash": "0678bb2624"
+  },
+  "double-initial-s-10": {
+   "normal": {
+    "file": "audio/double-initial-s-10-normal-7bc7f3fca8.mp3",
+    "dur": 1.46,
+    "take": 0,
+    "heard": "찌개가 짜요.",
+    "build_hash": "0af48184d7"
+   },
+   "slow": {
+    "file": "audio/double-initial-s-10-slow-48964e31f4.mp3",
+    "dur": 2.3,
+    "take": 1,
+    "heard": "찌개가 짜요.",
+    "build_hash": "9e5c2fef94"
+   },
+   "text_hash": "b81cb24c3e"
+  },
+  "liaison-w-01": {
+   "normal": {
+    "file": "audio/liaison-w-01-normal-fe9ba4c67c.mp3",
+    "dur": 0.9,
+    "take": 0,
+    "heard": "음악",
+    "build_hash": "d302994720"
+   },
+   "text_hash": "510d403bbd"
+  },
+  "liaison-w-02": {
+   "normal": {
+    "file": "audio/liaison-w-02-normal-f078a7094b.mp3",
+    "dur": 1.14,
+    "take": 0,
+    "heard": "놀이터",
+    "build_hash": "193b8f7fd8"
+   },
+   "text_hash": "6d37dd81a5"
+  },
+  "liaison-w-03": {
+   "normal": {
+    "file": "audio/liaison-w-03-normal-15d005d944.mp3",
+    "dur": 1.2,
+    "take": 0,
+    "heard": "목요일",
+    "build_hash": "5a9702cca1"
+   },
+   "text_hash": "efceb92750"
+  },
+  "liaison-w-04": {
+   "normal": {
+    "file": "audio/liaison-w-04-normal-cec612e5f2.mp3",
+    "dur": 1.12,
+    "take": 0,
+    "heard": "일요일",
+    "build_hash": "3e8fe66e42"
+   },
+   "text_hash": "aea5d45cb8"
+  },
+  "liaison-w-05": {
+   "normal": {
+    "file": "audio/liaison-w-05-normal-b61b447f9c.mp3",
+    "dur": 1.0,
+    "take": 0,
+    "heard": "얼음",
+    "build_hash": "e026fbf404"
+   },
+   "text_hash": "ff176e9bab"
+  },
+  "liaison-w-06": {
+   "normal": {
+    "file": "audio/liaison-w-06-normal-8afc6a19a4.mp3",
+    "dur": 1.04,
+    "take": 0,
+    "heard": "웃음",
+    "build_hash": "f8fac4c6a9"
+   },
+   "text_hash": "d5e56161ac"
+  },
+  "liaison-w-07": {
+   "normal": {
+    "file": "audio/liaison-w-07-normal-00e8d623ec.mp3",
+    "dur": 0.92,
+    "take": 0,
+    "heard": "문어",
+    "build_hash": "426b064569"
+   },
+   "text_hash": "e18891d2ec"
+  },
+  "liaison-w-08": {
+   "normal": {
+    "file": "audio/liaison-w-08-normal-eca33b3871.mp3",
+    "dur": 0.92,
+    "take": 0,
+    "heard": "낙엽",
+    "build_hash": "8089034139"
+   },
+   "text_hash": "c97923605c"
+  },
+  "liaison-w-09": {
+   "normal": {
+    "file": "audio/liaison-w-09-normal-785793e0be.mp3",
+    "dur": 1.06,
+    "take": 0,
+    "heard": "국어",
+    "build_hash": "f5ce125374"
+   },
+   "text_hash": "e8155ed124"
+  },
+  "liaison-w-10": {
+   "normal": {
+    "file": "audio/liaison-w-10-normal-bddc888c85.mp3",
+    "dur": 1.28,
+    "take": 0,
+    "heard": "동물원",
+    "build_hash": "4b220dd496"
+   },
+   "text_hash": "7e1be840c6"
+  },
+  "liaison-s-01": {
+   "normal": {
+    "file": "audio/liaison-s-01-normal-aba29f284d.mp3",
+    "dur": 1.82,
+    "take": 0,
+    "heard": "놀이터에서 놀아요.",
+    "build_hash": "1c86d1c29a"
+   },
+   "slow": {
+    "file": "audio/liaison-s-01-slow-ba872056ed.mp3",
+    "dur": 2.64,
+    "take": 0,
+    "heard": "놀이터에서 놀아요.",
+    "build_hash": "b80137235c"
+   },
+   "text_hash": "cf791520ed"
+  },
+  "liaison-s-02": {
+   "normal": {
+    "file": "audio/liaison-s-02-normal-def5e6558f.mp3",
+    "dur": 1.56,
+    "take": 0,
+    "heard": "얼음이 녹아요.",
+    "build_hash": "17c74d88af"
+   },
+   "slow": {
+    "file": "audio/liaison-s-02-slow-61a0de5e82.mp3",
+    "dur": 2.62,
+    "take": 0,
+    "heard": "얼음이 녹아요.",
+    "build_hash": "c6ddef329e"
+   },
+   "text_hash": "d539d6d4f0"
+  },
+  "liaison-s-03": {
+   "normal": {
+    "file": "audio/liaison-s-03-normal-7d2d7d8345.mp3",
+    "dur": 1.58,
+    "take": 0,
+    "heard": "아기가 웃어요.",
+    "build_hash": "82efa527cd"
+   },
+   "slow": {
+    "file": "audio/liaison-s-03-slow-710a048eaf.mp3",
+    "dur": 2.52,
+    "take": 1,
+    "heard": "아기가 웃어요.",
+    "build_hash": "8d4d742835"
+   },
+   "text_hash": "5c0e0d3812"
+  },
+  "liaison-s-04": {
+   "normal": {
+    "file": "audio/liaison-s-04-normal-7384f6237a.mp3",
+    "dur": 1.7,
+    "take": 0,
+    "heard": "목요일에 만나요.",
+    "build_hash": "c7ecbe4fcb"
+   },
+   "slow": {
+    "file": "audio/liaison-s-04-slow-da85e26168.mp3",
+    "dur": 2.76,
+    "take": 0,
+    "heard": "목요일에 만나요.",
+    "build_hash": "04afe1e4ac"
+   },
+   "text_hash": "0c68020406"
+  },
+  "liaison-s-05": {
+   "normal": {
+    "file": "audio/liaison-s-05-normal-07e575ac69.mp3",
+    "dur": 2.1,
+    "take": 0,
+    "heard": "고양이가 밥을 먹어요.",
+    "build_hash": "b8b2b10a0e"
+   },
+   "slow": {
+    "file": "audio/liaison-s-05-slow-7a96a72ef2.mp3",
+    "dur": 3.74,
+    "take": 0,
+    "heard": "고양이가 밥을 먹어요.",
+    "build_hash": "f4a759b51f"
+   },
+   "text_hash": "e95f58d043"
+  },
+  "liaison-s-06": {
+   "normal": {
+    "file": "audio/liaison-s-06-normal-bc8c80e2bb.mp3",
+    "dur": 2.08,
+    "take": 0,
+    "heard": "선생님이 책을 펴요.",
+    "build_hash": "dbe794ba00"
+   },
+   "slow": {
+    "file": "audio/liaison-s-06-slow-a37fdf66da.mp3",
+    "dur": 3.44,
+    "take": 1,
+    "heard": "선생님이 책을 펴요.",
+    "build_hash": "6542850eb9"
+   },
+   "text_hash": "b0b83e5713"
+  },
+  "liaison-s-07": {
+   "normal": {
+    "file": "audio/liaison-s-07-normal-80d2f54932.mp3",
+    "dur": 1.58,
+    "take": 0,
+    "heard": "손을 씻어요.",
+    "build_hash": "f94f0584d5"
+   },
+   "slow": {
+    "file": "audio/liaison-s-07-slow-faf9956447.mp3",
+    "dur": 2.36,
+    "take": 0,
+    "heard": "손을 씻어요.",
+    "build_hash": "64633decba"
+   },
+   "text_hash": "136a198068"
+  },
+  "liaison-s-08": {
+   "normal": {
+    "file": "audio/liaison-s-08-normal-ea88ec542c.mp3",
+    "dur": 1.72,
+    "take": 0,
+    "heard": "하늘에 별이 떠요.",
+    "build_hash": "957b26de80"
+   },
+   "slow": {
+    "file": "audio/liaison-s-08-slow-5d1f7786a8.mp3",
+    "dur": 3.1,
+    "take": 2,
+    "heard": "하늘에 별이 떠요.",
+    "build_hash": "ccc9c0d387"
+   },
+   "text_hash": "0c2ce77708"
+  },
+  "liaison-s-09": {
+   "normal": {
+    "file": "audio/liaison-s-09-normal-32c5e3664d.mp3",
+    "dur": 1.96,
+    "take": 0,
+    "heard": "사과를 반으로 나누어요.",
+    "build_hash": "f16031d460"
+   },
+   "slow": {
+    "file": "audio/liaison-s-09-slow-6df79816b9.mp3",
+    "dur": 3.72,
+    "take": 0,
+    "heard": "사과를 반으로 나눠요.",
+    "build_hash": "95ee76645c"
+   },
+   "text_hash": "49682d643b"
+  },
+  "liaison-s-10": {
+   "normal": {
+    "file": "audio/liaison-s-10-normal-5f2c11c87a.mp3",
+    "dur": 1.62,
+    "take": 0,
+    "heard": "강물이 흘러요.",
+    "build_hash": "142f35f7a3"
+   },
+   "slow": {
+    "file": "audio/liaison-s-10-slow-61b144742e.mp3",
+    "dur": 2.42,
+    "take": 1,
+    "heard": "강물이 흘러요.",
+    "build_hash": "90fd32fd47"
+   },
+   "text_hash": "851c5a3f34"
+  },
+  "tensing-w-01": {
+   "normal": {
+    "file": "audio/tensing-w-01-normal-86ed879024.mp3",
+    "dur": 1.1,
+    "take": 0,
+    "heard": "학교",
+    "build_hash": "84828e9242"
+   },
+   "text_hash": "98fae39dc3"
+  },
+  "tensing-w-02": {
+   "normal": {
+    "file": "audio/tensing-w-02-normal-dc6511aeb5.mp3",
+    "dur": 1.16,
+    "take": 0,
+    "heard": "국수",
+    "build_hash": "8a4d95a523"
+   },
+   "text_hash": "1d44fb1aa3"
+  },
+  "tensing-w-03": {
+   "normal": {
+    "file": "audio/tensing-w-03-normal-ad29a9284b.mp3",
+    "dur": 1.16,
+    "take": 0,
+    "heard": "접시",
+    "build_hash": "76c62849ce"
+   },
+   "text_hash": "bbdfbb05a7"
+  },
+  "tensing-w-04": {
+   "normal": {
+    "file": "audio/tensing-w-04-normal-ceaa65184e.mp3",
+    "dur": 1.2,
+    "take": 0,
+    "heard": "책상",
+    "build_hash": "7ace1c8de9"
+   },
+   "text_hash": "84e5007491"
+  },
+  "tensing-w-05": {
+   "normal": {
+    "file": "audio/tensing-w-05-normal-3abd3f5d2b.mp3",
+    "dur": 1.16,
+    "take": 0,
+    "heard": "숙제",
+    "build_hash": "4e002f5e1d"
+   },
+   "text_hash": "0b6f607cc0"
+  },
+  "tensing-w-06": {
+   "normal": {
+    "file": "audio/tensing-w-06-normal-22b7756ec0.mp3",
+    "dur": 1.08,
+    "take": 0,
+    "heard": "박수",
+    "build_hash": "d6f56cab3b"
+   },
+   "text_hash": "348d7a2937"
+  },
+  "tensing-w-07": {
+   "normal": {
+    "file": "audio/tensing-w-07-normal-32bd1daeaf.mp3",
+    "dur": 1.08,
+    "take": 0,
+    "heard": "약속",
+    "build_hash": "5693da4aa0"
+   },
+   "text_hash": "783cb0166e"
+  },
+  "tensing-w-08": {
+   "normal": {
+    "file": "audio/tensing-w-08-normal-46dc76b84d.mp3",
+    "dur": 1.08,
+    "take": 0,
+    "heard": "축구",
+    "build_hash": "a77101b7ad"
+   },
+   "text_hash": "db778799df"
+  },
+  "tensing-w-09": {
+   "normal": {
+    "file": "audio/tensing-w-09-normal-76c601612c.mp3",
+    "dur": 0.92,
+    "take": 0,
+    "heard": "떡국",
+    "build_hash": "8badc42174"
+   },
+   "text_hash": "a927c896ef"
+  },
+  "tensing-w-10": {
+   "normal": {
+    "file": "audio/tensing-w-10-normal-e1efba65be.mp3",
+    "dur": 1.2,
+    "take": 0,
+    "heard": "목소리",
+    "build_hash": "33f8b2ed4b"
+   },
+   "text_hash": "5667798938"
+  },
+  "tensing-s-01": {
+   "normal": {
+    "file": "audio/tensing-s-01-normal-db4e4ed908.mp3",
+    "dur": 2.0,
+    "take": 0,
+    "heard": "친구와 학교에 가요.",
+    "build_hash": "9cdda2d029"
+   },
+   "slow": {
+    "file": "audio/tensing-s-01-slow-1642e34496.mp3",
+    "dur": 4.38,
+    "take": 0,
+    "heard": "친구와 학교에 가요.",
+    "build_hash": "fb7f67cee3"
+   },
+   "text_hash": "2f843002da"
+  },
+  "tensing-s-02": {
+   "normal": {
+    "file": "audio/tensing-s-02-normal-50840c2b17.mp3",
+    "dur": 1.88,
+    "take": 0,
+    "heard": "숙제를 먼저 해요.",
+    "build_hash": "80374abebf"
+   },
+   "slow": {
+    "file": "audio/tensing-s-02-slow-3044a76fd1.mp3",
+    "dur": 3.62,
+    "take": 0,
+    "heard": "숙제를 먼저 해요.",
+    "build_hash": "1cc6bdb1a4"
+   },
+   "text_hash": "045a5fdbb7"
+  },
+  "tensing-s-03": {
+   "normal": {
+    "file": "audio/tensing-s-03-normal-a705b8eaca.mp3",
+    "dur": 1.82,
+    "take": 0,
+    "heard": "책상 위를 치워요.",
+    "build_hash": "1626425655"
+   },
+   "slow": {
+    "file": "audio/tensing-s-03-slow-0a79f8aa57.mp3",
+    "dur": 3.44,
+    "take": 0,
+    "heard": "책상 위를 치워요.",
+    "build_hash": "e39e2de413"
+   },
+   "text_hash": "b0d4b6e340"
+  },
+  "tensing-s-04": {
+   "normal": {
+    "file": "audio/tensing-s-04-normal-e44463d419.mp3",
+    "dur": 1.58,
+    "take": 0,
+    "heard": "국수가 길어요.",
+    "build_hash": "de0b83b092"
+   },
+   "slow": {
+    "file": "audio/tensing-s-04-slow-cce6895c97.mp3",
+    "dur": 2.54,
+    "take": 0,
+    "heard": "국수가 길어요.",
+    "build_hash": "57dc291b2e"
+   },
+   "text_hash": "9d621a50ee"
+  },
+  "tensing-s-05": {
+   "normal": {
+    "file": "audio/tensing-s-05-normal-0c261f6ec3.mp3",
+    "dur": 1.92,
+    "take": 0,
+    "heard": "떡을 접시에 담아요.",
+    "build_hash": "298f7e0a2d"
+   },
+   "slow": {
+    "file": "audio/tensing-s-05-slow-bdae56a09c.mp3",
+    "dur": 3.48,
+    "take": 0,
+    "heard": "떡을 접시에 담아요.",
+    "build_hash": "84eaa2e979"
+   },
+   "text_hash": "508a276f42"
+  },
+  "tensing-s-06": {
+   "normal": {
+    "file": "audio/tensing-s-06-normal-4e0ab65c84.mp3",
+    "dur": 2.52,
+    "take": 0,
+    "heard": "우와, 모두 박수를 쳐요.",
+    "build_hash": "9f46b5664f"
+   },
+   "slow": {
+    "file": "audio/tensing-s-06-slow-63ee3c71e7.mp3",
+    "dur": 4.52,
+    "take": 2,
+    "heard": "우와 모두 박수를 쳐요.",
+    "build_hash": "ae6b113b37"
+   },
+   "text_hash": "d77501068a"
+  },
+  "tensing-s-07": {
+   "normal": {
+    "file": "audio/tensing-s-07-normal-8667f6d0ba.mp3",
+    "dur": 1.86,
+    "take": 0,
+    "heard": "언제 축구를 할까요?",
+    "build_hash": "8bc6f38285"
+   },
+   "slow": {
+    "file": "audio/tensing-s-07-slow-e04bd61869.mp3",
+    "dur": 3.48,
+    "take": 1,
+    "heard": "언제 축구를 할까요?",
+    "build_hash": "8ee74647d7"
+   },
+   "text_hash": "4514389317"
+  },
+  "tensing-s-08": {
+   "normal": {
+    "file": "audio/tensing-s-08-normal-bb6c2e4311.mp3",
+    "dur": 1.72,
+    "take": 0,
+    "heard": "약속을 지켜요.",
+    "build_hash": "20f6558a19"
+   },
+   "slow": {
+    "file": "audio/tensing-s-08-slow-530ec15075.mp3",
+    "dur": 2.54,
+    "take": 2,
+    "heard": "약속을 지켜요.",
+    "build_hash": "4a1026b41f"
+   },
+   "text_hash": "c045546e36"
+  },
+  "tensing-s-09": {
+   "normal": {
+    "file": "audio/tensing-s-09-normal-cad26e3c4a.mp3",
+    "dur": 1.7,
+    "take": 0,
+    "heard": "목소리가 작아요.",
+    "build_hash": "3b6256d854"
+   },
+   "slow": {
+    "file": "audio/tensing-s-09-slow-f7c029a1b2.mp3",
+    "dur": 2.58,
+    "take": 1,
+    "heard": "목소리가 작아요.",
+    "build_hash": "34ac1cba47"
+   },
+   "text_hash": "259ab1ddb3"
+  },
+  "tensing-s-10": {
+   "normal": {
+    "file": "audio/tensing-s-10-normal-86df416ac0.mp3",
+    "dur": 2.22,
+    "take": 0,
+    "heard": "식당에서 밥을 먹어요.",
+    "build_hash": "f4c660eec4"
+   },
+   "slow": {
+    "file": "audio/tensing-s-10-slow-b31ff7b3c5.mp3",
+    "dur": 3.62,
+    "take": 0,
+    "heard": "식당에서 밥을 먹어요.",
+    "build_hash": "9628b75954"
+   },
+   "text_hash": "39c0ead3c9"
+  },
+  "double-batchim-1-w-02": {
+   "normal": {
+    "file": "audio/double-batchim-1-w-02-normal-29bc185752.mp3",
+    "dur": 0.82,
+    "take": 1,
+    "heard": "흑",
+    "build_hash": "91498567d8"
+   },
+   "text_hash": "0ccd6e4135"
+  },
+  "double-batchim-1-w-03": {
+   "normal": {
+    "file": "audio/double-batchim-1-w-03-normal-e539b3f88d.mp3",
+    "dur": 0.76,
+    "take": 0,
+    "heard": "갑",
+    "build_hash": "2a99826bb3"
+   },
+   "text_hash": "1f34a5f042"
+  },
+  "double-batchim-1-w-04": {
+   "normal": {
+    "file": "audio/double-batchim-1-w-04-normal-e07d05f614.mp3",
+    "dur": 0.98,
+    "take": 0,
+    "heard": "여덟",
+    "build_hash": "623984b374"
+   },
+   "text_hash": "fe9f1a39ca"
+  },
+  "double-batchim-1-w-05": {
+   "normal": {
+    "file": "audio/double-batchim-1-w-05-normal-3a74954b96.mp3",
+    "dur": 1.3,
+    "take": 0,
+    "heard": "넓다.",
+    "build_hash": "b9df53b5f1"
+   },
+   "text_hash": "89fa34462e"
+  },
+  "double-batchim-1-w-06": {
+   "normal": {
+    "file": "audio/double-batchim-1-w-06-normal-bd8ae8b62a.mp3",
+    "dur": 1.08,
+    "take": 0,
+    "heard": "짧다.",
+    "build_hash": "ced75a504e"
+   },
+   "text_hash": "ec96107abb"
+  },
+  "double-batchim-1-w-08": {
+   "normal": {
+    "file": "audio/double-batchim-1-w-08-normal-f764f09948.mp3",
+    "dur": 1.02,
+    "take": 0,
+    "heard": "맑다.",
+    "build_hash": "7df5bdcb0c"
+   },
+   "text_hash": "d8f8a2212d"
+  },
+  "double-batchim-1-w-09": {
+   "normal": {
+    "file": "audio/double-batchim-1-w-09-normal-52e3b47dc7.mp3",
+    "dur": 1.12,
+    "take": 0,
+    "heard": "낚시",
+    "build_hash": "9cf1a3b047"
+   },
+   "text_hash": "1b5178dd39"
+  },
+  "double-batchim-1-s-01": {
+   "normal": {
+    "file": "audio/double-batchim-1-s-01-normal-f80aefc48a.mp3",
+    "dur": 1.92,
+    "take": 0,
+    "heard": "닭이 모이를 먹어요.",
+    "build_hash": "4fc00a2a6b"
+   },
+   "slow": {
+    "file": "audio/double-batchim-1-s-01-slow-1a10c6ff5c.mp3",
+    "dur": 3.62,
+    "take": 1,
+    "heard": "닭이 모이를 먹어요.",
+    "build_hash": "ad18be8e99"
+   },
+   "text_hash": "616a873f45"
+  },
+  "double-batchim-1-s-02": {
+   "normal": {
+    "file": "audio/double-batchim-1-s-02-normal-fa3ac68a3f.mp3",
+    "dur": 1.62,
+    "take": 0,
+    "heard": "하늘이 맑아요.",
+    "build_hash": "7df0f495f3"
+   },
+   "slow": {
+    "file": "audio/double-batchim-1-s-02-slow-617e917a26.mp3",
+    "dur": 2.24,
+    "take": 2,
+    "heard": "하늘이 맑아요.",
+    "build_hash": "9e45b3c7c1"
+   },
+   "text_hash": "5ee74b47bb"
+  },
+  "double-batchim-1-s-03": {
+   "normal": {
+    "file": "audio/double-batchim-1-s-03-normal-64541250ff.mp3",
+    "dur": 1.76,
+    "take": 0,
+    "heard": "손톱을 깎아요.",
+    "build_hash": "9890c03437"
+   },
+   "slow": {
+    "file": "audio/double-batchim-1-s-03-slow-8baee3e753.mp3",
+    "dur": 2.48,
+    "take": 0,
+    "heard": "손톱을 깎아요.",
+    "build_hash": "ab6e2b787b"
+   },
+   "text_hash": "0eca1fd793"
+  },
+  "double-batchim-1-s-04": {
+   "normal": {
+    "file": "audio/double-batchim-1-s-04-normal-15927c493c.mp3",
+    "dur": 2.16,
+    "take": 0,
+    "heard": "자기 전에 이를 닦아요.",
+    "build_hash": "fb35e6e5b9"
+   },
+   "slow": {
+    "file": "audio/double-batchim-1-s-04-slow-2aa62160b4.mp3",
+    "dur": 4.58,
+    "take": 0,
+    "heard": "자기 전에 이를 닦아요.",
+    "build_hash": "fb83c6ae06"
+   },
+   "text_hash": "ee3c49b190"
+  },
+  "double-batchim-1-s-05": {
+   "normal": {
+    "file": "audio/double-batchim-1-s-05-normal-2ff04e6338.mp3",
+    "dur": 1.66,
+    "take": 0,
+    "heard": "연필이 짧아요.",
+    "build_hash": "0527be62a9"
+   },
+   "slow": {
+    "file": "audio/double-batchim-1-s-05-slow-8097942ceb.mp3",
+    "dur": 2.64,
+    "take": 0,
+    "heard": "연필이 짧아요.",
+    "build_hash": "8d4260ccfa"
+   },
+   "text_hash": "19dcf93e1a"
+  },
+  "double-batchim-1-s-06": {
+   "normal": {
+    "file": "audio/double-batchim-1-s-06-normal-a9ec7d8304.mp3",
+    "dur": 1.74,
+    "take": 0,
+    "heard": "운동장이 넓어요.",
+    "build_hash": "9fd0019ca7"
+   },
+   "slow": {
+    "file": "audio/double-batchim-1-s-06-slow-46bcf42d3a.mp3",
+    "dur": 2.72,
+    "take": 0,
+    "heard": "운동장이 넓어요.",
+    "build_hash": "a6bdefdbc3"
+   },
+   "text_hash": "93d839b6ff"
+  },
+  "double-batchim-1-s-07": {
+   "normal": {
+    "file": "audio/double-batchim-1-s-07-normal-c02520a81c.mp3",
+    "dur": 2.08,
+    "take": 0,
+    "heard": "흙으로 무엇을 만들까요?",
+    "build_hash": "9ba190fbd6"
+   },
+   "slow": {
+    "file": "audio/double-batchim-1-s-07-slow-7bfd536185.mp3",
+    "dur": 3.66,
+    "take": 2,
+    "heard": "흙으로 무엇을 만들까요?",
+    "build_hash": "0f7296b0d1"
+   },
+   "text_hash": "79e80c5339"
+  },
+  "double-batchim-1-s-08": {
+   "normal": {
+    "file": "audio/double-batchim-1-s-08-normal-18b024ba39.mp3",
+    "dur": 2.02,
+    "take": 0,
+    "heard": "사과값이 비싸요.",
+    "build_hash": "e68fd78301"
+   },
+   "slow": {
+    "file": "audio/double-batchim-1-s-08-slow-372dce27e9.mp3",
+    "dur": 3.54,
+    "take": 0,
+    "heard": "사과 값이 비싸요.",
+    "build_hash": "c741ac44db"
+   },
+   "text_hash": "003b248797"
+  },
+  "double-batchim-1-s-09": {
+   "normal": {
+    "file": "audio/double-batchim-1-s-09-normal-94eb0e0ca6.mp3",
+    "dur": 2.34,
+    "take": 0,
+    "heard": "도서관에서 책을 읽어요.",
+    "build_hash": "e829b591c2"
+   },
+   "slow": {
+    "file": "audio/double-batchim-1-s-09-slow-683cda1231.mp3",
+    "dur": 4.0,
+    "take": 0,
+    "heard": "도서관에서 책을 읽어요.",
+    "build_hash": "eb114eb52a"
+   },
+   "text_hash": "f85976444b"
+  },
+  "double-batchim-1-s-10": {
+   "normal": {
+    "file": "audio/double-batchim-1-s-10-normal-a38533a896.mp3",
+    "dur": 2.12,
+    "take": 2,
+    "heard": "오리가 여덟 마리 있어요.",
+    "build_hash": "fb28aab325"
+   },
+   "slow": {
+    "file": "audio/double-batchim-1-s-10-slow-e70ff499a8.mp3",
+    "dur": 4.84,
+    "take": 1,
+    "heard": "우리가 여덟 말이 있어요.",
+    "build_hash": "4c556d4d1f"
+   },
+   "text_hash": "9bb8edea61"
+  },
+  "same-sound-batchim-w-01": {
+   "normal": {
+    "file": "audio/same-sound-batchim-w-01-normal-87219df5c6.mp3",
+    "dur": 0.78,
+    "take": 1,
+    "heard": "꽃",
+    "build_hash": "de3dfc9774"
+   },
+   "text_hash": "27b0d0c6fb"
+  },
+  "same-sound-batchim-w-02": {
+   "normal": {
+    "file": "audio/same-sound-batchim-w-02-normal-c2cdfa70a3.mp3",
+    "dur": 0.88,
+    "take": 2,
+    "heard": "부엌",
+    "build_hash": "6b2c97620b"
+   },
+   "text_hash": "786c3dc2ec"
+  },
+  "same-sound-batchim-w-04": {
+   "normal": {
+    "file": "audio/same-sound-batchim-w-04-normal-d183c1a224.mp3",
+    "dur": 0.84,
+    "take": 0,
+    "heard": "무릎",
+    "build_hash": "75d9fdf3ee"
+   },
+   "text_hash": "2182d93241"
+  },
+  "same-sound-batchim-w-07": {
+   "normal": {
+    "file": "audio/same-sound-batchim-w-07-normal-8fbb5bfc07.mp3",
+    "dur": 0.84,
+    "take": 2,
+    "heard": "받",
+    "build_hash": "1053494bda"
+   },
+   "text_hash": "1bba90a5b1"
+  },
+  "same-sound-batchim-w-08": {
+   "normal": {
+    "file": "audio/same-sound-batchim-w-08-normal-0e618bbbf6.mp3",
+    "dur": 0.74,
+    "take": 0,
+    "heard": "끝.",
+    "build_hash": "d4e1aebc5e"
+   },
+   "text_hash": "7fc905d958"
+  },
+  "same-sound-batchim-w-09": {
+   "normal": {
+    "file": "audio/same-sound-batchim-w-09-normal-166ec8f458.mp3",
+    "dur": 0.96,
+    "take": 0,
+    "heard": "바깥.",
+    "build_hash": "513f9f4efa"
+   },
+   "text_hash": "20535e1837"
+  },
+  "same-sound-batchim-w-10": {
+   "normal": {
+    "file": "audio/same-sound-batchim-w-10-normal-dea2ef3cfa.mp3",
+    "dur": 1.02,
+    "take": 0,
+    "heard": "꽃밭",
+    "build_hash": "a34f77fc22"
+   },
+   "text_hash": "6d2dd894b2"
+  },
+  "same-sound-batchim-s-01": {
+   "normal": {
+    "file": "audio/same-sound-batchim-s-01-normal-f0e3c67ff5.mp3",
+    "dur": 2.1,
+    "take": 0,
+    "heard": "꽃 위에 나비가 날아와요.",
+    "build_hash": "1faf6670a8"
+   },
+   "slow": {
+    "file": "audio/same-sound-batchim-s-01-slow-5a8f176d98.mp3",
+    "dur": 4.64,
+    "take": 1,
+    "heard": "꽃 위에 나비가 날아와요.",
+    "build_hash": "afa444af2a"
+   },
+   "text_hash": "0163d0d8e2"
+  },
+  "same-sound-batchim-s-02": {
+   "normal": {
+    "file": "audio/same-sound-batchim-s-02-normal-d38278daeb.mp3",
+    "dur": 1.76,
+    "take": 0,
+    "heard": "부엌 창문을 열어요.",
+    "build_hash": "23dd85168c"
+   },
+   "slow": {
+    "file": "audio/same-sound-batchim-s-02-slow-db5f4f03ca.mp3",
+    "dur": 3.34,
+    "take": 0,
+    "heard": "부엌 창문을 열어요.",
+    "build_hash": "b9a8dd6df8"
+   },
+   "text_hash": "8063c78f9f"
+  },
+  "same-sound-batchim-s-03": {
+   "normal": {
+    "file": "audio/same-sound-batchim-s-03-normal-ff2e6e8db0.mp3",
+    "dur": 2.36,
+    "take": 0,
+    "heard": "숲속에서 새가 노래예요.",
+    "build_hash": "13a7d62347"
+   },
+   "slow": {
+    "file": "audio/same-sound-batchim-s-03-slow-f866d6c6b5.mp3",
+    "dur": 4.12,
+    "take": 0,
+    "heard": "숲속에서 새가 노래해요.",
+    "build_hash": "ca48783a6f"
+   },
+   "text_hash": "41391e8a75"
+  },
+  "same-sound-batchim-s-04": {
+   "normal": {
+    "file": "audio/same-sound-batchim-s-04-normal-e662eb25e3.mp3",
+    "dur": 1.8,
+    "take": 0,
+    "heard": "물이 무릎까지 와요.",
+    "build_hash": "385d6e6b95"
+   },
+   "text_hash": "c5b7c0aa47",
+   "slow": {
+    "file": "audio/same-sound-batchim-s-04-slow-da6977b290.mp3",
+    "dur": 3.76,
+    "take": 4,
+    "heard": "물이 무릎까지 와요.",
+    "build_hash": "f86c8feb3e"
+   }
+  },
+  "same-sound-batchim-s-05": {
+   "normal": {
+    "file": "audio/same-sound-batchim-s-05-normal-b041e4b8d9.mp3",
+    "dur": 1.92,
+    "take": 0,
+    "heard": "옷장에 옷을 걸어요.",
+    "build_hash": "91713cabee"
+   },
+   "slow": {
+    "file": "audio/same-sound-batchim-s-05-slow-eb4284a9ed.mp3",
+    "dur": 3.54,
+    "take": 2,
+    "heard": "옷장에 옷을 걸어요.",
+    "build_hash": "a8a6241ba2"
+   },
+   "text_hash": "052d365e00"
+  },
+  "same-sound-batchim-s-06": {
+   "normal": {
+    "file": "audio/same-sound-batchim-s-06-normal-96c7e09378.mp3",
+    "dur": 1.78,
+    "take": 0,
+    "heard": "꽃밭에 물을 줘요.",
+    "build_hash": "c39cea206a"
+   },
+   "slow": {
+    "file": "audio/same-sound-batchim-s-06-slow-98bb230d43.mp3",
+    "dur": 4.84,
+    "take": 2,
+    "heard": "꽃밭에 물을 줘요.",
+    "build_hash": "39df5dd975"
+   },
+   "text_hash": "a3c3f41d67"
+  },
+  "same-sound-batchim-s-07": {
+   "normal": {
+    "file": "audio/same-sound-batchim-s-07-normal-0402a2f2b3.mp3",
+    "dur": 1.6,
+    "take": 0,
+    "heard": "끝까지 달려요.",
+    "build_hash": "4d1472b2e2"
+   },
+   "slow": {
+    "file": "audio/same-sound-batchim-s-07-slow-8787ef6d96.mp3",
+    "dur": 2.46,
+    "take": 0,
+    "heard": "끝까지 달려요.",
+    "build_hash": "146aec0ee7"
+   },
+   "text_hash": "8200024ddc"
+  },
+  "same-sound-batchim-s-08": {
+   "normal": {
+    "file": "audio/same-sound-batchim-s-08-normal-035093da48.mp3",
+    "dur": 2.3,
+    "take": 0,
+    "heard": "젓가락으로 콩을 집어요.",
+    "build_hash": "ca223310ab"
+   },
+   "slow": {
+    "file": "audio/same-sound-batchim-s-08-slow-886be4a13f.mp3",
+    "dur": 3.6,
+    "take": 0,
+    "heard": "젓가락으로 콩을 집어요.",
+    "build_hash": "b2df021c52"
+   },
+   "text_hash": "c0af5b9b7a"
+  },
+  "same-sound-batchim-s-09": {
+   "normal": {
+    "file": "audio/same-sound-batchim-s-09-normal-1db4ea0e50.mp3",
+    "dur": 2.04,
+    "take": 0,
+    "heard": "고양이가 낮잠을 자요.",
+    "build_hash": "0b7627bc51"
+   },
+   "slow": {
+    "file": "audio/same-sound-batchim-s-09-slow-e8c2516b00.mp3",
+    "dur": 3.82,
+    "take": 3,
+    "heard": "고양이가 낮잠을 자요.",
+    "build_hash": "d39a4eb942"
+   },
+   "text_hash": "08b5c1cada"
+  },
+  "same-sound-batchim-s-10": {
+   "normal": {
+    "file": "audio/same-sound-batchim-s-10-normal-1a376b6a13.mp3",
+    "dur": 1.54,
+    "take": 0,
+    "heard": "겉옷을 입어요.",
+    "build_hash": "152f167428"
+   },
+   "slow": {
+    "file": "audio/same-sound-batchim-s-10-slow-787094d599.mp3",
+    "dur": 2.36,
+    "take": 1,
+    "heard": "겉옷을 입어요.",
+    "build_hash": "2e016c1696"
+   },
+   "text_hash": "4f14e4f5e9"
+  },
+  "h-sound-w-01": {
+   "normal": {
+    "file": "audio/h-sound-w-01-normal-bf48509188.mp3",
+    "dur": 1.12,
+    "take": 0,
+    "heard": "좋다.",
+    "build_hash": "90a361ad20"
+   },
+   "text_hash": "5988986f1b"
+  },
+  "h-sound-w-02": {
+   "normal": {
+    "file": "audio/h-sound-w-02-normal-13da4336db.mp3",
+    "dur": 1.0,
+    "take": 0,
+    "heard": "놓다.",
+    "build_hash": "62fb1bc2e7"
+   },
+   "text_hash": "780e4a9379"
+  },
+  "h-sound-w-03": {
+   "normal": {
+    "file": "audio/h-sound-w-03-normal-2916e2748f.mp3",
+    "dur": 1.04,
+    "take": 0,
+    "heard": "넣다.",
+    "build_hash": "9760be4ee7"
+   },
+   "text_hash": "33cad0d978"
+  },
+  "h-sound-w-05": {
+   "normal": {
+    "file": "audio/h-sound-w-05-normal-3a24e97ca8.mp3",
+    "dur": 1.08,
+    "take": 0,
+    "heard": "축하!",
+    "build_hash": "875568c8c1"
+   },
+   "text_hash": "27121c89c1"
+  },
+  "h-sound-w-06": {
+   "normal": {
+    "file": "audio/h-sound-w-06-normal-6f7e8065df.mp3",
+    "dur": 1.24,
+    "take": 0,
+    "heard": "착하다.",
+    "build_hash": "c4c5780750"
+   },
+   "text_hash": "b1ebe411a8"
+  },
+  "h-sound-w-07": {
+   "normal": {
+    "file": "audio/h-sound-w-07-normal-683787c597.mp3",
+    "dur": 1.04,
+    "take": 0,
+    "heard": "입학",
+    "build_hash": "4539d592a6"
+   },
+   "text_hash": "9f47278c9f"
+  },
+  "h-sound-w-08": {
+   "normal": {
+    "file": "audio/h-sound-w-08-normal-d8642d6d90.mp3",
+    "dur": 1.08,
+    "take": 0,
+    "heard": "국화",
+    "build_hash": "e37f38d3d2"
+   },
+   "text_hash": "1d8a3972b6"
+  },
+  "h-sound-w-09": {
+   "normal": {
+    "file": "audio/h-sound-w-09-normal-5a75a841c9.mp3",
+    "dur": 1.14,
+    "take": 0,
+    "heard": "하얗다.",
+    "build_hash": "1442ba4392"
+   },
+   "text_hash": "9f2091dcff"
+  },
+  "h-sound-w-10": {
+   "normal": {
+    "file": "audio/h-sound-w-10-normal-b5e1b4cd2f.mp3",
+    "dur": 1.14,
+    "take": 0,
+    "heard": "빨갛다.",
+    "build_hash": "d58f242a0a"
+   },
+   "text_hash": "2c6076d18c"
+  },
+  "h-sound-s-01": {
+   "normal": {
+    "file": "audio/h-sound-s-01-normal-4e890018f9.mp3",
+    "dur": 2.64,
+    "take": 0,
+    "heard": "와, 생일 축하해요!",
+    "build_hash": "a801cca107"
+   },
+   "slow": {
+    "file": "audio/h-sound-s-01-slow-7dca085999.mp3",
+    "dur": 3.96,
+    "take": 0,
+    "heard": "와, 생일 축하해요!",
+    "build_hash": "d19f0643de"
+   },
+   "text_hash": "2f48e32c2a"
+  },
+  "h-sound-s-02": {
+   "normal": {
+    "file": "audio/h-sound-s-02-normal-be098b43d7.mp3",
+    "dur": 1.68,
+    "take": 0,
+    "heard": "날씨가 좋아요.",
+    "build_hash": "43d3724c4c"
+   },
+   "slow": {
+    "file": "audio/h-sound-s-02-slow-4850fed50a.mp3",
+    "dur": 2.58,
+    "take": 0,
+    "heard": "날씨가 좋아요.",
+    "build_hash": "3b558ce8c8"
+   },
+   "text_hash": "a7e4e78433"
+  },
+  "h-sound-s-03": {
+   "normal": {
+    "file": "audio/h-sound-s-03-normal-b519f98efb.mp3",
+    "dur": 1.96,
+    "take": 0,
+    "heard": "가방에 책을 넣어요.",
+    "build_hash": "c55a96ed59"
+   },
+   "slow": {
+    "file": "audio/h-sound-s-03-slow-5ff87d5f8d.mp3",
+    "dur": 3.64,
+    "take": 0,
+    "heard": "가방에 책을 넣어요.",
+    "build_hash": "3e773a45f4"
+   },
+   "text_hash": "40b1901c91"
+  },
+  "h-sound-s-04": {
+   "normal": {
+    "file": "audio/h-sound-s-04-normal-c0dbe5e648.mp3",
+    "dur": 1.8,
+    "take": 0,
+    "heard": "모래를 높이 쌓아요.",
+    "build_hash": "e0a972d83e"
+   },
+   "slow": {
+    "file": "audio/h-sound-s-04-slow-6f63f3f5b7.mp3",
+    "dur": 3.3,
+    "take": 0,
+    "heard": "모래를 높이 쌓아요.",
+    "build_hash": "7811506c54"
+   },
+   "text_hash": "1906da19fb"
+  },
+  "h-sound-s-05": {
+   "normal": {
+    "file": "audio/h-sound-s-05-normal-1492ae3d73.mp3",
+    "dur": 2.02,
+    "take": 0,
+    "heard": "우리 강아지는 착해요.",
+    "build_hash": "f6bb34ea6a"
+   },
+   "slow": {
+    "file": "audio/h-sound-s-05-slow-b40b07111a.mp3",
+    "dur": 3.56,
+    "take": 2,
+    "heard": "우리 강아지는 착해요.",
+    "build_hash": "3a00032d5b"
+   },
+   "text_hash": "1ad3fcbf37"
+  },
+  "h-sound-s-06": {
+   "normal": {
+    "file": "audio/h-sound-s-06-normal-60241b053d.mp3",
+    "dur": 2.34,
+    "take": 0,
+    "heard": "내년에 학교에 입학해요.",
+    "build_hash": "e128ce1504"
+   },
+   "slow": {
+    "file": "audio/h-sound-s-06-slow-1a0a746298.mp3",
+    "dur": 4.48,
+    "take": 2,
+    "heard": "내년에 학교에 입학해요.",
+    "build_hash": "ed9efc38cb"
+   },
+   "text_hash": "06f8cad4e5"
+  },
+  "h-sound-s-07": {
+   "normal": {
+    "file": "audio/h-sound-s-07-normal-46053cbb23.mp3",
+    "dur": 2.1,
+    "take": 0,
+    "heard": "눈이 하얗게 쌓였어요.",
+    "build_hash": "246ed5b458"
+   },
+   "slow": {
+    "file": "audio/h-sound-s-07-slow-194565076b.mp3",
+    "dur": 4.32,
+    "take": 1,
+    "heard": "눈이 하얗게 쌓였어요.",
+    "build_hash": "7d35e61f07"
+   },
+   "text_hash": "34083af8c8"
+  },
+  "h-sound-s-08": {
+   "normal": {
+    "file": "audio/h-sound-s-08-normal-39a1582ffb.mp3",
+    "dur": 2.24,
+    "take": 0,
+    "heard": "그릇을 어디에 놓을까요?",
+    "build_hash": "de976344fa"
+   },
+   "text_hash": "f5d62dd7c6",
+   "slow": {
+    "file": "audio/h-sound-s-08-slow-0b11d6a170.mp3",
+    "dur": 3.78,
+    "take": 4,
+    "heard": "그릇을 어디에 놓을까요?",
+    "build_hash": "bcb9cbdc5b"
+   }
+  },
+  "h-sound-s-09": {
+   "normal": {
+    "file": "audio/h-sound-s-09-normal-c6586ce110.mp3",
+    "dur": 2.6,
+    "take": 0,
+    "heard": "종이배는 어떻게 접을까요?",
+    "build_hash": "9f2bb1c798"
+   },
+   "slow": {
+    "file": "audio/h-sound-s-09-slow-bd1bcdc028.mp3",
+    "dur": 4.16,
+    "take": 0,
+    "heard": "종이배는 어떻게 접을까요?",
+    "build_hash": "c38c29beaa"
+   },
+   "text_hash": "1238a972d8"
+  },
+  "h-sound-s-10": {
+   "normal": {
+    "file": "audio/h-sound-s-10-normal-16d4713155.mp3",
+    "dur": 2.46,
+    "take": 0,
+    "heard": "사과가 빨갛게 익었어요.",
+    "build_hash": "9658d0ccef"
+   },
+   "slow": {
+    "file": "audio/h-sound-s-10-slow-0d7d5971af.mp3",
+    "dur": 4.06,
+    "take": 1,
+    "heard": "사과가 빨갛게 익었어요.",
+    "build_hash": "0f375b07fd"
+   },
+   "text_hash": "634afa85c5"
+  },
+  "double-batchim-2-w-01": {
+   "normal": {
+    "file": "audio/double-batchim-2-w-01-normal-90c8c4a4ad.mp3",
+    "dur": 1.18,
+    "take": 0,
+    "heard": "많다.",
+    "build_hash": "5d491288f3"
+   },
+   "text_hash": "8f7c756da0"
+  },
+  "double-batchim-2-w-02": {
+   "normal": {
+    "file": "audio/double-batchim-2-w-02-normal-936a472d09.mp3",
+    "dur": 1.32,
+    "take": 0,
+    "heard": "괜찮다.",
+    "build_hash": "cbd647b4b0"
+   },
+   "text_hash": "ecc9a733fd"
+  },
+  "double-batchim-2-w-03": {
+   "normal": {
+    "file": "audio/double-batchim-2-w-03-normal-f75e26276b.mp3",
+    "dur": 1.02,
+    "take": 0,
+    "heard": "끊다.",
+    "build_hash": "8c79c88ab2"
+   },
+   "text_hash": "050f5a3f5e"
+  },
+  "double-batchim-2-w-04": {
+   "normal": {
+    "file": "audio/double-batchim-2-w-04-normal-0a1ce462e4.mp3",
+    "dur": 1.08,
+    "take": 1,
+    "heard": "닮다.",
+    "build_hash": "2b36181ec0"
+   },
+   "text_hash": "8cc016a48b"
+  },
+  "double-batchim-2-w-05": {
+   "normal": {
+    "file": "audio/double-batchim-2-w-05-normal-d4d8ec4fec.mp3",
+    "dur": 1.16,
+    "take": 3,
+    "heard": "삶다.",
+    "build_hash": "4702ab0642"
+   },
+   "text_hash": "6b0391c9a8"
+  },
+  "double-batchim-2-w-06": {
+   "normal": {
+    "file": "audio/double-batchim-2-w-06-normal-e800c7af15.mp3",
+    "dur": 1.2,
+    "take": 0,
+    "heard": "젊다.",
+    "build_hash": "1a23d0f4d9"
+   },
+   "text_hash": "9a2ba4f4fd"
+  },
+  "double-batchim-2-w-07": {
+   "normal": {
+    "file": "audio/double-batchim-2-w-07-normal-58a3391c2e.mp3",
+    "dur": 1.14,
+    "take": 1,
+    "heard": "옳다.",
+    "build_hash": "0992f96d47"
+   },
+   "text_hash": "196bfe267f"
+  },
+  "double-batchim-2-w-08": {
+   "normal": {
+    "file": "audio/double-batchim-2-w-08-normal-cb16dfd5e9.mp3",
+    "dur": 1.14,
+    "take": 0,
+    "heard": "싫다.",
+    "build_hash": "f3a54c353b"
+   },
+   "text_hash": "3efed8a724"
+  },
+  "double-batchim-2-w-09": {
+   "normal": {
+    "file": "audio/double-batchim-2-w-09-normal-c0ea6f51c1.mp3",
+    "dur": 1.0,
+    "take": 0,
+    "heard": "끓다.",
+    "build_hash": "b0c95c71db"
+   },
+   "text_hash": "dd0aae3482"
+  },
+  "double-batchim-2-w-10": {
+   "normal": {
+    "file": "audio/double-batchim-2-w-10-normal-1c09ceb481.mp3",
+    "dur": 1.18,
+    "take": 0,
+    "heard": "얹다.",
+    "build_hash": "94808532da"
+   },
+   "text_hash": "21e20f70ef"
+  },
+  "double-batchim-2-s-01": {
+   "normal": {
+    "file": "audio/double-batchim-2-s-01-normal-13b2b2a83a.mp3",
+    "dur": 2.04,
+    "take": 0,
+    "heard": "친구와 의자에 앉아요.",
+    "build_hash": "caf8960514"
+   },
+   "slow": {
+    "file": "audio/double-batchim-2-s-01-slow-c58881779b.mp3",
+    "dur": 3.86,
+    "take": 1,
+    "heard": "친구와 의자에 앉아요.",
+    "build_hash": "6ce8904aef"
+   },
+   "text_hash": "bb51cca388"
+  },
+  "double-batchim-2-s-02": {
+   "normal": {
+    "file": "audio/double-batchim-2-s-02-normal-acfae603d5.mp3",
+    "dur": 1.58,
+    "take": 0,
+    "heard": "사람이 많아요.",
+    "build_hash": "4701185892"
+   },
+   "slow": {
+    "file": "audio/double-batchim-2-s-02-slow-537c016620.mp3",
+    "dur": 2.48,
+    "take": 1,
+    "heard": "사람이 많아요.",
+    "build_hash": "36b41cb3d9"
+   },
+   "text_hash": "9ea6b474d8"
+  },
+  "double-batchim-2-s-03": {
+   "normal": {
+    "file": "audio/double-batchim-2-s-03-normal-db1971ba3a.mp3",
+    "dur": 2.6,
+    "take": 0,
+    "heard": "동생은 아빠를 닮았어요.",
+    "build_hash": "b14372279a"
+   },
+   "slow": {
+    "file": "audio/double-batchim-2-s-03-slow-91de46fa56.mp3",
+    "dur": 3.96,
+    "take": 2,
+    "heard": "동생은 아빠를 닮았어요.",
+    "build_hash": "802070b37d"
+   },
+   "text_hash": "9daf886ca0"
+  },
+  "double-batchim-2-s-04": {
+   "normal": {
+    "file": "audio/double-batchim-2-s-04-normal-f5c082ba7d.mp3",
+    "dur": 1.9,
+    "take": 0,
+    "heard": "주전자 물이 끓어요.",
+    "build_hash": "e9e412240c"
+   },
+   "slow": {
+    "file": "audio/double-batchim-2-s-04-slow-5503de80b1.mp3",
+    "dur": 3.56,
+    "take": 0,
+    "heard": "주전자 물이 끓어요.",
+    "build_hash": "0a0c6efe06"
+   },
+   "text_hash": "a27f5b4828"
+  },
+  "double-batchim-2-s-05": {
+   "normal": {
+    "file": "audio/double-batchim-2-s-05-normal-6bdcc7d16b.mp3",
+    "dur": 1.64,
+    "take": 0,
+    "heard": "달걀을 삶아요.",
+    "build_hash": "e9b4843c8e"
+   },
+   "slow": {
+    "file": "audio/double-batchim-2-s-05-slow-7827538fa5.mp3",
+    "dur": 2.64,
+    "take": 0,
+    "heard": "달걀을 삶아요.",
+    "build_hash": "dcccdc5f74"
+   },
+   "text_hash": "31a63affbb"
+  },
+  "double-batchim-2-s-06": {
+   "normal": {
+    "file": "audio/double-batchim-2-s-06-normal-601add7216.mp3",
+    "dur": 2.1,
+    "take": 0,
+    "heard": "천천히 해도 괜찮아요.",
+    "build_hash": "fe81734f18"
+   },
+   "slow": {
+    "file": "audio/double-batchim-2-s-06-slow-b1792405af.mp3",
+    "dur": 3.86,
+    "take": 0,
+    "heard": "천천히 해도 괜찮아요.",
+    "build_hash": "ef1b16939b"
+   },
+   "text_hash": "52ed7bcc2b"
+  },
+  "double-batchim-2-s-07": {
+   "normal": {
+    "file": "audio/double-batchim-2-s-07-normal-844e421d14.mp3",
+    "dur": 2.24,
+    "take": 0,
+    "heard": "나는 매운 김치가 싫어요.",
+    "build_hash": "1ff4b770fc"
+   },
+   "slow": {
+    "file": "audio/double-batchim-2-s-07-slow-89fb058254.mp3",
+    "dur": 4.8,
+    "take": 0,
+    "heard": "나는 매운 김치가 싫어요.",
+    "build_hash": "a2ace92521"
+   },
+   "text_hash": "4f87c63782"
+  },
+  "double-batchim-2-s-08": {
+   "normal": {
+    "file": "audio/double-batchim-2-s-08-normal-0b057bf0e8.mp3",
+    "dur": 1.94,
+    "take": 0,
+    "heard": "실이 끊어졌어요.",
+    "build_hash": "58566d34e2"
+   },
+   "slow": {
+    "file": "audio/double-batchim-2-s-08-slow-3c442933ce.mp3",
+    "dur": 2.52,
+    "take": 0,
+    "heard": "실이 끊어졌어요.",
+    "build_hash": "d2491234c9"
+   },
+   "text_hash": "27e5c6c26b"
+  },
+  "double-batchim-2-s-09": {
+   "normal": {
+    "file": "audio/double-batchim-2-s-09-normal-f73c2577e6.mp3",
+    "dur": 2.04,
+    "take": 0,
+    "heard": "각자 몫을 나눠요.",
+    "build_hash": "38d750d78e"
+   },
+   "slow": {
+    "file": "audio/double-batchim-2-s-09-slow-522cc0f8c0.mp3",
+    "dur": 4.32,
+    "take": 0,
+    "heard": "각자, 몫을 나눠요.",
+    "build_hash": "bcecdb17b7"
+   },
+   "text_hash": "ac86116299"
+  },
+  "double-batchim-2-s-10": {
+   "normal": {
+    "file": "audio/double-batchim-2-s-10-normal-899bc051ac.mp3",
+    "dur": 2.26,
+    "take": 0,
+    "heard": "접시를 상 위에 얹어요.",
+    "build_hash": "2ca40829a0"
+   },
+   "slow": {
+    "file": "audio/double-batchim-2-s-10-slow-7c48d12ab0.mp3",
+    "dur": 4.78,
+    "take": 0,
+    "heard": "접시를 상 위에 얹어요.",
+    "build_hash": "70a5f3caac"
+   },
+   "text_hash": "03e1a84da4"
+  },
+  "palatal-w-01": {
+   "normal": {
+    "file": "audio/palatal-w-01-normal-3abd55b0d2.mp3",
+    "dur": 1.24,
+    "take": 0,
+    "heard": "해돋이",
+    "build_hash": "a0042a8356"
+   },
+   "text_hash": "e613e9f7af"
+  },
+  "palatal-w-02": {
+   "normal": {
+    "file": "audio/palatal-w-02-normal-ed11469e6f.mp3",
+    "dur": 1.06,
+    "take": 0,
+    "heard": "미다지.",
+    "build_hash": "71c245f6f8"
+   },
+   "text_hash": "dde037625e"
+  },
+  "palatal-w-04": {
+   "normal": {
+    "file": "audio/palatal-w-04-normal-5d6f97f6eb.mp3",
+    "dur": 1.04,
+    "take": 0,
+    "heard": "굳이.",
+    "build_hash": "eeed3b2f83"
+   },
+   "text_hash": "64a48d2eee"
+  },
+  "palatal-w-05": {
+   "normal": {
+    "file": "audio/palatal-w-05-normal-4986017bd7.mp3",
+    "dur": 1.32,
+    "take": 0,
+    "heard": "등받이",
+    "build_hash": "5684f973ea"
+   },
+   "text_hash": "5b10ad8370"
+  },
+  "palatal-w-07": {
+   "normal": {
+    "file": "audio/palatal-w-07-normal-5c6a750960.mp3",
+    "dur": 1.26,
+    "take": 0,
+    "heard": "턱받이",
+    "build_hash": "93e684c030"
+   },
+   "text_hash": "3fc8e657c4"
+  },
+  "palatal-s-01": {
+   "normal": {
+    "file": "audio/palatal-s-01-normal-8a721256bf.mp3",
+    "dur": 1.98,
+    "take": 0,
+    "heard": "친구와 같이 놀아요.",
+    "build_hash": "a1ed1293b2"
+   },
+   "slow": {
+    "file": "audio/palatal-s-01-slow-6e089bd090.mp3",
+    "dur": 3.84,
+    "take": 0,
+    "heard": "친구와 같이 놀아요.",
+    "build_hash": "01394da3be"
+   },
+   "text_hash": "11f816eeb1"
+  },
+  "palatal-s-02": {
+   "normal": {
+    "file": "audio/palatal-s-02-normal-c95e6b45b6.mp3",
+    "dur": 1.64,
+    "take": 0,
+    "heard": "우리 같이 갈까요?",
+    "build_hash": "fb44efb362"
+   },
+   "slow": {
+    "file": "audio/palatal-s-02-slow-04f682faaf.mp3",
+    "dur": 3.46,
+    "take": 2,
+    "heard": "우리 같이 갈까요?",
+    "build_hash": "36a369c07a"
+   },
+   "text_hash": "28c24be643"
+  },
+  "palatal-s-03": {
+   "normal": {
+    "file": "audio/palatal-s-03-normal-803f877e30.mp3",
+    "dur": 1.76,
+    "take": 0,
+    "heard": "해도시를 보러 가요.",
+    "build_hash": "e3a79113f0"
+   },
+   "slow": {
+    "file": "audio/palatal-s-03-slow-1619e71e4f.mp3",
+    "dur": 3.62,
+    "take": 0,
+    "heard": "해도시를 보러 가요.",
+    "build_hash": "98d36ad737"
+   },
+   "text_hash": "748821826a"
+  },
+  "palatal-s-04": {
+   "normal": {
+    "file": "audio/palatal-s-04-normal-087a380c81.mp3",
+    "dur": 1.66,
+    "take": 0,
+    "heard": "미다지 문을 열어요.",
+    "build_hash": "ed87066224"
+   },
+   "slow": {
+    "file": "audio/palatal-s-04-slow-a5a195ea18.mp3",
+    "dur": 2.48,
+    "take": 0,
+    "heard": "미다지 문을 열어요.",
+    "build_hash": "647d241f3d"
+   },
+   "text_hash": "c92436a44c"
+  },
+  "palatal-s-05": {
+   "normal": {
+    "file": "audio/palatal-s-05-normal-7bbfe41eb9.mp3",
+    "dur": 2.06,
+    "take": 0,
+    "heard": "밭이 아주 넓어요.",
+    "build_hash": "80e79aceb9"
+   },
+   "slow": {
+    "file": "audio/palatal-s-05-slow-bdba789cd2.mp3",
+    "dur": 4.26,
+    "take": 0,
+    "heard": "밭이 아주 넓어요.",
+    "build_hash": "a04138b0e7"
+   },
+   "text_hash": "8be9da9781"
+  },
+  "palatal-s-06": {
+   "normal": {
+    "file": "audio/palatal-s-06-normal-19073ddbe0.mp3",
+    "dur": 1.84,
+    "take": 0,
+    "heard": "끝이 안 보여요.",
+    "build_hash": "5e53b1b890"
+   },
+   "slow": {
+    "file": "audio/palatal-s-06-slow-e7de7609b1.mp3",
+    "dur": 3.12,
+    "take": 1,
+    "heard": "그치 안 보여요.",
+    "build_hash": "f292d66742"
+   },
+   "text_hash": "8b75a3f5df"
+  },
+  "palatal-s-07": {
+   "normal": {
+    "file": "audio/palatal-s-07-normal-5529a11dc4.mp3",
+    "dur": 1.7,
+    "take": 0,
+    "heard": "솥이 뜨거워요.",
+    "build_hash": "1bcfec0cc3"
+   },
+   "slow": {
+    "file": "audio/palatal-s-07-slow-f2fe5568cd.mp3",
+    "dur": 2.48,
+    "take": 0,
+    "heard": "솥이 뜨거워요.",
+    "build_hash": "e6b5baf65e"
+   },
+   "text_hash": "3e4c62f873"
+  },
+  "palatal-s-08": {
+   "normal": {
+    "file": "audio/palatal-s-08-normal-1cc3dfaa68.mp3",
+    "dur": 2.52,
+    "take": 0,
+    "heard": "굳이 서두르지 않아도 괜찮아요.",
+    "build_hash": "b48e7a4313"
+   },
+   "slow": {
+    "file": "audio/palatal-s-08-slow-28cafc1e6a.mp3",
+    "dur": 5.12,
+    "take": 2,
+    "heard": "굳이 서두르지 않아도 괜찮아요.",
+    "build_hash": "56b008e313"
+   },
+   "text_hash": "7b6d81f276"
+  },
+  "palatal-s-09": {
+   "normal": {
+    "file": "audio/palatal-s-09-normal-575c9e6c91.mp3",
+    "dur": 2.04,
+    "take": 0,
+    "heard": "책을 셉셉이 찾아요.",
+    "build_hash": "8e47cf2cef"
+   },
+   "slow": {
+    "file": "audio/palatal-s-09-slow-87894a1a8a.mp3",
+    "dur": 3.7,
+    "take": 2,
+    "heard": "책을 색새비 찾아요.",
+    "build_hash": "8eb99bf80e"
+   },
+   "text_hash": "a168bb66ad"
+  },
+  "palatal-s-10": {
+   "normal": {
+    "file": "audio/palatal-s-10-normal-17a738ac7d.mp3",
+    "dur": 2.0,
+    "take": 0,
+    "heard": "의자 등받이가 높아요.",
+    "build_hash": "ef5934107f"
+   },
+   "slow": {
+    "file": "audio/palatal-s-10-slow-86579fbaca.mp3",
+    "dur": 3.68,
+    "take": 1,
+    "heard": "의자, 등받이가 높아요.",
+    "build_hash": "754c259f61"
+   },
+   "text_hash": "c3b4a614bc"
+  },
+  "palatal-s-11": {
+   "normal": {
+    "file": "audio/palatal-s-11-normal-d92bb4f637.mp3",
+    "dur": 1.86,
+    "take": 0,
+    "heard": "바깥이 추워요.",
+    "build_hash": "034d127234"
+   },
+   "slow": {
+    "file": "audio/palatal-s-11-slow-9d0d256175.mp3",
+    "dur": 2.48,
+    "take": 1,
+    "heard": "바깥이 추워요.",
+    "build_hash": "50506f2303"
+   },
+   "text_hash": "637d8edfb6"
+  },
+  "palatal-s-12": {
+   "normal": {
+    "file": "audio/palatal-s-12-normal-edf002a601.mp3",
+    "dur": 2.18,
+    "take": 0,
+    "heard": "마지가 동생을 돌봐요.",
+    "build_hash": "b0cbc850d6"
+   },
+   "text_hash": "f45c8c0a91",
+   "slow": {
+    "file": "audio/palatal-s-12-slow-a570ac7bef.mp3",
+    "dur": 3.8,
+    "take": 2,
+    "heard": "마지가 동생을 돌봐요.",
+    "build_hash": "33094757ed"
+   }
+  },
+  "palatal-s-13": {
+   "normal": {
+    "file": "audio/palatal-s-13-normal-34f33007b4.mp3",
+    "dur": 1.9,
+    "take": 0,
+    "heard": "벽에 그림을 붙여요.",
+    "build_hash": "d3025b4bfc"
+   },
+   "slow": {
+    "file": "audio/palatal-s-13-slow-f14fd6bc0b.mp3",
+    "dur": 3.5,
+    "take": 2,
+    "heard": "벽에 그림을 붙여요.",
+    "build_hash": "1546ed458f"
+   },
+   "text_hash": "dd2d709d75"
+  },
+  "homophone-s-01": {
+   "normal": {
+    "file": "audio/homophone-s-01-normal-3a7e007beb.mp3",
+    "dur": 2.26,
+    "take": 0,
+    "heard": "책상 앞에 반드시 앉아요.",
+    "build_hash": "c5b95da31f"
+   },
+   "slow": {
+    "file": "audio/homophone-s-01-slow-0b616d7f83.mp3",
+    "dur": 5.5,
+    "take": 1,
+    "heard": "책상 앞에 반드시 앉아요.",
+    "build_hash": "dbbc9a7041"
+   },
+   "text_hash": "9bf93e19f0"
+  },
+  "homophone-s-02": {
+   "normal": {
+    "file": "audio/homophone-s-02-normal-90d00e363e.mp3",
+    "dur": 2.1,
+    "take": 0,
+    "heard": "숙제는 반드시 해요.",
+    "build_hash": "35145e5242"
+   },
+   "slow": {
+    "file": "audio/homophone-s-02-slow-ecfe12dec6.mp3",
+    "dur": 3.66,
+    "take": 1,
+    "heard": "숙제는 반드시 해요.",
+    "build_hash": "e5f7171bc2"
+   },
+   "text_hash": "044cc594ec"
+  },
+  "homophone-s-03": {
+   "normal": {
+    "file": "audio/homophone-s-03-normal-c27d1b0741.mp3",
+    "dur": 1.96,
+    "take": 0,
+    "heard": "줄을 반드시 서요.",
+    "build_hash": "3faebad2e5"
+   },
+   "slow": {
+    "file": "audio/homophone-s-03-slow-2ef0abb223.mp3",
+    "dur": 3.46,
+    "take": 3,
+    "heard": "주를 반드시 서요.",
+    "build_hash": "16b83df971"
+   },
+   "text_hash": "9dac461993"
+  },
+  "homophone-s-04": {
+   "normal": {
+    "file": "audio/homophone-s-04-normal-688e88b30e.mp3",
+    "dur": 2.22,
+    "take": 0,
+    "heard": "약속은 반드시 지켜요.",
+    "build_hash": "4d908cc36c"
+   },
+   "slow": {
+    "file": "audio/homophone-s-04-slow-d7899a8dc2.mp3",
+    "dur": 3.78,
+    "take": 0,
+    "heard": "약속은 반드시 지켜요.",
+    "build_hash": "10603898da"
+   },
+   "text_hash": "27e984b408"
+  },
+  "homophone-s-05": {
+   "normal": {
+    "file": "audio/homophone-s-05-normal-3c5cdb3795.mp3",
+    "dur": 1.7,
+    "take": 0,
+    "heard": "수업을 마쳤어요.",
+    "build_hash": "bfb8196c8e"
+   },
+   "slow": {
+    "file": "audio/homophone-s-05-slow-6b9aaa60d0.mp3",
+    "dur": 2.52,
+    "take": 0,
+    "heard": "수업을 마쳤어요.",
+    "build_hash": "bb43209148"
+   },
+   "text_hash": "840bc8e7e9"
+  },
+  "homophone-s-06": {
+   "normal": {
+    "file": "audio/homophone-s-06-normal-8bdf0648a2.mp3",
+    "dur": 2.1,
+    "take": 0,
+    "heard": "문제를 모두 마쳤어요.",
+    "build_hash": "17b9b8f118"
+   },
+   "slow": {
+    "file": "audio/homophone-s-06-slow-829e19ea5a.mp3",
+    "dur": 3.78,
+    "take": 2,
+    "heard": "문제를 모두 마쳤어요.",
+    "build_hash": "712a33d3fc"
+   },
+   "text_hash": "49d2b31b6f"
+  },
+  "homophone-s-07": {
+   "normal": {
+    "file": "audio/homophone-s-07-normal-2eebe3c17e.mp3",
+    "dur": 2.12,
+    "take": 0,
+    "heard": "청소를 마치고 쉬어요.",
+    "build_hash": "8635ba2f2f"
+   },
+   "text_hash": "6b301009b2",
+   "slow": {
+    "file": "audio/homophone-s-07-slow-0a9de02c7c.mp3",
+    "dur": 3.86,
+    "take": 7,
+    "heard": "청소를 마치고 쉬어요.",
+    "build_hash": "60b21c7d6e"
+   }
+  },
+  "homophone-s-08": {
+   "normal": {
+    "file": "audio/homophone-s-08-normal-0444663eea.mp3",
+    "dur": 1.58,
+    "take": 0,
+    "heard": "걸음이 빨라요.",
+    "build_hash": "262ed548dc"
+   },
+   "slow": {
+    "file": "audio/homophone-s-08-slow-e08bcc6850.mp3",
+    "dur": 2.34,
+    "take": 0,
+    "heard": "걸음이 빨라요.",
+    "build_hash": "f0dd1a873a"
+   },
+   "text_hash": "b777a8a97f"
+  },
+  "homophone-s-09": {
+   "normal": {
+    "file": "audio/homophone-s-09-normal-027227680b.mp3",
+    "dur": 1.88,
+    "take": 0,
+    "heard": "밭에 거름을 줘요.",
+    "build_hash": "e158f0f243"
+   },
+   "slow": {
+    "file": "audio/homophone-s-09-slow-0fe711688e.mp3",
+    "dur": 4.2,
+    "take": 0,
+    "heard": "밭에 걸음을 줘요.",
+    "build_hash": "a7833316ec"
+   },
+   "text_hash": "a2f5faac0e"
+  },
+  "homophone-s-10": {
+   "normal": {
+    "file": "audio/homophone-s-10-normal-7728c33c43.mp3",
+    "dur": 1.82,
+    "take": 0,
+    "heard": "한 걸음 앞으로 가요.",
+    "build_hash": "f7439661a2"
+   },
+   "slow": {
+    "file": "audio/homophone-s-10-slow-1f0604b1df.mp3",
+    "dur": 4.42,
+    "take": 1,
+    "heard": "한 걸음 앞으로 가요.",
+    "build_hash": "b7c3528e48"
+   },
+   "text_hash": "72d3b7d811"
+  },
+  "homophone-s-11": {
+   "normal": {
+    "file": "audio/homophone-s-11-normal-b0953fee3a.mp3",
+    "dur": 2.26,
+    "take": 0,
+    "heard": "할머니께 편지를 붙여요.",
+    "build_hash": "284cd906d4"
+   },
+   "slow": {
+    "file": "audio/homophone-s-11-slow-0d886ae513.mp3",
+    "dur": 3.98,
+    "take": 0,
+    "heard": "할머니께 편지를 붙여요.",
+    "build_hash": "d92b2bcb3e"
+   },
+   "text_hash": "bbce6e6e71"
+  },
+  "homophone-s-12": {
+   "normal": {
+    "file": "audio/homophone-s-12-normal-cdc497d14b.mp3",
+    "dur": 2.1,
+    "take": 0,
+    "heard": "봉투에 우표를 붙여요.",
+    "build_hash": "285597521b"
+   },
+   "slow": {
+    "file": "audio/homophone-s-12-slow-0516a28b4e.mp3",
+    "dur": 3.76,
+    "take": 2,
+    "heard": "봉투에 우표를 붙여요.",
+    "build_hash": "2b4c3fcdd2"
+   },
+   "text_hash": "43d7f45557"
+  },
+  "homophone-s-13": {
+   "normal": {
+    "file": "audio/homophone-s-13-normal-1eb15153b8.mp3",
+    "dur": 2.28,
+    "take": 0,
+    "heard": "할아버지가 전을 붙여요.",
+    "build_hash": "e49e18384e"
+   },
+   "slow": {
+    "file": "audio/homophone-s-13-slow-58e3922e7a.mp3",
+    "dur": 3.86,
+    "take": 0,
+    "heard": "할아버지가 전을 붙여요.",
+    "build_hash": "62381eaed5"
+   },
+   "text_hash": "362b0678e7"
+  },
+  "homophone-s-14": {
+   "normal": {
+    "file": "audio/homophone-s-14-normal-90976333ee.mp3",
+    "dur": 2.16,
+    "take": 0,
+    "heard": "산을 넘어 집에 가요.",
+    "build_hash": "846a758e7c"
+   },
+   "slow": {
+    "file": "audio/homophone-s-14-slow-1d0b4110e6.mp3",
+    "dur": 4.3,
+    "take": 1,
+    "heard": "산을 넘어 집에 가요.",
+    "build_hash": "ad6ebd99b0"
+   },
+   "text_hash": "e49d4b71b2"
+  },
+  "homophone-s-15": {
+   "normal": {
+    "file": "audio/homophone-s-15-normal-a5da7c024d.mp3",
+    "dur": 2.16,
+    "take": 0,
+    "heard": "산 너머에 마을이 있어요.",
+    "build_hash": "8b97f32163"
+   },
+   "slow": {
+    "file": "audio/homophone-s-15-slow-d041060a80.mp3",
+    "dur": 4.68,
+    "take": 0,
+    "heard": "산 너머에 마을이 있어요.",
+    "build_hash": "bb0f273b8e"
+   },
+   "text_hash": "8190b3c3f6"
+  },
+  "homophone-s-16": {
+   "normal": {
+    "file": "audio/homophone-s-16-normal-63cb8b5391.mp3",
+    "dur": 2.22,
+    "take": 0,
+    "heard": "창문 너머로 해가 보여요.",
+    "build_hash": "5ad12ce50d"
+   },
+   "slow": {
+    "file": "audio/homophone-s-16-slow-4de85afcaf.mp3",
+    "dur": 4.48,
+    "take": 0,
+    "heard": "창문 너머로 해가 보여요.",
+    "build_hash": "d8fbe842cd"
+   },
+   "text_hash": "4275400f6a"
+  },
+  "homophone-s-17": {
+   "normal": {
+    "file": "audio/homophone-s-17-normal-abaa61a4c0.mp3",
+    "dur": 1.82,
+    "take": 0,
+    "heard": "뜨거운 국을 식혀요.",
+    "build_hash": "3496ed0860"
+   },
+   "slow": {
+    "file": "audio/homophone-s-17-slow-f1f4e41a6f.mp3",
+    "dur": 3.64,
+    "take": 0,
+    "heard": "뜨거운 국을 식혀요.",
+    "build_hash": "3fb6976189"
+   },
+   "text_hash": "c053c5a813"
+  },
+  "homophone-s-18": {
+   "normal": {
+    "file": "audio/homophone-s-18-normal-38a418cc17.mp3",
+    "dur": 2.32,
+    "take": 0,
+    "heard": "선생님이 심부름을 시켜요.",
+    "build_hash": "856d956a85"
+   },
+   "slow": {
+    "file": "audio/homophone-s-18-slow-69dedbfa28.mp3",
+    "dur": 4.06,
+    "take": 0,
+    "heard": "선생님이 심부름을 시켜요.",
+    "build_hash": "8654d0d327"
+   },
+   "text_hash": "1d41176772"
+  },
+  "homophone-s-19": {
+   "normal": {
+    "file": "audio/homophone-s-19-normal-570e97c676.mp3",
+    "dur": 2.18,
+    "take": 0,
+    "heard": "다치지 않게 조심해요.",
+    "build_hash": "8d44056d77"
+   },
+   "slow": {
+    "file": "audio/homophone-s-19-slow-c1fe119d75.mp3",
+    "dur": 4.06,
+    "take": 0,
+    "heard": "다치지 않게 조심해요.",
+    "build_hash": "6d67f6fce9"
+   },
+   "text_hash": "245d5e3cf5"
+  },
+  "homophone-s-20": {
+   "normal": {
+    "file": "audio/homophone-s-20-normal-f6926d0a35.mp3",
+    "dur": 2.08,
+    "take": 0,
+    "heard": "바람에 문이 닫혀요.",
+    "build_hash": "7c69ea0f21"
+   },
+   "slow": {
+    "file": "audio/homophone-s-20-slow-a95235881f.mp3",
+    "dur": 3.42,
+    "take": 0,
+    "heard": "바람에 문이 닫혀요.",
+    "build_hash": "d9095a77ea"
+   },
+   "text_hash": "63fbf30597"
+  },
+  "double-batchim-1-w-07": {
+   "normal": {
+    "file": "audio/double-batchim-1-w-07-normal-0605c4bd78.mp3",
+    "dur": 1.0,
+    "take": 6,
+    "heard": "깎다.",
+    "build_hash": "7b0d61f6c8"
+   },
+   "text_hash": "6c44531055"
+  },
+  "double-batchim-1-w-10": {
+   "normal": {
+    "file": "audio/double-batchim-1-w-10-normal-b38308b14e.mp3",
+    "dur": 1.1,
+    "take": 5,
+    "heard": "닦다.",
+    "build_hash": "f5f24f2167"
+   },
+   "text_hash": "1c03073838"
+  },
+  "double-batchim-1-w-01": {
+   "normal": {
+    "file": "audio/double-batchim-1-w-01-normal-e3c5c0f229.mp3",
+    "dur": 0.76,
+    "take": 0,
+    "heard": "다",
+    "build_hash": "fda0fca5ec"
+   },
+   "text_hash": "67b305660f"
+  },
+  "same-sound-batchim-w-03": {
+   "normal": {
+    "file": "audio/same-sound-batchim-w-03-normal-27c91c531c.mp3",
+    "dur": 0.98,
+    "take": 2,
+    "heard": "수",
+    "build_hash": "e1fd3d4414"
+   },
+   "text_hash": "9dfde0eb55"
+  },
+  "same-sound-batchim-w-05": {
+   "normal": {
+    "file": "audio/same-sound-batchim-w-05-normal-cee5ad8b44.mp3",
+    "dur": 0.84,
+    "take": 2,
+    "heard": "아",
+    "build_hash": "8930254b2c"
+   },
+   "text_hash": "5909cf0964"
+  },
+  "same-sound-batchim-w-06": {
+   "normal": {
+    "file": "audio/same-sound-batchim-w-06-normal-5fe2cef8f3.mp3",
+    "dur": 0.76,
+    "take": 2,
+    "heard": "오뎅",
+    "build_hash": "5f54e8542c"
+   },
+   "text_hash": "5a91261a5d"
+  },
+  "h-sound-w-04": {
+   "normal": {
+    "file": "audio/h-sound-w-04-normal-40323c6bfc.mp3",
+    "dur": 1.08,
+    "take": 1,
+    "heard": "SATA",
+    "build_hash": "21485d19a6"
+   },
+   "text_hash": "2a93699804"
+  },
+  "palatal-w-03": {
+   "normal": {
+    "file": "audio/palatal-w-03-normal-106db48840.mp3",
+    "dur": 1.04,
+    "take": 0,
+    "heard": "마지?",
+    "build_hash": "cfbd0435c5"
+   },
+   "text_hash": "8b7f313ad7"
+  },
+  "palatal-w-06": {
+   "normal": {
+    "file": "audio/palatal-w-06-normal-ce743663e7.mp3",
+    "dur": 1.36,
+    "take": 0,
+    "heard": "샅샅이",
+    "build_hash": "220ac4b697"
+   },
+   "text_hash": "8a3a311ef9"
+  }
+ },
+ "settings": {
+  "engine": "voxcpm2",
+  "seed": 7,
+  "speed": 1.0,
+  "twice": true,
+  "slow_method": "slow_comma_norm",
+  "slow_pause": 0.7,
+  "trim": {
+   "front": 0.25,
+   "back": 0.35
+  },
+  "loudness": -20.0,
+  "bitrate": "64k",
+  "ref": "f4bbb48eb5"
+ },
+ "app": {
+  "status": "ok",
+  "device": "mps (Apple Silicon (MPS))",
+  "engine": "omnivoice",
+  "version": "0.5.8"
+ }
+}

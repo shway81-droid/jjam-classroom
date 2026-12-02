@@ -45,4 +45,18 @@
 - **소리는 집 맥에서만 만든다**(VoiceStudio, localhost:3900). 목소리·읽는 방식은 2026-12-02 견본을 듣고 정했다 — `scripts/voice/engine.py` 의 상수.
 - 엔진은 VoxCPM2(Apache-2.0). **OmniVoice 를 쓰게 되면 비상업 라이선스다 — 광고·유료 기능 금지.** 견본 비교 말고는 쓰지 않는다.
 - 크레딧은 `'AI 음성 — '` 으로 시작한다(`voice.json` 의 `credit`, 홈 [정보]에 보인다). VoiceStudio AudioSeal 워터마크는 켜 둔다.
-- 파이썬 환경은 저장소 밖(Homebrew `python3.12` 가상환경). 시험: `cd scripts/voice && python -m unittest`.
+- 파이썬 환경은 저장소 밖 — 이 맥은 `~/.venvs/jjam-dictation`(Homebrew `python3.12`). 시험: `cd scripts/voice && ~/.venvs/jjam-dictation/bin/python -m unittest`.
+- 만들기 `build.py`(바뀐 것만, 문항마다 후보 4개 → `cand/`, 커밋 안 함) → 듣기 점검 `listen.py`(http://localhost:8792/, `.claude/launch.json` 의 `dictation-listen`).
+  후보 하나 약 13초 — 전체 373소리 × 4 ≈ 5시간. 맥이 잠들지 않게 `caffeinate -i` 로 감싸고 덮개를 연 채 둔다.
+  `build.py` 가 도는 동안 듣기 화면의 [이것으로](다시 굽기)는 누르지 않는다 — 둘이 `voice.json` 을 함께 쓴다. [통과]는 괜찮다.
+- 후보 seed 는 `seed + k × 101` 로 정해져 있어 `--redo` 는 **같은 소리를 다시 낸다**. 후보가 다 떨어졌거나 별로면
+  `build.py --more --only <id…>` — 앞 후보는 두고 다음 번호(다른 seed)로 4개를 더 만든다(듣기 점검을 통과한 소리는 그대로).
+  그래도 거르기를 못 넘는 소리(한 음절 낱말처럼 받아쓰기 모델이 못 알아듣는 것)는 듣기 화면에 '만든 소리 없음'으로 뜨고,
+  사람이 후보를 듣고 [이것으로] 고르면 거르기와 상관없이 그 후보로 굽는다.
+- 2026-12-03 첫 전체 만들기에서 남은 8개는 이렇게 풀었다: 한 음절 낱말(닭·숲·앞·옷)과 쌓다는 후보를 **세 번 이어 붙여**
+  받아쓰기 모델에 들려 '닭 닭 닭'·'숲, 숲, 숲'처럼 맞게 들린 후보를 `voice-picks.json` 에 적었다(쌓다는 'SATA' = [싸타]).
+  한 번만 들려주면 짧은 소리는 '다'·'수'로 들린다. 맏이·샅샅이는 엔진이 [마시]·[셉셉이]로 읽어 `say`(마지·삳싸치)를 적었다.
+- 워터마크(2026-12-02 확인): VoiceStudio `/watermark/status` 는 `invisible_enabled: true`, 엔진이 낸 원본은 탐지 1.0.
+  그러나 1초 안팎의 소리에 앞뒤 무음 여백(0.25·0.35초)을 붙이고 MP3 로 바꾸면 `/watermark/detect` 가 찾지 못한다(0.4~0.6).
+  여백을 줄이거나 엔진의 조용한 소리로 채워도 나아지지 않았다. 여백을 빼면 첫소리가 잘릴 위험이 커서 그대로 둔다 —
+  AI 음성이라는 표시는 화면 [정보]의 크레딧이 맡는다.
