@@ -31,7 +31,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CHECK = process.argv.includes('--check');
 
 const SOURCE = 'game';
-// dictation(받아쓰기)은 아직 발행하지 않지만 같은 웹폰트·바로가기를 미리 받는다(sites.mjs UPCOMING).
+// dictation(받아쓰기)은 2026-12-03 발행 1단계 — 바로가기에는 아직 걸지 않았지만 공통 파일은 받는다.
 const TARGETS = ['quiz', 'video', 'story', 'word', '1min', 'draw', 'home', 'picturebook', 'photo', 'dictation'];
 
 // 아홉 폴더(여덟 사이트 + 모아보기 home)에서 동일해야 하는 파일 (폴더 기준 상대경로).

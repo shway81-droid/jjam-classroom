@@ -67,7 +67,10 @@ const listed = SITES.filter((s) => s.listed);
 /* ── 2. 사이트마다 있어야 할 파일 ─────────────────────────────── */
 const OWN_FILES = ['index.html', 'sw.js', 'favicon.svg', 'og-image.svg', 'og-image.png', 'shared/jjam-switcher.js'];
 for (const s of [...SITES, HOME]) {
-  for (const f of OWN_FILES) must(`${s.folder}/${f}`, exists(`${s.folder}/${f}`), '파일이 없습니다');
+  for (const f of OWN_FILES) {
+    if (s.og === false && f.startsWith('og-image')) continue; // 공유 카드는 발행 2단계에서(명부의 og 칸)
+    must(`${s.folder}/${f}`, exists(`${s.folder}/${f}`), '파일이 없습니다');
+  }
 }
 for (const s of SITES) {
   const wf = `.github/workflows/${s.folder}.yml`;
@@ -125,7 +128,9 @@ const pairs = SITES.map((s) => `${s.folder}→${s.repo}`);
     ...[...t.matchAll(/REPOS="([\w -]+)"/g)].map((m) => m[1]),
   ];
   must(rel, lists.length >= 2, '저장소 목록(for REPO in … / REPOS="…") 두 벌을 찾지 못했습니다');
-  lists.forEach((l, i) => sameSet(rel, `저장소 목록 ${i + 1}`, l.trim().split(/\s+/), repos));
+  // 깨워 두기에 아직 넣지 않은 사이트(명부의 keepalive: false)는 빼고 맞댄다.
+  const want = SITES.filter((s) => s.keepalive !== false).map((s) => s.repo);
+  lists.forEach((l, i) => sameSet(rel, `저장소 목록 ${i + 1}`, l.trim().split(/\s+/), want));
 }
 
 /* ── 5. 루트 스크립트 ──────────────────────────────────────────── */
@@ -145,7 +150,8 @@ const pairs = SITES.map((s) => `${s.folder}→${s.repo}`);
 }
 {
   const rel = 'scripts/gen-og.mjs';
-  sameSet(rel, 'SITES', [...read(rel).matchAll(/dir: '([\w-]+)'/g)].map((m) => m[1]), [...folders, HOME.folder]);
+  sameSet(rel, 'SITES', [...read(rel).matchAll(/dir: '([\w-]+)'/g)].map((m) => m[1]),
+    [...SITES.filter((s) => s.og !== false).map((s) => s.folder), HOME.folder]);
   // 모아보기 카드의 아래띠는 모아보기에 걸린 사이트 이름을 늘어놓는다.
   const footer = (read(rel).match(/dir: 'home'[\s\S]*?footer: '([^']*)'/) || [, ''])[1];
   sameSet(rel, "모아보기 카드 아래띠(footer)", footer.split('·').map((x) => x.trim()).filter(Boolean), listed.map((s) => s.name));

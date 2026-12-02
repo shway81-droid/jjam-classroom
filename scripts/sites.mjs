@@ -18,6 +18,10 @@
                  쓰므로 activate 는 이 접두어로 시작하는 자기 캐시만 지운다. 서로의 앞부분이면 안 된다.
      listed      헤더 바로가기·모아보기 카드에 거는가. 수업영상(1min)은 2026-11-24 화면에서만 뺐다
                  (발행·발행 확인·깨워 두기는 그대로).
+     keepalive   false 면 아직 깨워 두기(publish-keepalive.yml)에 없다. 그 파일이 바뀌면 모든 사이트가 다시
+                 발행되므로 새 사이트는 조용한 때 따로 넣는다(받아쓰기 계획서 E3). 넣으면 이 칸을 지운다.
+     og          false 면 아직 공유 카드(og-image.*, gen-og.mjs)가 없다. 발행 1단계는 카드 없이 나가고
+                 2단계(바로가기·모아보기와 함께)에서 만든다. 만들면 이 칸을 지운다.
    =================================================================== */
 
 export const SITES = [
@@ -30,6 +34,8 @@ export const SITES = [
   { folder: 'draw',        repo: 'jjam-draw',        name: '그리기',   cache: 'jjam-draw-',         listed: true },
   { folder: 'picturebook', repo: 'jjam-picturebook', name: '그림책',   cache: 'jjam-picturebook-',  listed: true },
   { folder: 'photo',       repo: 'jjam-photo',       name: '사진',     cache: 'jjam-photo-',        listed: true },
+  // 2026-12-03 발행 1단계 — 발행 신호·발행 확인만. 깨워 두기·공유 카드·바로가기·모아보기는 뒤에.
+  { folder: 'dictation',   repo: 'jjam-dictation',   name: '받아쓰기', cache: 'jjam-dictation-',    listed: false, keepalive: false, og: false },
 ];
 
 // 모아보기는 사이트 폴더와 따로 간다 — 이 저장소가 짬짬이.com 으로 직접 발행한다(home.yml).
@@ -43,9 +49,7 @@ export const OUTSIDE_CACHES = ['jjam-rest-', 'jjam-stretch-', 'jjamjjami-gyosil-
 // 미리 지킨다 — 그래서 3번(캐시)·5번(sync-shared) 검사는 이 목록도 본다. 발행 신호·발행 확인·깨워 두기·
 // 바로가기·모아보기·공유 카드에는 아직 없는 것이 정상이다. 발행할 때 이 줄을 SITES 로 옮기고
 // check-sites 가 가리키는 자리를 채운다(받아쓰기 계획서 부분 E·스펙 10절 등록 점검표).
-export const UPCOMING = [
-  { folder: 'dictation', repo: 'jjam-dictation', name: '받아쓰기', cache: 'jjam-dictation-' },
-];
+export const UPCOMING = [];
 
 // 사이트처럼 생겼지만(폴더 바로 아래 index.html 이나 sw.js) 사이트가 아닌 폴더.
 export const NOT_SITES = ['intro', 'scripts', 'node_modules'];

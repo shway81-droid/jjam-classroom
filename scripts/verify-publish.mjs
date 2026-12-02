@@ -1,4 +1,4 @@
-/* 발행 확인 — 아홉 사이트(여덟 발행 저장소 + 모아보기)에 지금 main 내용이 올라가 있는지 본다.
+/* 발행 확인 — 열한 사이트(열 발행 저장소 + 모아보기)에 지금 main 내용이 올라가 있는지 본다.
  *
  *   node scripts/verify-publish.mjs              한 번 보고 끝낸다
  *   node scripts/verify-publish.mjs --wait 900   다 맞을 때까지 30초마다 다시 본다(최대 900초)
@@ -16,7 +16,7 @@
  *   ✖ 옛 내용   — 그 뒤로 사이트 파일이 바뀌었는데 발행이 안 됐거나, 앞 배포가 다시 올라왔다
  *                 (커밋 번호 없이 'jjamquiz-v3' 같은 이름만 나와도 옛 내용이다)
  *   ? 판정 불가 — sw.js 를 못 받았다. **조용히 빠지지 않게** 줄로 남긴다(5절의 함정)
- * 줄은 늘 아홉 줄이다. 끝 코드: 모두 ✓ 이면 0, 아니면 1.
+ * 줄은 늘 사이트 수만큼이다(2026-12-03 받아쓰기가 더해져 열한 줄). 끝 코드: 모두 ✓ 이면 0, 아니면 1.
  *
  * GitHub Actions 안에서 돌면($GITHUB_OUTPUT) `bad`(문제 있는 폴더, 빈칸으로 구분)와 `report`(표)를 남긴다.
  * 쓰는 곳: .github/workflows/publish-verify.yml
@@ -25,7 +25,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 
 // 폴더 → 발행 저장소. `paths` 는 그 사이트의 발행 묶음이 나오는 파일들이다.
-// 여덟 사이트는 자기 폴더만 복사해 발행한다(각 저장소 publish.yml). 모아보기는 home.yml 이
+// 발행 저장소 사이트는 자기 폴더만 복사해 발행한다(각 저장소 publish.yml). 모아보기는 home.yml 이
 // home/ 에 더해 개수를 뽑는 데이터·스크립트까지 본다 — home.yml 의 push.paths 와 맞춘다.
 const SITES = [
   { folder: 'game', name: '게임', repo: 'jjam' },
@@ -37,6 +37,7 @@ const SITES = [
   { folder: 'draw', name: '그리기', repo: 'jjam-draw' },
   { folder: 'picturebook', name: '그림책', repo: 'jjam-picturebook' },
   { folder: 'photo', name: '사진', repo: 'jjam-photo' },
+  { folder: 'dictation', name: '받아쓰기', repo: 'jjam-dictation' },
   {
     folder: 'home', name: '모아보기', repo: 'jjam-classroom',
     // 2026-11-21 부터 자기 도메인 짬짬이.com(퓨니코드 xn--hu5b58ba.com)으로 발행한다.
@@ -123,7 +124,7 @@ for (;;) {
   if (!bad.length) {
     if (!WAIT) break;
     // 다 맞았다 — 잠깐 뒤 한 번 더 본다. 그래도 맞으면 끝.
-    console.log(`${new Date().toISOString().slice(11, 19)} 아홉 곳 모두 최신 — ${CONFIRM}초 뒤 한 번 더 봅니다`);
+    console.log(`${new Date().toISOString().slice(11, 19)} ${SITES.length}곳 모두 최신 — ${CONFIRM}초 뒤 한 번 더 봅니다`);
     await sleep(CONFIRM);
     result = await checkAll();
     if (result.rows.every((r) => r.mark === '✓')) break;
@@ -138,7 +139,7 @@ for (;;) {
 const report = table(result);
 console.log(report);
 const bad = result.rows.filter((r) => r.mark !== '✓');
-if (result.rows.length !== SITES.length) throw new Error('줄 수가 아홉이 아닙니다'); // 빠진 줄이 정상처럼 보이지 않게
+if (result.rows.length !== SITES.length) throw new Error(`줄 수가 ${SITES.length}이(가) 아닙니다`); // 빠진 줄이 정상처럼 보이지 않게
 
 if (process.env.GITHUB_OUTPUT) {
   fs.appendFileSync(process.env.GITHUB_OUTPUT,
@@ -148,4 +149,4 @@ if (bad.length) {
   console.log(`\n✖ 최신이 아닌 곳 ${bad.length}곳: ${bad.map((r) => r.name).join(', ')}`);
   process.exit(1);
 }
-console.log('\n✓ 아홉 곳 모두 최신');
+console.log(`\n✓ ${SITES.length}곳 모두 최신`);

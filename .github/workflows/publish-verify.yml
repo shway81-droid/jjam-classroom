@@ -1,6 +1,6 @@
 name: 발행 확인
 
-# 아홉 사이트(여덟 발행 저장소 + 모아보기)에 지금 main 내용이 실제로 올라가 있는지 본다.
+# 열한 사이트(열 발행 저장소 + 모아보기)에 지금 main 내용이 실제로 올라가 있는지 본다.
 # 판정은 scripts/verify-publish.mjs 가 한다(루트 CLAUDE.md 5절 '아홉 줄' 확인을 기계가 하는 것).
 #
 # 왜 — 2026-11-14 퀴즈가 1분 사이에 두 번 발행됐고, 나중 배포가 '성공'인데도 사이트에는 앞 배포의
@@ -30,6 +30,7 @@ on:
       - 'draw/**'
       - 'picturebook/**'
       - 'photo/**'
+      - 'dictation/**'
       - 'home/**'
       - '.github/workflows/home.yml'
       - 'scripts/sync-counts.mjs'
@@ -64,7 +65,7 @@ jobs:
         with:
           node-version: '22'
 
-      # 끝 코드로 판정한다(0 = 아홉 곳 모두 최신). 스크립트가 죽어도 '실패'로 잡혀야 한다 —
+      # 끝 코드로 판정한다(0 = 모든 곳 최신). 스크립트가 죽어도 '실패'로 잡혀야 한다 —
       # 출력값(bad)이 비었다고 '정상'으로 읽으면 9/30 같은 '조용한 통과'가 된다.
       - name: 확인
         id: first
@@ -93,6 +94,7 @@ jobs:
               draw)  echo "jjam-draw" ;;
               picturebook) echo "jjam-picturebook" ;;
               photo) echo "jjam-photo" ;;
+              dictation) echo "jjam-dictation" ;;
             esac
           }
           for f in ${{ steps.first.outputs.bad }}; do
@@ -161,8 +163,8 @@ jobs:
           NUM=$(gh issue list --state open --limit 100 --json number,title \
                  -q ".[] | select(.title == \"$TITLE\") | .number" | head -1)
           if [ -n "$NUM" ]; then
-            gh issue close "$NUM" --comment "$(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M KST') 확인 — 아홉 곳 모두 최신입니다."
+            gh issue close "$NUM" --comment "$(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M KST') 확인 — 모든 곳이 최신입니다."
             echo "이슈 #$NUM 닫음"
           else
-            echo "알릴 것 없음 — 아홉 곳 모두 최신"
+            echo "알릴 것 없음 — 모든 곳 최신"
           fi
