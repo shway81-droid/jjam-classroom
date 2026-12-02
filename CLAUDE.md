@@ -10,7 +10,14 @@ draw/   한 획씩 따라 그리기 (2026-10-01 합류)
 home/   짬짬이 교실 모아보기 — 사이트들을 모은 첫 화면 (2026-10-01)
 picturebook/ 짬짬이 그림책 — 옛이야기를 넘기며 읽어 주는 그림책 (2026-11-14 발행)
 photo/  짬짬이 사진 — 사진을 보고 이름을 외치는 놀이 (2026-12-01 발행)
+dictation/ 짬짬이 받아쓰기 — 미리 녹음한 소리로 받아쓰고 스스로 고치기 (2026-12-03 발행 1단계)
 ```
+
+**`dictation/` 은 2026-12-03 부터 발행한다 — 다만 1단계다.** 발행 저장소 `shway81-droid/jjam-dictation`(Pages = GitHub Actions),
+발행 신호·발행 확인까지만 걸었다. **깨워 두기·공유 카드·바로가기·모아보기는 아직 없다**(`scripts/sites.mjs` 의
+`listed: false`·`keepalive: false`·`og: false`). 깨워 두기(`publish-keepalive.yml`)는 바뀌면 모든 사이트가 다시 발행되므로
+조용한 때 따로 넣는다 — **jjam-dictation 의 마지막 커밋(2026-12-03)부터 60일 안에**(계획서 E3). 바로가기·모아보기·공유 카드도
+모든 사이트를 다시 발행시키므로 그 뒤에 따로 계획한다. 소리는 맥에서만 만든다 — 폴더 안의 `dictation/CLAUDE.md` 가 우선이다.
 
 **`intro/` 만 사이트가 아니다 (2026-11-23).** 여덟 사이트를 보여 주는 **1분 소개 영상**의
 원본이다(Remotion). 딸깍 보결의 `video/` 와 같은 방식이고, 완성본 `jjam-classroom-intro.mp4`
@@ -39,7 +46,7 @@ CI 는 걸지 않았다(크로미움과 캡처가 있어야 검사가 된다).
 커밋 하나가 옛 내용 전체를 다시 발행시켰다. 이 표(아래 "지금 배포는…")에 이미 적혀 있던 사실을
 확인하지 않은 것이 원인이다. 선생님들이 수업 중에 쓰는 사이트다 — 다음 규칙은 예외 없다.
 
-1. **발행 대상 저장소(jjam · jjam-quiz · jjam-video · jjam-story · jjam-word · jjam-1min · jjam-draw · jjam-picturebook)에
+1. **발행 대상 저장소(jjam · jjam-quiz · jjam-video · jjam-story · jjam-word · jjam-1min · jjam-draw · jjam-picturebook · jjam-photo · jjam-dictation)에
    무엇이든 쓰기 전에** 그 저장소가 어떻게 발행되는지(Pages Source, 워크플로) 먼저 확인한다.
    "이 파일은 사이트와 무관하다"고 단정하지 않는다 — **커밋이 생기는 것 자체가 발행을 일으킬 수 있다.**
    **이 저장소(jjam-classroom)도 2026-10-01 부터 발행처다** — `home/`(모아보기 첫 화면)을
@@ -53,15 +60,15 @@ CI 는 걸지 않았다(크로미움과 캡처가 있어야 검사가 된다).
 4. **사고가 나면 먼저 되돌린다.** 여덟 곳에 발행 신호를 다시 보내 최신으로 덮어쓰고
    (jjam-classroom `발행 신호 보내기` 수동 실행, 또는 각 저장소 발행 워크플로 Run workflow),
    여덟 사이트 sw.js 의 커밋 번호가 jjam-classroom main 과 같은지 확인한 다음 원인을 고친다.
-5. 확인 명령(아홉 사이트와 모아보기, 열 곳의 발행 버전):
-   `for r in jjam jjam-quiz jjam-video jjam-story jjam-word jjam-1min jjam-draw jjam-picturebook jjam-photo jjam-classroom; do curl -sL https://shway81-droid.github.io/$r/sw.js | grep -oE "(CACHE(_NAME)?|VERSION) = '[^']*'"; done`
+5. 확인 명령(열 사이트와 모아보기, 열한 곳의 발행 버전):
+   `for r in jjam jjam-quiz jjam-video jjam-story jjam-word jjam-1min jjam-draw jjam-picturebook jjam-photo jjam-dictation jjam-classroom; do curl -sL https://shway81-droid.github.io/$r/sw.js | grep -oE "(CACHE(_NAME)?|VERSION) = '[^']*'"; done`
    — 커밋 번호 없이 `jjamquiz-v3` 같은 이름이 나오면 옛 내용이 발행된 것이다.
-   **줄 수를 세라. 열 줄이 나와야 한다**(2026-12-01 사진이 더해져 아홉에서 열). 어느 사이트가 `sw.js` 를 안 돌려주면 그 자리는
+   **줄 수를 세라. 열한 줄이 나와야 한다**(2026-12-01 사진이 더해져 아홉에서 열, 2026-12-03 받아쓰기가 더해져 열한). 어느 사이트가 `sw.js` 를 안 돌려주면 그 자리는
    **빈 줄이 아니라 아예 빠진 채** 결과가 짧아진다. `grep` 은 못 찾아도 0 으로 끝나기 때문에
    **"조용하다"가 "정상이다"로 보인다** — 9/30 사고와 같은 종류의 함정이다.
    줄이 모자라면 그 사이트는 "정상"도 "고장"도 아니라 **판정 불가**이니 따로 열어 봐야 한다.
    **같은 확인을 판정까지 해 주는 명령**(2026-11-14): `node scripts/verify-publish.mjs`
-   — 열 줄을 늘 다 찍고(`?` 판정 불가도 줄로 남김), 커밋 번호가 main 과 달라도 그 뒤로 **그 사이트
+   — 열한 줄을 늘 다 찍고(`?` 판정 불가도 줄로 남김), 커밋 번호가 main 과 달라도 그 뒤로 **그 사이트
    파일이 안 바뀌었으면 ✓** 로 본다(사이트는 자기 폴더가 바뀔 때만 다시 발행되므로). `--wait 900` 이면
    다 맞을 때까지 기다린다. 이 명령을 `발행 확인`(`publish-verify.yml`)이 머지 뒤와 매일 아침 돌린다(아래 '반영은 자동이다').
 6. **`home/`(모아보기)은 서비스워커의 성격이 다르다.** 여덟 발행 사이트는 캐시 우선인데
@@ -74,7 +81,7 @@ CI 는 걸지 않았다(크로미움과 캡처가 있어야 검사가 된다).
 
 ## 폴더 안의 규칙이 우선이다
 
-`game/CLAUDE.md` 와 `word/CLAUDE.md` 가 그대로 살아 있다. 그 폴더에서 일할 때는
+`game/CLAUDE.md` 와 `word/CLAUDE.md` 가 그대로 살아 있다(`picturebook/`·`dictation/` 도 자기 `CLAUDE.md` 가 있다). 그 폴더에서 일할 때는
 **그 파일이 이 파일보다 우선한다.** 규칙이 서로 다르기 때문이다 — 예를 들어
 게임은 `shared/style.css`·`shared/engine.js` 수정 금지이고, 낱말은 초성퀴즈
 `prompt` 를 겹자음 그대로 써야 한다. 한쪽 규칙을 다른 쪽에 적용하면 사고가 난다.
@@ -94,6 +101,7 @@ CI 는 걸지 않았다(크로미움과 캡처가 있어야 검사가 된다).
 | `draw/` | `shway81-droid/jjam-draw` | Pages Source = **GitHub Actions** (`publish.yml` → `actions/deploy-pages`). 2026-10-01 합류 — 예전 `pages.yml`(자기 main 발행)은 지웠다. 배포 목록은 `publish.yml` 에 적혀 있다(`tools/`·`drawings/`·`refs/`·`scripts/` 는 배포하지 않는다), sw.js 의 `VERSION` 을 커밋 번호로 |
 | `picturebook/` | `shway81-droid/jjam-picturebook` | Pages Source = **GitHub Actions** (`publish.yml` → `actions/deploy-pages`). 2026-11-14 첫 발행. `docs/`·`scripts/`·`books/*/book.json` 은 배포하지 않는다, sw.js 의 `VERSION` 을 커밋 번호로 |
 | `photo/` | `shway81-droid/jjam-photo` | Pages Source = **GitHub Actions** (`publish.yml` → `actions/deploy-pages`). 2026-12-01 발행. 바로가기(`jjam-switcher.js`)·모아보기 카드도 2026-12-01 에 걸었다, sw.js 의 `CACHE` 를 커밋 번호로 |
+| `dictation/` | `shway81-droid/jjam-dictation` | Pages Source = **GitHub Actions** (`publish.yml` → `actions/deploy-pages`). 2026-12-03 첫 발행(1단계 — 깨워 두기·바로가기·모아보기·공유 카드 아직). 발행 직전 `npm test && validate-data --publish`, `scripts/`·`docs/`·`voice-picks.json`·`listened.json` 은 배포하지 않는다, `voice.json` 이 가리키는 소리가 하나라도 없으면 실패, sw.js 의 `CACHE` 를 커밋 번호로 |
 
 **`home/` 만 예외다 — 이 저장소가 직접 발행한다.** 주소 **`https://짬짬이.com/`**(퓨니코드 `xn--hu5b58ba.com`,
 2026-11-21 연결 — 도메인은 호스팅케이알, DNS 는 A 4개 185.199.108~111.153 + `www` CNAME `shway81-droid.github.io`,
@@ -132,7 +140,7 @@ Pages Source = **GitHub Actions**, 워크플로 `.github/workflows/home.yml`. �
 신호를 보내려면 다른 저장소를 두드려야 하므로 `PUBLISH_TOKEN` 시크릿(저 여덟
 저장소에 대한 Contents 쓰기 권한만 가진 fine-grained PAT)이 필요하다.
 
-`PUBLISH_TOKEN` 에는 여덟 발행 저장소(jjam-draw·jjam-picturebook 포함)가 모두 들어 있어야 한다.
+`PUBLISH_TOKEN` 에는 발행 저장소 열 곳(jjam-draw·jjam-picturebook·jjam-photo·jjam-dictation 포함)이 모두 들어 있어야 한다.
 
 **토큰이 만료돼도 사이트는 죽지 않는다.** `publish-dispatch.yml` 만 빨간불이 되고,
 각 저장소의 하루 한 번 크론(KST 새벽 4시대)이 안전망으로 남아 반영이 최대 하루
@@ -155,6 +163,7 @@ GitHub 기록은 나중 배포가 '성공'인데 사이트에는 **앞 배포의
 **발행 저장소가 잠들지 않게 한다.** 여덟 발행 저장소는 사람이 커밋하지 않으므로, 60일이
 지나면 GitHub 가 크론 달린 `publish.yml` 을 통째로 끈다 — 그러면 발행 신호도 받지 못한다.
 `publish-keepalive.yml` 이 **매달 2일** 각 저장소에 `.github/keepalive.txt` 를 커밋해
+(받아쓰기 `jjam-dictation` 은 아직 이 목록에 없다 — 위 `dictation/` 설명 참고, 2027-01-31 전에 넣는다)
 활동 중으로 만든다(`[skip ci]` 라 거기서 검증이 돌지 않는다). "곧 꺼진다"는 메일이 오면
 이 워크플로가 실패했는지부터 본다.
 
@@ -183,6 +192,7 @@ cd 1min  && node scripts/validate-data.mjs && node scripts/gen-data.mjs --check 
 cd 1min  && node scripts/check-sources.mjs   # 출처 검증 — 인터넷 필요
 cd draw  && npm test && node scripts/check-font-coverage.mjs
 cd photo && npm test
+cd dictation && npm test && node scripts/validate-data.mjs --publish
 ```
 
 ### 서비스 워커는 자기 캐시만 지운다 (2026-12-02)
@@ -193,14 +203,14 @@ cd photo && npm test
 같은 날 캐시 이름을 '그 폴더의 마지막 커밋'으로 바꿔 이제는 그 폴더가 바뀐 사이트만 새 이름이 된다, 아래 '반영은 자동이다').
 지금은 아홉 곳 모두 `k.startsWith(PREFIX) && k !== <자기 캐시>` 로 **자기 접두어 캐시만** 지운다(#118·#119·이 규칙을 넣은 PR).
 
-- 접두어: `gyosil-noriplan-` `jjamquiz-` `jjamvideo-` `jjam-story-` `jjam-word-` `jjam1min-` `jjam-draw-` `jjam-picturebook-` `jjam-photo-`.
+- 접두어: `gyosil-noriplan-` `jjamquiz-` `jjamvideo-` `jjam-story-` `jjam-word-` `jjam1min-` `jjam-draw-` `jjam-picturebook-` `jjam-photo-` `jjam-dictation-`.
   서로의 앞부분이 아니게 정했다. **새 사이트를 만들면 남의 접두어와 겹치지 않는 이름을 쓴다.**
 - 접두어 줄의 변수 이름은 `PREFIX` 다. **`CACHE…`·`VERSION` 으로 시작하는 이름을 쓰지 마라** — `verify-publish.mjs` 가
   첫 `CACHE|CACHE_NAME|VERSION = '…'` 를 발행 버전으로 읽는다. 발행 sed 가 바꾸는 캐시 이름 줄의 모양도 그대로 둔다.
 - 각 사이트의 `scripts/sw-cache.test.mjs`(사진·그림책·그리기는 `sw.test.mjs`)가 `node:vm` 으로 activate 를 돌려 막아 준다.
 - 같은 주소의 이 저장소 밖 사이트(`jjam-rest`·`jjam-stretch`·`jjamjjami-gyosil`)는 아직 남의 캐시를 지운다.
 
-CI 는 `.github/workflows/{game,quiz,video,story,word,1min,draw,picturebook,photo}.yml` 아홉 벌이고 각각
+CI 는 `.github/workflows/{game,quiz,video,story,word,1min,draw,picturebook,photo,dictation}.yml` 열 벌이고 각각
 **경로 필터**가 걸려 있다. 필터를 지우지 마라 — 지우면 낱말 문항 하나를 고쳐도
 게임 105종 검증이 따라 돌아 커밋 하나에 수십 분이 걸린다.
 
