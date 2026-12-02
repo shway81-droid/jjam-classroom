@@ -2871,13 +2871,20 @@
   },
   "palatal-s-12": {
    "normal": {
-    "file": "audio/palatal-s-12-normal-aba9a8396d.mp3",
-    "dur": 2.16,
+    "file": "audio/palatal-s-12-normal-edf002a601.mp3",
+    "dur": 2.18,
     "take": 0,
-    "heard": "마씨가 동생을 돌봐요.",
-    "build_hash": "2374c031e4"
+    "heard": "마지가 동생을 돌봐요.",
+    "build_hash": "b0cbc850d6"
    },
-   "text_hash": "7493cbb81c"
+   "text_hash": "f45c8c0a91",
+   "slow": {
+    "file": "audio/palatal-s-12-slow-a570ac7bef.mp3",
+    "dur": 3.8,
+    "take": 2,
+    "heard": "마지가 동생을 돌봐요.",
+    "build_hash": "33094757ed"
+   }
   },
   "palatal-s-13": {
    "normal": {
@@ -3255,6 +3262,76 @@
     "build_hash": "f5f24f2167"
    },
    "text_hash": "1c03073838"
+  },
+  "double-batchim-1-w-01": {
+   "normal": {
+    "file": "audio/double-batchim-1-w-01-normal-e3c5c0f229.mp3",
+    "dur": 0.76,
+    "take": 0,
+    "heard": "다",
+    "build_hash": "fda0fca5ec"
+   },
+   "text_hash": "67b305660f"
+  },
+  "same-sound-batchim-w-03": {
+   "normal": {
+    "file": "audio/same-sound-batchim-w-03-normal-27c91c531c.mp3",
+    "dur": 0.98,
+    "take": 2,
+    "heard": "수",
+    "build_hash": "e1fd3d4414"
+   },
+   "text_hash": "9dfde0eb55"
+  },
+  "same-sound-batchim-w-05": {
+   "normal": {
+    "file": "audio/same-sound-batchim-w-05-normal-cee5ad8b44.mp3",
+    "dur": 0.84,
+    "take": 2,
+    "heard": "아",
+    "build_hash": "8930254b2c"
+   },
+   "text_hash": "5909cf0964"
+  },
+  "same-sound-batchim-w-06": {
+   "normal": {
+    "file": "audio/same-sound-batchim-w-06-normal-5fe2cef8f3.mp3",
+    "dur": 0.76,
+    "take": 2,
+    "heard": "오뎅",
+    "build_hash": "5f54e8542c"
+   },
+   "text_hash": "5a91261a5d"
+  },
+  "h-sound-w-04": {
+   "normal": {
+    "file": "audio/h-sound-w-04-normal-40323c6bfc.mp3",
+    "dur": 1.08,
+    "take": 1,
+    "heard": "SATA",
+    "build_hash": "21485d19a6"
+   },
+   "text_hash": "2a93699804"
+  },
+  "palatal-w-03": {
+   "normal": {
+    "file": "audio/palatal-w-03-normal-106db48840.mp3",
+    "dur": 1.04,
+    "take": 0,
+    "heard": "마지?",
+    "build_hash": "cfbd0435c5"
+   },
+   "text_hash": "8b7f313ad7"
+  },
+  "palatal-w-06": {
+   "normal": {
+    "file": "audio/palatal-w-06-normal-ce743663e7.mp3",
+    "dur": 1.36,
+    "take": 0,
+    "heard": "샅샅이",
+    "build_hash": "220ac4b697"
+   },
+   "text_hash": "8a3a311ef9"
   }
  },
  "settings": {

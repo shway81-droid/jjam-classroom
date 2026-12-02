@@ -373,10 +373,15 @@ C1 과 같은 단계. 낱말로 쓸 말이 모자란 주제(10·11)는 문장을
 
 ### Task D4: 만들고 듣기 [맥]·[사용자]
 
-- [ ] **Step 1 [맥]:** VoiceStudio 켜기, 워터마크 켜짐 확인, 덮개 연 채 전원 연결. `python build.py --topic no-batchim` 으로 한 주제 먼저 → `python listen.py` 로 몇 개 들어 이상 없는지 본다.
-- [ ] **Step 2 [맥]:** `python build.py`(하룻밤, 2~5시간). 끝에 나온 '통과 못 한 문항' 은 `--only` 로 다시, 그래도 안 되면 `say` 를 적어 다시.
-- [ ] **Step 3 [사용자]:** `listen.py` 로 소리 약 370개를 모두 듣는다(30~60분). [아님] 은 후보를 골라 `build.py --only` 로 반영하고 다시 듣는다.
-- [ ] **Step 4:** `npm test` 와 `node scripts/validate-data.mjs --publish` → 오류 0. 커밋 `feat(dictation): 소리 <개수>개`(audio/·voice.json·voice-picks.json·listened.json). PR — CI 초록, 머지해도 발행되지 않음.
+- [x] **Step 1 [맥]:** VoiceStudio 켜기, 워터마크 켜짐 확인, 덮개 연 채 전원 연결. `python build.py --topic no-batchim` 으로 한 주제 먼저 → `python listen.py` 로 몇 개 들어 이상 없는지 본다.
+- [x] **Step 2 [맥]:** `python build.py`(하룻밤, 2~5시간). 끝에 나온 '통과 못 한 문항' 은 `--only` 로 다시, 그래도 안 되면 `say` 를 적어 다시.
+- [x] **Step 3 [사용자]:** `listen.py` 로 소리 약 370개를 모두 듣는다(30~60분). [아님] 은 후보를 골라 `build.py --only` 로 반영하고 다시 듣는다.
+- [x] **Step 4:** `npm test` 와 `node scripts/validate-data.mjs --publish` → 오류 0. 커밋 `feat(dictation): 소리 <개수>개`(audio/·voice.json·voice-picks.json·listened.json). PR — CI 초록, 머지해도 발행되지 않음.
+
+> **D4 결과(2026-12-03):** 전체 만들기 5시간 반(12-02 19:48~12-03 01:19) → 365/373. `--redo` 는 seed 가 같아 같은 소리를 내서
+> `--more`(다른 seed 로 4개 더)를 더함 → 6개 해결. 남은 8개는 사용자가 맡김: 짧은 낱말 5개는 후보를 세 번 이어 붙여 들려
+> 맞게 들린 것을 골랐고(`voice-picks.json`), 맏이·샅샅이·맏이가 동생을 돌봐요는 `say` 로 다시 만듦. 사용자 듣기 점검 끝 —
+> `listened.json` 373개, `--publish` 오류 0. 부분 D PR #130.
 
 ---
 
