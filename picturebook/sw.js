@@ -39,8 +39,9 @@ self.addEventListener('activate', (e) => {
 
 const isBookFile = (url) => /\/(books|audio)\//.test(new URL(url).pathname);
 
-// 음성 파일 이름에는 글 해시가 들어 있습니다(audio/<목소리>/<책>-<해시>.mp3).
-// 새 파일을 넣을 때 같은 책·목소리의 옛 해시 파일은 지웁니다 — 글을 고친 책이 캐시에 쌓이지 않게.
+// 음성 파일 이름에는 소리 내용 해시가 들어 있습니다(audio/<목소리>/<책>-<해시>.mp3, scripts/voice/build.py 의 place).
+// 소리가 바뀌면 주소가 바뀌므로, 받아 둔 음성은 다시 받지 않아도 늘 voice.json 의 구간과 맞습니다.
+// 새 파일을 넣을 때 같은 책·목소리의 옛 해시 파일은 지웁니다 — 다시 만든 책이 캐시에 쌓이지 않게.
 async function putBookFile(cache, url, res) {
   const m = new URL(url).pathname.match(/\/audio\/([^/]+)\/(.+)-[0-9a-f]+\.mp3$/);
   if (m) {

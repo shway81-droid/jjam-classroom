@@ -25,7 +25,8 @@
 #   진짜 원인은 VoxCPM2 가 짧은 글을 끝 음절 도중에 멈추는 것이라(engine.py 의 title_twice), 제목은 build.say_title 로 두 번 읽혀
 #   첫 번째만 씁니다. 그러면 '북'처럼 받침으로 막히며 끝나는 소리는 자연스러워도 낙차가 15dB 를 넘기도 하니, 숫자보다 귀로 확인합니다.
 #   = 낱말은 받아쓰기가 실제로 적을 수 있는 것으로 줍니다. '브레멘'은 늘 '프레멘'으로 적혀 낱말 점수가 0 이 되므로 '레멘'으로 줍니다.
-# 바꾼 문장 뒤의 구간 시각은 길이 차이만큼 밀고 data/voice.json 을 고칩니다. 글이 그대로라 파일 이름도 그대로입니다.
+# 바꾼 문장 뒤의 구간 시각은 길이 차이만큼 밀고 data/voice.json 을 고칩니다. 글은 그대로여도 소리가 바뀌었으니
+# 파일 이름(소리 내용 해시, build.place)도 바뀝니다 — 이름이 그대로면 그 책을 받아 둔 기기가 옛 소리를 틉니다(2026-11-25 #92).
 # 주의: build.py --force 로 그 책을 다시 만들면 여기서 고른 것도 새로 뽑힙니다.
 import json
 import subprocess
@@ -39,7 +40,7 @@ import soundfile as sf
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build import (BITRATE, BOOKS, MANIFEST, PEAK, ROOT, WHISPER,  # noqa: E402
-                   ffmpeg, norm, say_title, segments_of, spoken, trim)
+                   ffmpeg, norm, place, say_title, segments_of, spoken, trim)
 from engine import Speaker  # noqa: E402
 from verify import decode, spans  # noqa: E402
 
@@ -221,7 +222,9 @@ def main(argv):
                 if not best_rank[1]:
                     print('    ⚠ 새것도 끝이 잘렸습니다 — --takes 를 늘려 다시 해 보세요.')
             if changed:
-                encode(x, path)
+                out = Path(tmp) / f'{voice}.mp3'
+                encode(x, out)
+                entry['file'] = place(out, voice, book_id)  # 새 이름으로 쓰고 옛 파일은 지웁니다
                 print(f'{entry["file"]} — 문장 {changed}개 바꿈 · 전체 {entry["duration"]:.1f}초')
     MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n', 'utf-8')
 

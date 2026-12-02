@@ -5,7 +5,8 @@
  * 빌드 단계가 없는 정적 사이트라, 잘못된 데이터는 화면에서야 드러납니다. 여기서 먼저 잡습니다.
  *  - 책(book.json): 필수 칸, 원전 근거(origin.basis)·재화 표시, 안전 기준(sensitivity·cautions),
  *    장면 수(8~12), 장면당 문장 수(1~3)·문장 길이, 그림 파일·크기·용량
- *  - 음성(data/voice.json): 책마다 목소리 둘 다, 글 해시가 지금 글과 같은지, 문장 수가 글과 같은지, 파일이 있는지
+ *  - 음성(data/voice.json): 책마다 목소리 둘 다, 글 해시가 지금 글과 같은지, 문장 수가 글과 같은지, 파일이 있는지,
+ *    파일 이름의 해시가 소리 내용과 같은지
  * 기준값 가운데 화면과 겹치는 것(원전 종류·시간)은 js/app.js 의 상수에서 읽어 옵니다 — 둘이 따로 놀지 않게.
  * 문제는 ✖(실패)와 ⚠(경고)로 나눕니다. ✖ 가 하나라도 있으면 끝 코드 1 입니다.
  */
@@ -145,7 +146,19 @@ else {
     for (const id of ids) {
       const s = e[id];
       if (!s) { err(`${where}: ${id} 목소리가 없습니다`); continue; }
-      if (!fs.existsSync(path.join(ROOT, s.file))) err(`${where} ${id}: 파일 ${s.file} 이 없습니다`);
+      const file = path.join(ROOT, s.file || '');
+      if (!s.file || !fs.existsSync(file)) err(`${where} ${id}: 파일 ${s.file} 이 없습니다`);
+      else {
+        // 파일 이름의 해시는 소리 내용(MP3 바이트)에서 나옵니다(scripts/voice/build.py 의 place).
+        // 서비스 워커(sw.js)는 받아 둔 음성을 다시 받지 않으므로, 소리를 바꾸고 이름을 그대로 두면 그 책을 받아 둔 기기는
+        // 새 구간표로 옛 소리를 틀어 장면 첫머리가 잘립니다 — 2026-11-25 (#92) retake 뒤 브레멘·도깨비에서 실제로 그렇게 됐습니다.
+        const m = s.file.match(/^audio\/([^/]+)\/(.+)-([0-9a-f]{10})\.mp3$/);
+        const sum = crypto.createHash('sha1').update(fs.readFileSync(file)).digest('hex').slice(0, 10);
+        if (!m || m[1] !== id || m[2] !== b.id) err(`${where} ${id}: 파일 이름이 audio/${id}/${b.id}-<해시 10자>.mp3 꼴이 아닙니다(${s.file})`);
+        else if (m[3] !== sum) {
+          err(`${where} ${id}: 파일 이름의 해시 ${m[3]} 가 소리 내용 ${sum} 과 다릅니다 — 소리가 바뀌면 이름도 바뀌어야 받아 둔 기기가 새 소리를 받습니다(build.py·retake.py 가 맞춰 씁니다)`);
+        }
+      }
       if (!Array.isArray(s.title) || !Array.isArray(s.question)) err(`${where} ${id}: 제목·질문 구간이 없습니다`);
       const pages = s.pages || [];
       if (pages.length !== b.pages.length) err(`${where} ${id}: 장면 수 ${pages.length} ≠ 글 ${b.pages.length}`);
