@@ -15,6 +15,10 @@
    =================================================================== */
 
 const CACHE_NAME = 'jjamvideo-v1';
+// 짬짬이 사이트들은 모두 같은 주소(shway81-droid.github.io)의 폴더라 캐시 저장소를 함께 쓴다.
+// 그래서 activate 는 이 접두어로 시작하는 영상 자기 캐시만 지운다 — 그림책이 받아 둔 책 같은 다른 사이트의
+// 캐시를 지우지 않게. 발행 때 CACHE_NAME 는 'jjamvideo-<커밋 번호>' 가 되므로 접두어는 늘 같다.
+const PREFIX = 'jjamvideo-';
 const NETWORK_TIMEOUT_MS = 3000;
 
 const PRECACHE = [
@@ -38,7 +42,7 @@ self.addEventListener('install', function (event) {
 self.addEventListener('activate', function (event) {
   event.waitUntil(
     caches.keys().then(function (keys) {
-      return Promise.all(keys.filter(function (k) { return k !== CACHE_NAME; })
+      return Promise.all(keys.filter(function (k) { return k.startsWith(PREFIX) && k !== CACHE_NAME; })
                              .map(function (k) { return caches.delete(k); }));
     })
   );

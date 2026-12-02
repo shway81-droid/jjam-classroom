@@ -14,6 +14,10 @@
 // (게임/공통 파일 수정이 기존 방문자에게 확실히 반영되도록 — 수동 +1 불필요)
 // 로컬 개발에서는 아래 기본값이 그대로 쓰인다.
 const CACHE_NAME = 'gyosil-noriplan-v14';
+// 짬짬이 사이트들은 모두 같은 주소(shway81-droid.github.io)의 폴더라 캐시 저장소를 함께 쓴다.
+// 그래서 activate 는 이 접두어로 시작하는 게임 자기 캐시만 지운다 — 그림책이 받아 둔 책 같은 다른 사이트의
+// 캐시를 지우지 않게. 발행 때 CACHE_NAME 는 'gyosil-noriplan-<커밋 번호>' 가 되므로 접두어는 늘 같다.
+const PREFIX = 'gyosil-noriplan-';
 
 // 느린 회선에서 network-first가 첫 화면을 오래 막지 않도록 캐시로 폴백하는 대기 시간
 const NETWORK_TIMEOUT_MS = 3000;
@@ -87,7 +91,7 @@ self.addEventListener('activate', function(event) {
   event.waitUntil(
     caches.keys().then(function(keys) {
       return Promise.all(
-        keys.filter(function(key) { return key !== CACHE_NAME; })
+        keys.filter(function(key) { return key.startsWith(PREFIX) && key !== CACHE_NAME; })
             .map(function(key) { return caches.delete(key); })
       );
     })

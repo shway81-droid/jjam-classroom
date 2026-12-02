@@ -4,6 +4,10 @@
    끊기면 캐시로 답한다. 문항을 추가해 배포했을 때 선생님이 옛 문항을 계속
    보는 일이 없어야 하므로 cache-first 를 쓰지 않는다. */
 var CACHE = 'jjam-word-v1';
+// 짬짬이 사이트들은 모두 같은 주소(shway81-droid.github.io)의 폴더라 캐시 저장소를 함께 쓴다.
+// 그래서 activate 는 이 접두어로 시작하는 낱말 자기 캐시만 지운다 — 그림책이 받아 둔 책 같은 다른 사이트의
+// 캐시를 지우지 않게. 발행 때 CACHE 는 'jjam-word-<커밋 번호>' 가 되므로 접두어는 늘 같다.
+var PREFIX = 'jjam-word-';
 
 var ASSETS = [
   './',
@@ -37,7 +41,7 @@ self.addEventListener('install', function (e) {
 self.addEventListener('activate', function (e) {
   e.waitUntil(
     caches.keys().then(function (keys) {
-      return Promise.all(keys.filter(function (k) { return k !== CACHE; })
+      return Promise.all(keys.filter(function (k) { return k.startsWith(PREFIX) && k !== CACHE; })
         .map(function (k) { return caches.delete(k); }));
     }).then(function () { return self.clients.claim(); })
   );
