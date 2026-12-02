@@ -91,3 +91,12 @@ test('decompose·syllables', () => {
   assert.equal(decompose('a'), null);
   assert.deepEqual(syllables('꽃 위에, 나비!'), { sylls: ['꽃', '위', '에', '나', '비'], gaps: [1, 3] });
 });
+
+test('져·쳐·쪄 는 [저·처·쩌] — ㅈ·ㅊ·ㅉ 뒤에서만 ㅕ→ㅓ 를 받아들인다', () => {
+  assert.deepEqual(analyze('붙여요', '부처요').errors, []);
+  assert.deepEqual(analyze('마쳤어요', '마처써요').errors, []);
+  assert.deepEqual(analyze('맞혀요', '마처요').errors, []);
+  assert.deepEqual(analyze('붙여요', '부쳐요').errors, []); // 글자대로 적어도 된다
+  assert.ok(analyze('펴요', '퍼요').errors.length > 0); // ㅍ 뒤는 아니다
+  assert.ok(analyze('마셔요', '마서요').errors.length > 0); // ㅅ 뒤도 아니다
+});

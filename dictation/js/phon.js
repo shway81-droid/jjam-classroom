@@ -40,6 +40,10 @@ const NASALIZE = { ㄱ: 'ㅇ', ㄷ: 'ㄴ', ㅂ: 'ㅁ', ㄴ: 'ㄴ', ㅁ: 'ㅁ', �
 const H_REST = { ㅎ: '', ㄶ: 'ㄴ', ㅀ: 'ㄹ' };
 // ㅢ→[ㅣ], ㅖ→[ㅔ] 는 발음으로 허용된다(ㅢ 의 쓰임은 따로 막는다).
 const JUNG_OK = new Set(['ㅢ>ㅣ', 'ㅖ>ㅔ']);
+// 져·쪄·쳐 는 [저·쩌·처]로 소리 난다(표준 발음법 제5항 다만 1 — 붙여요[부처요], 마쳤어요[마처써요]).
+// 글의 첫소리가 ㅇ·ㅎ 이어도 발음에서 ㅈ·ㅊ 이 되면 같다(붙여[부처], 맞혀[마처]).
+const JYEO = new Set(['ㅈ', 'ㅉ', 'ㅊ']);
+const jungOk = (t, p) => t.jung === p.jung || JUNG_OK.has(`${t.jung}>${p.jung}`) || (t.jung === 'ㅕ' && p.jung === 'ㅓ' && JYEO.has(p.cho));
 
 const isCluster = (j) => j in SPLIT;
 
@@ -188,7 +192,7 @@ export function analyze(text, pron) {
   // 소리 — 가운뎃소리, 첫 음절 첫소리, 그리고 받침+다음 첫소리 자리마다
   const unexplained = (a, b) => errors.push(`설명되지 않는 발음 차이: ${a}→${b}`);
   for (let i = 0; i < n; i++) {
-    if (T[i].jung !== P[i].jung && !JUNG_OK.has(`${T[i].jung}>${P[i].jung}`)) unexplained(t.sylls[i], p.sylls[i]);
+    if (!jungOk(T[i], P[i])) unexplained(t.sylls[i], p.sylls[i]);
   }
   if (n > 0 && T[0].cho !== P[0].cho) unexplained(t.sylls[0], p.sylls[0]);
   for (let i = 0; i < n; i++) {
