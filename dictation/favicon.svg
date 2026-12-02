@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="짬짬이 받아쓰기">
+  <!-- 짬짬이 가족 공통 모양: 둥근 타일 + 오른쪽 위 '자투리 시간' 시계 배지.
+       배지 자리를 비우려고 공책과 연필을 왼쪽 아래에 둔다. 색은 css/style.css 의 accent 색과 같다(XML 주석 안에는 하이픈 두 개를 쓸 수 없다). -->
+  <rect width="100" height="100" rx="24" fill="#0B7A75"/>
+  <!-- 줄 공책 -->
+  <rect x="14" y="30" width="50" height="56" rx="6" fill="#FFFFFF"/>
+  <path d="M22 46h34M22 58h34M22 70h22" fill="none" stroke="#0B7A75" stroke-width="4" stroke-linecap="round"/>
+  <!-- 연필 -->
+  <g transform="rotate(40 66 66)">
+    <rect x="61" y="36" width="11" height="34" rx="2" fill="#FFD34D"/>
+    <path d="M61 70h11l-5.5 10z" fill="#F6E7C8"/>
+    <path d="M64.4 76.5h4.2l-2.1 3.5z" fill="#152447"/>
+    <rect x="61" y="33" width="11" height="5" rx="1.5" fill="#F28B82"/>
+  </g>
+  <circle cx="76" cy="24" r="14" fill="#FFFFFF"/>
+  <path d="M76 15.5 V24.5 L82.5 28.5" fill="none" stroke="#152447" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

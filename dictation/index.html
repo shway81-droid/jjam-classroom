@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>짬짬이 받아쓰기 — 듣고 쓰고 바로 고쳐요</title>
+  <meta name="description" content="1·2학년 받아쓰기. 같은 목소리로 또박또박 불러 주고 정답을 크게 보여 줘요. 맞춤법 주제 12가지, 낱말과 문장. 설치·로그인 없음.">
+  <meta name="theme-color" content="#0B7A75">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <!-- 폰트는 css/style.css 의 @font-face 로 자가 호스팅한다(외부 CDN 없음 → 오프라인 동작). -->
+  <link rel="preload" href="assets/fonts/PretendardVariable.subset.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" id="brand-home">
+      <span class="brand-icon"><img class="ic" src="favicon.svg" alt="" aria-hidden="true"></span>
+      <span class="brand-text">
+        <span class="brand-name">짬짬이 받아쓰기</span>
+        <span class="brand-sub">듣고 쓰고 바로 고쳐요</span>
+      </span>
+    </a>
+    <div class="topbar-actions">
+      <!-- 전체화면 — 배율을 올린 칠판에서 주소창·탭 높이를 돌려받는다(낱말·사진과 같은 버튼). -->
+      <button id="btn-fs" class="icon-btn" type="button" aria-label="전체화면" aria-pressed="false" title="전체화면">
+        <svg class="ic-line" viewBox="0 0 24 24" aria-hidden="true"><path class="fs-in" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="fs-out" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg>
+      </button>
+      <!-- 자매 사이트 바로가기 — 내용·스타일은 shared/jjam-switcher.js 안에 있다(상류 game/).
+           스위처가 dictation 을 아직 모르는 것은 정상이다(발행 2단계에서 건다). -->
+      <div class="jjam-switch" data-site="dictation"></div>
+    </div>
+  </header>
+
+  <main id="app">
+    <!-- 1. 홈 — 주제 카드 12개. [낱말]·[문장]을 누르면 바로 한 판이 시작된다. -->
+    <section id="screen-home" class="screen">
+      <div class="cta-strip">
+        <p class="cta-copy">① <b>주제</b>를 골라요 → ② 듣고 <b>공책에 써요</b> → ③ <b>정답</b>을 보며 스스로 고쳐요</p>
+      </div>
+      <ol id="topic-grid" class="topic-grid"></ol>
+      <p class="home-error" id="home-error" hidden>문항을 불러오지 못했어요. 인터넷에 연결한 뒤 새로고침해 주세요.</p>
+      <div class="home-bar">
+        <div class="size-pick">
+          <span id="label-size">한 판</span>
+          <div class="option-row" id="opt-size" role="radiogroup" aria-labelledby="label-size"></div>
+        </div>
+        <p class="dev-note" id="dev-note" hidden>개발 모드 — 소리 없는 문항도 나와요</p>
+        <p class="keys"><kbd>R</kbd> 다시 듣기 · <kbd>S</kbd> 천천히 · <kbd>A</kbd> 정답 · <kbd>Enter</kbd> 다음 · <kbd>Esc</kbd> 처음으로</p>
+        <button class="btn btn-ghost btn-sm" id="btn-info" type="button">정보</button>
+      </div>
+    </section>
+
+    <!-- 2. 소리 받기 — 판의 소리를 모두 받은 뒤에 첫 문항을 시작한다. 못 받으면 다시 시도만(기기 음성으로 대신 읽지 않는다). -->
+    <section id="screen-wait" class="screen wait" hidden>
+      <div class="wait-box" id="wait-loading">
+        <div class="spinner" aria-hidden="true"></div>
+        <p>소리를 받고 있어요…</p>
+      </div>
+      <div class="wait-box" id="wait-error" hidden>
+        <p class="wait-error-text">소리를 불러오지 못했어요</p>
+        <p class="wait-hint">인터넷 연결을 확인하고 다시 시도해 주세요.</p>
+        <div class="wait-actions">
+          <button class="btn btn-primary btn-big" id="btn-retry" type="button">다시 시도</button>
+          <button class="btn btn-ghost btn-big" id="btn-wait-home" type="button">처음으로</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 받아쓰기 — 글자는 정답 보기 전까지 보이지 않는다. -->
+    <section id="screen-quiz" class="screen quiz" hidden>
+      <div class="quiz-head">
+        <span class="quiz-count" id="quiz-count"></span>
+        <span class="quiz-topic" id="quiz-topic"></span>
+        <button class="btn btn-ghost btn-sm" id="btn-quit" type="button">마치기</button>
+      </div>
+
+      <div class="listen" id="listen">
+        <div class="speaker" id="speaker" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path class="spk" d="M4 9.5v5h3.2L12 19V5L7.2 9.5H4z"/><path class="spk-wave" d="M15.5 9c1.6 1.7 1.6 4.3 0 6M18 6.8c2.8 2.9 2.8 7.5 0 10.4"/></svg>
+        </div>
+        <p class="listen-state" id="listen-state" aria-live="polite"></p>
+        <div class="listen-actions">
+          <button class="btn btn-soft btn-big" id="btn-replay" type="button">🔊 다시 듣기 <kbd>R</kbd></button>
+          <button class="btn btn-soft btn-big" id="btn-slow" type="button">🐢 천천히 <kbd>S</kbd></button>
+        </div>
+      </div>
+
+      <div class="answer" id="answer" hidden>
+        <p class="answer-text" id="answer-text"></p>
+        <ul class="answer-gloss" id="answer-gloss" hidden></ul>
+      </div>
+
+      <div class="quiz-actions">
+        <button class="btn btn-ghost btn-big" id="btn-reveal" type="button">정답 보기 <kbd>A</kbd></button>
+        <button class="btn btn-primary btn-big" id="btn-next" type="button">다음 → <kbd>Enter</kbd></button>
+      </div>
+    </section>
+
+    <!-- 4. 끝 — 이번 판 정답을 한 화면에 모아 본다. -->
+    <section id="screen-end" class="screen done" hidden>
+      <h1 class="done-title">정답을 보며 고쳐 봐요</h1>
+      <ol class="done-list" id="done-list"></ol>
+      <div class="done-actions">
+        <button class="btn btn-primary btn-big" id="btn-again" type="button">다시 하기</button>
+        <button class="btn btn-ghost btn-big" id="btn-change" type="button">주제 바꾸기</button>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="info" id="info">
+    <h2>짬짬이 받아쓰기</h2>
+    <p>1·2학년 교실에서 자투리 시간에 하는 받아쓰기 연습이에요. 점수 없이 듣고, 쓰고, 정답을 보며 스스로 고쳐요.</p>
+    <p>문장은 교과서를 옮기지 않고 모두 새로 지었어요. 맞춤법 주제는 1·2학년 국어 교과서에 처음 나오는 순서예요.</p>
+    <p class="info-credit" id="info-credit"></p>
+    <p class="info-maker">만든 곳: 짬짬이 교실</p>
+    <form method="dialog"><button class="btn btn-primary" type="submit">닫기</button></form>
+  </dialog>
+
+  <script src="shared/jjam-switcher.js" defer></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
