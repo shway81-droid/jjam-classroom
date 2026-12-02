@@ -85,5 +85,44 @@ class TestSelect(unittest.TestCase):
         self.assertIsNone(build.choose(takes, 7))  # 없는 take 를 고르면 무시하지 않고 실패로 알린다
 
 
+class TestMore(unittest.TestCase):
+    """--more: 앞 후보를 지우지 않고 그 뒤 번호(= 다른 seed)로 더 만든다."""
+
+    def setUp(self):
+        self.d = Path(tempfile.mkdtemp())
+        self.old = build.CAND
+        build.CAND = self.d
+
+    def tearDown(self):
+        build.CAND = self.old
+        shutil.rmtree(self.d)
+
+    def test_keep_appends(self):
+        import numpy as np
+
+        class Fake:
+            seen = []
+
+            class judge:
+                @staticmethod
+                def hear(wav, sr):
+                    return ''
+
+            def ready(self):
+                pass
+
+            def take(self, item, variant, k):
+                self.seen.append(k)
+                return np.zeros(1600, dtype='float32'), 16000, '시험'
+
+        item = {'id': 'palatal-w-03', 'text': '맏이', 'pron': '마지'}
+        first = build.make_candidates(Fake(), item, 'normal', 'h')
+        more = build.make_candidates(Fake(), item, 'normal', 'h', keep=first)
+        self.assertEqual([t['take'] for t in more], list(range(2 * build.TAKES)))
+        self.assertEqual(Fake.seen, list(range(2 * build.TAKES)))  # 두 번째는 다른 seed 번호
+        d = self.d / 'palatal-w-03-normal'
+        self.assertTrue((d / 'take0.wav').exists() and (d / f'take{2 * build.TAKES - 1}.wav').exists())
+
+
 if __name__ == '__main__':
     unittest.main()

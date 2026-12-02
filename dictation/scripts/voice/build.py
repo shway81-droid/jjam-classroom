@@ -4,7 +4,8 @@
 #   python build.py --topic no-batchim    한 주제만
 #   python build.py --kind word           낱말만
 #   python build.py --only tensing-w-01   그 문항만(듣기 점검에서 후보를 고른 뒤 반영할 때)
-#   python build.py --only x --redo       후보까지 새로 만듦
+#   python build.py --only x --redo       후보까지 새로 만듦(seed 가 같아 같은 소리가 나올 수 있다)
+#   python build.py --only x --more       앞 후보는 두고 다른 seed 로 4개 더(듣기 점검 통과한 소리는 그대로)
 #
 # 문항·변형마다 TAKES 번 만들어 cand/<id>-<variant>/ 에 모두 남기고(사람이 듣기 점검에서 고를 수 있게),
 # 받아쓰기 모델로 '떨어뜨리기'만 한 뒤 통과한 첫 후보(또는 data/voice-picks.json 에서 사람이 고른 후보)를 씁니다.
@@ -135,17 +136,18 @@ class Maker:
         return wav, sr, ''
 
 
-def make_candidates(maker, item, variant, bh):
-    """TAKES 번 만들어 cand/<id>-<variant>/take<k>.wav 와 takes.json 을 남긴다."""
+def make_candidates(maker, item, variant, bh, keep=None):
+    """TAKES 번 만들어 cand/<id>-<variant>/take<k>.wav 와 takes.json 을 남긴다.
+    keep 에 앞서 만든 후보를 주면 지우지 않고 그 뒤 번호(다른 seed)로 TAKES 개를 더 만든다(--more)."""
     import soundfile as sf
     maker.ready()
     d = CAND / f'{item["id"]}-{variant}'
-    if d.exists():
+    if keep is None and d.exists():
         for p in d.iterdir():
             p.unlink()
     d.mkdir(parents=True, exist_ok=True)
-    takes = []
-    for k in range(TAKES):
+    takes = list(keep or [])
+    for k in range(len(takes), len(takes) + TAKES):
         t0 = time.time()
         try:
             wav, sr, why = maker.take(item, variant, k)
@@ -188,6 +190,9 @@ def main(argv=None):
     p.add_argument('--topic', help='이 주제 키만')
     p.add_argument('--kind', choices=['word', 'sentence'])
     p.add_argument('--redo', action='store_true', help='후보까지 새로 만든다')
+    p.add_argument('--more', action='store_true',
+                   help='앞 후보는 두고 다른 seed 로 후보를 더 만든다(seed 가 같으면 --redo 도 같은 소리라서). '
+                        '듣기 점검을 통과한 소리는 건드리지 않는다')
     args = p.parse_args(argv)
 
     items = json.loads((ROOT / 'data' / 'items.json').read_text(encoding='utf-8'))['items']
@@ -204,6 +209,7 @@ def main(argv=None):
 
     voice = _read_json(VOICE_JSON, {'version': 1, 'credit': '', 'clips': {}})
     picks = _read_json(PICKS_JSON, {})
+    approved = set(_read_json(ROOT / 'data' / 'listened.json', {'passed': []})['passed'])
     s = settings()
     ref_sha = hashlib.sha1((HERE / VOICE['ref']).read_bytes()).hexdigest()[:10]
     voice.update({'version': 1, 'credit': CREDIT, 'settings': {**s, 'ref': ref_sha}})
@@ -222,11 +228,14 @@ def main(argv=None):
                 cur = clip.get(variant) or {}
                 done = (cur.get('build_hash') == bh and (ROOT / cur.get('file', '-')).exists()
                         and clip.get('text_hash') == th and (pick is None or cur.get('take') == pick))
-                if done and not args.redo:
+                heard_ok = cur.get('file', '')[-14:-4] in approved  # 사람이 듣고 통과시킨 소리
+                if done and not args.redo and not (args.more and not heard_ok):
                     kept += 1
                     continue
                 cand = _read_json(CAND / f'{item["id"]}-{variant}' / 'takes.json', None)
-                if args.redo or not cand or cand.get('build_hash') != bh:
+                if args.more and cand and cand.get('build_hash') == bh:
+                    takes = make_candidates(maker, item, variant, bh, keep=cand['takes'])
+                elif args.redo or not cand or cand.get('build_hash') != bh:
                     takes = make_candidates(maker, item, variant, bh)
                 else:
                     takes = cand['takes']  # 후보는 그대로 두고 고른 것만 바꿈
@@ -254,7 +263,7 @@ def main(argv=None):
         mins = (time.time() - t_start) / 60
         print(f'\n만듦 {made} · 그대로 {kept} · 실패 {len(failed)} · {mins:.1f}분')
         if failed:
-            print('통과한 후보가 없는 소리 — 다시 돌리거나(--only … --redo) say 를 적어 다시:')
+            print('통과한 후보가 없는 소리 — 후보를 더 만들거나(--only … --more) say 를 적어 다시:')
             for f in failed:
                 print('  ' + f)
     return 1 if failed else 0
