@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import vm from 'node:vm';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const sw = readFileSync(join(root, 'sw.js'), 'utf8');
@@ -50,4 +51,34 @@ test('데이터·폰트는 있고 사진·인물 이미지 폴더는 미리 받�
 
 test('캐시 이름은 jjam-photo-v1', () => {
   assert.match(sw, /var CACHE = 'jjam-photo-v1';/);
+});
+
+// sw.js 를 가짜 서비스 워커 환경에서 돌려 activate 가 남기는 캐시 이름을 돌려준다.
+async function activateWith(names) {
+  const left = new Set(names);
+  const on = {};
+  const self = {
+    addEventListener: (type, fn) => { on[type] = fn; },
+    skipWaiting: async () => {},
+    clients: { claim: async () => {} },
+  };
+  const caches = { keys: async () => [...left], delete: async (k) => left.delete(k) };
+  vm.runInNewContext(sw, { self, caches });
+  let job;
+  on.activate({ waitUntil: (p) => { job = p; } });
+  await job;
+  return [...left].sort();
+}
+
+// 짬짬이 사이트들은 모두 shway81-droid.github.io 의 폴더라 캐시 저장소를 함께 쓴다.
+// 사진을 처음 열거나 다시 발행된 사진을 열 때 다른 사이트가 받아 둔 것이 지워지면 안 된다.
+test('activate 는 사진의 옛 캐시만 지우고 다른 사이트 캐시는 남긴다', async () => {
+  const others = [
+    'jjam-picturebook-c06482e', 'jjam-picturebook-books', // 그림책 틀·미리 받은 책
+    'jjam-draw-98fabfa', 'jjam-draw-audio',               // 그리기 틀·음성
+    'gyosil-noriplan-c06482e', 'jjamquiz-c06482e', 'jjamvideo-f932c33', 'jjam-story-c06482e',
+    'jjam-word-c06482e', 'jjam1min-c06482e', 'jjam-rest-v5', 'ttalkkak-bogyul-c37206e9774f',
+  ];
+  const left = await activateWith(['jjam-photo-v1', 'jjam-photo-c06482e', 'jjam-photo-b7273a1', ...others]);
+  assert.deepEqual(left, ['jjam-photo-v1', ...others].sort());
 });

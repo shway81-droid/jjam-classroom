@@ -5,6 +5,10 @@
    보는 일이 없어야 하므로 cache-first 를 쓰지 않는다.
    사진(assets/photos/·assets/people/)은 미리 받지 않는다 — 너무 크다. 본 것만 아래 fetch 핸들러가 캐시한다. */
 var CACHE = 'jjam-photo-v1';
+// 짬짬이 사이트들은 모두 같은 주소(shway81-droid.github.io)의 폴더라 캐시 저장소를 함께 쓴다.
+// 그래서 activate 는 이 접두어로 시작하는 사진 자기 캐시만 지운다 — 그림책이 미리 받은 책 같은
+// 다른 사이트의 캐시를 지우지 않게. 발행 때 CACHE 는 'jjam-photo-<커밋 번호>' 가 되므로 접두어는 늘 같다.
+var PREFIX = 'jjam-photo-';
 
 var ASSETS = [
   './',
@@ -39,7 +43,7 @@ self.addEventListener('install', function (e) {
 self.addEventListener('activate', function (e) {
   e.waitUntil(
     caches.keys().then(function (keys) {
-      return Promise.all(keys.filter(function (k) { return k !== CACHE; })
+      return Promise.all(keys.filter(function (k) { return k.startsWith(PREFIX) && k !== CACHE; })
         .map(function (k) { return caches.delete(k); }));
     }).then(function () { return self.clients.claim(); })
   );
@@ -47,7 +51,7 @@ self.addEventListener('activate', function (e) {
 
 self.addEventListener('fetch', function (e) {
   if (e.request.method !== 'GET') return;
-  // 자매 사이트(다른 출처)는 캐시하지 않는다 — 저장소가 따로라 캐시해도 못 쓴다.
+  // 다른 출처는 건드리지 않는다. 자매 사이트는 다른 출처가 아니라 같은 주소의 다른 폴더다(위 PREFIX 주석).
   if (new URL(e.request.url).origin !== self.location.origin) return;
   e.respondWith(
     fetch(e.request).then(function (res) {
