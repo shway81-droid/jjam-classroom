@@ -23,9 +23,28 @@ export const TOPICS = [
 
 export const KIND_NAME = { word: '낱말', sentence: '문장' };
 
+/* —— 단계 5개 (2026-12-03 받아쓰기 시험 놀이, 설계 docs/superpowers/specs/2026-12-03-dictation-test-mode-design.md) ——
+   화면에는 주제 이름을 띄우지 않고 단계만 보인다. 주제는 문항 id·소리 이름에 묶여 있어 없애지 않고 단계로 묶는다.
+   words: 쉬운 단계(1·2)는 한 판의 절반을 낱말로 — 1학년 초에 문장 10개는 버겁다(설계 5절 (나)). */
+export const LEVELS = [
+  { n: 1, tag: '쉬워요',       topics: ['no-batchim', 'vowels'],                              words: true },
+  { n: 2, tag: '할 만해요',    topics: ['batchim', 'double-initial'],                         words: true },
+  { n: 3, tag: '보통이에요',   topics: ['liaison', 'tensing'],                                words: false },
+  { n: 4, tag: '조금 어려워요', topics: ['double-batchim-1', 'same-sound-batchim', 'h-sound'], words: false },
+  { n: 5, tag: '어려워요',     topics: ['double-batchim-2', 'palatal', 'homophone'],          words: false },
+];
+
+export function levelByN(n) {
+  return LEVELS.find((l) => l.n === n);
+}
+
 // 한 판 문항 수. 이 기기에 기억한다(store.roundSize).
-export const ROUND_SIZES = [3, 5, 10];
-export const DEFAULT_ROUND = 5;
+export const ROUND_SIZES = [5, 10];
+export const DEFAULT_ROUND = 10;
+
+// 정답 공개 방식 — 한꺼번에(all) · 하나씩(one). 이 기기에 기억한다(store.revealMode).
+export const REVEAL_MODES = ['all', 'one'];
+export const DEFAULT_REVEAL = 'all';
 
 // 저절로 읽기: 문항이 뜨고 1초 뒤 보통, 문장은 1.5초 쉬고 천천히.
 export const AUTO_START_MS = 1000;

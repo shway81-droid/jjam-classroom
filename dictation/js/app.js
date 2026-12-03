@@ -1,15 +1,16 @@
-/* —— 짬짬이 받아쓰기 화면 ——
-   홈(주제 12) → 소리 받기 → 받아쓰기(문항마다 듣기·정답) → 끝(정답 모아 보기).
-   화면은 구역 넷을 켜고 끈다(낱말·사진과 같다, 해시 라우팅 없음).
+/* —— 짬짬이 받아쓰기 화면 —— "받아쓰기 시험 놀이" (2026-12-03, 설계 docs/superpowers/specs/2026-12-03-dictation-test-mode-design.md)
+   첫 화면(단계 5) → 소리 받기 → 문제(번호만) → 다 썼나요? → 정답 공개(한꺼번에 / 하나씩).
+   화면은 구역을 켜고 끈다(낱말·사진과 같다, 해시 라우팅 없음).
 
-   지키는 것(스펙 2·5절)
+   지키는 것
+   - 공부가 아니라 놀이 — 화면에 맞춤법 주제 이름을 띄우지 않는다. 점수를 남기지 않는다.
    - 소리는 미리 녹음한 MP3 뿐. 못 받으면 "소리를 불러오지 못했어요"와 [다시 시도]. 기기 음성으로 대신 읽지 않는다.
-   - 문항 화면에 글자를 띄우지 않는다(정답 보기 전까지). 정답은 바른 표기만, mark 부분만 색. pron 은 어디에도 안 띄운다.
+   - 문제 화면에 글자를 띄우지 않는다. 정답은 바른 표기만, mark 부분만 색. pron 은 어디에도 안 띄운다.
    - 한 번에 소리 하나 — 저절로 읽기 도중에 무엇을 누르든 나던 소리가 멈추고 예약된 '천천히'가 취소된다(audio.js).
    - ?dev=1 이면 소리 없는 문항도 내고, 소리 대신 "(소리 없음)" 만 보인다. */
 
-import { TOPICS, KIND_NAME, ROUND_SIZES, topicByKey } from './topics.js';
-import { candidates, pickRound } from './pick.js';
+import { LEVELS, ROUND_SIZES, levelByN } from './topics.js';
+import { levelCandidates, pickLevelRound } from './pick.js';
 import { store } from './store.js';
 import { clipUrls, loadRound, createReader, playAudio } from './audio.js';
 
@@ -21,12 +22,11 @@ const state = {
   items: [],
   voice: { clips: {} },
   screen: 'home',
-  topic: null,
-  kind: null,
+  level: null,     // 단계 번호
   round: [],
   idx: 0,
   urls: {},
-  revealed: false,
+  shown: 0,        // 정답 공개 — 하나씩일 때 지금까지 연 줄 수
   loadToken: 0,
 };
 
@@ -77,8 +77,10 @@ function urlsFor(item) {
 
 /* —— 화면 전환 ———————————————————————————————————————————————— */
 
+const SCREENS = ['home', 'wait', 'quiz', 'check', 'reveal'];
+
 function show(name) {
-  for (const s of ['home', 'wait', 'quiz', 'end']) $(`screen-${s}`).hidden = s !== name;
+  for (const s of SCREENS) $(`screen-${s}`).hidden = s !== name;
   state.screen = name;
   window.scrollTo(0, 0);
 }
@@ -90,62 +92,66 @@ function goHome() {
   show('home');
 }
 
-/* —— 홈 ——————————————————————————————————————————————————— */
+const levelName = (lv) => `${lv.n}단계 · ${lv.tag}`;
+const stars = (n) => '★'.repeat(n) + '☆'.repeat(LEVELS.length - n);
 
-function renderHome() {
-  const grid = $('topic-grid');
-  grid.replaceChildren();
-  for (const t of TOPICS) {
-    const li = document.createElement('li');
-    li.className = 'topic-card';
-    li.innerHTML = '<div class="topic-top"><span class="topic-n"></span><span class="topic-text"><span class="topic-name"></span><span class="topic-example"></span></span></div><div class="topic-kinds"></div>';
-    li.querySelector('.topic-n').textContent = t.n;
-    li.querySelector('.topic-name').textContent = t.name;
-    li.querySelector('.topic-example').textContent = `예: ${t.example}`;
-    const kinds = li.querySelector('.topic-kinds');
-    for (const kind of t.kinds) {
-      const n = candidates(state.items, state.voice, { topic: t.key, kind, dev: DEV }).length;
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'btn btn-primary';
-      b.textContent = KIND_NAME[kind];
-      b.disabled = n === 0;
-      b.title = n ? `${t.name} ${KIND_NAME[kind]} — ${n}문항` : '아직 문항이 없어요';
-      b.addEventListener('click', () => startRound(t.key, kind));
-      kinds.append(b);
-    }
-    grid.append(li);
-  }
+/* —— 첫 화면 ——————————————————————————————————————————————————— */
 
-  const row = $('opt-size');
+function optionRow(row, values, current, label, onPick) {
   row.replaceChildren();
-  for (const n of ROUND_SIZES) {
+  for (const v of values) {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'option-btn';
     b.setAttribute('role', 'radio');
-    b.setAttribute('aria-checked', String(store.roundSize() === n));
-    b.textContent = `${n}문항`;
-    b.addEventListener('click', () => { store.setRoundSize(n); renderHome(); });
+    b.setAttribute('aria-checked', String(current === v));
+    b.textContent = label(v);
+    b.addEventListener('click', () => { onPick(v); renderHome(); });
     row.append(b);
   }
 }
 
+function renderHome() {
+  const grid = $('level-grid');
+  grid.replaceChildren();
+  for (const lv of LEVELS) {
+    const pools = levelCandidates(state.items, state.voice, lv, { dev: DEV });
+    const n = pools.word.length + pools.sentence.length;
+    const li = document.createElement('li');
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'level-card';
+    b.style.setProperty('--lv', lv.n);
+    b.innerHTML = '<span class="level-n"></span><span class="level-tag"></span><span class="level-stars" aria-hidden="true"></span>';
+    b.querySelector('.level-n').textContent = `${lv.n}단계`;
+    b.querySelector('.level-tag').textContent = lv.tag;
+    b.querySelector('.level-stars').textContent = stars(lv.n);
+    b.disabled = n === 0;
+    b.title = n ? `${levelName(lv)} — 문제 ${n}개에서 골라요` : '아직 문제가 없어요';
+    b.addEventListener('click', () => startRound(lv.n));
+    li.append(b);
+    grid.append(li);
+  }
+  optionRow($('opt-size'), ROUND_SIZES, store.roundSize(), (n) => `${n}문제`, (n) => store.setRoundSize(n));
+  optionRow($('opt-reveal'), ['all', 'one'], store.revealMode(), (m) => (m === 'all' ? '한꺼번에' : '하나씩'), (m) => store.setRevealMode(m));
+}
+
 /* —— 한 판 ————————————————————————————————————————————————— */
 
-function startRound(topic, kind) {
-  const pool = candidates(state.items, state.voice, { topic, kind, dev: DEV });
-  if (!pool.length) return;
-  state.topic = topic;
-  state.kind = kind;
-  const r = pickRound(pool, store.roundSize(), store.recentIds(topic, kind));
-  if (r.exhausted) store.clearRecent(topic, kind); // 주제 안에서 다 썼다 — 기록을 접고 다시 섞는다
-  store.pushRecent(topic, kind, r.items.map((i) => i.id));
+function startRound(n) {
+  const lv = levelByN(n);
+  if (!lv) return;
+  const pools = levelCandidates(state.items, state.voice, lv, { dev: DEV });
+  const r = pickLevelRound(lv, pools, store.roundSize(), store.recentIds(n));
+  if (!r.items.length) return;
+  if (r.exhausted) store.clearRecent(n); // 단계 안에서 다 썼다 — 기록을 접고 다시 섞는다
+  store.pushRecent(n, r.items.map((i) => i.id));
+  state.level = n;
   state.round = r.items;
   loadAndStart();
 }
 
-// 판의 소리를 모두 받은 뒤에 첫 문항. 다른 사이트가 캐시를 지웠을 수 있어 받아 둔 소리를 믿지 않는다.
+// 판의 소리를 모두 받은 뒤에 1번. 다른 사이트가 캐시를 지웠을 수 있어 받아 둔 소리를 믿지 않는다.
 async function loadAndStart() {
   const token = ++state.loadToken;
   reader.stop();
@@ -162,28 +168,66 @@ async function loadAndStart() {
     return;
   }
   if (token !== state.loadToken) return; // 받는 사이 [처음으로]를 눌렀다
+  renderDots();
   showItem(0);
+}
+
+function renderDots() {
+  const ol = $('dots');
+  ol.replaceChildren();
+  for (let i = 0; i < state.round.length; i++) ol.append(document.createElement('li'));
 }
 
 function showItem(i) {
   reader.stop();
   const item = state.round[i];
-  const topic = topicByKey(state.topic);
-  state.idx = i;
-  state.revealed = false;
-  state.urls = urlsFor(item);
   const total = state.round.length;
-  $('quiz-count').textContent = `${i + 1} / ${total}`; // 동그라미 숫자는 6부터 웹폰트에 없어 그냥 숫자로 쓴다
-  $('quiz-count').setAttribute('aria-label', `${total}문항 중 ${i + 1}번째`);
-  $('quiz-topic').textContent = `${topic.name} · ${KIND_NAME[state.kind]}`;
+  state.idx = i;
+  state.urls = urlsFor(item);
+  $('quiz-level').textContent = levelName(levelByN(state.level));
+  $('quiz-no').textContent = `${i + 1}번`;
+  $('quiz-of').textContent = `${total}문제 중`;
+  $('quiz-no').parentElement.setAttribute('aria-label', `${total}문제 중 ${i + 1}번`);
+  [...$('dots').children].forEach((d, k) => {
+    d.classList.toggle('is-done', k < i);
+    d.classList.toggle('is-now', k === i);
+  });
   $('btn-slow').hidden = !state.urls.slow;
-  $('answer').hidden = true;
-  $('btn-reveal').disabled = false;
-  $('btn-next').innerHTML = i + 1 < total ? '다음 → <kbd>Enter</kbd>' : '정답 모아 보기 → <kbd>Enter</kbd>';
-  $('screen-quiz').classList.remove('is-revealed');
+  $('btn-prev').disabled = i === 0;
+  $('btn-next').innerHTML = i + 1 < total ? '다음 → <kbd>Enter</kbd>' : '다 썼어요 → <kbd>Enter</kbd>';
   setListen(false, '');
   show('quiz');
+  // 번호가 바뀐 것을 눈으로 알게 — 번호가 살짝 튀어 오른다
+  const no = $('quiz-no').parentElement;
+  no.classList.remove('is-new');
+  void no.offsetWidth;
+  no.classList.add('is-new');
   reader.auto(state.urls);
+}
+
+function next() {
+  reader.stop();
+  if (state.screen === 'quiz') {
+    if (state.idx + 1 < state.round.length) showItem(state.idx + 1);
+    else show('check');
+  } else if (state.screen === 'check') {
+    openAnswers();
+  } else if (state.screen === 'reveal') {
+    nextAnswer();
+  }
+}
+
+function prev() {
+  if (state.screen === 'quiz' && state.idx > 0) showItem(state.idx - 1);
+  else if (state.screen === 'check') showItem(state.round.length - 1);
+}
+
+function replay() {
+  if (state.screen === 'quiz' && state.urls.normal) reader.once(state.urls.normal);
+}
+
+function slow() {
+  if (state.screen === 'quiz' && state.urls.slow) reader.once(state.urls.slow);
 }
 
 // mark 부분만 <mark> 로 감싼다. 겹치는 mark 는 합친다. 글자는 textContent 로만 넣는다.
@@ -213,7 +257,7 @@ function renderMarked(el, text, marks) {
   if (pos < text.length) el.append(text.slice(pos));
 }
 
-// 12번 — 정답 아래에 짝 낱말과 이 문장에서의 뜻(정답 낱말 먼저)
+// 12번 — 짝 낱말과 이 문장에서의 뜻(정답 낱말 먼저)
 function glossEntries(item) {
   if (!item.gloss) return [];
   const entries = Object.entries(item.gloss);
@@ -221,77 +265,79 @@ function glossEntries(item) {
   return [...entries.filter(([w]) => inMark(w)), ...entries.filter(([w]) => !inMark(w))];
 }
 
-function answerSize(item) {
-  const n = [...item.text.replace(/\s/g, '')].length;
-  if (item.kind === 'word') return n <= 4 ? '6.4rem' : '5.2rem';
-  if (n <= 8) return '4.6rem';
-  if (n <= 14) return '3.8rem';
-  return '3.1rem';
-}
+/* —— 정답 공개 ——————————————————————————————————————————————————
+   한꺼번에: 1~10번이 한 화면에(왼쪽 1~5, 오른쪽 6~10 — 종이에 쓴 차례대로 내려 읽는다).
+   하나씩: [다음 정답]마다 한 줄씩 뒤집힌다. 줄마다 🔊 — 그 문제를 다시 들려준다. */
 
-function reveal() {
-  if (state.screen !== 'quiz' || state.revealed) return;
+function openAnswers() {
   reader.stop();
-  const item = state.round[state.idx];
-  state.revealed = true;
-  const el = $('answer-text');
-  renderMarked(el, item.text, item.mark);
-  el.style.setProperty('--answer-size', answerSize(item));
-  const gl = $('answer-gloss');
-  gl.replaceChildren();
-  for (const [w, g] of glossEntries(item)) {
-    const li = document.createElement('li');
-    const b = document.createElement('b');
-    b.textContent = w;
-    li.append(b, ` — ${g}`);
-    gl.append(li);
-  }
-  gl.hidden = !gl.children.length;
-  $('answer').hidden = false;
-  $('btn-reveal').disabled = true;
-  $('screen-quiz').classList.add('is-revealed');
-}
-
-function next() {
-  if (state.screen !== 'quiz') return;
-  reader.stop();
-  if (state.idx + 1 < state.round.length) showItem(state.idx + 1);
-  else showEnd();
-}
-
-function replay() {
-  if (state.screen === 'quiz' && state.urls.normal) reader.once(state.urls.normal);
-}
-
-function slow() {
-  if (state.screen === 'quiz' && state.urls.slow) reader.once(state.urls.slow);
-}
-
-function showEnd() {
-  reader.stop();
-  const list = $('done-list');
+  const list = $('reveal-list');
   list.replaceChildren();
   const n = state.round.length;
-  list.style.setProperty('--cols', n > 5 ? 2 : 1);
-  list.style.setProperty('--done-size', n <= 3 ? '2.4rem' : n <= 5 ? '1.9rem' : '1.45rem');
-  for (const item of state.round) {
+  list.style.setProperty('--rows', Math.min(n, 5));
+  list.classList.toggle('is-two', n > 5);
+  state.round.forEach((item, k) => {
     const li = document.createElement('li');
+    li.className = 'reveal-row';
+    const no = document.createElement('span');
+    no.className = 'reveal-no';
+    no.textContent = k + 1;
     const box = document.createElement('div');
-    const t = document.createElement('span');
-    t.className = 'done-text';
+    box.className = 'reveal-box';
+    const t = document.createElement('p');
+    t.className = 'reveal-text';
     renderMarked(t, item.text, item.mark);
     box.append(t);
     const gl = glossEntries(item);
     if (gl.length) {
-      const g = document.createElement('span');
-      g.className = 'done-gloss';
+      const g = document.createElement('p');
+      g.className = 'reveal-gloss';
       g.textContent = gl.map(([w, m]) => `${w} — ${m}`).join(' · ');
       box.append(g);
     }
-    li.append(box);
+    const cover = document.createElement('span');
+    cover.className = 'reveal-cover';
+    cover.textContent = '?';
+    cover.setAttribute('aria-hidden', 'true');
+    const say = document.createElement('button');
+    say.type = 'button';
+    say.className = 'reveal-say';
+    say.textContent = '🔊';
+    say.setAttribute('aria-label', `${k + 1}번 다시 듣기`);
+    const u = urlsFor(item);
+    say.disabled = !u.normal;
+    say.addEventListener('click', () => { if (u.normal) reader.once(u.normal); });
+    li.append(no, box, cover, say);
     list.append(li);
-  }
-  show('end');
+  });
+  state.shown = store.revealMode() === 'one' ? 0 : n;
+  paintReveal(false);
+  show('reveal');
+}
+
+function paintReveal(animate) {
+  const rows = [...$('reveal-list').children];
+  rows.forEach((li, k) => {
+    const open = k < state.shown;
+    const was = !li.classList.contains('is-closed');
+    li.classList.toggle('is-closed', !open);
+    if (animate && open && !was) li.classList.add('is-flip');
+  });
+  const all = state.shown >= rows.length;
+  $('reveal-step').hidden = all;
+  $('reveal-done').hidden = !all;
+}
+
+function nextAnswer() {
+  if (state.screen !== 'reveal' || state.shown >= state.round.length) return;
+  state.shown++;
+  paintReveal(true);
+}
+
+function showAll() {
+  if (state.screen !== 'reveal') return;
+  state.shown = state.round.length;
+  paintReveal(true);
 }
 
 /* —— 전체화면 ——————————————————————————————————————————————————
@@ -328,13 +374,17 @@ function wire() {
   $('brand-home').addEventListener('click', (e) => { e.preventDefault(); goHome(); });
   $('btn-replay').addEventListener('click', replay);
   $('btn-slow').addEventListener('click', slow);
-  $('btn-reveal').addEventListener('click', reveal);
+  $('btn-prev').addEventListener('click', prev);
   $('btn-next').addEventListener('click', next);
   $('btn-quit').addEventListener('click', goHome);
   $('btn-retry').addEventListener('click', loadAndStart);
   $('btn-wait-home').addEventListener('click', goHome);
-  $('btn-again').addEventListener('click', () => startRound(state.topic, state.kind));
-  $('btn-change').addEventListener('click', goHome);
+  $('btn-check-back').addEventListener('click', prev);
+  $('btn-open').addEventListener('click', openAnswers);
+  $('btn-next-answer').addEventListener('click', nextAnswer);
+  $('btn-show-all').addEventListener('click', showAll);
+  $('btn-again').addEventListener('click', () => startRound(state.level));
+  $('btn-home').addEventListener('click', goHome);
   $('btn-info').addEventListener('click', () => {
     const d = $('info');
     if (typeof d.showModal === 'function') d.showModal();
@@ -347,8 +397,8 @@ function wire() {
     if (b) b.blur();
   });
 
-  // 한글 자판이면 R 자리에서 'ㄱ', S 자리에서 'ㄴ', A 자리에서 'ㅁ' 이 온다 — 교실에서 흔하다.
-  const KEYS = { r: replay, R: replay, ㄱ: replay, s: slow, S: slow, ㄴ: slow, a: reveal, A: reveal, ㅁ: reveal, Enter: next, ArrowRight: next };
+  // 한글 자판이면 R 자리에서 'ㄱ', S 자리에서 'ㄴ' 이 온다 — 교실에서 흔하다.
+  const KEYS = { r: replay, R: replay, ㄱ: replay, s: slow, S: slow, ㄴ: slow, Enter: next, ArrowRight: next, ArrowLeft: prev };
   document.addEventListener('keydown', (e) => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     if ($('info').open) return;
@@ -356,11 +406,11 @@ function wire() {
       if (state.screen !== 'home') { e.preventDefault(); goHome(); }
       return;
     }
-    if (state.screen !== 'quiz') return;
+    if (!['quiz', 'check', 'reveal'].includes(state.screen)) return;
     const fn = KEYS[e.key];
     if (!fn) return;
     e.preventDefault();
-    if (e.repeat) return; // 누르고 있어도 한 문항씩만 넘어간다
+    if (e.repeat) return; // 누르고 있어도 한 번호씩만 넘어간다
     fn();
   });
 }
