@@ -5,9 +5,11 @@
 설계는 `docs/superpowers/specs/2026-12-02-jjam-dictation-design.md`, 구현 계획은 `docs/superpowers/plans/2026-12-02-jjam-dictation.md`,
 교과서 조사는 `docs/교과서_맞춤법_범위.md`.
 
-**아직 발행하지 않는다.** 발행 저장소(`jjam-dictation`)도 없고, 발행 신호·발행 확인·깨워 두기·바로가기·모아보기 어디에도
-등록하지 않았다(루트 `scripts/sites.mjs` 의 `UPCOMING`). 그래서 이 폴더만 고친 PR 은 머지해도 아무 사이트도 다시 발행되지 않는다.
-발행은 계획서 부분 E·스펙 10절 순서대로 — 저장소 만들기는 사용자 허락 뒤에.
+**2026-12-03 부터 발행한다 — 1단계.** 주소 https://shway81-droid.github.io/jjam-dictation/ , 발행 저장소 `shway81-droid/jjam-dictation`
+(Pages = GitHub Actions, `publish.yml` 이 이 폴더를 받아 검증(`npm test && validate-data --publish`) 뒤 배포).
+발행 신호·발행 확인에 올렸다 — **그래서 이 폴더를 고친 PR 은 머지하는 순간 받아쓰기가 다시 발행된다.**
+아직 없는 것: 깨워 두기(계획서 E3 — 2027-01-31 전, 모든 사이트를 다시 발행시키므로 조용한 때), 바로가기·모아보기·공유 카드(2단계).
+루트 `scripts/sites.mjs` 의 `listed`·`keepalive`·`og: false` 가 그 표시다.
 
 ## 규칙
 

@@ -389,19 +389,24 @@ C1 과 같은 단계. 낱말로 쓸 말이 모자란 주제(10·11)는 문장을
 
 ### Task E1: 발행 전 확인과 발행 저장소
 
-- [ ] **Step 1:** A~D PR 이 모두 머지됐고 origin/main 에서 `cd dictation; npm test` 와 `node scripts/validate-data.mjs --publish` 가 오류 0.
-- [ ] **Step 2 [사용자]:** 빈 저장소 `shway81-droid/jjam-dictation` 을 만들어도 되는지 여쭙고, 허락을 받으면 `gh repo create shway81-droid/jjam-dictation --public` → Pages Source 를 **GitHub Actions** 로(`gh api -X POST repos/shway81-droid/jjam-dictation/pages -f build_type=workflow`) → `gh api repos/shway81-droid/jjam-dictation/pages --jq .build_type` 이 `workflow`.
-- [ ] **Step 3 [사용자]:** `PUBLISH_TOKEN` 의 저장소 목록에 `jjam-dictation` 을 더해 주시라고 부탁한다(토큰을 새로 만들지 말고 접근 저장소만 고친다 — 새로 만들면 옛 값이 바로 무효). 끝났다는 말씀을 듣고 간다.
-- [ ] **Step 4:** 발행 저장소에 `.github/workflows/publish.yml` — `jjam-picturebook` 의 것을 본뜬다(`gh api repos/shway81-droid/jjam-picturebook/contents/.github/workflows/publish.yml`). 다른 점: 경로 `src/dictation`, 상류에 폴더가 없으면 건너뛰는 문(`jjam-photo` 의 것), 검증은 `npm test && node scripts/validate-data.mjs --publish`, 복사 `index.html sw.js favicon.svg` + `css js data audio assets shared`(`scripts/`·`docs/`·`data/voice-picks.json`·`data/listened.json` 은 빼고), 치환 `sed -i "s|var CACHE = '[^']*';|var CACHE = 'jjam-dictation-${SHA}';|" site/sw.js` 와 `grep -q` 확인, `voice.json` 이 가리키는 파일을 세어 하나라도 없으면 실패, cron 분은 다른 발행 저장소와 겹치지 않게(`gh` 로 여덟 곳의 cron 을 보고 빈 분). README 한 줄. **넣는 순간 첫 발행이 된다.**
-- [ ] **Step 5:** Actions 실행이 초록 → `curl -sL https://shway81-droid.github.io/jjam-dictation/sw.js | grep -oE "(CACHE(_NAME)?|VERSION) = '[^']*'"` 가 `CACHE = 'jjam-dictation-<origin/main 커밋>'` 한 줄. 실제 주소를 브라우저로 열어 한 판(소리 나는지, 정답 색)을 해 본다. 다른 사이트 sw.js 의 커밋 번호는 그대로인지 루트 `node scripts/verify-publish.mjs` 로 본다.
+- [x] **Step 1:** A~D PR 이 모두 머지됐고 origin/main 에서 `cd dictation; npm test` 와 `node scripts/validate-data.mjs --publish` 가 오류 0.
+- [x] **Step 2 [사용자]:** 빈 저장소 `shway81-droid/jjam-dictation` 을 만들어도 되는지 여쭙고, 허락을 받으면 `gh repo create shway81-droid/jjam-dictation --public` → Pages Source 를 **GitHub Actions** 로(`gh api -X POST repos/shway81-droid/jjam-dictation/pages -f build_type=workflow`) → `gh api repos/shway81-droid/jjam-dictation/pages --jq .build_type` 이 `workflow`.
+- [x] **Step 3 [사용자]:** `PUBLISH_TOKEN` 의 저장소 목록에 `jjam-dictation` 을 더해 주시라고 부탁한다(토큰을 새로 만들지 말고 접근 저장소만 고친다 — 새로 만들면 옛 값이 바로 무효). 끝났다는 말씀을 듣고 간다.
+- [x] **Step 4:** 발행 저장소에 `.github/workflows/publish.yml` — `jjam-picturebook` 의 것을 본뜬다(`gh api repos/shway81-droid/jjam-picturebook/contents/.github/workflows/publish.yml`). 다른 점: 경로 `src/dictation`, 상류에 폴더가 없으면 건너뛰는 문(`jjam-photo` 의 것), 검증은 `npm test && node scripts/validate-data.mjs --publish`, 복사 `index.html sw.js favicon.svg` + `css js data audio assets shared`(`scripts/`·`docs/`·`data/voice-picks.json`·`data/listened.json` 은 빼고), 치환 `sed -i "s|var CACHE = '[^']*';|var CACHE = 'jjam-dictation-${SHA}';|" site/sw.js` 와 `grep -q` 확인, `voice.json` 이 가리키는 파일을 세어 하나라도 없으면 실패, cron 분은 다른 발행 저장소와 겹치지 않게(`gh` 로 여덟 곳의 cron 을 보고 빈 분). README 한 줄. **넣는 순간 첫 발행이 된다.**
+- [x] **Step 5:** Actions 실행이 초록 → `curl -sL https://shway81-droid.github.io/jjam-dictation/sw.js | grep -oE "(CACHE(_NAME)?|VERSION) = '[^']*'"` 가 `CACHE = 'jjam-dictation-<origin/main 커밋>'` 한 줄. 실제 주소를 브라우저로 열어 한 판(소리 나는지, 정답 색)을 해 본다. 다른 사이트 sw.js 의 커밋 번호는 그대로인지 루트 `node scripts/verify-publish.mjs` 로 본다.
 
 ### Task E2: 등록 PR(깨워 두기 제외)
 
 **Files:** Modify `.github/workflows/publish-dispatch.yml`(paths · 손 실행 목록 · 폴더 grep 정규식 · `repo_of` 네 곳), `.github/workflows/publish-verify.yml`(paths · `repo_of`), `scripts/verify-publish.mjs`(`SITES`), `.github/token-expiry-issue.md`, `.github/publish-verify-issue.md`, `CLAUDE.md`(사이트 목록·발행 표·검증 명령·CI 목록·토큰 저장소 목록·5절 손 확인 명령에 `jjam-photo`·`jjam-dictation` 을 더하고 **"열한 줄"** 로)
 
-- [ ] **Step 1:** 기존 사진 등록을 `git log -S jjam-photo -- .github scripts CLAUDE.md` 로 찾아 같은 자리마다 받아쓰기를 더한다. 정규식을 빠뜨리면 신호 없이 초록으로 끝나니 `grep -n "photo" .github/workflows/publish-dispatch.yml` 결과 줄마다 `dictation` 짝이 있는지 본다.
-- [ ] **Step 2:** `node scripts/verify-publish.mjs` → 열한 줄, 받아쓰기 ✓.
-- [ ] **Step 3:** 커밋·PR. `git diff --name-only origin/main` 이 위 파일뿐(사이트 폴더·`home/` 없음 — 이 PR 은 어떤 사이트도 다시 발행하지 않는다). 머지 뒤 `발행 확인` 워크플로가 초록인지 본다.
+- [x] **Step 1:** 기존 사진 등록을 `git log -S jjam-photo -- .github scripts CLAUDE.md` 로 찾아 같은 자리마다 받아쓰기를 더한다. 정규식을 빠뜨리면 신호 없이 초록으로 끝나니 `grep -n "photo" .github/workflows/publish-dispatch.yml` 결과 줄마다 `dictation` 짝이 있는지 본다.
+- [x] **Step 2:** `node scripts/verify-publish.mjs` → 열한 줄, 받아쓰기 ✓.
+- [x] **Step 3:** 커밋·PR. `git diff --name-only origin/main` 이 위 파일뿐(사이트 폴더·`home/` 없음 — 이 PR 은 어떤 사이트도 다시 발행하지 않는다). 머지 뒤 `발행 확인` 워크플로가 초록인지 본다.
+
+> **E1·E2 결과(2026-12-03):** 저장소 만들기·발행은 사용자 허락("4번 다 진행해"). `jjam-dictation` 생성, Pages = workflow,
+> `publish.yml`(cron `15 20 * * *` = KST 05:15) 첫 발행 `CACHE = 'jjam-dictation-e9dd5f9'`, 실제 주소에서 한 판(소리 200·정답 색·콘솔 오류 0).
+> 등록 PR #131 — `sites.mjs` 에 `keepalive`·`og` 칸을 더해 1단계를 표시(`check-sites` 가 그 칸을 본다). 머지 뒤 발행 확인 초록, 열한 곳 ✓.
+> `PUBLISH_TOKEN`(fine-grained `jjam-classroom-publish`)에 `jjam-dictation` 추가 — 패스키 확인은 사용자. 이 문서 PR 이 첫 신호 시험이다.
 
 ### Task E3: 깨워 두기 등록 — 따로, 조용한 때
 
