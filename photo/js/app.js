@@ -300,6 +300,10 @@ function start() {
     topics: state.topics, level: state.level, size: state.size, order: state.order,
     teams: state.teams, goal: state.goal,
   });
+  // 라운드 길이를 실제 후보 수로 깎는다 — 후보(예: 20장)보다 많이 고르면 같은 사진이 다시 나온다.
+  // 고른 값은 위에서 이미 저장했으니 다음 판에는 그대로 뜬다. 목표도 깎인 길이에 맞춘다.
+  state.size = Math.min(state.size, state.pool.length);
+  state.goal = clampGoal(state.goal, state.size);
   state.game = state.teams ? createGame(state.teams, state.goal) : null;
   state.celebrated = false;
   state.seqPos = state.setStart - 1;

@@ -31,5 +31,5 @@ test('상수', () => {
   assert.deepEqual(REVEAL_TOPICS, ['과자','아이스크림']);
   assert.equal(LIVE_CHANNEL, 'jjam-photo:live');
   assert.equal(SET_SIZE, 10);
-  assert.deepEqual(ROUND_SIZES, [10, 20]);
+  assert.deepEqual(ROUND_SIZES, [10, 20, 30, 40]);
 });
