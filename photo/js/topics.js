@@ -32,7 +32,7 @@ export const LEVEL_LABEL = { easy: '쉬움', normal: '보통', hard: '어려움'
 export const REVEAL_TOPICS = ['과자', '아이스크림'];
 export const LIVE_CHANNEL = 'jjam-photo:live';
 export const SET_SIZE = 10;
-export const ROUND_SIZES = [10, 20];
+export const ROUND_SIZES = [10, 20, 30, 40];
 
 export function topicOf(label) {
   return TOPICS.find((t) => t.label === label);
