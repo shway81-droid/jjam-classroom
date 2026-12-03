@@ -3060,6 +3060,193 @@
     "build_hash": "220ac4b697"
    },
    "text_hash": "8a3a311ef9"
+  },
+  "liaison-s-11": {
+   "normal": {
+    "file": "audio/liaison-s-11-normal-e7b1744cd8.mp3",
+    "dur": 1.56,
+    "take": 0,
+    "heard": "바람이 불어요.",
+    "build_hash": "d2cd2fa230"
+   },
+   "slow": {
+    "file": "audio/liaison-s-11-slow-63dce27c1a.mp3",
+    "dur": 2.24,
+    "take": 0,
+    "heard": "바람이 불어요.",
+    "build_hash": "5fd7eee900"
+   },
+   "text_hash": "a6cc0b851d"
+  },
+  "liaison-s-12": {
+   "normal": {
+    "file": "audio/liaison-s-12-normal-28feb862a4.mp3",
+    "dur": 1.6,
+    "take": 0,
+    "heard": "음악을 들어요.",
+    "build_hash": "63f8af4f89"
+   },
+   "slow": {
+    "file": "audio/liaison-s-12-slow-a058e9ee7f.mp3",
+    "dur": 2.34,
+    "take": 1,
+    "heard": "음악을 들어요.",
+    "build_hash": "6268a001c3"
+   },
+   "text_hash": "86a9e58efa"
+  },
+  "liaison-s-13": {
+   "normal": {
+    "file": "audio/liaison-s-13-normal-13107f32c9.mp3",
+    "dur": 2.08,
+    "take": 0,
+    "heard": "아침에 일찍 일어나요.",
+    "build_hash": "8d170a95c8"
+   },
+   "slow": {
+    "file": "audio/liaison-s-13-slow-16f209206f.mp3",
+    "dur": 3.62,
+    "take": 0,
+    "heard": "아침에 일찍 일어나요.",
+    "build_hash": "fe19bfb460"
+   },
+   "text_hash": "ac5b2e2912"
+  },
+  "liaison-s-14": {
+   "normal": {
+    "file": "audio/liaison-s-14-normal-344d0dd3a3.mp3",
+    "dur": 2.12,
+    "take": 0,
+    "heard": "동생이 신발을 신어요.",
+    "build_hash": "0498b0947f"
+   },
+   "slow": {
+    "file": "audio/liaison-s-14-slow-6b07aa8e34.mp3",
+    "dur": 3.82,
+    "take": 0,
+    "heard": "동생이 신발을 신어요.",
+    "build_hash": "c6cf9a0e45"
+   },
+   "text_hash": "692a431589"
+  },
+  "liaison-s-15": {
+   "normal": {
+    "file": "audio/liaison-s-15-normal-375c2a541e.mp3",
+    "dur": 2.12,
+    "take": 0,
+    "heard": "할머니 집에 놀러 가요.",
+    "build_hash": "9433da3a6f"
+   },
+   "slow": {
+    "file": "audio/liaison-s-15-slow-bbd7af069c.mp3",
+    "dur": 4.34,
+    "take": 2,
+    "heard": "할머니 집에 놀러 가요.",
+    "build_hash": "787325d227"
+   },
+   "text_hash": "e21d98908c"
+  },
+  "liaison-s-16": {
+   "normal": {
+    "file": "audio/liaison-s-16-normal-d8e3927808.mp3",
+    "dur": 2.26,
+    "take": 0,
+    "heard": "거북이가 느리게 걸어요.",
+    "build_hash": "9b952a2bd3"
+   },
+   "slow": {
+    "file": "audio/liaison-s-16-slow-724a04f366.mp3",
+    "dur": 3.86,
+    "take": 0,
+    "heard": "거북이가 느리게 걸어요.",
+    "build_hash": "2ae68eda3a"
+   },
+   "text_hash": "dde5412505"
+  },
+  "tensing-s-12": {
+   "normal": {
+    "file": "audio/tensing-s-12-normal-c5cf0c83e1.mp3",
+    "dur": 1.84,
+    "take": 0,
+    "heard": "책가방이 무거워요.",
+    "build_hash": "f7eb0b9f22"
+   },
+   "slow": {
+    "file": "audio/tensing-s-12-slow-5165dc81a4.mp3",
+    "dur": 2.78,
+    "take": 0,
+    "heard": "책가방이 무거워요.",
+    "build_hash": "c14355eb12"
+   },
+   "text_hash": "af04c8a889"
+  },
+  "tensing-s-13": {
+   "normal": {
+    "file": "audio/tensing-s-13-normal-0fde23de2e.mp3",
+    "dur": 2.58,
+    "take": 0,
+    "heard": "오늘 급식에 김밥이 나와요.",
+    "build_hash": "49072c1ed1"
+   },
+   "slow": {
+    "file": "audio/tensing-s-13-slow-acdc33040e.mp3",
+    "dur": 5.0,
+    "take": 0,
+    "heard": "오늘 급식에 김밥이 나와요.",
+    "build_hash": "e39db189a9"
+   },
+   "text_hash": "bd7a21a6e1"
+  },
+  "tensing-s-16": {
+   "normal": {
+    "file": "audio/tensing-s-16-normal-957df48ebc.mp3",
+    "dur": 2.14,
+    "take": 0,
+    "heard": "약국에서 약을 사요.",
+    "build_hash": "0c73bb91bb"
+   },
+   "slow": {
+    "file": "audio/tensing-s-16-slow-700cbfb6c8.mp3",
+    "dur": 3.72,
+    "take": 0,
+    "heard": "약국에서 약을 사요.",
+    "build_hash": "6702abcf19"
+   },
+   "text_hash": "dc370b1dd0"
+  },
+  "same-sound-batchim-s-11": {
+   "normal": {
+    "file": "audio/same-sound-batchim-s-11-normal-6c2ab0d851.mp3",
+    "dur": 1.9,
+    "take": 0,
+    "heard": "팥빙수가 시원해요.",
+    "build_hash": "a0ead82083"
+   },
+   "slow": {
+    "file": "audio/same-sound-batchim-s-11-slow-2b0e7d1033.mp3",
+    "dur": 2.54,
+    "take": 1,
+    "heard": "팥빙수가 시원해요.",
+    "build_hash": "3cfc16ea08"
+   },
+   "text_hash": "3213b7119d"
+  },
+  "h-sound-s-11": {
+   "normal": {
+    "file": "audio/h-sound-s-11-normal-2dd82b3b6b.mp3",
+    "dur": 2.46,
+    "take": 0,
+    "heard": "급하게 먹으면 배가 아파요.",
+    "build_hash": "e34364e5c1"
+   },
+   "slow": {
+    "file": "audio/h-sound-s-11-slow-8e49d3a72d.mp3",
+    "dur": 4.9,
+    "take": 0,
+    "heard": "급하게 먹으면 배가 아파요.",
+    "build_hash": "9c8b12eaa9"
+   },
+   "text_hash": "6ddb10f106"
   }
  },
  "settings": {
