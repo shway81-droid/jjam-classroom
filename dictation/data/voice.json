@@ -238,23 +238,6 @@
    },
    "text_hash": "4f1300a858"
   },
-  "no-batchim-s-09": {
-   "normal": {
-    "file": "audio/no-batchim-s-09-normal-006ff14d82.mp3",
-    "dur": 1.9,
-    "take": 0,
-    "heard": "자두가 아주 쉬어요.",
-    "build_hash": "1d97bc0d38"
-   },
-   "slow": {
-    "file": "audio/no-batchim-s-09-slow-bf6d506de0.mp3",
-    "dur": 3.54,
-    "take": 0,
-    "heard": "자두가 아주 쉬어요.",
-    "build_hash": "48160c2534"
-   },
-   "text_hash": "f04dc64d4f"
-  },
   "no-batchim-s-10": {
    "normal": {
     "file": "audio/no-batchim-s-10-normal-3e976a4343.mp3",
@@ -507,23 +490,6 @@
     "build_hash": "ab53ee7e6f"
    },
    "text_hash": "1924ce48fc"
-  },
-  "vowels-s-09": {
-   "normal": {
-    "file": "audio/vowels-s-09-normal-ad9612a18e.mp3",
-    "dur": 1.92,
-    "take": 0,
-    "heard": "배가 바다 위로 가요.",
-    "build_hash": "d24772dd16"
-   },
-   "slow": {
-    "file": "audio/vowels-s-09-slow-0805722a3d.mp3",
-    "dur": 4.56,
-    "take": 2,
-    "heard": "배가 바다 위로 가요.",
-    "build_hash": "d3508e721c"
-   },
-   "text_hash": "6af9477f22"
   },
   "vowels-s-10": {
    "normal": {
@@ -912,23 +878,6 @@
    },
    "text_hash": "fd797fbcb7"
   },
-  "double-initial-s-01": {
-   "normal": {
-    "file": "audio/double-initial-s-01-normal-a61c8d72c7.mp3",
-    "dur": 1.86,
-    "take": 0,
-    "heard": "토끼가 깡충 뛰어요.",
-    "build_hash": "07b7780854"
-   },
-   "slow": {
-    "file": "audio/double-initial-s-01-slow-6d691fe6af.mp3",
-    "dur": 3.4,
-    "take": 1,
-    "heard": "토끼가 깡충 뛰어요.",
-    "build_hash": "216956702b"
-   },
-   "text_hash": "db721e1d09"
-  },
   "double-initial-s-02": {
    "normal": {
     "file": "audio/double-initial-s-02-normal-6afd59cf73.mp3",
@@ -1064,23 +1013,6 @@
     "build_hash": "0feeae32ce"
    },
    "text_hash": "0678bb2624"
-  },
-  "double-initial-s-10": {
-   "normal": {
-    "file": "audio/double-initial-s-10-normal-7bc7f3fca8.mp3",
-    "dur": 1.46,
-    "take": 0,
-    "heard": "찌개가 짜요.",
-    "build_hash": "0af48184d7"
-   },
-   "slow": {
-    "file": "audio/double-initial-s-10-slow-48964e31f4.mp3",
-    "dur": 2.3,
-    "take": 1,
-    "heard": "찌개가 짜요.",
-    "build_hash": "9e5c2fef94"
-   },
-   "text_hash": "b81cb24c3e"
   },
   "liaison-w-01": {
    "normal": {
@@ -1301,23 +1233,6 @@
    },
    "text_hash": "136a198068"
   },
-  "liaison-s-08": {
-   "normal": {
-    "file": "audio/liaison-s-08-normal-ea88ec542c.mp3",
-    "dur": 1.72,
-    "take": 0,
-    "heard": "하늘에 별이 떠요.",
-    "build_hash": "957b26de80"
-   },
-   "slow": {
-    "file": "audio/liaison-s-08-slow-5d1f7786a8.mp3",
-    "dur": 3.1,
-    "take": 2,
-    "heard": "하늘에 별이 떠요.",
-    "build_hash": "ccc9c0d387"
-   },
-   "text_hash": "0c2ce77708"
-  },
   "liaison-s-09": {
    "normal": {
     "file": "audio/liaison-s-09-normal-32c5e3664d.mp3",
@@ -1451,23 +1366,6 @@
     "build_hash": "33f8b2ed4b"
    },
    "text_hash": "5667798938"
-  },
-  "tensing-s-01": {
-   "normal": {
-    "file": "audio/tensing-s-01-normal-db4e4ed908.mp3",
-    "dur": 2.0,
-    "take": 0,
-    "heard": "친구와 학교에 가요.",
-    "build_hash": "9cdda2d029"
-   },
-   "slow": {
-    "file": "audio/tensing-s-01-slow-1642e34496.mp3",
-    "dur": 4.38,
-    "take": 0,
-    "heard": "친구와 학교에 가요.",
-    "build_hash": "fb7f67cee3"
-   },
-   "text_hash": "2f843002da"
   },
   "tensing-s-02": {
    "normal": {
@@ -2017,23 +1915,6 @@
    },
    "text_hash": "052d365e00"
   },
-  "same-sound-batchim-s-06": {
-   "normal": {
-    "file": "audio/same-sound-batchim-s-06-normal-96c7e09378.mp3",
-    "dur": 1.78,
-    "take": 0,
-    "heard": "꽃밭에 물을 줘요.",
-    "build_hash": "c39cea206a"
-   },
-   "slow": {
-    "file": "audio/same-sound-batchim-s-06-slow-98bb230d43.mp3",
-    "dur": 4.84,
-    "take": 2,
-    "heard": "꽃밭에 물을 줘요.",
-    "build_hash": "39df5dd975"
-   },
-   "text_hash": "a3c3f41d67"
-  },
   "same-sound-batchim-s-07": {
    "normal": {
     "file": "audio/same-sound-batchim-s-07-normal-0402a2f2b3.mp3",
@@ -2243,23 +2124,6 @@
    },
    "text_hash": "40b1901c91"
   },
-  "h-sound-s-04": {
-   "normal": {
-    "file": "audio/h-sound-s-04-normal-c0dbe5e648.mp3",
-    "dur": 1.8,
-    "take": 0,
-    "heard": "모래를 높이 쌓아요.",
-    "build_hash": "e0a972d83e"
-   },
-   "slow": {
-    "file": "audio/h-sound-s-04-slow-6f63f3f5b7.mp3",
-    "dur": 3.3,
-    "take": 0,
-    "heard": "모래를 높이 쌓아요.",
-    "build_hash": "7811506c54"
-   },
-   "text_hash": "1906da19fb"
-  },
   "h-sound-s-05": {
    "normal": {
     "file": "audio/h-sound-s-05-normal-1492ae3d73.mp3",
@@ -2276,40 +2140,6 @@
     "build_hash": "3a00032d5b"
    },
    "text_hash": "1ad3fcbf37"
-  },
-  "h-sound-s-06": {
-   "normal": {
-    "file": "audio/h-sound-s-06-normal-60241b053d.mp3",
-    "dur": 2.34,
-    "take": 0,
-    "heard": "내년에 학교에 입학해요.",
-    "build_hash": "e128ce1504"
-   },
-   "slow": {
-    "file": "audio/h-sound-s-06-slow-1a0a746298.mp3",
-    "dur": 4.48,
-    "take": 2,
-    "heard": "내년에 학교에 입학해요.",
-    "build_hash": "ed9efc38cb"
-   },
-   "text_hash": "06f8cad4e5"
-  },
-  "h-sound-s-07": {
-   "normal": {
-    "file": "audio/h-sound-s-07-normal-46053cbb23.mp3",
-    "dur": 2.1,
-    "take": 0,
-    "heard": "눈이 하얗게 쌓였어요.",
-    "build_hash": "246ed5b458"
-   },
-   "slow": {
-    "file": "audio/h-sound-s-07-slow-194565076b.mp3",
-    "dur": 4.32,
-    "take": 1,
-    "heard": "눈이 하얗게 쌓였어요.",
-    "build_hash": "7d35e61f07"
-   },
-   "text_hash": "34083af8c8"
   },
   "h-sound-s-08": {
    "normal": {
@@ -2598,23 +2428,6 @@
    },
    "text_hash": "27e5c6c26b"
   },
-  "double-batchim-2-s-09": {
-   "normal": {
-    "file": "audio/double-batchim-2-s-09-normal-f73c2577e6.mp3",
-    "dur": 2.04,
-    "take": 0,
-    "heard": "각자 몫을 나눠요.",
-    "build_hash": "38d750d78e"
-   },
-   "slow": {
-    "file": "audio/double-batchim-2-s-09-slow-522cc0f8c0.mp3",
-    "dur": 4.32,
-    "take": 0,
-    "heard": "각자, 몫을 나눠요.",
-    "build_hash": "bcecdb17b7"
-   },
-   "text_hash": "ac86116299"
-  },
   "double-batchim-2-s-10": {
    "normal": {
     "file": "audio/double-batchim-2-s-10-normal-899bc051ac.mp3",
@@ -2750,23 +2563,6 @@
    },
    "text_hash": "c92436a44c"
   },
-  "palatal-s-05": {
-   "normal": {
-    "file": "audio/palatal-s-05-normal-7bbfe41eb9.mp3",
-    "dur": 2.06,
-    "take": 0,
-    "heard": "밭이 아주 넓어요.",
-    "build_hash": "80e79aceb9"
-   },
-   "slow": {
-    "file": "audio/palatal-s-05-slow-bdba789cd2.mp3",
-    "dur": 4.26,
-    "take": 0,
-    "heard": "밭이 아주 넓어요.",
-    "build_hash": "a04138b0e7"
-   },
-   "text_hash": "8be9da9781"
-  },
   "palatal-s-06": {
    "normal": {
     "file": "audio/palatal-s-06-normal-19073ddbe0.mp3",
@@ -2784,23 +2580,6 @@
    },
    "text_hash": "8b75a3f5df"
   },
-  "palatal-s-07": {
-   "normal": {
-    "file": "audio/palatal-s-07-normal-5529a11dc4.mp3",
-    "dur": 1.7,
-    "take": 0,
-    "heard": "솥이 뜨거워요.",
-    "build_hash": "1bcfec0cc3"
-   },
-   "slow": {
-    "file": "audio/palatal-s-07-slow-f2fe5568cd.mp3",
-    "dur": 2.48,
-    "take": 0,
-    "heard": "솥이 뜨거워요.",
-    "build_hash": "e6b5baf65e"
-   },
-   "text_hash": "3e4c62f873"
-  },
   "palatal-s-08": {
    "normal": {
     "file": "audio/palatal-s-08-normal-1cc3dfaa68.mp3",
@@ -2817,23 +2596,6 @@
     "build_hash": "56b008e313"
    },
    "text_hash": "7b6d81f276"
-  },
-  "palatal-s-09": {
-   "normal": {
-    "file": "audio/palatal-s-09-normal-575c9e6c91.mp3",
-    "dur": 2.04,
-    "take": 0,
-    "heard": "책을 셉셉이 찾아요.",
-    "build_hash": "8e47cf2cef"
-   },
-   "slow": {
-    "file": "audio/palatal-s-09-slow-87894a1a8a.mp3",
-    "dur": 3.7,
-    "take": 2,
-    "heard": "책을 색새비 찾아요.",
-    "build_hash": "8eb99bf80e"
-   },
-   "text_hash": "a168bb66ad"
   },
   "palatal-s-10": {
    "normal": {
@@ -2902,23 +2664,6 @@
     "build_hash": "1546ed458f"
    },
    "text_hash": "dd2d709d75"
-  },
-  "homophone-s-01": {
-   "normal": {
-    "file": "audio/homophone-s-01-normal-3a7e007beb.mp3",
-    "dur": 2.26,
-    "take": 0,
-    "heard": "책상 앞에 반드시 앉아요.",
-    "build_hash": "c5b95da31f"
-   },
-   "slow": {
-    "file": "audio/homophone-s-01-slow-0b616d7f83.mp3",
-    "dur": 5.5,
-    "take": 1,
-    "heard": "책상 앞에 반드시 앉아요.",
-    "build_hash": "dbbc9a7041"
-   },
-   "text_hash": "9bf93e19f0"
   },
   "homophone-s-02": {
    "normal": {
@@ -3038,23 +2783,6 @@
     "build_hash": "f0dd1a873a"
    },
    "text_hash": "b777a8a97f"
-  },
-  "homophone-s-09": {
-   "normal": {
-    "file": "audio/homophone-s-09-normal-027227680b.mp3",
-    "dur": 1.88,
-    "take": 0,
-    "heard": "밭에 거름을 줘요.",
-    "build_hash": "e158f0f243"
-   },
-   "slow": {
-    "file": "audio/homophone-s-09-slow-0fe711688e.mp3",
-    "dur": 4.2,
-    "take": 0,
-    "heard": "밭에 걸음을 줘요.",
-    "build_hash": "a7833316ec"
-   },
-   "text_hash": "a2f5faac0e"
   },
   "homophone-s-10": {
    "normal": {
