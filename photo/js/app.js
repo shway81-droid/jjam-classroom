@@ -376,7 +376,10 @@ function renderItem() {
 }
 
 /* 사진은 미리 받지 않는다(서비스워커도 담지 않는다) — 못 불러오는 때가 있다.
-   그때는 빈 사진틀을 두지 않고 힌트를 바로 연다 — 초성과 설명만으로도 맞힐 수 있다. */
+   학교 와이파이가 잠깐 끊기면 한 번 실패로 사진이 사라졌다 — 조금 기다렸다가 두 번 더 받아 본다.
+   그래도 못 받으면 빈 사진틀을 두지 않고 힌트를 바로 연다 — 초성과 설명만으로도 맞힐 수 있다. */
+const PHOTO_RETRY_MS = [700, 2000];
+
 function renderPhoto(it) {
   const img = $('quiz-photo');
   state.revealToken += 1;
@@ -385,8 +388,19 @@ function renderPhoto(it) {
   $('photo-box').hidden = false;
   // 다 받을 때까지 지난 사진을 띄우지 않는다. 크기는 받은 뒤에 맞춘다(fitPhoto).
   img.style.visibility = 'hidden';
+  let tries = 0;
   img.onerror = () => {
     if (state.item !== it) return;
+    if (tries < PHOTO_RETRY_MS.length) {
+      const wait = PHOTO_RETRY_MS[tries];
+      tries += 1;
+      setTimeout(() => {
+        if (state.item !== it) return;
+        // 같은 주소를 다시 넣으면 브라우저가 실패를 그대로 돌려준다 — 꼬리표를 달아 새로 받는다.
+        img.src = `${it.photo.file}?retry=${tries}`;
+      }, wait);
+      return;
+    }
     state.photoFailed = true;
     $('photo-box').hidden = true;
     if (state.stage === 'question') setStage('hint');
