@@ -14,10 +14,8 @@ dictation/ 짬짬이 받아쓰기 — 미리 녹음한 소리로 받아쓰고 �
 ```
 
 **`dictation/` 은 2026-12-03 부터 발행한다 — 다만 1단계다.** 발행 저장소 `shway81-droid/jjam-dictation`(Pages = GitHub Actions),
-발행 신호·발행 확인까지만 걸었다. **깨워 두기·공유 카드·바로가기·모아보기는 아직 없다**(`scripts/sites.mjs` 의
-`listed: false`·`keepalive: false`·`og: false`). 깨워 두기(`publish-keepalive.yml`)는 바뀌면 모든 사이트가 다시 발행되므로
-조용한 때 따로 넣는다 — **jjam-dictation 의 마지막 커밋(2026-12-03)부터 60일 안에**(계획서 E3). 바로가기·모아보기·공유 카드도
-모든 사이트를 다시 발행시키므로 그 뒤에 따로 계획한다. 소리는 맥에서만 만든다 — 폴더 안의 `dictation/CLAUDE.md` 가 우선이다.
+발행 신호·발행 확인·깨워 두기(같은 날 E3)까지 걸었다. **공유 카드·바로가기·모아보기는 아직 없다**(`scripts/sites.mjs` 의
+`listed: false`·`og: false`). 바로가기·모아보기·공유 카드는 모든 사이트를 다시 발행시키므로 사용자 지시가 있을 때 따로 한다. 소리는 맥에서만 만든다 — 폴더 안의 `dictation/CLAUDE.md` 가 우선이다.
 
 **`intro/` 만 사이트가 아니다 (2026-11-23).** 여덟 사이트를 보여 주는 **1분 소개 영상**의
 원본이다(Remotion). 딸깍 보결의 `video/` 와 같은 방식이고, 완성본 `jjam-classroom-intro.mp4`
@@ -101,7 +99,7 @@ CI 는 걸지 않았다(크로미움과 캡처가 있어야 검사가 된다).
 | `draw/` | `shway81-droid/jjam-draw` | Pages Source = **GitHub Actions** (`publish.yml` → `actions/deploy-pages`). 2026-10-01 합류 — 예전 `pages.yml`(자기 main 발행)은 지웠다. 배포 목록은 `publish.yml` 에 적혀 있다(`tools/`·`drawings/`·`refs/`·`scripts/` 는 배포하지 않는다), sw.js 의 `VERSION` 을 커밋 번호로 |
 | `picturebook/` | `shway81-droid/jjam-picturebook` | Pages Source = **GitHub Actions** (`publish.yml` → `actions/deploy-pages`). 2026-11-14 첫 발행. `docs/`·`scripts/`·`books/*/book.json` 은 배포하지 않는다, sw.js 의 `VERSION` 을 커밋 번호로 |
 | `photo/` | `shway81-droid/jjam-photo` | Pages Source = **GitHub Actions** (`publish.yml` → `actions/deploy-pages`). 2026-12-01 발행. 바로가기(`jjam-switcher.js`)·모아보기 카드도 2026-12-01 에 걸었다, sw.js 의 `CACHE` 를 커밋 번호로 |
-| `dictation/` | `shway81-droid/jjam-dictation` | Pages Source = **GitHub Actions** (`publish.yml` → `actions/deploy-pages`). 2026-12-03 첫 발행(1단계 — 깨워 두기·바로가기·모아보기·공유 카드 아직). 발행 직전 `npm test && validate-data --publish`, `scripts/`·`docs/`·`voice-picks.json`·`listened.json` 은 배포하지 않는다, `voice.json` 이 가리키는 소리가 하나라도 없으면 실패, sw.js 의 `CACHE` 를 커밋 번호로 |
+| `dictation/` | `shway81-droid/jjam-dictation` | Pages Source = **GitHub Actions** (`publish.yml` → `actions/deploy-pages`). 2026-12-03 첫 발행(1단계 — 바로가기·모아보기·공유 카드 아직). 발행 직전 `npm test && validate-data --publish`, `scripts/`·`docs/`·`voice-picks.json`·`listened.json` 은 배포하지 않는다, `voice.json` 이 가리키는 소리가 하나라도 없으면 실패, sw.js 의 `CACHE` 를 커밋 번호로 |
 
 **`home/` 만 예외다 — 이 저장소가 직접 발행한다.** 주소 **`https://짬짬이.com/`**(퓨니코드 `xn--hu5b58ba.com`,
 2026-11-21 연결 — 도메인은 호스팅케이알, DNS 는 A 4개 185.199.108~111.153 + `www` CNAME `shway81-droid.github.io`,
@@ -162,8 +160,7 @@ GitHub 기록은 나중 배포가 '성공'인데 사이트에는 **앞 배포의
 
 **발행 저장소가 잠들지 않게 한다.** 여덟 발행 저장소는 사람이 커밋하지 않으므로, 60일이
 지나면 GitHub 가 크론 달린 `publish.yml` 을 통째로 끈다 — 그러면 발행 신호도 받지 못한다.
-`publish-keepalive.yml` 이 **매달 2일** 각 저장소에 `.github/keepalive.txt` 를 커밋해
-(받아쓰기 `jjam-dictation` 은 아직 이 목록에 없다 — 위 `dictation/` 설명 참고, 2027-01-31 전에 넣는다)
+`publish-keepalive.yml` 이 **매달 2일** 발행 저장소 열 곳에 `.github/keepalive.txt` 를 커밋해
 활동 중으로 만든다(`[skip ci]` 라 거기서 검증이 돌지 않는다). "곧 꺼진다"는 메일이 오면
 이 워크플로가 실패했는지부터 본다.
 
