@@ -8,8 +8,8 @@
 **2026-12-03 부터 발행한다 — 1단계.** 주소 https://shway81-droid.github.io/jjam-dictation/ , 발행 저장소 `shway81-droid/jjam-dictation`
 (Pages = GitHub Actions, `publish.yml` 이 이 폴더를 받아 검증(`npm test && validate-data --publish`) 뒤 배포).
 발행 신호·발행 확인에 올렸다 — **그래서 이 폴더를 고친 PR 은 머지하는 순간 받아쓰기가 다시 발행된다.**
-아직 없는 것: 깨워 두기(계획서 E3 — 2027-01-31 전, 모든 사이트를 다시 발행시키므로 조용한 때), 바로가기·모아보기·공유 카드(2단계).
-루트 `scripts/sites.mjs` 의 `listed`·`keepalive`·`og: false` 가 그 표시다.
+깨워 두기도 같은 날 넣었다(계획서 E3). 아직 없는 것: 바로가기·모아보기·공유 카드(2단계 — 사용자 지시가 있을 때).
+루트 `scripts/sites.mjs` 의 `listed`·`og: false` 가 그 표시다.
 
 ## 규칙
 

@@ -34,8 +34,8 @@ export const SITES = [
   { folder: 'draw',        repo: 'jjam-draw',        name: '그리기',   cache: 'jjam-draw-',         listed: true },
   { folder: 'picturebook', repo: 'jjam-picturebook', name: '그림책',   cache: 'jjam-picturebook-',  listed: true },
   { folder: 'photo',       repo: 'jjam-photo',       name: '사진',     cache: 'jjam-photo-',        listed: true },
-  // 2026-12-03 발행 1단계 — 발행 신호·발행 확인만. 깨워 두기·공유 카드·바로가기·모아보기는 뒤에.
-  { folder: 'dictation',   repo: 'jjam-dictation',   name: '받아쓰기', cache: 'jjam-dictation-',    listed: false, keepalive: false, og: false },
+  // 2026-12-03 발행 1단계 — 발행 신호·발행 확인·깨워 두기까지. 공유 카드·바로가기·모아보기는 뒤에.
+  { folder: 'dictation',   repo: 'jjam-dictation',   name: '받아쓰기', cache: 'jjam-dictation-',    listed: false, og: false },
 ];
 
 // 모아보기는 사이트 폴더와 따로 간다 — 이 저장소가 짬짬이.com 으로 직접 발행한다(home.yml).
