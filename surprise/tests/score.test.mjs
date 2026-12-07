@@ -42,3 +42,31 @@ test('빈 상태에서 undo는 아무것도 바꾸지 않는다', () => {
   assert.deepEqual(s.stars(), [0, 0, 0]);
   assert.equal(s.total(), 0);
 });
+
+// 같은 사진으로 되돌아가 또 누르면(판정바가 다시 열려도) 별이 겹쳐 쌓이면 안 된다.
+// 문항 키로 한 번만 받는다 — 사진 team.js 가 문항별로 한 번만 주던 보호를 옮긴 것이다.
+test('같은 문항 키로 두 번 주면 두 번째는 겹쳐 쌓이지 않는다', () => {
+  const s = createScore(3, 10);
+  assert.equal(s.award(0, 2, 'A'), true);
+  assert.equal(s.award(1, 3, 'A'), false);   // 같은 문항 — 거절, 기록 안 함
+  assert.deepEqual(s.stars(), [2, 0, 0]);
+  assert.equal(s.total(), 2);
+});
+
+test('awardOf 는 그 문항에 준 모둠과 별을 돌려주고, 없으면 null', () => {
+  const s = createScore(3, 10);
+  s.award(2, 3, 'A');
+  assert.deepEqual(s.awardOf('A'), { team: 2, add: 3 });
+  assert.equal(s.awardOf('B'), null);
+  assert.equal(s.awardOf(undefined), null);
+});
+
+test('undo 뒤에는 그 문항을 다시 줄 수 있고 awardOf 도 비워진다', () => {
+  const s = createScore(3, 10);
+  s.award(0, 2, 'A');
+  assert.equal(s.undo(), true);
+  assert.equal(s.awardOf('A'), null);
+  assert.equal(s.award(1, 3, 'A'), true);    // 되돌린 뒤라 다시 가능
+  assert.deepEqual(s.awardOf('A'), { team: 1, add: 3 });
+  assert.deepEqual(s.stars(), [0, 3, 0]);
+});

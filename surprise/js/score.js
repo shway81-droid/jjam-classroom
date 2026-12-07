@@ -21,17 +21,21 @@ export function goalDefault(roundSize) {
 }
 
 /* 모둠 teams 개, 목표 goal 로 점수판을 만든다.
-   award(모둠번호, 별) → 성공하면 true(모둠 번호가 범위를 벗어나면 false, 기록 안 함).
-   undo() → 마지막 award 취소, 되돌릴 게 있으면 true. */
+   award(모둠번호, 별, 문항키?) → 성공하면 true. 모둠 번호가 범위를 벗어나거나,
+     같은 문항키로 이미 준 적이 있으면 false(기록 안 함) — 같은 사진으로 되돌아가
+     또 눌러도 별이 겹쳐 쌓이지 않게 한다(사진 team.js 의 문항별 1회 보호를 옮긴 것).
+   undo() → 마지막 award 취소, 되돌릴 게 있으면 true. 그 문항키도 비워져 다시 줄 수 있다.
+   awardOf(문항키) → 그 문항에 준 { team, add }, 없으면 null(되돌아갔을 때 표시 복원용). */
 export function createScore(teams, goal) {
   const stars = new Array(teams).fill(0);
-  const stack = []; // [{ team, add }]
+  const stack = []; // [{ team, add, key }]
 
   return {
-    award(teamIdx, add) {
+    award(teamIdx, add, key) {
       if (teamIdx < 0 || teamIdx >= teams) return false;
+      if (key != null && stack.some((e) => e.key === key)) return false;
       stars[teamIdx] += add;
-      stack.push({ team: teamIdx, add });
+      stack.push({ team: teamIdx, add, key });
       return true;
     },
     undo() {
@@ -39,6 +43,13 @@ export function createScore(teams, goal) {
       if (!last) return false;
       stars[last.team] -= last.add;
       return true;
+    },
+    awardOf(key) {
+      if (key == null) return null;
+      for (let i = stack.length - 1; i >= 0; i -= 1) {
+        if (stack[i].key === key) return { team: stack[i].team, add: stack[i].add };
+      }
+      return null;
     },
     stars() {
       return stars.slice();

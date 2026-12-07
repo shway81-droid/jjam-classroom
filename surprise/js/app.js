@@ -67,6 +67,7 @@ const state = {
   autoTimer: null,
   photoFailed: false,
   revealToken: 0,       // 늦게 끝난 사진 받기가 다른 문항에 끼어들지 않게
+  skips: 0,             // 사진을 잇달아 못 받은 횟수 — 한 판을 다 못 받으면 멈춘다(무한 반복 방지)
 };
 
 const $ = (id) => document.getElementById(id);
@@ -219,6 +220,7 @@ function start() {
   state.celebrated = false;
   state.history = [];
   state.at = -1;
+  state.skips = 0;
   goNext();
 }
 
@@ -251,18 +253,34 @@ function goPrev() {
 function present(item, fresh = false) {
   stopAuto();
   state.item = item;
-  state.step = 0;
-  state.answered = false;
-  state.wonTeam = -1;
   state.mode = modeFor(item.id, state.revealMode);
   state.tiles = tileOrder(TILE_ROWS, TILE_COLS, item.id);
+  // 이미 판정한 사진으로 ← 이전 해서 돌아왔으면 정답 공개 상태 그대로 복원한다 —
+  // 판정바를 다시 열어 별을 겹쳐 주지 않게(점수 부풀림 방지), 맞힌 모둠도 그대로 보인다.
+  const prior = state.score ? state.score.awardOf(item.id) : null;
+  if (prior) {
+    state.step = TOTAL_STEPS;
+    state.answered = true;
+    state.wonTeam = prior.team;
+  } else {
+    state.step = 0;
+    state.answered = false;
+    state.wonTeam = -1;
+  }
   renderItem();
+  if (state.answered) {
+    $('quiz-answer').hidden = false;
+    swapReveal(item);
+  }
   if (state.screen !== 'quiz') show('quiz');
-  if (fresh && state.autoPlay) toggleAuto();
+  if (fresh && state.autoPlay && !state.answered) toggleAuto();
 }
 
 function renderItem() {
   const it = state.item;
+  // 지난 안내문('넘어갔어요'·'불러올 수 없어요')이 새 문항 화면에 남지 않게 먼저 지운다.
+  clearTimeout(brokenNote);
+  $('quiz-step').classList.remove('is-note');
   // 번호(No.)를 함께 띄운다 — 선생님이 정답지에서 바로 찾는다(아이들이 봐도 정답은 아니다).
   $('quiz-topic').textContent = `${it.topic} · No.${state.numbers.get(it.id)}`;
   $('quiz-prompt').textContent = promptOf(it.topic);
@@ -314,8 +332,18 @@ function skipBroken(it) {
   const idx = state.history.indexOf(it);
   if (idx !== -1) state.history.splice(idx, 1);
   if (state.at >= state.history.length) state.at = state.history.length - 1;
-  flashNote('사진을 못 불러와 다음 문항으로 넘어갔어요');
+  state.skips += 1;
+  // 한 판의 사진(pool)을 잇달아 다 못 받으면(오프라인에서 안 받아 둔 주제 등) 더 넘기지 않는다 —
+  // 넘겨 봐야 또 못 받아 라운드가 끝나지 않고 안내문만 깜빡인다. 선생님이 ← 이전·마치기로 나간다.
+  // 사진이 하나라도 뜨면 skips 는 0 으로 돌아간다(load 핸들러) — 연결이 살아 있다는 뜻이므로.
+  if (state.skips >= state.pool.length) {
+    stopAuto();
+    showFail('사진을 불러올 수 없어요 — 인터넷 연결을 확인해 주세요');
+    return;
+  }
+  // 먼저 다음 문항을 그린 뒤(renderItem 이 안내문을 지운다) 그 위에 안내문을 얹는다.
   goNext();
+  flashNote('사진을 못 불러와 다음 문항으로 넘어갔어요');
 }
 
 function flashNote(text) {
@@ -325,6 +353,15 @@ function flashNote(text) {
   el.textContent = text;
   el.classList.add('is-note');
   brokenNote = setTimeout(() => { el.classList.remove('is-note'); updateStepUI(); }, 2200);
+}
+
+// 더 넘길 수 없을 때의 안내 — flashNote 와 달리 저절로 사라지지 않고 다음 렌더(새 판)까지 남는다.
+function showFail(text) {
+  clearTimeout(brokenNote);
+  const el = $('quiz-step');
+  if (!el) return;
+  el.textContent = text;
+  el.classList.add('is-note');
 }
 
 function fitPhoto() {
@@ -431,9 +468,10 @@ function updateJudgeBoard() {
 
 // 교사가 "먼저 외친 모둠"을 누른다 → 지금 단계 기준 가변 별 부여 + 전체 공개·정답.
 function awardTeam(idx) {
-  if (state.teams === 0 || !state.score || state.answered) return;
+  if (state.teams === 0 || !state.score || state.answered || !state.item) return;
   const stars = starsForCover(coveredRatio(state.step, TOTAL_STEPS));
-  state.score.award(idx, stars);
+  // 이 문항에 이미 준 적이 있으면(되돌아온 사진) 겹쳐 주지 않는다.
+  if (!state.score.award(idx, stars, state.item.id)) return;
   state.wonTeam = idx;
   revealAnswer();
   updateJudgeBoard();
@@ -618,7 +656,7 @@ function wire() {
 
   bindFullscreen();
 
-  $('quiz-photo').addEventListener('load', () => { fitPhoto(); applyReveal(); });
+  $('quiz-photo').addEventListener('load', () => { state.skips = 0; fitPhoto(); applyReveal(); });
   if (typeof ResizeObserver === 'function') new ResizeObserver(fitPhoto).observe($('photo-box'));
   else window.addEventListener('resize', fitPhoto);
 
