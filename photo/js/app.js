@@ -12,6 +12,7 @@ import { numberItems, setsOf, nextInOrder } from './roster.js';
 import { store } from './store.js';
 import { sound } from './sound.js';
 import { TEAM_SIZES, goalDefault, clampGoal, createGame } from './team.js';
+import { coverItem } from './cover.js';
 
 // 홈 카드 그림. 이모지는 시스템 이모지 폰트가 그린다(웹폰트 서브셋과 무관).
 const EMOJI = {
@@ -65,15 +66,9 @@ function show(screen) {
 
 /* —— 홈 —————————————————————————————————————————————————————— */
 
-// 홈 폴라로이드의 대표 사진. 없는 주제는 그 주제의 첫 사진을 쓴다.
-const COVER = {
-  과자: 'snack-08', 아이스크림: 'icecream-05', 음식: 'food-01',
-  '국내 랜드마크': 'korea-03', '세계 랜드마크': 'world-03', 악기: 'instrument-02',
-};
-
+// 홈 폴라로이드의 대표 사진(js/cover.js — 열려라 사진도 같은 규칙을 쓴다).
 function coverFile(topic) {
-  const item = state.items.find((it) => it.id === COVER[topic]) ||
-    state.items.find((it) => it.topic === topic);
+  const item = coverItem(state.items, topic);
   if (!item) return '';
   // 과자·아이스크림은 이름을 가리지 않은 원본 — 홈에서는 무엇인지 보여 주는 게 목적이다.
   return (item.reveal || item.photo).file;
