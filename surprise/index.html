@@ -51,7 +51,7 @@
       </footer>
     </section>
 
-    <!-- 2. 설정 — Task 4 는 공개 방식까지. 모둠·목표·장수·순서는 Task 6 에서 더한다. -->
+    <!-- 2. 설정 — 모둠·장수·공개 방식·진행. 반 목표는 장수에서 자동으로 뽑는다. -->
     <section id="screen-setup" class="screen" hidden>
       <h1 class="setup-title">깜짝사진 준비</h1>
       <div class="setup-card">
@@ -60,10 +60,23 @@
           <p class="setup-topics" id="setup-topics"></p>
         </div>
         <div class="setup-group">
+          <h2 id="label-teams">모둠</h2>
+          <div class="option-row" id="opt-teams" role="radiogroup" aria-labelledby="label-teams"></div>
+        </div>
+        <div class="setup-group">
+          <h2 id="label-size">사진 장수</h2>
+          <div class="option-row" id="opt-size" role="radiogroup" aria-labelledby="label-size"></div>
+        </div>
+        <div class="setup-group">
           <h2 id="label-mode">공개 방식</h2>
           <div class="option-row" id="opt-mode" role="radiogroup" aria-labelledby="label-mode"></div>
         </div>
+        <div class="setup-group">
+          <h2 id="label-flow">공개 진행</h2>
+          <div class="option-row" id="opt-flow" role="radiogroup" aria-labelledby="label-flow"></div>
+        </div>
         <p class="setup-count" id="setup-count" role="status"></p>
+        <p class="setup-goal" id="setup-goal" hidden></p>
       </div>
       <div class="setup-actions">
         <button class="btn btn-ghost" id="btn-setup-back" type="button">← 주제 다시 고르기</button>
@@ -97,6 +110,14 @@
         <button class="btn btn-ghost btn-big" id="btn-hint" type="button">💡 힌트 <kbd>H</kbd></button>
         <button class="btn btn-primary btn-big" id="btn-reveal" type="button">정답 공개 <kbd>Enter</kbd></button>
         <button class="btn btn-primary btn-big" id="btn-next" type="button" hidden>다음 사진 <kbd>→</kbd></button>
+      </div>
+      <!-- 모둠 판정바 — 모둠 대항일 때만 보인다(다 같이 외치기면 숨김). -->
+      <div class="judge-bar" id="judge-bar" hidden>
+        <div class="judge-teams" id="judge-teams" role="group" aria-label="먼저 외친 모둠 고르기"></div>
+        <div class="judge-foot">
+          <div class="judge-board" id="judge-board" aria-live="polite"></div>
+          <button class="btn btn-ghost btn-sm" id="btn-undo" type="button">↩ 되돌리기</button>
+        </div>
       </div>
       <div class="quiz-corner">
         <span class="quiz-count" id="quiz-count" aria-label="몇 번째 문항"></span>

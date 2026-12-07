@@ -1,12 +1,12 @@
 /* —— 짬짬이 깜짝사진 ——
    화면에 닿는 코드는 여기 모은다. 공개 연출(reveal.js)·오버레이(overlay.js)·주제/데이터(topics·data·store)·
-   출처(credit)·소리(sound)는 모듈로 뺀다. 흐름·키·용어는 사진(photo/js/app.js)과 같게 둔다.
+   출처(credit)·소리(sound)·점수(score.js)는 모듈로 뺀다. 흐름·키·용어는 사진(photo/js/app.js)과 같게 둔다.
 
-   Task 4: 홈 → 설정(공개 방식) → 공개 화면(블러/타일 점진 공개·초성 힌트·정답) → 끝.
-   모둠 대항·반 목표·판정바는 Task 6, 교사 정답창(answer.html)은 Task 7 에서 더한다. */
+   홈 → 설정(모둠·장수·공개 방식·진행) → 공개 화면(블러/타일 점진 공개·초성 힌트·모둠 판정·정답) → 끝.
+   교사 정답창(answer.html)은 Task 7 에서 더한다. */
 
 import {
-  TOPICS, GROUPS, REVEAL_MODES, promptOf,
+  TOPICS, GROUPS, REVEAL_MODES, ROUND_SIZES, SET_SIZE, promptOf,
 } from './topics.js';
 import { loadItems } from './data.js';
 import { creditLine } from '../../photo/js/credit.js';
@@ -14,8 +14,9 @@ import { candidates, pickNext } from '../../photo/js/pick.js';
 import { numberItems } from '../../photo/js/roster.js';
 import { store } from './store.js';
 import { sound } from '../../photo/js/sound.js';
-import { TOTAL_STEPS, modeFor, blurPxForStep, tileOrder, tilesRemovedAt } from './reveal.js';
+import { TOTAL_STEPS, modeFor, blurPxForStep, tileOrder, tilesRemovedAt, coveredRatio } from './reveal.js';
 import { TILE_ROWS, TILE_COLS, applyBlur, renderTiles } from './overlay.js';
+import { TEAM_SIZES, starsForCover, goalDefault, createScore } from './score.js';
 
 // 사진 파일은 짬짬이 사진 폴더에 있다 — 상대경로로 붙여 쓴다.
 const PHOTO_BASE = '../photo/';
@@ -30,6 +31,7 @@ const EMOJI = {
 };
 
 const MODE_LABEL = { blur: '블러 (서서히 또렷)', tile: '타일 (한 칸씩)', mix: '섞어서 (문항마다)' };
+const FLOW_LABEL = { manual: '수동 (톡톡 눌러)', auto: '자동 (저절로)' };
 
 const SCREENS = { home: 'screen-home', setup: 'screen-setup', quiz: 'screen-quiz', end: 'screen-end' };
 
@@ -41,13 +43,21 @@ const state = {
   // 설정
   topics: [],
   level: 'all',
-  size: 10,
+  size: SET_SIZE,       // 고른 라운드 장수(ROUND_SIZES). 실제 판 길이는 roundLen.
   revealMode: 'mix',    // blur | tile | mix (REVEAL_MODES)
+  teams: 0,             // 0 = 다 같이 외치기(무점수), 그밖엔 모둠 수(TEAM_SIZES)
+  autoPlay: false,      // 새 사진마다 자동 공개로 시작할지
   // 한 판
   pool: [],
   history: [],
   at: -1,
+  roundLen: 0,          // 이 판의 사진 수 = min(size, pool)
   item: null,
+  // 점수(모둠 대항)
+  score: null,
+  goal: 0,
+  celebrated: false,
+  wonTeam: -1,          // 이 문항에서 맞힌 모둠(판정바 강조용)
   // 현재 문항 공개 상태
   step: 0,
   mode: 'blur',         // modeFor 로 정해진 이 문항의 실제 방식
@@ -127,12 +137,37 @@ function openSetup(topics) {
   const saved = store.loadSetup() || {};
   state.topics = topics.filter((t) => state.count.get(t));
   state.revealMode = REVEAL_MODES.includes(saved.revealMode) ? saved.revealMode : 'mix';
+  state.teams = saved.teams === 0 || TEAM_SIZES.includes(saved.teams) ? saved.teams : 0;
+  state.size = ROUND_SIZES.includes(saved.size) ? saved.size : SET_SIZE;
+  state.autoPlay = saved.autoPlay === true;
 
+  // 모둠 — '다 같이'(0) + 3~8모둠
+  const teamRow = $('opt-teams');
+  teamRow.textContent = '';
+  optionButton(teamRow, '다 같이 외치기', state.teams === 0, () => { state.teams = 0; updateGoal(); });
+  for (const n of TEAM_SIZES) {
+    optionButton(teamRow, `${n}모둠`, state.teams === n, () => { state.teams = n; updateGoal(); });
+  }
+
+  // 사진 장수
+  const sizeRow = $('opt-size');
+  sizeRow.textContent = '';
+  for (const n of ROUND_SIZES) {
+    optionButton(sizeRow, `${n}장`, state.size === n, () => { state.size = n; updateCount(); });
+  }
+
+  // 공개 방식
   const modeRow = $('opt-mode');
   modeRow.textContent = '';
   for (const m of REVEAL_MODES) {
     optionButton(modeRow, MODE_LABEL[m], m === state.revealMode, () => { state.revealMode = m; });
   }
+
+  // 공개 진행 — 수동/자동
+  const flowRow = $('opt-flow');
+  flowRow.textContent = '';
+  optionButton(flowRow, FLOW_LABEL.manual, !state.autoPlay, () => { state.autoPlay = false; });
+  optionButton(flowRow, FLOW_LABEL.auto, state.autoPlay, () => { state.autoPlay = true; });
 
   $('setup-topics').textContent = state.topics.join(' · ');
   updateCount();
@@ -143,12 +178,25 @@ function poolNow() {
   return candidates(state.items, { topics: state.topics, level: state.level });
 }
 
+function roundLenNow() {
+  return Math.min(state.size, poolNow().length);
+}
+
 function updateCount() {
   const n = poolNow().length;
   const el = $('setup-count');
-  el.textContent = n === 0 ? '문항이 없어요' : `고른 주제의 사진 ${n}장`;
+  el.textContent = n === 0 ? '문항이 없어요' : `고른 주제의 사진 ${n}장 · 이 판은 ${roundLenNow()}장`;
   el.classList.toggle('is-empty', n === 0);
   $('btn-start').disabled = n === 0;
+  updateGoal();
+}
+
+function updateGoal() {
+  const el = $('setup-goal');
+  if (!el) return;
+  if (state.teams === 0) { el.hidden = true; return; }
+  el.hidden = false;
+  el.textContent = `반 목표 별 ${goalDefault(roundLenNow())}개 — 많이 가려졌을 때 맞힐수록 별이 커져요`;
 }
 
 /* —— 출제 ———————————————————————————————————————————————————— */
@@ -158,8 +206,14 @@ function start() {
   sound.ensure();
   state.pool = poolNow();
   if (state.pool.length === 0) return;
-  store.saveSetup({ topics: state.topics, revealMode: state.revealMode });
-  state.size = Math.min(10, state.pool.length);
+  store.saveSetup({
+    topics: state.topics, revealMode: state.revealMode,
+    teams: state.teams, size: state.size, autoPlay: state.autoPlay,
+  });
+  state.roundLen = Math.min(state.size, state.pool.length);
+  state.goal = goalDefault(state.roundLen);
+  state.score = state.teams > 0 ? createScore(state.teams, state.goal) : null;
+  state.celebrated = false;
   state.history = [];
   state.at = -1;
   goNext();
@@ -172,7 +226,7 @@ function goNext() {
     present(state.history[state.at]);
     return;
   }
-  if (state.history.length >= state.size) { finish(); return; }
+  if (state.history.length >= state.roundLen) { finish(); return; }
 
   const got = pickNext(state.pool, { recentIds: store.recentIds(), recentTopics: store.recentTopics() });
   if (!got) { show('home'); return; }
@@ -181,7 +235,7 @@ function goNext() {
 
   state.history.push(got.item);
   state.at = state.history.length - 1;
-  present(got.item);
+  present(got.item, true);
 }
 
 function goPrev() {
@@ -191,15 +245,17 @@ function goPrev() {
   present(state.history[state.at]);
 }
 
-function present(item) {
+function present(item, fresh = false) {
   stopAuto();
   state.item = item;
   state.step = 0;
   state.answered = false;
+  state.wonTeam = -1;
   state.mode = modeFor(item.id, state.revealMode);
   state.tiles = tileOrder(TILE_ROWS, TILE_COLS, item.id);
   renderItem();
   if (state.screen !== 'quiz') show('quiz');
+  if (fresh && state.autoPlay) toggleAuto();
 }
 
 function renderItem() {
@@ -222,9 +278,10 @@ function renderItem() {
   link.textContent = creditLine(it.photo);
 
   $('quiz-answer').hidden = true;
-  $('quiz-count').textContent = `${state.at + 1} / ${state.size}`;
+  $('quiz-count').textContent = `${state.at + 1} / ${state.roundLen}`;
   $('btn-prev').disabled = state.at <= 0;
   renderPhoto(it);
+  renderJudge();
   updateStepUI();
 }
 
@@ -307,6 +364,80 @@ function updateStepUI() {
   $('btn-reveal').hidden = state.answered;
   $('btn-next').hidden = !state.answered;
   $('btn-auto').disabled = state.answered;
+  updateJudgePreview();
+}
+
+/* —— 모둠 판정바 (자유경쟁 + 가변 별) —— */
+
+function renderJudge() {
+  const bar = $('judge-bar');
+  if (!bar) return;
+  if (state.teams === 0 || !state.score) { bar.hidden = true; return; }
+  bar.hidden = false;
+  const row = $('judge-teams');
+  row.textContent = '';
+  for (let i = 0; i < state.teams; i += 1) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'team-btn';
+    b.dataset.team = String(i);
+    b.innerHTML = '<span class="team-name"></span><span class="team-badge"></span>';
+    b.querySelector('.team-name').textContent = `${i + 1}모둠`;
+    row.appendChild(b);
+  }
+  updateJudgePreview();
+  updateJudgeBoard();
+}
+
+// 지금 단계 기준 "맞히면 +N★" 미리보기 — 많이 가려졌을수록 N 이 크다. 정답 공개 뒤엔 못 누른다.
+function updateJudgePreview() {
+  if (state.teams === 0 || !state.score) return;
+  const row = $('judge-teams');
+  if (!row) return;
+  const stars = starsForCover(coveredRatio(state.step, TOTAL_STEPS));
+  for (const b of row.querySelectorAll('.team-btn')) {
+    const idx = Number(b.dataset.team);
+    b.querySelector('.team-badge').textContent = state.answered ? '' : `+${stars}★`;
+    b.disabled = state.answered;
+    b.classList.toggle('is-won', state.answered && idx === state.wonTeam);
+  }
+}
+
+function updateJudgeBoard() {
+  if (state.teams === 0 || !state.score) return;
+  const board = $('judge-board');
+  if (!board) return;
+  const stars = state.score.stars();
+  const total = state.score.total();
+  const reached = state.score.reached();
+  board.textContent = '';
+  const goalChip = document.createElement('span');
+  goalChip.className = 'goal-chip' + (reached ? ' is-reached' : '');
+  goalChip.textContent = reached ? `🎉 반 목표 달성! ${total}★ / ${state.goal}★` : `반 목표 ${total}★ / ${state.goal}★`;
+  board.appendChild(goalChip);
+  stars.forEach((s, i) => {
+    const chip = document.createElement('span');
+    chip.className = 'team-chip';
+    chip.textContent = `${i + 1}모둠 ${s}★`;
+    board.appendChild(chip);
+  });
+  if (reached && !state.celebrated) { state.celebrated = true; sound.sessionEnd(); }
+  if (!reached) state.celebrated = false;
+}
+
+// 교사가 "먼저 외친 모둠"을 누른다 → 지금 단계 기준 가변 별 부여 + 전체 공개·정답.
+function awardTeam(idx) {
+  if (state.teams === 0 || !state.score || state.answered) return;
+  const stars = starsForCover(coveredRatio(state.step, TOTAL_STEPS));
+  state.score.award(idx, stars);
+  state.wonTeam = idx;
+  revealAnswer();
+  updateJudgeBoard();
+}
+
+function undoAward() {
+  if (!state.score) return;
+  if (state.score.undo()) updateJudgeBoard();
 }
 
 function stepReveal() {
@@ -375,7 +506,14 @@ function primaryAdvance() {
 }
 
 function finish() {
-  $('done-text').textContent = '다 했어요';
+  if (state.teams > 0 && state.score) {
+    const total = state.score.total();
+    $('done-text').textContent = state.score.reached()
+      ? `반 목표 달성! 모두 ${total}★ 🎉`
+      : `다 했어요 — 모두 ${total}★`;
+  } else {
+    $('done-text').textContent = '다 했어요';
+  }
   show('end');
 }
 
@@ -425,6 +563,12 @@ function wire() {
   $('btn-quit').addEventListener('click', () => show('home'));
   $('btn-again').addEventListener('click', start);
   $('btn-change').addEventListener('click', () => openSetup(state.topics));
+
+  $('btn-undo').addEventListener('click', undoAward);
+  $('judge-teams').addEventListener('click', (e) => {
+    const b = e.target.closest('.team-btn');
+    if (b && !b.disabled) awardTeam(Number(b.dataset.team));
+  });
 
   $('btn-mute').setAttribute('aria-pressed', store.isMuted() ? 'true' : 'false');
   sound.setMuted(store.isMuted());
