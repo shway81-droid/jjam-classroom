@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>선생님 정답 창 — 짬짬이 깜짝사진</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#C13E8A">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/PretendardVariable.subset.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/answer.css">
+</head>
+<body class="answer-page">
+  <!-- 선생님용 실시간 정답 창 — 칠판 창의 설정·공개 화면 [정답 창] 버튼이 새 창으로 연다.
+       칠판 창이 BroadcastChannel 로 "지금 문항 id·공개 단계"를 알려 오면 이 창이 photos.json 에서 찾아 띄운다.
+       칠판과 같은 화면을 복제하면 아이들에게도 보이니 노트북 화면(확장 화면)에 둔다.
+       아래 전체 명단은 보조 — 화면이 하나뿐인 교실은 인쇄해서 쓴다. -->
+  <header class="answer-head">
+    <h1>선생님 정답 창</h1>
+    <p class="answer-lead">칠판에 나온 사진의 정답이 여기에 바로 떠요. 아이들에게 보이지 않게 <strong>노트북 화면</strong>에 띄워 두세요.</p>
+  </header>
+
+  <section class="live" id="live" data-state="idle" aria-live="polite">
+    <img class="live-photo" id="live-photo" alt="" hidden>
+    <div class="live-body">
+      <p class="live-label">지금 칠판 문제의 정답</p>
+      <p class="live-answer" id="live-answer">문제를 기다리는 중</p>
+      <p class="live-also" id="live-also"></p>
+      <p class="live-step" id="live-step"></p>
+      <p class="live-meta" id="live-meta"></p>
+    </div>
+  </section>
+
+  <section class="roster" id="roster">
+    <div class="roster-head">
+      <div>
+        <h2 class="roster-title">전체 명단 <span class="roster-note">인쇄·엑셀용</span></h2>
+        <p class="answer-sub" id="answer-sub">불러오는 중…</p>
+      </div>
+      <div class="answer-actions">
+        <button class="btn btn-primary" id="btn-csv" type="button" disabled>엑셀(CSV) 내려받기</button>
+        <button class="btn btn-ghost" id="btn-print" type="button" disabled>인쇄 · PDF 저장</button>
+      </div>
+    </div>
+
+    <nav class="answer-filter" id="answer-filter" aria-label="주제 고르기"></nav>
+
+    <div class="table-wrap">
+      <table class="roster-table" id="roster-table">
+        <thead>
+          <tr><th>No.</th><th>사진</th><th>이름</th><th>이것도 정답</th><th>힌트</th><th>난이도</th></tr>
+        </thead>
+        <tbody id="roster-body"></tbody>
+      </table>
+    </div>
+
+    <p class="answer-foot">칠판 위쪽 띠의 번호(No.)가 이 명단의 번호와 같아요. 사진마다 작가와 라이선스는 CSV 에 함께 들어 있습니다.</p>
+  </section>
+
+  <script type="module" src="js/answer.js"></script>
+</body>
+</html>

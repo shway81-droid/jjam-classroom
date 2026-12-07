@@ -6,7 +6,7 @@
    교사 정답창(answer.html)은 Task 7 에서 더한다. */
 
 import {
-  TOPICS, GROUPS, REVEAL_MODES, ROUND_SIZES, SET_SIZE, promptOf,
+  TOPICS, GROUPS, REVEAL_MODES, ROUND_SIZES, SET_SIZE, LIVE_CHANNEL, promptOf,
 } from './topics.js';
 import { loadItems } from './data.js';
 import { creditLine } from '../../photo/js/credit.js';
@@ -73,6 +73,7 @@ const $ = (id) => document.getElementById(id);
 
 function show(screen) {
   if (!SCREENS[screen]) return;
+  const wasQuiz = state.screen === 'quiz';
   state.screen = screen;
   for (const [key, id] of Object.entries(SCREENS)) {
     const el = $(id);
@@ -80,6 +81,8 @@ function show(screen) {
   }
   document.body.classList.toggle('on-quiz', screen === 'quiz');
   window.scrollTo(0, 0);
+  // 칠판을 떠나거나 들어올 때 정답 창에 알린다(공개 화면 밖이면 '대기'로 비운다).
+  if (wasQuiz || screen === 'quiz') liveSend();
 }
 
 /* —— 홈 —————————————————————————————————————————————————————— */
@@ -283,6 +286,7 @@ function renderItem() {
   renderPhoto(it);
   renderJudge();
   updateStepUI();
+  liveSend();
 }
 
 /* 사진을 받아 공개 시작. 못 받으면(깜짝사진은 이미지가 곧 문제다) 멈추지 않고 다음 문항으로. */
@@ -446,6 +450,7 @@ function stepReveal() {
   applyReveal();
   if (state.step >= TOTAL_STEPS) stopAuto();
   updateStepUI();
+  liveSend();
 }
 
 function toggleAuto() {
@@ -481,6 +486,7 @@ function revealAnswer() {
   $('quiz-answer').hidden = false;
   sound.reveal();
   updateStepUI();
+  liveSend();
 }
 
 /* 과자·아이스크림 — 정답 때 이름을 가린 포장지가 원본으로 바뀐다. 못 받으면 가린 사진을 그대로 둔다. */
@@ -548,6 +554,38 @@ function toggleMute() {
   $('btn-mute').setAttribute('aria-pressed', store.isMuted() ? 'true' : 'false');
 }
 
+/* —— 선생님 정답 창과 연결 ——
+   칠판에는 사진만, 선생님 노트북 화면의 정답 창(answer.html)에는 "지금 사진의 정답·공개 단계"가 뜬다.
+   같은 브라우저의 두 창끼리 BroadcastChannel 로 알린다 — 서버 없이, 인터넷 없이 된다.
+   문항 내용은 보내지 않는다 — 정답 창도 photos.json 을 읽어 id 로 찾는다(소스는 한 곳). */
+const live = typeof BroadcastChannel === 'function' ? new BroadcastChannel(LIVE_CHANNEL) : null;
+
+function liveSend() {
+  if (!live) return;
+  const it = state.item;
+  if (state.screen === 'quiz' && it) {
+    live.postMessage({
+      kind: 'item', id: it.id, no: state.numbers.get(it.id),
+      stage: state.answered ? 'answer' : 'question', step: state.step,
+    });
+  } else {
+    live.postMessage({ kind: 'idle' });
+  }
+}
+
+function bindLive() {
+  if (!live) return;
+  // 칠판 탭을 닫거나 새로 고치면 정답 창이 옛 정답을 붙들지 않게 비운다.
+  window.addEventListener('pagehide', () => live.postMessage({ kind: 'idle' }));
+  // 문제 도중에 정답 창을 열면 'hello' 가 온다 — 지금 상태를 다시 보낸다.
+  live.onmessage = (e) => { if (e.data && e.data.kind === 'hello') liveSend(); };
+}
+
+// 선생님 정답 창(새 창). 창 이름을 고정해 두면 여러 번 눌러도 창이 하나만 뜬다.
+function openLiveWindow() {
+  window.open('answer.html', 'jjam-surprise-answer');
+}
+
 /* —— 부팅 ———————————————————————————————————————————————————— */
 
 function wire() {
@@ -563,6 +601,10 @@ function wire() {
   $('btn-quit').addEventListener('click', () => show('home'));
   $('btn-again').addEventListener('click', start);
   $('btn-change').addEventListener('click', () => openSetup(state.topics));
+
+  $('btn-live-setup').addEventListener('click', openLiveWindow);
+  $('btn-live-quiz').addEventListener('click', openLiveWindow);
+  bindLive();
 
   $('btn-undo').addEventListener('click', undoAward);
   $('judge-teams').addEventListener('click', (e) => {
