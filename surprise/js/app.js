@@ -1,54 +1,494 @@
 /* —— 짬짬이 깜짝사진 ——
-   화면에 닿는 코드는 여기 모은다. 공개 연출(reveal.js)·점수(score.js)·주제/데이터(topics·data·store)·
-   출처(credit)·소리(sound)는 DOM 을 모르는 모듈로 뺀다. 흐름·키·용어는 사진(photo/js/app.js)과 같게 둔다.
+   화면에 닿는 코드는 여기 모은다. 공개 연출(reveal.js)·오버레이(overlay.js)·주제/데이터(topics·data·store)·
+   출처(credit)·소리(sound)는 모듈로 뺀다. 흐름·키·용어는 사진(photo/js/app.js)과 같게 둔다.
 
-   지금은 Task 1 스캐폴드다 — 화면 전환(show)과 임시 네비게이션만 있다.
-   Task 2·4·6·7 에서 홈 카드·공개 UI·판정·정답창을 채운다. */
+   Task 4: 홈 → 설정(공개 방식) → 공개 화면(블러/타일 점진 공개·초성 힌트·정답) → 끝.
+   모둠 대항·반 목표·판정바는 Task 6, 교사 정답창(answer.html)은 Task 7 에서 더한다. */
+
+import {
+  TOPICS, GROUPS, REVEAL_MODES, promptOf,
+} from './topics.js';
+import { loadItems } from './data.js';
+import { creditLine } from '../../photo/js/credit.js';
+import { candidates, pickNext } from '../../photo/js/pick.js';
+import { numberItems } from '../../photo/js/roster.js';
+import { store } from './store.js';
+import { sound } from '../../photo/js/sound.js';
+import { TOTAL_STEPS, modeFor, blurPxForStep, tileOrder, tilesRemovedAt } from './reveal.js';
+import { TILE_ROWS, TILE_COLS, applyBlur, renderTiles } from './overlay.js';
+
+// 사진 파일은 짬짬이 사진 폴더에 있다 — 상대경로로 붙여 쓴다.
+const PHOTO_BASE = '../photo/';
+const TILE_COUNT = TILE_ROWS * TILE_COLS;
+const AUTO_MS = 1100;
+
+// 홈 카드 그림. 이모지는 시스템 이모지 폰트가 그린다(웹폰트 서브셋과 무관).
+const EMOJI = {
+  과자: '🍪', 아이스크림: '🍦', 음식: '🍜',
+  '국내 랜드마크': '🏯', '세계 랜드마크': '🗼', 악기: '🎻',
+  가수: '🎤', 배우: '🎬', 예능인: '😆', 운동선수: '⚽', '역사 인물': '📜', 예술가: '🎨', 과학자: '🔬',
+};
+
+const MODE_LABEL = { blur: '블러 (서서히 또렷)', tile: '타일 (한 칸씩)', mix: '섞어서 (문항마다)' };
 
 const SCREENS = { home: 'screen-home', setup: 'screen-setup', quiz: 'screen-quiz', end: 'screen-end' };
 
+const state = {
+  screen: 'home',
+  items: [],
+  numbers: new Map(),   // id → 정답지 번호(No.)
+  count: new Map(),     // 주제 → 장수
+  // 설정
+  topics: [],
+  level: 'all',
+  size: 10,
+  revealMode: 'mix',    // blur | tile | mix (REVEAL_MODES)
+  // 한 판
+  pool: [],
+  history: [],
+  at: -1,
+  item: null,
+  // 현재 문항 공개 상태
+  step: 0,
+  mode: 'blur',         // modeFor 로 정해진 이 문항의 실제 방식
+  tiles: [],            // tileOrder 결과(이 문항)
+  answered: false,
+  auto: false,
+  autoTimer: null,
+  photoFailed: false,
+  revealToken: 0,       // 늦게 끝난 사진 받기가 다른 문항에 끼어들지 않게
+};
+
 const $ = (id) => document.getElementById(id);
 
-let screen = 'home';
-
-export function show(name) {
-  if (!SCREENS[name]) return;
-  screen = name;
+function show(screen) {
+  if (!SCREENS[screen]) return;
+  state.screen = screen;
   for (const [key, id] of Object.entries(SCREENS)) {
     const el = $(id);
-    if (el) el.hidden = key !== name;
+    if (el) el.hidden = key !== screen;
   }
-  // 공개(퀴즈) 화면은 창 높이에 맞춘다 — 사진과 같은 body 훅.
-  document.body.classList.toggle('on-quiz', name === 'quiz');
+  document.body.classList.toggle('on-quiz', screen === 'quiz');
   window.scrollTo(0, 0);
 }
 
-export function currentScreen() {
-  return screen;
+/* —— 홈 —————————————————————————————————————————————————————— */
+
+function renderHome() {
+  const box = $('home-groups');
+  box.textContent = '';
+  for (const g of GROUPS) {
+    const topics = TOPICS.filter((t) => t.group === g.key && state.count.get(t.label));
+    if (topics.length === 0) continue;
+    const group = document.createElement('section');
+    group.className = 'home-group';
+    const title = document.createElement('h2');
+    title.className = 'group-title';
+    title.textContent = g.label;
+    const grid = document.createElement('div');
+    grid.className = 'type-grid';
+    grid.setAttribute('aria-label', `${g.label} 주제`);
+    for (const t of topics) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'type-card btn';
+      btn.innerHTML =
+        '<span class="type-emoji" aria-hidden="true"></span>' +
+        '<span class="type-label"></span><span class="type-blurb"></span>';
+      btn.querySelector('.type-emoji').textContent = EMOJI[t.label] || '📷';
+      btn.querySelector('.type-label').textContent = t.label;
+      btn.querySelector('.type-blurb').textContent = `${state.count.get(t.label)}장`;
+      btn.addEventListener('click', () => openSetup([t.label]));
+      grid.appendChild(btn);
+    }
+    group.append(title, grid);
+    box.appendChild(group);
+  }
 }
 
-function wire() {
-  // 임시 네비게이션 — Task 4·6·7 에서 실제 UI 로 교체한다.
-  const nav = {
-    'go-setup': 'setup',
-    'go-quiz': 'quiz',
-    'go-end': 'end',
-    'go-home': 'home',
-    'go-setup-back': 'home',
-    'go-quiz-back': 'setup',
-  };
-  for (const [id, target] of Object.entries(nav)) {
-    const btn = $(id);
-    if (btn) btn.addEventListener('click', () => show(target));
-  }
-  const brand = $('brand-home');
-  if (brand) brand.addEventListener('click', (e) => { e.preventDefault(); show('home'); });
+/* —— 설정 ———————————————————————————————————————————————————— */
 
+function optionButton(row, label, checked, onPick) {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'option-btn';
+  btn.setAttribute('role', 'radio');
+  btn.setAttribute('aria-checked', checked ? 'true' : 'false');
+  btn.textContent = label;
+  btn.addEventListener('click', () => {
+    for (const sib of row.querySelectorAll('.option-btn')) sib.setAttribute('aria-checked', 'false');
+    btn.setAttribute('aria-checked', 'true');
+    onPick();
+  });
+  row.appendChild(btn);
+}
+
+function openSetup(topics) {
+  const saved = store.loadSetup() || {};
+  state.topics = topics.filter((t) => state.count.get(t));
+  state.revealMode = REVEAL_MODES.includes(saved.revealMode) ? saved.revealMode : 'mix';
+
+  const modeRow = $('opt-mode');
+  modeRow.textContent = '';
+  for (const m of REVEAL_MODES) {
+    optionButton(modeRow, MODE_LABEL[m], m === state.revealMode, () => { state.revealMode = m; });
+  }
+
+  $('setup-topics').textContent = state.topics.join(' · ');
+  updateCount();
+  show('setup');
+}
+
+function poolNow() {
+  return candidates(state.items, { topics: state.topics, level: state.level });
+}
+
+function updateCount() {
+  const n = poolNow().length;
+  const el = $('setup-count');
+  el.textContent = n === 0 ? '문항이 없어요' : `고른 주제의 사진 ${n}장`;
+  el.classList.toggle('is-empty', n === 0);
+  $('btn-start').disabled = n === 0;
+}
+
+/* —— 출제 ———————————————————————————————————————————————————— */
+
+function start() {
+  // 첫 사용자 조작에서 오디오를 깨운다 — 이보다 늦으면 자동재생 정책에 막힌다.
+  sound.ensure();
+  state.pool = poolNow();
+  if (state.pool.length === 0) return;
+  store.saveSetup({ topics: state.topics, revealMode: state.revealMode });
+  state.size = Math.min(10, state.pool.length);
+  state.history = [];
+  state.at = -1;
+  goNext();
+}
+
+function goNext() {
+  stopAuto();
+  if (state.at < state.history.length - 1) {
+    state.at += 1;
+    present(state.history[state.at]);
+    return;
+  }
+  if (state.history.length >= state.size) { finish(); return; }
+
+  const got = pickNext(state.pool, { recentIds: store.recentIds(), recentTopics: store.recentTopics() });
+  if (!got) { show('home'); return; }
+  if (got.exhausted) store.clearRecent();
+  store.pushRecent(got.item.id, got.item.topic);
+
+  state.history.push(got.item);
+  state.at = state.history.length - 1;
+  present(got.item);
+}
+
+function goPrev() {
+  if (state.at <= 0) return;
+  stopAuto();
+  state.at -= 1;
+  present(state.history[state.at]);
+}
+
+function present(item) {
+  stopAuto();
+  state.item = item;
+  state.step = 0;
+  state.answered = false;
+  state.mode = modeFor(item.id, state.revealMode);
+  state.tiles = tileOrder(TILE_ROWS, TILE_COLS, item.id);
+  renderItem();
+  if (state.screen !== 'quiz') show('quiz');
+}
+
+function renderItem() {
+  const it = state.item;
+  // 번호(No.)를 함께 띄운다 — 선생님이 정답지에서 바로 찾는다(아이들이 봐도 정답은 아니다).
+  $('quiz-topic').textContent = `${it.topic} · No.${state.numbers.get(it.id)}`;
+  $('quiz-prompt').textContent = promptOf(it.topic);
+  $('quiz-hint').textContent = it.hint;
+  $('quiz-hint').hidden = true;
+  $('answer-text').textContent = it.answer;
+  $('answer-text').dataset.len = [...it.answer].length > 8 ? 'long' : 'short';
+
+  const also = $('answer-also');
+  const alsoList = Array.isArray(it.also) ? it.also.filter(Boolean) : [];
+  also.hidden = alsoList.length === 0;
+  also.textContent = alsoList.length ? `이것도 맞아요 — ${alsoList.join(' · ')}` : '';
+
+  const link = $('answer-credit-link');
+  link.href = it.photo.source;
+  link.textContent = creditLine(it.photo);
+
+  $('quiz-answer').hidden = true;
+  $('quiz-count').textContent = `${state.at + 1} / ${state.size}`;
+  $('btn-prev').disabled = state.at <= 0;
+  renderPhoto(it);
+  updateStepUI();
+}
+
+/* 사진을 받아 공개 시작. 못 받으면(깜짝사진은 이미지가 곧 문제다) 멈추지 않고 다음 문항으로. */
+function renderPhoto(it) {
+  const img = $('quiz-photo');
+  const layer = $('tile-layer');
+  state.revealToken += 1;
+  state.photoFailed = false;
+  img.onerror = null;
+  img.style.visibility = 'hidden';
+  layer.hidden = true;
+  $('photo-stage').style.visibility = 'hidden';
+  img.onerror = () => {
+    if (state.item !== it) return;
+    state.photoFailed = true;
+    // 사진이 문제이므로 이 문항은 건너뛰고 다음으로 — 앱이 멈추지 않는다.
+    skipBroken(it);
+  };
+  img.src = PHOTO_BASE + it.photo.file;
+}
+
+let brokenNote = null;
+function skipBroken(it) {
+  // 되돌아가 있던 자리라면 히스토리에서 빼고, 새 문항이면 그냥 다음으로 넘어간다.
+  const idx = state.history.indexOf(it);
+  if (idx !== -1) state.history.splice(idx, 1);
+  if (state.at >= state.history.length) state.at = state.history.length - 1;
+  flashNote('사진을 못 불러와 다음 문항으로 넘어갔어요');
+  goNext();
+}
+
+function flashNote(text) {
+  clearTimeout(brokenNote);
+  const el = $('quiz-step');
+  if (!el) return;
+  el.textContent = text;
+  el.classList.add('is-note');
+  brokenNote = setTimeout(() => { el.classList.remove('is-note'); updateStepUI(); }, 2200);
+}
+
+function fitPhoto() {
+  const img = $('quiz-photo');
+  const stage = $('photo-stage');
+  const box = $('photo-box');
+  if (!img.naturalWidth || !img.naturalHeight) return;
+  const bw = box.clientWidth;
+  const bh = box.clientHeight;
+  if (!bw || !bh) return;
+  const k = Math.min(bw / img.naturalWidth, bh / img.naturalHeight);
+  stage.style.width = `${Math.floor(img.naturalWidth * k)}px`;
+  stage.style.height = `${Math.floor(img.naturalHeight * k)}px`;
+  stage.style.visibility = '';
+  img.style.visibility = '';
+}
+
+/* reveal.js 의 계산을 overlay 로 입힌다. */
+function applyReveal() {
+  const img = $('quiz-photo');
+  const layer = $('tile-layer');
+  if (state.mode === 'blur') {
+    layer.hidden = true;
+    applyBlur(img, blurPxForStep(state.step, TOTAL_STEPS));
+  } else {
+    applyBlur(img, 0);
+    layer.hidden = false;
+    renderTiles(layer, state.tiles, tilesRemovedAt(state.step, TOTAL_STEPS, TILE_COUNT));
+  }
+}
+
+function updateStepUI() {
+  const el = $('quiz-step');
+  if (el && !el.classList.contains('is-note')) {
+    el.textContent = state.answered ? '정답 공개됨' : `공개 ${state.step} / ${TOTAL_STEPS}`;
+  }
+  // 정답 단계에서는 사진이 이름·출처에 자리를 내주고 작게 물러난다(css .quiz.is-answered).
+  $('screen-quiz').classList.toggle('is-answered', state.answered);
+  const full = state.step >= TOTAL_STEPS;
+  $('btn-step').hidden = state.answered || full;
+  $('btn-reveal').hidden = state.answered;
+  $('btn-next').hidden = !state.answered;
+  $('btn-auto').disabled = state.answered;
+}
+
+function stepReveal() {
+  if (state.answered || state.step >= TOTAL_STEPS) return;
+  state.step += 1;
+  applyReveal();
+  if (state.step >= TOTAL_STEPS) stopAuto();
+  updateStepUI();
+}
+
+function toggleAuto() {
+  if (state.answered) return;
+  if (state.auto) { stopAuto(); return; }
+  state.auto = true;
+  $('btn-auto').setAttribute('aria-pressed', 'true');
+  $('btn-auto').textContent = '자동 멈춤 ⏸';
+  state.autoTimer = setInterval(() => {
+    if (state.step >= TOTAL_STEPS) { stopAuto(); return; }
+    stepReveal();
+  }, AUTO_MS);
+}
+
+function stopAuto() {
+  if (state.autoTimer) { clearInterval(state.autoTimer); state.autoTimer = null; }
+  state.auto = false;
+  const btn = $('btn-auto');
+  if (btn) { btn.setAttribute('aria-pressed', 'false'); btn.textContent = '자동 공개 ▶'; }
+}
+
+function openHint() {
+  if (state.item) { $('quiz-hint').hidden = false; sound.hint(); }
+}
+
+function revealAnswer() {
+  if (!state.item) return;
+  stopAuto();
+  state.answered = true;
+  state.step = TOTAL_STEPS;
+  applyReveal();
+  swapReveal(state.item);
+  $('quiz-answer').hidden = false;
+  sound.reveal();
+  updateStepUI();
+}
+
+/* 과자·아이스크림 — 정답 때 이름을 가린 포장지가 원본으로 바뀐다. 못 받으면 가린 사진을 그대로 둔다. */
+function swapReveal(it) {
+  if (!it.reveal || state.photoFailed) return;
+  const token = state.revealToken;
+  const pre = new Image();
+  pre.onload = () => {
+    if (token !== state.revealToken || state.item !== it || !state.answered) return;
+    const img = $('quiz-photo');
+    img.onerror = null;
+    img.src = PHOTO_BASE + it.reveal.file;
+  };
+  pre.onerror = () => { /* 가린 사진을 그대로 둔다 */ };
+  pre.src = PHOTO_BASE + it.reveal.file;
+}
+
+/* Space·→ 한 번의 뜻 — 한 단계 공개, 끝까지 가면 정답, 정답 뒤면 다음 사진. */
+function primaryAdvance() {
+  if (state.answered) goNext();
+  else if (state.step < TOTAL_STEPS) stepReveal();
+  else revealAnswer();
+}
+
+function finish() {
+  $('done-text').textContent = '다 했어요';
+  show('end');
+}
+
+/* —— 전체화면 —— (사진과 같은 동작. API 없는 브라우저에서는 버튼을 숨긴다.) */
+function bindFullscreen() {
+  const btn = $('btn-fs');
+  const root = document.documentElement;
+  const request = root.requestFullscreen || root.webkitRequestFullscreen;
+  const exit = document.exitFullscreen || document.webkitExitFullscreen;
+  if (!request || !exit) { btn.hidden = true; return; }
+  const current = () => document.fullscreenElement || document.webkitFullscreenElement || null;
+  const paint = () => {
+    const on = !!current();
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.setAttribute('aria-label', on ? '전체화면 끄기' : '전체화면');
+    btn.title = on ? '전체화면 끄기' : '전체화면';
+  };
+  btn.addEventListener('click', () => {
+    try {
+      const p = current() ? exit.call(document) : request.call(root);
+      if (p && p.catch) p.catch(() => {});
+    } catch { /* 막힌 환경에서는 조용히 넘어간다 */ }
+  });
+  document.addEventListener('fullscreenchange', paint);
+  document.addEventListener('webkitfullscreenchange', paint);
+  paint();
+}
+
+function toggleMute() {
+  store.setMuted(!store.isMuted());
+  sound.setMuted(store.isMuted());
+  $('btn-mute').setAttribute('aria-pressed', store.isMuted() ? 'true' : 'false');
+}
+
+/* —— 부팅 ———————————————————————————————————————————————————— */
+
+function wire() {
+  $('brand-home').addEventListener('click', (e) => { e.preventDefault(); show('home'); });
+  $('btn-setup-back').addEventListener('click', () => show('home'));
+  $('btn-start').addEventListener('click', start);
+  $('btn-step').addEventListener('click', stepReveal);
+  $('btn-auto').addEventListener('click', toggleAuto);
+  $('btn-hint').addEventListener('click', openHint);
+  $('btn-reveal').addEventListener('click', revealAnswer);
+  $('btn-next').addEventListener('click', goNext);
+  $('btn-prev').addEventListener('click', goPrev);
+  $('btn-quit').addEventListener('click', () => show('home'));
+  $('btn-again').addEventListener('click', start);
+  $('btn-change').addEventListener('click', () => openSetup(state.topics));
+
+  $('btn-mute').setAttribute('aria-pressed', store.isMuted() ? 'true' : 'false');
+  sound.setMuted(store.isMuted());
+  $('btn-mute').addEventListener('click', toggleMute);
+
+  bindFullscreen();
+
+  $('quiz-photo').addEventListener('load', () => { fitPhoto(); applyReveal(); });
+  if (typeof ResizeObserver === 'function') new ResizeObserver(fitPhoto).observe($('photo-box'));
+  else window.addEventListener('resize', fitPhoto);
+
+  // 버튼에 포커스가 남으면 Space·Enter 가 두 번 먹는다. 눌린 뒤 포커스를 뗀다.
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (b) b.blur();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.target instanceof HTMLInputElement) return;
+
+    if (e.key === 'm' || e.key === 'M' || e.key === 'ㅡ') {
+      e.preventDefault();
+      sound.ensure();
+      toggleMute();
+      return;
+    }
+    if (e.key === 'Escape') {
+      if (state.screen !== 'home') { e.preventDefault(); show('home'); }
+      return;
+    }
+    if (state.screen !== 'quiz') return;
+    if (e.repeat && [' ', 'Enter', 'ArrowRight', 'ArrowLeft', 'h', 'H', 'ㅗ'].includes(e.key)) { e.preventDefault(); return; }
+
+    if (e.key === ' ' || e.code === 'Space' || e.key === 'ArrowRight') {
+      e.preventDefault();
+      primaryAdvance();
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      if (state.answered) goNext(); else revealAnswer();
+    } else if (e.key === 'h' || e.key === 'H' || e.key === 'ㅗ') {
+      e.preventDefault();
+      openHint();
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      goPrev();
+    }
+  });
+}
+
+async function boot() {
+  wire();
+  try {
+    state.items = await loadItems();
+    if (state.items.length === 0) throw new Error('빈 데이터');
+  } catch {
+    $('home-error').hidden = false;
+    show('home');
+    return;
+  }
+  state.numbers = numberItems(state.items);
+  for (const it of state.items) state.count.set(it.topic, (state.count.get(it.topic) || 0) + 1);
+  renderHome();
   show('home');
 }
 
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', wire);
-} else {
-  wire();
-}
+boot();
