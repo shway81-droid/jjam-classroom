@@ -6,6 +6,22 @@
   <title>짬짬이 받아쓰기 — 듣고 쓰고 정답 공개!</title>
   <meta name="description" content="자투리 시간에 하는 받아쓰기 놀이. 번호를 듣고 종이에 받아쓴 뒤, 다 쓰면 정답 공개! 쉬운 단계부터 어려운 단계까지 5단계. 설치·로그인 없음.">
   <meta name="theme-color" content="#0B7A75">
+  <!-- 공유 카드 — og-image.png 는 저장소 루트 scripts/gen-og.mjs 가 favicon.svg 에서 만든다(손으로 고치지 않음).
+       그림을 바꾸면 아래 ?v= 를 올려야 메신저가 다시 받아 간다. 문항 수는 그림에도 글에도 넣지 않는다(늘었다 줄었다 한다). -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="짬짬이 교실">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="짬짬이 받아쓰기 — 듣고 쓰고 정답 공개!">
+  <meta property="og:description" content="번호를 듣고 종이에 받아쓴 뒤, 다 쓰면 정답 공개! 미리 녹음한 목소리가 불러 줍니다. 설치·로그인 없음.">
+  <meta property="og:url" content="https://shway81-droid.github.io/jjam-dictation/">
+  <meta property="og:image" content="https://shway81-droid.github.io/jjam-dictation/og-image.png?v=1">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="짬짬이 받아쓰기 — 듣고 쓰고 정답 공개!">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="짬짬이 받아쓰기 — 듣고 쓰고 정답 공개!">
+  <meta name="twitter:description" content="번호를 듣고 종이에 받아쓴 뒤, 다 쓰면 정답 공개! 미리 녹음한 목소리가 불러 줍니다. 설치·로그인 없음.">
+  <meta name="twitter:image" content="https://shway81-droid.github.io/jjam-dictation/og-image.png?v=1">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <!-- 폰트는 css/style.css 의 @font-face 로 자가 호스팅한다(외부 CDN 없음 → 오프라인 동작). -->
   <link rel="preload" href="assets/fonts/PretendardVariable.subset.woff2" as="font" type="font/woff2" crossorigin>
@@ -26,7 +42,7 @@
         <svg class="ic-line" viewBox="0 0 24 24" aria-hidden="true"><path class="fs-in" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="fs-out" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg>
       </button>
       <!-- 자매 사이트 바로가기 — 내용·스타일은 shared/jjam-switcher.js 안에 있다(상류 game/).
-           스위처가 dictation 을 아직 모르는 것은 정상이다(발행 2단계에서 건다). -->
+           받아쓰기는 2026-12-07 바로가기에 걸렸다. -->
       <div class="jjam-switch" data-site="dictation"></div>
     </div>
   </header>

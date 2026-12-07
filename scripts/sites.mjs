@@ -24,7 +24,9 @@
      keepalive   false 면 아직 깨워 두기(publish-keepalive.yml)에 없다. 그 파일이 바뀌면 모든 사이트가 다시
                  발행되므로 새 사이트는 조용한 때 따로 넣는다(받아쓰기 계획서 E3). 넣으면 이 칸을 지운다.
      og          false 면 아직 공유 카드(og-image.*, gen-og.mjs)가 없다. 발행 1단계는 카드 없이 나가고
-                 2단계(바로가기·모아보기와 함께)에서 만든다. 만들면 이 칸을 지운다.
+                 2단계(바로가기·모아보기와 함께)에서 만든다. 만들면 이 칸을 지운다(받아쓰기는 2026-12-07).
+                 카드는 그 사이트 폴더에만 생기므로 그 사이트 하나만 다시 발행된다 — gen-og 가 다른 사이트
+                 PNG 도 다시 굽지만 내용이 같으니 `git checkout --` 으로 되돌리고 그 사이트 것만 남긴다.
    =================================================================== */
 
 export const SITES = [
@@ -37,8 +39,8 @@ export const SITES = [
   { folder: 'draw',        repo: 'jjam-draw',        name: '그리기',   cache: 'jjam-draw-',         listed: true },
   { folder: 'picturebook', repo: 'jjam-picturebook', name: '그림책',   cache: 'jjam-picturebook-',  listed: true },
   { folder: 'photo',       repo: 'jjam-photo',       name: '사진',     cache: 'jjam-photo-',        listed: true },
-  // 2026-12-03 발행 1단계 — 발행 신호·발행 확인·깨워 두기까지. 2026-12-07 모아보기 카드·헤더 바로가기. 공유 카드는 뒤에.
-  { folder: 'dictation',   repo: 'jjam-dictation',   name: '받아쓰기', cache: 'jjam-dictation-',    listed: true, og: false },
+  // 2026-12-03 발행 1단계 — 발행 신호·발행 확인·깨워 두기까지. 2026-12-07 모아보기 카드·헤더 바로가기·공유 카드.
+  { folder: 'dictation',   repo: 'jjam-dictation',   name: '받아쓰기', cache: 'jjam-dictation-',    listed: true },
 ];
 
 // 모아보기는 사이트 폴더와 따로 간다 — 이 저장소가 짬짬이.com 으로 직접 발행한다(home.yml).
