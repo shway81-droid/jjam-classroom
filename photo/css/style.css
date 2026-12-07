@@ -159,6 +159,7 @@ kbd {
   --gap: 1.1rem;
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr)); /* 가장 큰 묶음(사람 7주제)에 맞춘다 */
+  grid-auto-flow: row dense; /* 맨 끝의 '다른 놀이'(깜짝사진) 한 장이 첫 줄 빈 칸으로 당겨 앉는다 */
   gap: 0.6rem var(--gap);
   padding: 1.1rem 1.4rem 1.5rem;
   background:
@@ -173,6 +174,7 @@ kbd {
 .home-group[data-group="place"]  { --pin: #2e86de; }
 .home-group[data-group="thing"]  { --pin: #a66be0; }
 .home-group[data-group="people"] { --pin: #16a085; }
+.home-group[data-group="more"]   { --pin: #C13E8A; } /* 깜짝사진 띠 색 */
 
 .group-title {
   font-size: 1.15rem;
@@ -234,6 +236,10 @@ kbd {
 #home-groups .type-body { display: flex; flex-direction: column; gap: 0.05rem; }
 #home-groups .type-label { font-size: 1.12rem; font-weight: 800; color: #1d2a3a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #home-groups .type-blurb { font-size: 0.8rem; color: #7a8796; }
+/* 깜짝사진 카드는 링크(<a>)다 — 주제 카드(button)와 같아 보이게. 그림은 깜짝사진 로고를 마젠타 바탕에 통째로. */
+#home-groups a.type-card { text-decoration: none; line-height: normal; } /* button 의 줄 높이 — 링크는 body 의 1.5 를 받아 키가 커진다 */
+#home-groups [data-group="more"] .type-photo { background: #C13E8A; }
+#home-groups [data-group="more"] .type-photo img { object-fit: contain; }
 
 /* 좁은 화면 — 묶음을 한 줄씩, 사진은 자리에 맞춰 늘어놓는다. */
 @media (max-width: 1000px) {

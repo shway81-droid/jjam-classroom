@@ -124,6 +124,32 @@ function renderHome() {
     group.append(title, grid);
     box.appendChild(group);
   }
+  box.appendChild(surpriseCard());
+}
+
+/* 깜짝사진 들어가는 곳 — 같은 사진을 흐리게·조각으로 가렸다가 조금씩 공개하며 먼저 맞히는 놀이.
+   따로 된 사이트가 아니라 이 사이트 안의 한 쪽(surprise/)이라, 주제 카드처럼 칠판에 한 장 꽂아 둔다.
+   맨 끝에 붙이지만 넓은 화면에서는 첫 줄의 빈 칸(물건 옆)으로 당겨 앉는다(#home-groups 의 grid dense). */
+function surpriseCard() {
+  const group = document.createElement('section');
+  group.className = 'home-group';
+  group.dataset.group = 'more';
+  const title = document.createElement('h2');
+  title.className = 'group-title';
+  title.textContent = '다른 놀이';
+  const grid = document.createElement('div');
+  grid.className = 'type-grid';
+  const card = document.createElement('a');
+  card.className = 'type-card btn';
+  card.href = 'surprise/';
+  card.style.setProperty('--tilt', '2.5deg');
+  card.innerHTML =
+    '<span class="type-pin" aria-hidden="true"></span>' +
+    '<span class="type-photo"><img src="surprise/favicon.svg" alt=""></span>' +
+    '<span class="type-body"><span class="type-label">깜짝사진</span><span class="type-blurb">조금씩 공개해요</span></span>';
+  grid.appendChild(card);
+  group.append(title, grid);
+  return group;
 }
 
 /* —— 설정 ———————————————————————————————————————————————————— */

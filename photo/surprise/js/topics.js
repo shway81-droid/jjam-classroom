@@ -5,7 +5,7 @@
 export {
   TOPICS, GROUPS, PROMPTS, LEVELS, LEVEL_LABEL, REVEAL_TOPICS, SET_SIZE, ROUND_SIZES,
   topicOf, promptOf,
-} from '../../photo/js/topics.js';
+} from '../../js/topics.js';
 
 // 교사 정답창과 묶는 라이브 채널 — 사진('jjam-photo:live')과 분리한다.
 export const LIVE_CHANNEL = 'jjam-surprise:live';

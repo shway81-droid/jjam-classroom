@@ -5,7 +5,7 @@
    backend 를 주입받는 이유는 시험 때문만이 아니다. 사파리 프라이빗 모드처럼
    setItem 이 예외를 던지는 환경이 실제로 있고, 그때 앱이 멈추면 안 된다. */
 
-import { RECENT_LIMIT } from '../../photo/js/pick.js';
+import { RECENT_LIMIT } from '../../js/pick.js';
 
 const NS = 'jjam-surprise:';
 

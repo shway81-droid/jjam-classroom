@@ -9,17 +9,17 @@ import {
   TOPICS, GROUPS, REVEAL_MODES, ROUND_SIZES, SET_SIZE, LIVE_CHANNEL, promptOf,
 } from './topics.js';
 import { loadItems } from './data.js';
-import { creditLine } from '../../photo/js/credit.js';
-import { candidates, pickNext } from '../../photo/js/pick.js';
-import { numberItems } from '../../photo/js/roster.js';
+import { creditLine } from '../../js/credit.js';
+import { candidates, pickNext } from '../../js/pick.js';
+import { numberItems } from '../../js/roster.js';
 import { store } from './store.js';
-import { sound } from '../../photo/js/sound.js';
+import { sound } from '../../js/sound.js';
 import { TOTAL_STEPS, modeFor, blurPxForStep, tileOrder, tilesRemovedAt, coveredRatio } from './reveal.js';
 import { TILE_ROWS, TILE_COLS, applyBlur, renderTiles } from './overlay.js';
 import { TEAM_SIZES, starsForCover, goalDefault, createScore } from './score.js';
 
-// 사진 파일은 짬짬이 사진 폴더에 있다 — 상대경로로 붙여 쓴다.
-const PHOTO_BASE = '../photo/';
+// 사진 파일은 짬짬이 사진 폴더(한 칸 위)에 있다 — photos.json 의 src 앞에 붙여 쓴다.
+const PHOTO_BASE = '../';
 const TILE_COUNT = TILE_ROWS * TILE_COLS;
 const AUTO_MS = 1100;
 
@@ -717,9 +717,10 @@ async function boot() {
 
 boot();
 
-// 오프라인. 등록에 실패해도 앱은 그대로 돌아간다 — 오프라인만 안 될 뿐이다.
+// 오프라인. 사진의 서비스 워커(../sw.js)를 함께 쓴다 — 범위가 사진 폴더 전체라 이 쪽도 덮고,
+// 깜짝사진의 파일도 그 미리 받기 목록에 들어 있다. 등록에 실패해도 앱은 그대로 돌아간다.
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
+    navigator.serviceWorker.register('../sw.js').catch(() => {});
   });
 }

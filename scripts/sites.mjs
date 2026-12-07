@@ -49,11 +49,8 @@ export const OUTSIDE_CACHES = ['jjam-rest-', 'jjam-stretch-', 'jjamjjami-gyosil-
 // 미리 지킨다 — 그래서 3번(캐시)·5번(sync-shared) 검사는 이 목록도 본다. 발행 신호·발행 확인·깨워 두기·
 // 바로가기·모아보기·공유 카드에는 아직 없는 것이 정상이다. 발행할 때 이 줄을 SITES 로 옮기고
 // check-sites 가 가리키는 자리를 채운다(받아쓰기 계획서 부분 E·스펙 10절 등록 점검표).
-export const UPCOMING = [
-  // 2026-12-07 만듦(전체 투사 점진 공개 사진 맞히기) — 아직 발행 전. 공통 파일은 미리 받고 캐시 규칙도 지킨다.
-  // 발행 저장소(jjam-surprise)·발행 신호·바로가기·모아보기·공유 카드·CI 는 발행 단계에서 한꺼번에.
-  { folder: 'surprise', repo: 'jjam-surprise', name: '깜짝사진', cache: 'jjam-surprise-' },
-];
+// (깜짝사진은 2026-12-07 하루 여기 있다가 사이트가 아니라 사진 안의 한 쪽 photo/surprise/ 가 되어 빠졌다.)
+export const UPCOMING = [];
 
 // 사이트처럼 생겼지만(폴더 바로 아래 index.html 이나 sw.js) 사이트가 아닌 폴더.
 export const NOT_SITES = ['intro', 'scripts', 'node_modules'];

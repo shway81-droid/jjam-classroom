@@ -1,13 +1,13 @@
 /* 선생님 정답 창 (answer.html).
    맨 위 칸은 "지금 칠판 문제의 정답" — 칠판 창이 BroadcastChannel 로 알려 주는 id 를
    photos.json 에서 찾아 띄우고, 지금 공개 단계(step/total)도 보여 준다. 아래는 전체 명단(주제 필터·CSV·인쇄).
-   사진은 짬짬이 사진 폴더(../photo/)에 있고, 번호(No.)는 칠판과 같은 규칙(roster.numberItems)이다. */
+   사진·photos.json 은 짬짬이 사진 폴더(한 칸 위, ../)에 있고, 번호(No.)는 칠판과 같은 규칙(roster.numberItems)이다. */
 import { TOPICS, LEVEL_LABEL, LIVE_CHANNEL, REVEAL_TOPICS } from './topics.js';
 import { TOTAL_STEPS } from './reveal.js';
-import { numberItems } from '../../photo/js/roster.js';
-import { creditLine } from '../../photo/js/credit.js';
+import { numberItems } from '../../js/roster.js';
+import { creditLine } from '../../js/credit.js';
 
-const PHOTO_BASE = '../photo/';
+const PHOTO_BASE = '../';
 const STAGE_LABEL = { question: '공개 중', answer: '정답 공개' };
 const ANSWER_LONG = 8;
 const HINT_SEP = ' · ';
