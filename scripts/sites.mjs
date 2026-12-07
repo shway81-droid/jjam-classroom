@@ -19,8 +19,8 @@
      listed      모아보기 카드(와 헤더 바로가기)에 거는가. 수업영상(1min)은 2026-11-24 화면에서만 뺐다
                  (발행·발행 확인·깨워 두기는 그대로).
      switcher    false 면 모아보기에만 걸고 헤더 바로가기에는 아직 없다. 바로가기(jjam-switcher.js)는 모든
-                 사이트가 함께 쓰는 공통 파일이라 바뀌면 모든 사이트가 다시 발행되므로 따로 넣는다(받아쓰기,
-                 2026-12-07 모아보기 먼저). 넣으면 이 칸을 지운다.
+                 사이트가 함께 쓰는 공통 파일이라 바뀌면 모든 사이트가 다시 발행되므로 따로 넣는다(받아쓰기는
+                 2026-12-07 모아보기에 먼저 걸고 같은 날 PR 을 따로 내 바로가기에 넣었다). 넣으면 이 칸을 지운다.
      keepalive   false 면 아직 깨워 두기(publish-keepalive.yml)에 없다. 그 파일이 바뀌면 모든 사이트가 다시
                  발행되므로 새 사이트는 조용한 때 따로 넣는다(받아쓰기 계획서 E3). 넣으면 이 칸을 지운다.
      og          false 면 아직 공유 카드(og-image.*, gen-og.mjs)가 없다. 발행 1단계는 카드 없이 나가고
@@ -37,8 +37,8 @@ export const SITES = [
   { folder: 'draw',        repo: 'jjam-draw',        name: '그리기',   cache: 'jjam-draw-',         listed: true },
   { folder: 'picturebook', repo: 'jjam-picturebook', name: '그림책',   cache: 'jjam-picturebook-',  listed: true },
   { folder: 'photo',       repo: 'jjam-photo',       name: '사진',     cache: 'jjam-photo-',        listed: true },
-  // 2026-12-03 발행 1단계 — 발행 신호·발행 확인·깨워 두기까지. 2026-12-07 모아보기 카드. 공유 카드·바로가기는 뒤에.
-  { folder: 'dictation',   repo: 'jjam-dictation',   name: '받아쓰기', cache: 'jjam-dictation-',    listed: true, switcher: false, og: false },
+  // 2026-12-03 발행 1단계 — 발행 신호·발행 확인·깨워 두기까지. 2026-12-07 모아보기 카드·헤더 바로가기. 공유 카드는 뒤에.
+  { folder: 'dictation',   repo: 'jjam-dictation',   name: '받아쓰기', cache: 'jjam-dictation-',    listed: true, og: false },
 ];
 
 // 모아보기는 사이트 폴더와 따로 간다 — 이 저장소가 짬짬이.com 으로 직접 발행한다(home.yml).

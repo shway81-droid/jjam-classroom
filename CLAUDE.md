@@ -15,8 +15,8 @@ dictation/ 짬짬이 받아쓰기 — 미리 녹음한 소리로 받아쓰고 �
 ```
 
 **`dictation/` 은 2026-12-03 부터 발행한다 — 다만 1단계다.** 발행 저장소 `shway81-droid/jjam-dictation`(Pages = GitHub Actions),
-발행 신호·발행 확인·깨워 두기(같은 날 E3)까지 걸었다. **모아보기 카드는 2026-12-07 에 걸었다**(1분 사용법 영상 포함).
-**헤더 바로가기·공유 카드는 아직 없다**(`scripts/sites.mjs` 의 `switcher: false`·`og: false`). 바로가기(공통 파일)·공유 카드는
+발행 신호·발행 확인·깨워 두기(같은 날 E3)까지 걸었다. **모아보기 카드와 헤더 바로가기는 2026-12-07 에 걸었다**(1분 사용법 영상 포함,
+바로가기는 사용자 지시로 PR 을 따로 냈다). **공유 카드는 아직 없다**(`scripts/sites.mjs` 의 `og: false`). 공유 카드는
 모든 사이트를 다시 발행시키므로 사용자 지시가 있을 때 따로 한다. 소리는 맥에서만 만든다 — 폴더 안의 `dictation/CLAUDE.md` 가 우선이다.
 
 **`intro/` 만 사이트가 아니다 (2026-11-23).** 여덟 사이트를 보여 주는 **1분 소개 영상**의
@@ -101,7 +101,7 @@ CI 는 걸지 않았다(크로미움과 캡처가 있어야 검사가 된다).
 | `draw/` | `shway81-droid/jjam-draw` | Pages Source = **GitHub Actions** (`publish.yml` → `actions/deploy-pages`). 2026-10-01 합류 — 예전 `pages.yml`(자기 main 발행)은 지웠다. 배포 목록은 `publish.yml` 에 적혀 있다(`tools/`·`drawings/`·`refs/`·`scripts/` 는 배포하지 않는다), sw.js 의 `VERSION` 을 커밋 번호로 |
 | `picturebook/` | `shway81-droid/jjam-picturebook` | Pages Source = **GitHub Actions** (`publish.yml` → `actions/deploy-pages`). 2026-11-14 첫 발행. `docs/`·`scripts/`·`books/*/book.json` 은 배포하지 않는다, sw.js 의 `VERSION` 을 커밋 번호로 |
 | `photo/` | `shway81-droid/jjam-photo` | Pages Source = **GitHub Actions** (`publish.yml` → `actions/deploy-pages`). 2026-12-01 발행. 바로가기(`jjam-switcher.js`)·모아보기 카드도 2026-12-01 에 걸었다, sw.js 의 `CACHE` 를 커밋 번호로 |
-| `dictation/` | `shway81-droid/jjam-dictation` | Pages Source = **GitHub Actions** (`publish.yml` → `actions/deploy-pages`). 2026-12-03 첫 발행(1단계 — 바로가기·모아보기·공유 카드 아직). 발행 직전 `npm test && validate-data --publish`, `scripts/`·`docs/`·`voice-picks.json`·`listened.json` 은 배포하지 않는다, `voice.json` 이 가리키는 소리가 하나라도 없으면 실패, sw.js 의 `CACHE` 를 커밋 번호로 |
+| `dictation/` | `shway81-droid/jjam-dictation` | Pages Source = **GitHub Actions** (`publish.yml` → `actions/deploy-pages`). 2026-12-03 첫 발행(1단계). 2026-12-07 모아보기 카드·헤더 바로가기(공유 카드는 아직). 발행 직전 `npm test && validate-data --publish`, `scripts/`·`docs/`·`voice-picks.json`·`listened.json` 은 배포하지 않는다, `voice.json` 이 가리키는 소리가 하나라도 없으면 실패, sw.js 의 `CACHE` 를 커밋 번호로 |
 
 **`home/` 만 예외다 — 이 저장소가 직접 발행한다.** 주소 **`https://짬짬이.com/`**(퓨니코드 `xn--hu5b58ba.com`,
 2026-11-21 연결 — 도메인은 호스팅케이알, DNS 는 A 4개 185.199.108~111.153 + `www` CNAME `shway81-droid.github.io`,
@@ -273,12 +273,14 @@ node scripts/sync-shared.mjs --check   # 어긋난 곳만 알려 준다 (CI 가 
 `game/shared/style.css` 와 `game/shared/engine.js` 는 **공통이 아니다** — 게임 전용이고
 `SHARED` 목록에 없다.
 
-바로가기에 걸린 곳은 여덟이다 — 게임·퀴즈·영상·이야기·낱말·그리기(2026-10-01)·그림책(2026-11-14)·사진(2026-12-01).
+바로가기에 걸린 곳은 아홉이다 — 게임·퀴즈·영상·이야기·낱말·그리기(2026-10-01)·그림책(2026-11-14)·사진(2026-12-01)·받아쓰기(2026-12-07).
 **수업영상(`1min/`, 옛 1분사회)은 2026-11-24 바로가기와 모아보기 카드에서 뺐다(사용자 요청).** 사이트 발행(jjam-1min)·
 발행 확인·깨워 두기는 그대로다 — 화면에서 링크만 뺀 것이다. 되살릴 때는 `jjam-switcher.js` 의 주석 한 벌,
 `sync-counts.mjs` 의 주석 한 줄, `home.yml`·`verify-publish.mjs` 의 `1min/data/lessons.json` 을 함께 되살린다.
 맨 끝에는 모아보기로 가는 **'전체 보기'**(`HOME`)가 붙는다. 1100px 이하에서는 자매 사이트 아이콘을 접고
 '전체 보기' 하나만 남기고, 1280px 이하에서는 아이콘의 이름만 숨긴다 — 영상·1분사회 헤더가 눌리지 않게 잡은 폭이다.
+**영상 헤더가 가장 빠듯하다**(막대 폭 1200px 고정 + 자기 단추 셋). 받아쓰기를 더할 때(2026-12-07) '전체 보기'가 막대 밖으로
+45px 삐져나와 바로가기 간격을 좁혔다 — 남은 여유는 저장함 숫자 한 자리일 때 19px 뿐이다. 사이트를 또 더하면 영상부터 잰다.
 쉼·스트레칭은 작업 중이라 넣지 않는다. 사이트를 더 걸 때는
 `game/shared/jjam-switcher.js` 의 `SITES`·`ART` 에 한 벌 더하고 `sync-shared` 를 돌린다.
 
