@@ -1,4 +1,4 @@
-// 깜짝사진은 짬짬이 사진 폴더 안의 한 쪽(photo/surprise/)이다. 사진의 모듈·데이터를 복제하지 않고
+// 열려라 사진은 짬짬이 사진 폴더 안의 한 쪽(photo/surprise/)이다. 사진의 모듈·데이터를 복제하지 않고
 // 상대 주소로 그대로 불러 쓰므로, 주소가 하나라도 어긋나면 브라우저에서 import 가 실패해 화면 전체가 안 뜬다.
 // 앱(app.js)·정답 창(answer.js)은 DOM 에 닿아 node 에서 불러 볼 수 없으니, 주소가 가리키는 파일이 있는지를 본다.
 import assert from 'node:assert/strict';

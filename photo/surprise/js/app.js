@@ -1,4 +1,4 @@
-/* —— 짬짬이 깜짝사진 ——
+/* —— 짬짬이 열려라 사진 ——
    화면에 닿는 코드는 여기 모은다. 공개 연출(reveal.js)·오버레이(overlay.js)·주제/데이터(topics·data·store)·
    출처(credit)·소리(sound)·점수(score.js)는 모듈로 뺀다. 흐름·키·용어는 사진(photo/js/app.js)과 같게 둔다.
 
@@ -307,7 +307,7 @@ function renderItem() {
   liveSend();
 }
 
-/* 사진을 받아 공개 시작. 못 받으면(깜짝사진은 이미지가 곧 문제다) 멈추지 않고 다음 문항으로. */
+/* 사진을 받아 공개 시작. 못 받으면(열려라 사진은 이미지가 곧 문제다) 멈추지 않고 다음 문항으로. */
 function renderPhoto(it) {
   const img = $('quiz-photo');
   const layer = $('tile-layer');
@@ -718,7 +718,7 @@ async function boot() {
 boot();
 
 // 오프라인. 사진의 서비스 워커(../sw.js)를 함께 쓴다 — 범위가 사진 폴더 전체라 이 쪽도 덮고,
-// 깜짝사진의 파일도 그 미리 받기 목록에 들어 있다. 등록에 실패해도 앱은 그대로 돌아간다.
+// 열려라 사진의 파일도 그 미리 받기 목록에 들어 있다. 등록에 실패해도 앱은 그대로 돌아간다.
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('../sw.js').catch(() => {});

@@ -142,13 +142,64 @@ kbd {
 }
 
 /* —— 안내 띠 — 헤더 아래 흰 한 줄 (가족 공통) —— */
+/* 안내 띠 줄 — 왼쪽 안내 띠, 오른쪽 또 다른 놀이(열려라 사진) 카드. 둘의 키를 맞춰 홈 높이가 그대로이게. */
+.home-top {
+  display: flex;
+  align-items: stretch;
+  gap: 0.9rem;
+  margin-bottom: 1.6rem;
+}
 .cta-strip {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   background: var(--card);
   border: 1px solid var(--outline-variant);
   border-radius: var(--radius);
-  padding: 0.9rem 1.3rem;
-  margin-bottom: 1.6rem;
+  padding: 0.9rem 1.1rem;
   text-align: center;
+}
+
+/* 열려라 사진 입구 — 칠판의 주제 카드와 달라 보이게 그 놀이의 분홍(#C13E8A) 카드로. */
+.open-entry {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.55rem 0.7rem 0.55rem 0.6rem;
+  border-radius: var(--radius);
+  background: #C13E8A;
+  color: #fff;
+  text-decoration: none;
+  line-height: 1.15;
+  box-shadow: 0 6px 14px rgba(193, 62, 138, 0.28);
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+.open-entry:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(193, 62, 138, 0.36); }
+.open-entry:active { transform: translateY(0); }
+.open-entry:focus-visible { outline: 4px solid #8a2a62; outline-offset: 3px; }
+.open-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: #fff;
+}
+.open-icon img { width: 34px; height: 34px; }
+.open-text { display: flex; flex-direction: column; }
+.open-tag { font-size: 0.78rem; font-weight: 700; }
+.open-name { font-size: 1.2rem; font-weight: 900; white-space: nowrap; }
+.open-go {
+  margin-left: 0.4rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  font-weight: 900;
+  white-space: nowrap;
 }
 .cta-copy { font-size: 1.05rem; color: var(--ink-soft); }
 .cta-copy b { color: var(--accent-deep); font-weight: 800; }
@@ -159,7 +210,6 @@ kbd {
   --gap: 1.1rem;
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr)); /* 가장 큰 묶음(사람 7주제)에 맞춘다 */
-  grid-auto-flow: row dense; /* 맨 끝의 '다른 놀이'(깜짝사진) 한 장이 첫 줄 빈 칸으로 당겨 앉는다 */
   gap: 0.6rem var(--gap);
   padding: 1.1rem 1.4rem 1.5rem;
   background:
@@ -174,7 +224,6 @@ kbd {
 .home-group[data-group="place"]  { --pin: #2e86de; }
 .home-group[data-group="thing"]  { --pin: #a66be0; }
 .home-group[data-group="people"] { --pin: #16a085; }
-.home-group[data-group="more"]   { --pin: #C13E8A; } /* 깜짝사진 띠 색 */
 
 .group-title {
   font-size: 1.15rem;
@@ -236,13 +285,11 @@ kbd {
 #home-groups .type-body { display: flex; flex-direction: column; gap: 0.05rem; }
 #home-groups .type-label { font-size: 1.12rem; font-weight: 800; color: #1d2a3a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #home-groups .type-blurb { font-size: 0.8rem; color: #7a8796; }
-/* 깜짝사진 카드는 링크(<a>)다 — 주제 카드(button)와 같아 보이게. 그림은 깜짝사진 로고를 마젠타 바탕에 통째로. */
-#home-groups a.type-card { text-decoration: none; line-height: normal; } /* button 의 줄 높이 — 링크는 body 의 1.5 를 받아 키가 커진다 */
-#home-groups [data-group="more"] .type-photo { background: #C13E8A; }
-#home-groups [data-group="more"] .type-photo img { object-fit: contain; }
 
-/* 좁은 화면 — 묶음을 한 줄씩, 사진은 자리에 맞춰 늘어놓는다. */
+/* 좁은 화면 — 묶음을 한 줄씩, 사진은 자리에 맞춰 늘어놓는다. 열려라 사진 카드는 안내 띠 아래로. */
 @media (max-width: 1000px) {
+  .home-top { flex-direction: column; }
+  .open-go { margin-left: auto; }
   #home-groups { display: flex; flex-direction: column; border-width: 10px; padding: 1rem; }
   .type-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
 }

@@ -53,8 +53,18 @@
   <main id="app">
     <!-- 1. 홈 — 묶음별 주제 카드. 카드를 누르면 그 주제 하나가 골라진 채 설정으로 간다. -->
     <section id="screen-home" class="screen">
-      <div class="cta-strip">
-        <p class="cta-copy">① <b>주제</b>를 고르고 → ② 사진을 보면 <b>이름을 외쳐요!</b> → 막히면 <kbd>H</kbd> 힌트, <kbd>Space</kbd> 정답</p>
+      <!-- 안내 띠 줄 — 왼쪽은 이 놀이의 안내, 오른쪽은 또 다른 놀이(열려라 사진, surprise/)로 가는 카드.
+           입구를 칠판에 주제처럼 꽂았더니 다른 놀이로 보이지 않아 칠판 밖에 따로 둔다(2026-12-07).
+           1280×720 전자칠판에서 스크롤 없이 보이게 칠판 위에 둔다. 칠판이 비어도(photos.json 실패) 보이게 마크업에 그대로 적는다. -->
+      <div class="home-top">
+        <div class="cta-strip">
+          <p class="cta-copy">① <b>주제</b>를 고르고 → ② 사진을 보면 <b>이름을 외쳐요!</b> → 막히면 <kbd>H</kbd> 힌트, <kbd>Space</kbd> 정답</p>
+        </div>
+        <a class="open-entry" href="surprise/">
+          <span class="open-icon"><img src="surprise/favicon.svg" alt="" aria-hidden="true"></span>
+          <span class="open-text"><span class="open-tag">또 다른 놀이</span><span class="open-name">열려라 사진</span></span>
+          <span class="open-go" aria-hidden="true">시작 ▶</span>
+        </a>
       </div>
       <div id="home-groups"></div>
       <p class="setup-count is-empty" id="home-error" hidden>사진 목록을 불러오지 못했어요. 인터넷에 연결한 뒤 새로고침해 주세요.</p>
