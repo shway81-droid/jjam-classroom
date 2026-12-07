@@ -12,7 +12,7 @@
 import { LEVELS, ROUND_SIZES, levelByN } from './topics.js';
 import { levelCandidates, pickLevelRound } from './pick.js';
 import { store } from './store.js';
-import { clipUrls, loadRound, createReader, playAudio } from './audio.js';
+import { clipUrls, loadRound, createReader, playAudio, warmUp } from './audio.js';
 
 const $ = (id) => document.getElementById(id);
 const DEV = new URLSearchParams(location.search).get('dev') === '1';
@@ -77,7 +77,7 @@ function urlsFor(item) {
 
 /* —— 화면 전환 ———————————————————————————————————————————————— */
 
-const SCREENS = ['home', 'wait', 'quiz', 'check', 'reveal'];
+const SCREENS = ['home', 'wait', 'ready', 'quiz', 'check', 'reveal'];
 
 function show(name) {
   for (const s of SCREENS) $(`screen-${s}`).hidden = s !== name;
@@ -168,14 +168,25 @@ async function loadAndStart() {
     return;
   }
   if (token !== state.loadToken) return; // 받는 사이 [처음으로]를 눌렀다
-  renderDots();
-  showItem(0);
+  showReady();
 }
 
 function renderDots() {
   const ol = $('dots');
   ol.replaceChildren();
   for (let i = 0; i < state.round.length; i++) ol.append(document.createElement('li'));
+}
+
+// 준비 — 종이·연필을 꺼낼 틈을 주고, [시작하기]에서 소리 장치를 깨운 뒤 1번으로.
+function showReady() {
+  $('ready-level').textContent = levelName(levelByN(state.level));
+  show('ready');
+}
+
+function startQuiz() {
+  warmUp();     // 소리 출력 장치를 미리 깨워 첫 소리 앞이 잘리지 않게(audio.js)
+  renderDots();
+  showItem(0);
 }
 
 function showItem(i) {
@@ -379,6 +390,8 @@ function wire() {
   $('btn-quit').addEventListener('click', goHome);
   $('btn-retry').addEventListener('click', loadAndStart);
   $('btn-wait-home').addEventListener('click', goHome);
+  $('btn-start').addEventListener('click', startQuiz);
+  $('btn-ready-home').addEventListener('click', goHome);
   $('btn-check-back').addEventListener('click', prev);
   $('btn-open').addEventListener('click', openAnswers);
   $('btn-next-answer').addEventListener('click', nextAnswer);
@@ -404,6 +417,10 @@ function wire() {
     if ($('info').open) return;
     if (e.key === 'Escape') {
       if (state.screen !== 'home') { e.preventDefault(); goHome(); }
+      return;
+    }
+    if (state.screen === 'ready') {
+      if (e.key === 'Enter') { e.preventDefault(); if (!e.repeat) startQuiz(); }
       return;
     }
     if (!['quiz', 'check', 'reveal'].includes(state.screen)) return;
