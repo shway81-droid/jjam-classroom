@@ -129,3 +129,13 @@ test('warmUp — 깨우는 무음을 한 번 재생한다', () => {
 test('warmUp — 재생이 막혀 예외가 나도 조용히 넘어간다', () => {
   assert.doesNotThrow(() => warmUp(() => { throw new Error('autoplay blocked'); }));
 });
+
+// 소리 장치는 샘플레이트가 바뀔 때 다시 켜지기도 한다 — 깨우는 무음이 실제 소리(audio/ 의 MP3, 48kHz)와
+// 다른 레이트면 깨우기가 헛돌 수 있다. 무음의 레이트를 소리와 같게 못 박는다.
+test('warmUp — 깨우는 무음이 소리 클립과 같은 48kHz 다', () => {
+  let uri;
+  warmUp((url) => { uri = url; return { done: Promise.resolve(), stop() {} }; });
+  const buf = Buffer.from(uri.split(',')[1], 'base64');
+  assert.equal(buf.toString('latin1', 0, 4), 'RIFF');
+  assert.equal(buf.readUInt32LE(24), 48000); // WAV 헤더의 sampleRate
+});
