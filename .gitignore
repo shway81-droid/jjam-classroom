@@ -56,3 +56,6 @@ npm-debug.log*
 yarn-error.log*
 *.tmp
 *.bak
+
+# superpowers SDD scratch (executing-plans workspace)
+.superpowers/
