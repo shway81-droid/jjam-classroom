@@ -132,4 +132,17 @@ export const GUIDES: Record<string, Guide> = {
     ],
     tips: [{ shot: "team", title: "모둠 대항", sub: "차례 모둠이 맞히면 별 하나 — 반 전체 별로 목표를 채워요" }],
   },
+
+  // 단추 글자에 키 안내(<kbd>Enter</kbd>·R)가 붙어 있어 {btn} 대신 단추 이름을 글자로 적는다.
+  dictation: {
+    hook: ["종이와 연필만 있으면", "목소리가 불러 주는 받아쓰기 놀이"],
+    steps: [
+      { shot: "home", title: "단계 고르기", sub: "쉬운 1단계부터 5단계까지 — 한 판 5·10문제" },
+      { shot: "ready", title: "종이 꺼내고 [시작하기]", sub: "소리를 다 받은 뒤에 시작해요" },
+      { shot: "quiz", title: "번호 듣고 종이에 받아쓰기", sub: "글자는 안 보여요 — 못 들었으면 [다시 듣기]·키보드 R" },
+      { shot: "check", title: "다 썼으면 [정답 공개!]", sub: "못 들은 번호는 앞 번호로 돌아가 다시 들어요" },
+      { shot: "reveal", title: "맞은 문제에 ○", sub: "틀린 것은 옆에 바르게 고쳐 써요 · 점수는 사이트에 남지 않아요" },
+    ],
+    tips: [{ shot: "onebyone", title: "정답 하나씩 공개", sub: "한 줄씩 열며 반 전체가 함께 맞춰 봐요" }],
+  },
 };
