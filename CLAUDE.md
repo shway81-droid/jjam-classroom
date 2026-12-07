@@ -16,8 +16,8 @@ dictation/ 짬짬이 받아쓰기 — 미리 녹음한 소리로 받아쓰고 �
 
 **`dictation/` 은 2026-12-03 부터 발행한다 — 다만 1단계다.** 발행 저장소 `shway81-droid/jjam-dictation`(Pages = GitHub Actions),
 발행 신호·발행 확인·깨워 두기(같은 날 E3)까지 걸었다. **모아보기 카드와 헤더 바로가기는 2026-12-07 에 걸었다**(1분 사용법 영상 포함,
-바로가기는 사용자 지시로 PR 을 따로 냈다). **공유 카드는 아직 없다**(`scripts/sites.mjs` 의 `og: false`). 공유 카드는
-모든 사이트를 다시 발행시키므로 사용자 지시가 있을 때 따로 한다. 소리는 맥에서만 만든다 — 폴더 안의 `dictation/CLAUDE.md` 가 우선이다.
+바로가기는 사용자 지시로 PR 을 따로 냈다). **공유 카드도 같은 날 만들었다**(사용자 지시, 받아쓰기만 다시 발행됐다).
+이로써 2단계까지 끝났다. 소리는 맥에서만 만든다 — 폴더 안의 `dictation/CLAUDE.md` 가 우선이다.
 
 **`intro/` 만 사이트가 아니다 (2026-11-23).** 여덟 사이트를 보여 주는 **1분 소개 영상**의
 원본이다(Remotion). 딸깍 보결의 `video/` 와 같은 방식이고, 완성본 `jjam-classroom-intro.mp4`
@@ -101,7 +101,7 @@ CI 는 걸지 않았다(크로미움과 캡처가 있어야 검사가 된다).
 | `draw/` | `shway81-droid/jjam-draw` | Pages Source = **GitHub Actions** (`publish.yml` → `actions/deploy-pages`). 2026-10-01 합류 — 예전 `pages.yml`(자기 main 발행)은 지웠다. 배포 목록은 `publish.yml` 에 적혀 있다(`tools/`·`drawings/`·`refs/`·`scripts/` 는 배포하지 않는다), sw.js 의 `VERSION` 을 커밋 번호로 |
 | `picturebook/` | `shway81-droid/jjam-picturebook` | Pages Source = **GitHub Actions** (`publish.yml` → `actions/deploy-pages`). 2026-11-14 첫 발행. `docs/`·`scripts/`·`books/*/book.json` 은 배포하지 않는다, sw.js 의 `VERSION` 을 커밋 번호로 |
 | `photo/` | `shway81-droid/jjam-photo` | Pages Source = **GitHub Actions** (`publish.yml` → `actions/deploy-pages`). 2026-12-01 발행. 바로가기(`jjam-switcher.js`)·모아보기 카드도 2026-12-01 에 걸었다, sw.js 의 `CACHE` 를 커밋 번호로 |
-| `dictation/` | `shway81-droid/jjam-dictation` | Pages Source = **GitHub Actions** (`publish.yml` → `actions/deploy-pages`). 2026-12-03 첫 발행(1단계). 2026-12-07 모아보기 카드·헤더 바로가기(공유 카드는 아직). 발행 직전 `npm test && validate-data --publish`, `scripts/`·`docs/`·`voice-picks.json`·`listened.json` 은 배포하지 않는다, `voice.json` 이 가리키는 소리가 하나라도 없으면 실패, sw.js 의 `CACHE` 를 커밋 번호로 |
+| `dictation/` | `shway81-droid/jjam-dictation` | Pages Source = **GitHub Actions** (`publish.yml` → `actions/deploy-pages`). 2026-12-03 첫 발행(1단계). 2026-12-07 모아보기 카드·헤더 바로가기·공유 카드. 발행 직전 `npm test && validate-data --publish`, `scripts/`·`docs/`·`voice-picks.json`·`listened.json` 은 배포하지 않는다, `voice.json` 이 가리키는 소리가 하나라도 없으면 실패, sw.js 의 `CACHE` 를 커밋 번호로 |
 
 **`home/` 만 예외다 — 이 저장소가 직접 발행한다.** 주소 **`https://짬짬이.com/`**(퓨니코드 `xn--hu5b58ba.com`,
 2026-11-21 연결 — 도메인은 호스팅케이알, DNS 는 A 4개 185.199.108~111.153 + `www` CNAME `shway81-droid.github.io`,
@@ -305,7 +305,7 @@ activate 가 자기 접두어만 지우는지도 여기서 본다(위 '서비스
 주소를 카카오톡·슬랙에 붙이면 뜨는 미리보기 그림(`<사이트>/og-image.png`)이다.
 
 ```bash
-node scripts/gen-og.mjs           # favicon.svg 에서 아홉 벌을 다시 만든다
+node scripts/gen-og.mjs           # favicon.svg 에서 열한 벌(사이트 열 + 모아보기)을 다시 만든다
 node scripts/gen-og.mjs --check   # 어긋났는지만 본다 (CI 가 이걸 돌린다)
 ```
 
@@ -316,6 +316,9 @@ node scripts/gen-og.mjs --check   # 어긋났는지만 본다 (CI 가 이걸 돌
 
 PNG 를 굽는 데는 크로미움이 필요하다(`cd game && npm ci`). `--check` 는 SVG 만
 대조하므로 브라우저 없이 돈다 — CI 가 가벼운 쪽만 도는 이유다.
+
+**PNG 는 열한 벌을 늘 다시 굽는다.** 그림이 같아도 파일이 바뀐 것으로 잡히니, 고친 사이트 것만 남기고
+나머지는 `git checkout -- <사이트>/og-image.png` 로 되돌린다. 그대로 커밋하면 그 사이트들이 모두 다시 발행된다.
 
 **그림 안에 개수를 넣지 마라.** "미니게임 78" 처럼 구워 두면 게임이 늘 때마다
 낡는데, 메신저는 카드를 오래 캐시해서 고쳐도 한참 옛것이 보인다. 개수는
