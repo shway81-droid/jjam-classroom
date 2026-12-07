@@ -92,13 +92,13 @@ cd intro && npm run render
 
 - 올린 영상: (아직 올리지 않음)
 
-## 사이트별 1분 사용법 영상 (8편)
+## 사이트별 1분 사용법 영상 (10편)
 
-처음 온 선생님이 **영상만 보고 그 사이트를 바로 쓰게** 하는 영상입니다. 유튜브에 올려
-딸깍 보결 첫 화면의 "처음이신가요? 1분 소개 영상 보기"처럼 각 사이트에 링크를 걸 생각입니다.
+처음 온 선생님이 **영상만 보고 그 사이트를 바로 쓰게** 하는 영상입니다. 유튜브(딸깍쌤 채널 @ttalkkakssaem)에 올려
+모아보기 카드의 '1분 사용법' 단추에 걸었습니다.
 설계와 사이트별 순서: [`docs/사이트별_사용법_영상_설계.md`](docs/사이트별_사용법_영상_설계.md)
 
-완성본: `guides/jjam-<사이트>-guide.mp4` — game · quiz · word · story · video · 1min · draw · picturebook
+완성본: `guides/jjam-<사이트>-guide.mp4` — game · quiz · word · story · video · 1min · draw · picturebook · photo(2026-12-01) · dictation(2026-12-07)
 
 - 같은 틀(`src/guide/GuideVideo.tsx`)에 사이트마다 자막(`src/guide/guides.ts`)만 다릅니다.
   고민 한 줄 → 사이트 이름 → 사용 순서 ①②③ → 꿀팁 → 마무리, 약 40~45초.
@@ -122,9 +122,20 @@ cd intro && npm run render:guides
 몇 사이트만: `node scripts/capture-guides.mjs game draw`, `node scripts/render-guides.mjs game draw`.
 미리 보기: `npm run dev` 에서 `Guide-game` … 을 고릅니다.
 
+모아보기 카드에 걸린 주소입니다(`home/index.html` 의 `a.guide` 가 원본 — 바꾸면 여기도 고칩니다).
+
 | 사이트 | 올린 영상 |
 | --- | --- |
-| 게임 · 퀴즈 · 낱말 · 이야기 · 영상 · 수업영상 · 그리기 · 그림책 | (아직 올리지 않음) |
+| 게임 | https://youtu.be/6Cc38dfHg-8 |
+| 퀴즈 | https://youtu.be/eZVwsBZGYNs |
+| 낱말 | https://youtu.be/maU-2chMDkA |
+| 사진 | https://youtu.be/2LNdHsn_dHs |
+| 이야기 | https://youtu.be/hfhuCrdKMhY |
+| 영상 | https://youtu.be/uyK4XkpIi-k |
+| 그리기 | https://youtu.be/93mmde_tZT4 |
+| 그림책 | https://youtu.be/rzgJEgzTC8g |
+| 받아쓰기 | https://youtu.be/9bNVRiUjt18 |
+| 수업영상 | 모아보기 카드에서 빠져(2026-11-24) 걸지 않음 |
 
 ## 저작권
 
