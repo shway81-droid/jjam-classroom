@@ -1,0 +1,13 @@
+{
+  "name": "짬짬이 깜짝사진",
+  "short_name": "깜짝사진",
+  "description": "사진을 블러·타일로 조금씩 공개하고 반이 먼저 맞히는 전자칠판 놀이",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#FCF2F8",
+  "theme_color": "#C13E8A",
+  "lang": "ko",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

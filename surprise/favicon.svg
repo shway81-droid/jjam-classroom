@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="짬짬이 깜짝사진">
+  <rect width="100" height="100" rx="24" fill="#C13E8A"/>
+  <!-- 사진 액자 — 왼쪽 아래로 치우쳐 우상단 시계 배지 자리를 비운다 -->
+  <rect x="16" y="34" width="54" height="44" rx="7" fill="#FFFFFF"/>
+  <circle cx="31" cy="49" r="6.5" fill="#FFD34D"/>
+  <path d="M20 74 L36 56 L47 66 L58 54 L66 74 Z" fill="#E59ACB"/>
+  <!-- 아직 가려진 타일 — 조금씩 공개되는 느낌 -->
+  <g fill="#C13E8A" stroke="#FCE3F0" stroke-width="1.5">
+    <rect x="47" y="34" width="11.5" height="11.5"/>
+    <rect x="58.5" y="45.5" width="11.5" height="11.5"/>
+  </g>
+  <!-- 가족 공통 시계 배지(자투리 시간) -->
+  <circle cx="76" cy="24" r="14" fill="#FFFFFF"/>
+  <path d="M76 15.5 V24.5 L82.5 28.5" fill="none" stroke="#152447" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
