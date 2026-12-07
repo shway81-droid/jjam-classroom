@@ -12,6 +12,7 @@ import { loadItems } from './data.js';
 import { creditLine } from '../../js/credit.js';
 import { candidates, pickNext } from '../../js/pick.js';
 import { numberItems } from '../../js/roster.js';
+import { coverItem } from '../../js/cover.js';
 import { store } from './store.js';
 import { sound } from '../../js/sound.js';
 import { TOTAL_STEPS, modeFor, blurPxForStep, tileOrder, tilesRemovedAt, coveredRatio } from './reveal.js';
@@ -25,7 +26,7 @@ const AUTO_MS = 1100;
 
 // 홈 카드 그림. 이모지는 시스템 이모지 폰트가 그린다(웹폰트 서브셋과 무관).
 const EMOJI = {
-  과자: '🍪', 아이스크림: '🍦', 음식: '🍜',
+  음식: '🍜',
   '국내 랜드마크': '🏯', '세계 랜드마크': '🗼', 악기: '🎻',
   가수: '🎤', 배우: '🎬', 예능인: '😆', 운동선수: '⚽', '역사 인물': '📜', 예술가: '🎨', 과학자: '🔬',
 };
@@ -88,14 +89,19 @@ function show(screen) {
 
 /* —— 홈 —————————————————————————————————————————————————————— */
 
+/* 짬짬이 사진 홈과 같은 칠판 — 주제마다 폴라로이드 사진 한 장을 핀으로 꽂는다(2026-12-07).
+   대표 사진은 사진과 같은 규칙(../../js/cover.js), 못 불러오면 이모지가 남는다. */
 function renderHome() {
   const box = $('home-groups');
   box.textContent = '';
+  let tilt = 0;
   for (const g of GROUPS) {
     const topics = TOPICS.filter((t) => t.group === g.key && state.count.get(t.label));
     if (topics.length === 0) continue;
     const group = document.createElement('section');
     group.className = 'home-group';
+    group.dataset.group = g.key;
+    group.style.setProperty('--span', String(topics.length));
     const title = document.createElement('h2');
     title.className = 'group-title';
     title.textContent = g.label;
@@ -106,10 +112,22 @@ function renderHome() {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'type-card btn';
+      btn.style.setProperty('--tilt', `${[-3, 2, -1.5, 3, -2.5, 1.5, -3.5][tilt++ % 7]}deg`);
       btn.innerHTML =
-        '<span class="type-emoji" aria-hidden="true"></span>' +
-        '<span class="type-label"></span><span class="type-blurb"></span>';
+        '<span class="type-pin" aria-hidden="true"></span>' +
+        '<span class="type-photo"><span class="type-emoji" aria-hidden="true"></span></span>' +
+        '<span class="type-body"><span class="type-label"></span><span class="type-blurb"></span></span>';
       btn.querySelector('.type-emoji').textContent = EMOJI[t.label] || '📷';
+      const cover = coverItem(state.items, t.label);
+      if (cover) {
+        const img = document.createElement('img');
+        img.alt = '';
+        img.decoding = 'async';
+        // 사진은 오프라인 캐시에 없다 — 못 불러오면 이모지가 그대로 보인다.
+        img.onerror = () => img.remove();
+        img.src = PHOTO_BASE + cover.photo.file;
+        btn.querySelector('.type-photo').appendChild(img);
+      }
       btn.querySelector('.type-label').textContent = t.label;
       btn.querySelector('.type-blurb').textContent = `${state.count.get(t.label)}장`;
       btn.addEventListener('click', () => openSetup([t.label]));

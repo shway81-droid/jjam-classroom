@@ -23,6 +23,7 @@ var ASSETS = [
   './js/topics.js',
   './js/choseong.js',
   './js/credit.js',
+  './js/cover.js',
   './js/pick.js',
   './js/roster.js',
   './js/store.js',

@@ -22,6 +22,10 @@
     (`scripts/entry.test.mjs`). 칠판(`#home-groups`)에는 사진 놀이의 주제만 꽂는다.
   - 이름을 바꿀 때 주소·폴더(`surprise/`)·저장 이름·정답 창 채널은 그대로 두었다 — 화면에 안 보인다. 화면 글자는 `surprise/tests/name.test.mjs` 가 본다.
   - 가림 타일은 색종이(짬짬이 사이트 일곱 색, `surprise/css/app.css` 의 `.tile:nth-child(7n+k)`)다.
+  - **과자·아이스크림은 열려라 사진에서만 뺀다**(상품 사진이라 이름을 흐리게 가려 두어 조금씩 공개하는 놀이에 맞지 않는다).
+    `surprise/js/topics.js` 의 `LEFT_OUT` 이 주제를, `surprise/js/data.js` 의 `playableItems` 가 사진을 거른다 — 칠판과 정답 창이
+    같은 목록이라 번호(No.)가 맞는다(549장·11주제). 짬짬이 사진은 그대로 13주제 629장이다.
+  - 홈은 짬짬이 사진과 같은 칠판·폴라로이드다. 대표 사진 규칙은 `js/cover.js` 하나를 둘이 함께 쓴다(`scripts/cover.test.mjs`).
   - 사진의 모듈·데이터·폰트·바로가기·`manifest.json` 을 복제하지 않고 `../` 로 그대로 불러 쓴다(`../../js/…`, `../data/photos.json`, `PHOTO_BASE = '../'`).
     사진의 `js/topics.js`·`pick.js`·`roster.js`·`credit.js`·`sound.js` 를 고치면 열려라 사진도 함께 바뀐다.
   - 서비스 워커를 따로 두지 않는다 — `../sw.js` 를 등록하고, 열려라 사진의 쪽·모듈·스타일은 **이 `sw.js` 의 `ASSETS`** 에 있다.

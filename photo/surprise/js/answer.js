@@ -6,6 +6,7 @@ import { TOPICS, LEVEL_LABEL, LIVE_CHANNEL, REVEAL_TOPICS } from './topics.js';
 import { TOTAL_STEPS } from './reveal.js';
 import { numberItems } from '../../js/roster.js';
 import { creditLine } from '../../js/credit.js';
+import { playableItems } from './data.js';
 
 const PHOTO_BASE = '../';
 const STAGE_LABEL = { question: '공개 중', answer: '정답 공개' };
@@ -171,7 +172,8 @@ async function boot() {
     const res = await fetch(`${PHOTO_BASE}data/photos.json`, { cache: 'no-cache' });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
-    state.items = Array.isArray(data.items) ? data.items : [];
+    // 칠판(app.js 의 loadItems)과 같은 목록이어야 번호(No.)가 맞는다 — 과자·아이스크림을 뺀다.
+    state.items = playableItems(Array.isArray(data.items) ? data.items : []);
     if (state.items.length === 0) throw new Error('빈 데이터');
   } catch {
     $('answer-sub').textContent = '명단을 불러오지 못했어요. 인터넷 연결을 확인하고 새로 고쳐 주세요.';
