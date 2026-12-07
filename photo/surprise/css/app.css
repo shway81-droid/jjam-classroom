@@ -1,4 +1,4 @@
-/* —— 짬짬이 깜짝사진 ——
+/* —— 짬짬이 열려라 사진 ——
    자매 사이트(사진·낱말…)와 같은 상단바 구조(색 띠 + 로고 46px + 제목 + 부제).
    띠 색만 이 사이트의 깜짝 마젠타를 쓴다. 공개 연출·설정·판정 화면의 세부 스타일은
    Task 4·6 에서 채운다 — 여기는 공통 뼈대(토큰·상단바·화면 전환·버튼)까지다. */
@@ -96,7 +96,7 @@ kbd {
 
 .topbar-actions { display: flex; align-items: center; gap: 0.4rem; }
 
-/* 사진 첫 화면으로 돌아가는 길 — 깜짝사진은 짬짬이 사진 안의 한 쪽이다. 띠 위라 아이콘 단추처럼 흰 글씨. */
+/* 사진 첫 화면으로 돌아가는 길 — 열려라 사진은 짬짬이 사진 안의 한 쪽이다. 띠 위라 아이콘 단추처럼 흰 글씨. */
 .back-link {
   display: inline-flex;
   align-items: center;
@@ -291,11 +291,26 @@ body.on-quiz main { flex: 1 1 auto; min-height: 0; }
   grid-template-columns: repeat(var(--tile-cols, 6), 1fr);
   grid-template-rows: repeat(var(--tile-rows, 4), 1fr);
 }
+/* 색종이 — 짬짬이 사이트 색 일곱 가지를 칸마다 돌아가며 칠한다(2026-12-07). 한 색으로 덮으면 사진을 가린 판이 아니라
+   색 상자로 보였다. 7색 순환 × 6열이라 위·아래·왼쪽·오른쪽 이웃은 늘 다른 색이다. overlay.js 는 칸을 지우지 않고
+   is-off 만 붙이므로 칸 순서가 그대로라 공개해도 남은 칸의 색이 바뀌지 않는다. */
 .tile {
-  background: var(--accent);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-deep) 45%, transparent);
+  display: grid;
+  place-items: center;
+  background: #f4b740;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.35);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: clamp(1.5rem, 4.5vh, 3rem);
+  font-weight: 900;
   transition: opacity 0.35s ease, transform 0.35s ease;
 }
+.tile::after { content: "?"; }
+.tile:nth-child(7n+2) { background: #3cae7c; }
+.tile:nth-child(7n+3) { background: #4a9be0; }
+.tile:nth-child(7n+4) { background: #7a62d6; }
+.tile:nth-child(7n+5) { background: #e7646c; }
+.tile:nth-child(7n+6) { background: #f07f45; }
+.tile:nth-child(7n+7) { background: #79b04f; }
 .tile.is-off { opacity: 0; transform: scale(0.55); }
 @media (prefers-reduced-motion: reduce) {
   .quiz-photo, .tile { transition: none; }

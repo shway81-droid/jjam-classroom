@@ -4,8 +4,8 @@
    끊기면 캐시로 답한다. 사진을 추가해 배포했을 때 선생님이 옛 사진을 계속
    보는 일이 없어야 하므로 cache-first 를 쓰지 않는다.
    사진(assets/photos/·assets/people/)은 미리 받지 않는다 — 너무 크다. 본 것만 아래 fetch 핸들러가 캐시한다.
-   깜짝사진(surprise/)은 이 사이트 안의 한 쪽이라 서비스 워커를 따로 두지 않는다 — 이 워커의 범위(사진 폴더
-   전체)가 surprise/ 도 덮으므로, 깜짝사진의 쪽·모듈·스타일도 아래 목록에서 함께 미리 받는다. */
+   열려라 사진(surprise/)은 이 사이트 안의 한 쪽이라 서비스 워커를 따로 두지 않는다 — 이 워커의 범위(사진 폴더
+   전체)가 surprise/ 도 덮으므로, 열려라 사진의 쪽·모듈·스타일도 아래 목록에서 함께 미리 받는다. */
 var CACHE = 'jjam-photo-v1';
 // 짬짬이 사이트들은 모두 같은 주소(shway81-droid.github.io)의 폴더라 캐시 저장소를 함께 쓴다.
 // 그래서 activate 는 이 접두어로 시작하는 사진 자기 캐시만 지운다 — 그림책이 미리 받은 책 같은
@@ -33,7 +33,7 @@ var ASSETS = [
   './favicon.svg',
   './manifest.json',
   './assets/fonts/PretendardVariable.subset.woff2',
-  // 깜짝사진 — 사진의 js/·data/·폰트·바로가기는 위에 이미 있다.
+  // 열려라 사진 — 사진의 js/·data/·폰트·바로가기는 위에 이미 있다.
   './surprise/',
   './surprise/index.html',
   './surprise/answer.html',

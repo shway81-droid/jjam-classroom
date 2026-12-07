@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>짬짬이 깜짝사진 — 조금씩 공개되는 사진 맞히기</title>
+  <title>짬짬이 열려라 사진 — 조금씩 공개되는 사진 맞히기</title>
   <meta name="description" content="사진을 블러·타일로 조금씩 공개하고 반 전체가 먼저 맞히는 전자칠판 놀이. 짬짬이 사진의 629장을 그대로 씁니다. 설치·로그인 없음.">
   <meta name="theme-color" content="#C13E8A">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="짬짬이 교실">
   <meta property="og:locale" content="ko_KR">
-  <meta property="og:title" content="짬짬이 깜짝사진 — 조금씩 공개되는 사진 맞히기">
+  <meta property="og:title" content="짬짬이 열려라 사진 — 조금씩 공개되는 사진 맞히기">
   <meta property="og:description" content="흐릿한 사진이 한 걸음씩 또렷해질 때 먼저 외치면 별을 더! 설치·로그인 없음.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <!-- 깜짝사진은 짬짬이 사진 안의 한 쪽이다 — 앱 정보·폰트·바로가기·서비스 워커는 사진 것(../)을 함께 쓴다. -->
+  <!-- 열려라 사진은 짬짬이 사진 안의 한 쪽이다 — 앱 정보·폰트·바로가기·서비스 워커는 사진 것(../)을 함께 쓴다. -->
   <link rel="manifest" href="../manifest.json">
   <!-- 폰트는 css/app.css 의 @font-face 로 자가 호스팅한다(외부 CDN 없음 → 오프라인 동작). -->
   <link rel="preload" href="../assets/fonts/PretendardVariable.subset.woff2" as="font" type="font/woff2" crossorigin>
@@ -23,8 +23,8 @@
     <a class="brand" href="#" id="brand-home">
       <span class="brand-icon"><img class="ic" src="favicon.svg" alt="" aria-hidden="true"></span>
       <span class="brand-text">
-        <span class="brand-name">짬짬이 깜짝사진</span>
-        <span class="brand-sub">조금씩 보고 외치기</span>
+        <span class="brand-name">짬짬이 열려라 사진</span>
+        <span class="brand-sub">조금씩 열고 외치기</span>
       </span>
     </a>
     <div class="topbar-actions">
@@ -36,7 +36,7 @@
       <button id="btn-fs" class="icon-btn" type="button" aria-label="전체화면" aria-pressed="false" title="전체화면">
         <svg class="ic-line" viewBox="0 0 24 24" aria-hidden="true"><path class="fs-in" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="fs-out" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg>
       </button>
-      <!-- 자매 사이트 바로가기 — 깜짝사진은 사진 사이트 안이므로 '지금 있는 곳'은 사진이다. -->
+      <!-- 자매 사이트 바로가기 — 열려라 사진은 사진 사이트 안이므로 '지금 있는 곳'은 사진이다. -->
       <div class="jjam-switch" data-site="photo"></div>
     </div>
   </header>
@@ -56,7 +56,7 @@
 
     <!-- 2. 설정 — 모둠·장수·공개 방식·진행. 반 목표는 장수에서 자동으로 뽑는다. -->
     <section id="screen-setup" class="screen" hidden>
-      <h1 class="setup-title">깜짝사진 준비</h1>
+      <h1 class="setup-title">열려라 사진 준비</h1>
       <div class="setup-card">
         <div class="setup-group">
           <h2>고른 주제</h2>
