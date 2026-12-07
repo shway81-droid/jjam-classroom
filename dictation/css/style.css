@@ -363,6 +363,16 @@ mark.hl {
 .check-actions { display: flex; gap: 1rem; margin-top: 1rem; }
 .check-actions #btn-open { font-size: 1.5rem; padding: 1rem 2.6rem; }
 
+/* —— 준비 —— 종이·연필을 꺼낼 틈. [시작하기]가 소리 장치를 깨운 뒤 1번으로. check 와 같은 결. */
+.ready { display: grid; place-items: center; }
+.ready-box { display: flex; flex-direction: column; align-items: center; gap: 0.9rem; text-align: center; padding: 2.4rem 0; }
+.ready-level { font-size: 1.2rem; font-weight: 700; color: var(--accent); }
+.ready-title { font-size: 2.8rem; font-weight: 900; color: var(--accent-deep); }
+.ready-hint { font-size: 1.15rem; font-weight: 600; color: var(--ink-soft); }
+.ready-actions { display: flex; gap: 1rem; margin-top: 0.8rem; }
+.ready-actions #btn-start { font-size: 1.6rem; padding: 1rem 2.8rem; }
+#btn-ready-home { margin-top: 0.2rem; }
+
 /* —— 정답 공개 —— */
 .reveal { display: flex; flex-direction: column; gap: 0.7rem; padding-top: 0.8rem; padding-bottom: 0.9rem; }
 .reveal-head { display: flex; align-items: baseline; justify-content: center; gap: 1.2rem; flex-wrap: wrap; }
