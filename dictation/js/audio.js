@@ -46,6 +46,14 @@ export function playAudio(url) {
   return { done, stop: () => { a.pause(); finish(); } };
 }
 
+/* 깨우는 무음 — 소리 출력 장치는 그 페이지의 첫 재생 때 잠깐 깨어나는 시간이 있어, 첫 소리 앞이
+   소리 파일의 무음 여백(0.25초)을 넘어 잘린다. 준비 화면 [시작하기](사용자 조작)에서 이 무음을 한 번
+   틀어 장치를 미리 깨우면, 1초 뒤 울리는 1번은 이미 따뜻해 안 잘린다. 0.05초 8bit 무음 WAV. */
+const SILENT = 'data:audio/wav;base64,UklGRrQBAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YZABAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA';
+export function warmUp(make = playAudio) {
+  try { make(SILENT); } catch { /* 자동재생이 막혀도 조용히 — 소리가 아예 안 나는 것보다 낫다 */ }
+}
+
 /**
  * 읽어 주기. 한 번에 소리 하나만 난다 — 새로 부르면 나던 소리를 멈추고 예약된 것을 모두 취소한다
  * (저절로 읽기 도중에 [다시 듣기]·[다음]·[정답 보기]를 눌러도 두 소리가 겹치지 않게).

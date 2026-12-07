@@ -1,7 +1,7 @@
 // 소리 받기와 읽어 주기 테스트 — 가짜 재생기·가짜 타이머로 (계획 Task B5, Review Focus 1·2)
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { clipUrls, loadRound, createReader } from '../js/audio.js';
+import { clipUrls, loadRound, createReader, warmUp } from '../js/audio.js';
 import { AUTO_START_MS, SLOW_GAP_MS } from '../js/topics.js';
 
 test('clipUrls — 문장은 보통·천천히, 낱말은 보통만', () => {
@@ -117,4 +117,15 @@ test('낱말(slow 없음) auto — 보통 한 번만', async () => {
   await tick();
   await t.advance(10_000);
   assert.deepEqual(p.log.map((h) => h.url), ['n']);
+});
+
+test('warmUp — 깨우는 무음을 한 번 재생한다', () => {
+  const log = [];
+  warmUp((url) => { log.push(url); return { done: Promise.resolve(), stop() {} }; });
+  assert.equal(log.length, 1);
+  assert.match(log[0], /^data:audio\/wav/);
+});
+
+test('warmUp — 재생이 막혀 예외가 나도 조용히 넘어간다', () => {
+  assert.doesNotThrow(() => warmUp(() => { throw new Error('autoplay blocked'); }));
 });
