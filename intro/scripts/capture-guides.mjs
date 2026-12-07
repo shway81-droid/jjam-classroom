@@ -408,6 +408,39 @@ const FLOWS = {
     await g.shot(t, 'team', { mark: '#team-list' });
     await t.close();
   },
+
+  // 짬짬이 받아쓰기: 단계 → (소리 받기) → 준비 [시작하기] → 번호 듣기 → … → 다 썼나요 → 정답 공개
+  // 꿀팁: 정답 하나씩 공개. 화면은 섹션의 hidden 으로 바뀐다(js/app.js show()).
+  async dictation(g) {
+    const on = (name) => `#screen-${name}:not([hidden])`;
+    const p = await g.open('dictation/', { wait: 1500 });
+    await g.must(p, '#level-grid .level-card', '단계 카드');
+    await g.shot(p, 'home', { target: '#level-grid .level-card', click: true, wait: 400 });
+    // 그 판의 소리를 모두 받아야 준비 화면이 뜬다
+    await g.must(p, on('ready'), '준비 화면', 30000);
+    await p.waitForTimeout(500);
+    // 누르면 1초 뒤 첫 소리 — 스피커가 움직이는 모습이 찍히게 조금 더 둔다
+    await g.shot(p, 'ready', { target: '#btn-start', click: true, wait: 1800 });
+    await g.must(p, on('quiz'), '문제 화면');
+    await g.shot(p, 'quiz', { target: '#btn-replay' });
+    for (let i = 0; i < 12; i++) {
+      if (await p.locator(on('check')).count()) break;
+      await p.locator('#btn-next').click();
+      await p.waitForTimeout(300);
+    }
+    await g.must(p, on('check'), '다 썼나요 화면');
+    await g.shot(p, 'check', { target: '#btn-open', click: true, wait: 1500 });
+    await g.must(p, on('reveal'), '정답 공개 화면');
+    await g.shot(p, 'reveal', { mark: '#reveal-list' });
+    await p.close();
+
+    // 꿀팁: 첫 화면의 [정답 공개]에서 하나씩을 골라 둔다
+    const t = await g.open('dictation/', { wait: 1500 });
+    await (await g.must(t, '#opt-reveal .option-btn:text-is("하나씩")', '[하나씩] 단추')).click();
+    await t.waitForTimeout(400);
+    await g.shot(t, 'onebyone', { mark: '#opt-reveal' });
+    await t.close();
+  },
 };
 
 // ── 실행 ───────────────────────────────────────────────────────────────
