@@ -53,6 +53,14 @@ function rows(rel, key) {
   return v.length;
 }
 
+/* 배열에서 숨긴 것(hidden: true)을 빼고 센다 — 받아쓰기는 틀린 정답 제보가 오면 문항을 지우지 않고
+   먼저 숨긴다(dictation/CLAUDE.md). 숨긴 문항은 화면에 나오지 않으니 개수에도 넣지 않는다. */
+function shown(rel, key) {
+  rows(rel, key); // 모양 확인 — 배열이 아니면 여기서 멈춘다
+  const d = JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
+  return d[key].filter((it) => !it.hidden).length;
+}
+
 /* 폴더 하나가 게임 하나다. game.json 이 있는 것만 센다. */
 function folders(rel) {
   const dir = path.join(ROOT, rel);
@@ -78,6 +86,8 @@ const SITES = [
   { key: 'picturebook', label: '그림책', count: () => rows('picturebook/data/books.json', 'books') },
   // 사진은 2026-12-01 모아보기에 들어왔다. photos.json 의 items 한 줄이 사진 한 장이다.
   { key: 'photo', label: '사진', count: () => rows('photo/data/photos.json', 'items') },
+  // 받아쓰기는 2026-12-07 모아보기에 들어왔다. items.json 의 items 한 줄이 낱말 또는 문장 하나다(숨긴 것은 빼고).
+  { key: 'dictation', label: '낱말·문장', count: () => shown('dictation/data/items.json', 'items') },
 ];
 
 const fmt = (n) => n.toLocaleString('ko-KR'); // 1944 → 1,944

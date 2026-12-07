@@ -170,7 +170,9 @@ const pairs = SITES.map((s) => `${s.folder}→${s.repo}`);
   const block = (read(rel).match(/var SITES = \[([\s\S]*?)\n\s*\];/) || [, ''])[1];
   const got = block.split('\n').filter((l) => !l.trim().startsWith('//')).join('\n');
   const keys = [...got.matchAll(/key: '([\w-]+)'[\s\S]*?url: '([^']+)'/g)].map((m) => `${m[1]}→${m[2]}`);
-  sameSet(rel, 'SITES(바로가기)', keys, listed.map((s) => `${s.folder}→https://shway81-droid.github.io/${s.repo}/`));
+  // 모아보기에만 먼저 건 사이트(명부의 switcher: false)는 빼고 맞댄다 — 바로가기는 모든 사이트를 다시 발행시킨다.
+  const onSwitcher = listed.filter((s) => s.switcher !== false);
+  sameSet(rel, 'SITES(바로가기)', keys, onSwitcher.map((s) => `${s.folder}→https://shway81-droid.github.io/${s.repo}/`));
 }
 {
   const rel = 'home/index.html';

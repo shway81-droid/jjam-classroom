@@ -33,6 +33,7 @@ on:
       - 'draw/data/drawings.json'
       - 'picturebook/data/books.json'
       - 'photo/data/photos.json'
+      - 'dictation/data/items.json'
   push:
     branches: [main]
     paths:
@@ -48,6 +49,7 @@ on:
       - 'draw/data/drawings.json'
       - 'picturebook/data/books.json'
       - 'photo/data/photos.json'
+      - 'dictation/data/items.json'
   workflow_dispatch:
 
 permissions:
