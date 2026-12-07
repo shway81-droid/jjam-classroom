@@ -38,7 +38,7 @@
 **Files:** Modify `photo/surprise/index.html`, `answer.html`, `favicon.svg`(aria-label), `css/app.css`(타일·머리 주석); Test `photo/surprise/tests/paths.test.mjs` 옆 `name.test.mjs`(새)
 
 - [ ] 시험 먼저: `name.test.mjs` — `index.html`·`answer.html`·`favicon.svg` 에 '깜짝사진'이 없고, `index.html` 의 `<title>`·`.brand-name`·`.setup-title` 과 `answer.html` 의 `<title>` 에 '열려라 사진'이 있다. 실패 확인.
-- [ ] 글자를 바꾼다. 부제는 '한 칸씩 열고 외치기'.
+- [ ] 글자를 바꾼다. 부제는 '조금씩 열고 외치기'(블러 방식에는 칸이 없어 '한 칸씩'에서 바꿈).
 - [ ] `.tile` 배경을 7색 `nth-child(7n+k)` 로, `::after` 흰 '?', 얇은 흰 테두리.
 - [ ] `npm test` 통과.
 

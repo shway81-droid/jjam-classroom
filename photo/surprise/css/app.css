@@ -292,14 +292,15 @@ body.on-quiz main { flex: 1 1 auto; min-height: 0; }
   grid-template-rows: repeat(var(--tile-rows, 4), 1fr);
 }
 /* 색종이 — 짬짬이 사이트 색 일곱 가지를 칸마다 돌아가며 칠한다(2026-12-07). 한 색으로 덮으면 사진을 가린 판이 아니라
-   색 상자로 보였다. 7색 순환 × 6열이라 위·아래·왼쪽·오른쪽 이웃은 늘 다른 색이다. overlay.js 는 칸을 지우지 않고
-   is-off 만 붙이므로 칸 순서가 그대로라 공개해도 남은 칸의 색이 바뀌지 않는다. */
+   색 상자로 보였다. 7색 순환 × 6열이라 위·아래·왼쪽·오른쪽 이웃은 늘 다른 색이다. overlay.js 는 단계마다 24칸을
+   같은 순서로 다시 만들므로 공개해도 남은 칸의 색이 바뀌지 않는다. 흰 물음표는 노란 칸에서 대비가 낮아 그림자로 받친다. */
 .tile {
   display: grid;
   place-items: center;
   background: #f4b740;
   box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.35);
-  color: rgba(255, 255, 255, 0.85);
+  color: #fff;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.22), 0 0 6px rgba(0, 0, 0, 0.18);
   font-size: clamp(1.5rem, 4.5vh, 3rem);
   font-weight: 900;
   transition: opacity 0.35s ease, transform 0.35s ease;

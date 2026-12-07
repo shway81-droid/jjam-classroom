@@ -2,7 +2,7 @@
 // 주소·폴더(surprise/)·저장 이름·정답 창 채널은 화면에 안 보여 그대로 두고, 화면에 보이는 글자만 바꿨다.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
@@ -14,7 +14,9 @@ const answer = read('answer.html');
 const textOf = (html, re) => (html.match(re) || [, ''])[1];
 
 test('화면에 보이는 쪽에 옛 이름(깜짝사진)이 남지 않았다', () => {
-  for (const f of ['index.html', 'answer.html', 'favicon.svg']) {
+  // js/ 도 본다 — 화면 글자를 써 넣는 모듈이다.
+  const js = readdirSync(join(root, 'js')).filter((f) => f.endsWith('.js')).map((f) => `js/${f}`);
+  for (const f of ['index.html', 'answer.html', 'favicon.svg', ...js]) {
     assert.doesNotMatch(read(f), /깜짝\s?사진/, `${f} 에 옛 이름 "깜짝사진"이 남아 있습니다`);
   }
 });

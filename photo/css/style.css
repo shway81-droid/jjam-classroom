@@ -179,7 +179,7 @@ kbd {
 }
 .open-entry:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(193, 62, 138, 0.36); }
 .open-entry:active { transform: translateY(0); }
-.open-entry:focus-visible { outline: 4px solid color-mix(in srgb, #C13E8A 45%, #fff); outline-offset: 3px; }
+.open-entry:focus-visible { outline: 4px solid #8a2a62; outline-offset: 3px; }
 .open-icon {
   flex: none;
   display: grid;
@@ -191,7 +191,7 @@ kbd {
 }
 .open-icon img { width: 34px; height: 34px; }
 .open-text { display: flex; flex-direction: column; }
-.open-tag { font-size: 0.78rem; font-weight: 700; opacity: 0.88; }
+.open-tag { font-size: 0.78rem; font-weight: 700; }
 .open-name { font-size: 1.2rem; font-weight: 900; white-space: nowrap; }
 .open-go {
   margin-left: 0.4rem;
