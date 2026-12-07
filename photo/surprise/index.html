@@ -12,9 +12,10 @@
   <meta property="og:title" content="짬짬이 깜짝사진 — 조금씩 공개되는 사진 맞히기">
   <meta property="og:description" content="흐릿한 사진이 한 걸음씩 또렷해질 때 먼저 외치면 별을 더! 설치·로그인 없음.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="manifest" href="manifest.json">
+  <!-- 깜짝사진은 짬짬이 사진 안의 한 쪽이다 — 앱 정보·폰트·바로가기·서비스 워커는 사진 것(../)을 함께 쓴다. -->
+  <link rel="manifest" href="../manifest.json">
   <!-- 폰트는 css/app.css 의 @font-face 로 자가 호스팅한다(외부 CDN 없음 → 오프라인 동작). -->
-  <link rel="preload" href="assets/fonts/PretendardVariable.subset.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/PretendardVariable.subset.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
@@ -27,14 +28,16 @@
       </span>
     </a>
     <div class="topbar-actions">
+      <!-- 사진 첫 화면으로 — 바로가기는 지금 있는 곳(사진)을 빼고 보여 주므로 돌아가는 길을 따로 둔다. -->
+      <a class="back-link" href="../">← 짬짬이 사진</a>
       <button id="btn-mute" class="icon-btn" type="button" aria-label="소리 켜고 끄기" aria-pressed="false">
         <svg class="ic-line" viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9.5v5h3.2L12 19V5L7.2 9.5H4z"/><path class="spk-wave" d="M15.5 9c1.6 1.7 1.6 4.3 0 6M18 6.8c2.8 2.9 2.8 7.5 0 10.4"/><path class="spk-x" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg>
       </button>
       <button id="btn-fs" class="icon-btn" type="button" aria-label="전체화면" aria-pressed="false" title="전체화면">
         <svg class="ic-line" viewBox="0 0 24 24" aria-hidden="true"><path class="fs-in" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="fs-out" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg>
       </button>
-      <!-- 'surprise' 는 스위처가 아직 모른다 → 자매 8곳 + 전체보기가 뜬다(발행 단계에서 등록). -->
-      <div class="jjam-switch" data-site="surprise"></div>
+      <!-- 자매 사이트 바로가기 — 깜짝사진은 사진 사이트 안이므로 '지금 있는 곳'은 사진이다. -->
+      <div class="jjam-switch" data-site="photo"></div>
     </div>
   </header>
 
@@ -139,7 +142,7 @@
     </section>
   </main>
 
-  <script src="shared/jjam-switcher.js" defer></script>
+  <script src="../shared/jjam-switcher.js" defer></script>
   <script type="module" src="js/app.js"></script>
 </body>
 </html>

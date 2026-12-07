@@ -3,13 +3,13 @@
    띠 색만 이 사이트의 깜짝 마젠타를 쓴다. 공개 연출·설정·판정 화면의 세부 스타일은
    Task 4·6 에서 채운다 — 여기는 공통 뼈대(토큰·상단바·화면 전환·버튼)까지다. */
 
-/* —— 웹폰트: Pretendard(가변) 자가 호스팅 — 사진과 같은 서브셋 —— */
+/* —— 웹폰트: Pretendard(가변) 자가 호스팅 — 사진 폴더의 같은 파일을 쓴다(surprise/css/ → ../../assets/) —— */
 @font-face {
   font-family: 'Pretendard Variable';
   font-style: normal;
   font-weight: 45 920;
   font-display: swap;
-  src: url('../assets/fonts/PretendardVariable.subset.woff2') format('woff2-variations');
+  src: url('../../assets/fonts/PretendardVariable.subset.woff2') format('woff2-variations');
 }
 
 :root {
@@ -95,6 +95,23 @@ kbd {
 .brand-sub { font-size: 0.78rem; font-weight: 600; opacity: 0.88; }
 
 .topbar-actions { display: flex; align-items: center; gap: 0.4rem; }
+
+/* 사진 첫 화면으로 돌아가는 길 — 깜짝사진은 짬짬이 사진 안의 한 쪽이다. 띠 위라 아이콘 단추처럼 흰 글씨. */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  height: 42px;
+  padding: 0 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 999px;
+  color: var(--on-accent);
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.back-link:hover { background: rgba(255, 255, 255, 0.16); }
+.back-link:focus-visible { outline: 3px solid #FFD34D; outline-offset: 2px; }
 
 .icon-btn {
   display: inline-flex;

@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { dirname, join } from 'node:path';
+import { dirname, join, posix } from 'node:path';
 import vm from 'node:vm';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -36,6 +36,32 @@ test('index.html·answer.html 이 부르는 로컬 스크립트·스타일이 �
     assert.ok(refs.length > 0, `${page} 에서 참조를 하나도 못 찾았습니다`);
     for (const r of refs) {
       assert.ok(assets.includes(`./${r}`), `sw.js ASSETS 에 ./${r} 가 없습니다 (${page})`);
+    }
+  }
+});
+
+// 깜짝사진(surprise/)은 사진 사이트 안의 한 쪽이다 — 서비스 워커를 따로 두지 않고 이 sw.js 가 함께 맡는다
+// (사진 sw.js 의 범위가 사진 폴더 전체라 surprise/ 도 덮는다). 그래서 깜짝사진의 모듈·쪽도 여기서 미리 받는다.
+test('깜짝사진(surprise/js/)의 모듈이 모두 미리 받기 목록에 있다', () => {
+  for (const f of readdirSync(join(root, 'surprise', 'js')).filter((f) => f.endsWith('.js'))) {
+    assert.ok(assets.includes(`./surprise/js/${f}`), `sw.js ASSETS 에 ./surprise/js/${f} 가 없습니다`);
+  }
+});
+
+test('깜짝사진 index.html·answer.html 과 그 쪽이 부르는 로컬 파일이 목록에 있다', () => {
+  assert.ok(assets.includes('./surprise/'), 'sw.js ASSETS 에 ./surprise/ 가 없습니다 — 오프라인에서 주소로 열면 안 뜹니다');
+  for (const page of ['index.html', 'answer.html']) {
+    assert.ok(assets.includes(`./surprise/${page}`), `sw.js ASSETS 에 ./surprise/${page} 가 없습니다`);
+    const html = readFileSync(join(root, 'surprise', page), 'utf8');
+    const refs = [
+      ...[...html.matchAll(/<script[^>]*\ssrc="([^"]+)"/g)].map((m) => m[1]),
+      ...[...html.matchAll(/<link[^>]*rel="(?:stylesheet|icon)"[^>]*href="([^"]+)"/g)].map((m) => m[1]),
+    ].filter((r) => !/^(https?:)?\/\//.test(r));
+    assert.ok(refs.length > 0, `surprise/${page} 에서 참조를 하나도 못 찾았습니다`);
+    for (const r of refs) {
+      // surprise/ 에서 본 상대 주소를 사진 폴더 기준으로 편다(../shared/… → ./shared/…).
+      const at = `./${posix.normalize(posix.join('surprise', r))}`;
+      assert.ok(assets.includes(at), `sw.js ASSETS 에 ${at} 가 없습니다 (surprise/${page})`);
     }
   }
 });
