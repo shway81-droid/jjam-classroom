@@ -73,3 +73,28 @@ test('--publish — 글 해시·소리 해시·크레딧까지 맞으면 그 문
   // 크레딧
   assert.ok(run([ok], { ...voice, credit: '' }, new Set([h]), { publish: true }).some((m) => /credit|크레딧/.test(m)));
 });
+
+test('num 이 앞 어절에도 있어 헷갈리면 오류', () => {
+  const s = { id: 's08-01', stage: 8, text: '세상에서 가장 큰 펭귄 세 마리가 수영장에서 라면을 먹는다', num: ['세'], alt: ['세상에서 가장 큰 펭귄 3마리가 수영장에서 라면을 먹는다'] };
+  assert.ok(run([s]).some((m) => /헷갈/.test(m)));
+});
+
+test('alt 의 금칙어·허용 안 된 글자는 오류', () => {
+  const s = { id: 's08-01', stage: 8, text: '펭귄 세 마리가 수요일마다 수영장에서 라면을 끓여 먹는다', num: ['세'] };
+  assert.ok(run([{ ...s, alt: ['펭귄 3마리가 수요일마다 바보 수영장에서 라면을 끓여 먹는다'] }]).length > 0);
+  assert.ok(run([{ ...s, alt: ['펭귄 3마리가 수요일마다 수영장에서 라면을 끓여 먹는다~'] }]).length > 0);
+});
+
+test('띄어쓰기·부호만 다른 같은 문장은 중복 오류', () => {
+  assert.ok(run([ok, { ...ok, id: 's02-02', text: '오리가피자를 굽는다.' }]).some((m) => /text/.test(m)));
+});
+
+test('s11-01 — 숫자만 쓴 것·섞어 쓴 것 모두 통과', async () => {
+  const { judge } = await import('../js/judge.js');
+  const d = JSON.parse(fs.readFileSync(new URL('../data/sentences.json', import.meta.url), 'utf8')).sentences.find((x) => x.id === 's11-01');
+  const t = d.text;
+  for (const inp of [t, t.replace('일곱 마리가', '7마리가').replace('한 마리는', '1마리는'), t.replace('일곱 마리가', '7마리가'), t.replace('한 마리는', '1마리는')]) {
+    assert.equal(judge(d, inp).ok, true, inp);
+  }
+  assert.equal(judge(d, t.replace('일곱', '여덟')).ok, false);
+});

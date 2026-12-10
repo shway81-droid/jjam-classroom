@@ -3,10 +3,10 @@
    설계 5절. 받아쓰기의 판정과 별개로 이 사이트 규칙으로 둔다. */
 import { decompose, isSyllable } from './hangul.js';
 
-// 겹받침을 [앞에 남는 받침, 뒤 글자로 넘어갈 자음]으로 가른다(ㅎ 은 소리가 없어 null).
+// 겹받침을 [앞에 남는 받침, 뒤 글자로 넘어갈(또는 거센소리가 될) 끝 자음]으로 가른다.
 const SPLIT = {
-  ㄳ: ['ㄱ', 'ㅅ'], ㄵ: ['ㄴ', 'ㅈ'], ㄶ: ['ㄴ', null], ㄺ: ['ㄹ', 'ㄱ'], ㄻ: ['ㄹ', 'ㅁ'],
-  ㄼ: ['ㄹ', 'ㅂ'], ㄽ: ['ㄹ', 'ㅅ'], ㄾ: ['ㄹ', 'ㅌ'], ㄿ: ['ㄹ', 'ㅍ'], ㅀ: ['ㄹ', null], ㅄ: ['ㅂ', 'ㅅ'],
+  ㄳ: ['ㄱ', 'ㅅ'], ㄵ: ['ㄴ', 'ㅈ'], ㄶ: ['ㄴ', 'ㅎ'], ㄺ: ['ㄹ', 'ㄱ'], ㄻ: ['ㄹ', 'ㅁ'],
+  ㄼ: ['ㄹ', 'ㅂ'], ㄽ: ['ㄹ', 'ㅅ'], ㄾ: ['ㄹ', 'ㅌ'], ㄿ: ['ㄹ', 'ㅍ'], ㅀ: ['ㄹ', 'ㅎ'], ㅄ: ['ㅂ', 'ㅅ'],
 };
 // 받침 대표음
 const REP = {
@@ -37,24 +37,40 @@ function scan(text) {
   return out;
 }
 
+const ASP_H = { ㄱ: 'ㅋ', ㄷ: 'ㅌ', ㅈ: 'ㅊ' }; // ㅎ 받침 + ㄱ·ㄷ·ㅈ
+const ASP_T = { ㄱ: 'ㅋ', ㄷ: 'ㅌ', ㅂ: 'ㅍ', ㅈ: 'ㅊ' }; // ㄱ·ㄷ·ㅂ·ㅈ 받침 + ㅎ
+const tailOf = (j) => SPLIT[j] ?? ['', j]; // [남는 받침, 끝 자음]
+
 function foldTokens(toks) {
-  // ① 받침 다음 글자 첫소리가 ㅇ 이면 받침을 그 자리로 옮긴다(겹받침은 뒤 자음)
+  // ① 받침과 다음 글자 사이의 소리 바뀜 — 연음, 거센소리, 구개음화(토큰 수는 그대로)
   for (let i = 0; i + 1 < toks.length; i++) {
     const a = toks[i];
     const b = toks[i + 1];
-    if (!a.jong || a.jong === 'ㅇ' || !a.jung || b.cho !== 'ㅇ' || !b.jung) continue;
-    if (a.jong === 'ㅎ') {
-      a.jong = '';
-    } else if (SPLIT[a.jong]) {
-      const [keep, move] = SPLIT[a.jong];
+    if (!a.jong || !a.jung || !b.jung) continue;
+    const [keep, tail] = tailOf(a.jong);
+    if (b.cho === 'ㅇ') {
+      if (a.jong === 'ㅇ') continue;
+      if (tail === 'ㅎ') {
+        // 좋아[조아] · 많이[마니] · 싫어[시러]: ㅎ 은 사라지고, ㄶ·ㅀ 의 ㄴ·ㄹ 은 뒤로 넘어간다
+        if (keep) b.cho = keep;
+        a.jong = '';
+      } else {
+        a.jong = keep;
+        b.cho = tail; // 먹어[머거] · 읽어[일거]
+        if (b.jung === 'ㅣ' && (tail === 'ㄷ' || tail === 'ㅌ')) b.cho = tail === 'ㄷ' ? 'ㅈ' : 'ㅊ'; // 굳이[구지] · 같이[가치]
+      }
+    } else if (tail === 'ㅎ' && ASP_H[b.cho]) {
+      // 좋다[조타] · 많다[만타] · 싫지[실치]
       a.jong = keep;
-      if (move) b.cho = move;
-    } else {
-      b.cho = a.jong;
-      a.jong = '';
+      b.cho = ASP_H[b.cho];
+    } else if (b.cho === 'ㅎ' && ASP_T[tail]) {
+      // 축하[추카] · 입학[이팍] · 맏형[마텽] · 닫히다[다치다]
+      a.jong = keep;
+      b.cho = ASP_T[tail];
+      if (tail === 'ㄷ' && b.jung === 'ㅣ') b.cho = 'ㅊ';
     }
   }
-  // ②·③ 남은 받침은 대표음으로, 모음은 소리가 같은 것끼리
+  // ② 남은 받침은 대표음으로, ③ 모음은 소리가 같은 것끼리
   for (const t of toks) {
     if (t.jong) t.jong = REP[t.jong] ?? t.jong;
     if (VOWEL[t.jung]) t.jung = VOWEL[t.jung];
@@ -75,24 +91,37 @@ function dist(a, b) {
   return (a.cho !== b.cho) + (a.jung !== b.jung) + (a.jong !== b.jong);
 }
 
-/** 정답 text 에서 num[k] 를 앞에서부터 차례로 찾아, 차지하는 음절 자리(토큰 번호) 집합. */
-function numSlots(text, num) {
+const PUNCT = '.,?!';
+
+/** 정답 text 에서 num 낱말이 차지하는 음절 자리를 찾는다(판정과 검증이 같은 규칙을 쓴다).
+    낱말은 어절 첫머리(글 맨 앞이나 공백 다음)에서만, 앞에서부터 차례로 하나씩 찾는다.
+    어절 전체가 그 낱말인 곳(세 마리의 '세')을 먼저 잡고, 없으면 어절이 그 낱말로 시작하는 첫 곳(세마리).
+    ambiguous: 고른 곳보다 앞 어절에도 그 낱말로 시작하는 곳이 있는 낱말. missing: 못 찾은 낱말. */
+export function findNumSlots(text, num) {
   const slots = new Set();
+  const ambiguous = [];
+  const missing = [];
   const chars = [...text];
   let from = 0;
   for (const w of num || []) {
-    const wc = [...w];
-    let at = -1;
-    for (let i = from; i + wc.length <= chars.length; i++) {
-      if (wc.every((c, k) => chars[i + k] === c)) { at = i; break; }
+    const wc = [...(typeof w === 'string' ? w : '')];
+    const starts = [];
+    for (let i = from; wc.length && i + wc.length <= chars.length; i++) {
+      if (i > 0 && chars[i - 1] !== ' ') continue;
+      if (wc.every((c, k) => chars[i + k] === c)) starts.push(i);
     }
-    if (at < 0) continue;
+    const whole = starts.find((i) => {
+      const e = chars[i + wc.length];
+      return e === undefined || e === ' ' || PUNCT.includes(e);
+    });
+    const at = whole ?? starts[0];
+    if (at === undefined) { missing.push(w); continue; }
+    if (starts.some((i) => i < at)) ambiguous.push(w);
     from = at + wc.length;
-    const before = chars.slice(0, at).filter((c) => isSyllable(c)).length;
-    const n = wc.filter((c) => isSyllable(c)).length;
-    for (let k = 0; k < n; k++) slots.add(before + k);
+    const before = chars.slice(0, at).filter(isSyllable).length;
+    for (let k = 0; k < wc.filter(isSyllable).length; k++) slots.add(before + k);
   }
-  return slots;
+  return { slots, ambiguous, missing };
 }
 
 function passes(answerText, input, slots) {
@@ -114,7 +143,7 @@ function passes(answerText, input, slots) {
 export function judge(sentence, input) {
   const got = fold(input);
   if (!got.length) return { ok: false, empty: true };
-  if (passes(sentence.text, got, numSlots(sentence.text, sentence.num))) return { ok: true, empty: false };
+  if (passes(sentence.text, got, findNumSlots(sentence.text, sentence.num).slots)) return { ok: true, empty: false };
   for (const alt of sentence.alt || []) {
     if (passes(alt, got, new Set())) return { ok: true, empty: false };
   }

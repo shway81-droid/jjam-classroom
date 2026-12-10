@@ -8,6 +8,7 @@ import crypto from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { SYLLABLES, STAGES } from '../js/stages.js';
 import { isSyllable } from '../js/hangul.js';
+import { findNumSlots } from '../js/judge.js';
 import { violations } from '../js/banned.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -69,8 +70,9 @@ export function validate(data, voice, listened, { publish = false, exists = () =
       if (n < lo || n > hi) bad(`한글 ${n}자 — ${s.stage}단계는 ${lo}~${hi}자`);
       if (!s.hidden) perStage[s.stage]++;
     }
-    if (texts.has(text)) bad('같은 text 가 둘 있습니다');
-    texts.add(text);
+    const norm = text.replace(/[\s.,?!]/g, '');
+    if (texts.has(norm)) bad('같은 text 가 둘 있습니다(띄어쓰기·부호만 다른 것 포함)');
+    texts.add(norm);
     for (const why of violations(text)) bad(`금칙어 — ${why}`);
 
     // 숫자: num(숫자 낱말)·alt(아라비아 숫자 표기)는 짝으로
@@ -81,17 +83,17 @@ export function validate(data, voice, listened, { publish = false, exists = () =
     if (hasNum && !hasAlt) bad('num 이 있으면 alt(숫자로 쓴 표기)가 1개 이상 있어야 합니다');
     if (hasAlt && !hasNum) bad('alt 가 있으면 num(숫자 낱말)도 있어야 합니다');
     if (hasNum) {
-      let from = 0;
-      for (const w of s.num) {
-        const at = isStr(w) ? text.indexOf(w, from) : -1;
-        if (at < 0) bad(`num "${w}" 이(가) text 에 차례로 나오지 않습니다`);
-        else from = at + w.length;
-      }
+      const r = findNumSlots(text, s.num);
+      for (const w of r.missing) bad(`num "${w}" 이(가) text 의 어절 첫머리에 차례로 나오지 않습니다`);
+      for (const w of r.ambiguous) bad(`num "${w}" 이(가) 앞 어절에도 있어 자리가 헷갈립니다 — 낱말이나 num 을 바꾸세요`);
     }
     if (hasAlt) {
-      for (const a of s.alt) {
-        if (!isStr(a)) bad('alt 항목이 비었습니다');
-        else if (!/[0-9]/.test(a)) bad(`alt "${a}" 에 숫자가 없습니다`);
+      for (const x of s.alt) {
+        if (!isStr(x)) { bad('alt 항목이 비었습니다'); continue; }
+        if (!/[0-9]/.test(x)) bad(`alt "${x}" 에 숫자가 없습니다`);
+        const oddAlt = [...new Set([...x].filter((ch) => !(isSyllable(ch) || ch === ' ' || '.,?!'.includes(ch) || /[0-9]/.test(ch))))];
+        if (oddAlt.length) bad(`alt "${x}" 에 쓸 수 없는 글자: ${oddAlt.join(' ')}`);
+        for (const why of violations(x)) bad(`alt 금칙어 — ${why}`);
       }
     }
 
