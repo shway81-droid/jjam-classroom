@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>듣기 문장 듣기 점검</title>
+<style>
+  :root { --ink: #1d2b2a; --soft: #5b6b69; --line: #e2d6df; --accent: #B5179E; --bad: #c0392b; --bg: #f8f5f7; --card: #fff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 17px/1.5 system-ui, -apple-system, "Apple SD Gothic Neo", sans-serif; color: var(--ink); background: var(--bg); }
+  header { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; padding: 0.8rem 1.2rem; background: var(--card); border-bottom: 1px solid var(--line); }
+  header h1 { font-size: 1.1rem; margin: 0; }
+  .bar { flex: 1 1 200px; height: 10px; background: var(--line); border-radius: 5px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--accent); }
+  main { max-width: 900px; margin: 1.2rem auto; padding: 0 1rem; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 1.4rem 1.6rem; }
+  .meta { color: var(--soft); font-size: 0.92rem; display: flex; gap: 0.8rem; flex-wrap: wrap; }
+  .stage { font-weight: 800; color: var(--accent); }
+  .text { font-size: 1.9rem; font-weight: 800; margin: 0.6rem 0 0.2rem; line-height: 1.35; }
+  .alt, .say { font-size: 1.05rem; color: var(--soft); margin: 0.2rem 0; }
+  .alt b, .say b { color: var(--accent); }
+  .heard { color: var(--soft); font-size: 0.95rem; }
+  audio { width: 100%; margin: 0.8rem 0; }
+  .btns { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; }
+  button { font: inherit; font-weight: 700; padding: 0.6rem 1.1rem; border-radius: 10px; border: 1px solid var(--line); background: #fff; cursor: pointer; }
+  button.ok { background: var(--accent); color: #fff; border-color: var(--accent); }
+  button.no { color: var(--bad); border-color: var(--bad); }
+  .rates { display: flex; gap: 0.4rem; align-items: center; margin-top: 0.4rem; color: var(--soft); font-size: 0.95rem; }
+  .rates button { padding: 0.3rem 0.8rem; font-size: 0.95rem; }
+  .rates button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+  kbd { font-size: 0.8em; padding: 0 0.3em; border: 1px solid currentColor; border-radius: 4px; opacity: 0.7; margin-left: 0.3em; }
+  .takes { margin-top: 1rem; border-top: 1px dashed var(--line); padding-top: 0.8rem; }
+  .take { display: grid; grid-template-columns: 4rem 1fr auto; gap: 0.6rem; align-items: center; padding: 0.4rem 0; border-bottom: 1px solid var(--line); }
+  .take audio { margin: 0; }
+  .take small { grid-column: 2 / 4; color: var(--soft); }
+  .take.chosen { background: #f7e6f4; }
+  .why-bad { color: var(--bad); }
+  .note { color: var(--soft); font-size: 0.9rem; margin-top: 1rem; }
+  .redo { margin-top: 1.2rem; }
+  .redo code { display: block; background: #fff; border: 1px solid var(--line); padding: 0.5rem; border-radius: 8px; white-space: pre-wrap; }
+  .done { text-align: center; padding: 3rem 1rem; font-size: 1.3rem; }
+  select, label { font: inherit; }
+</style>
+</head>
+<body>
+<header>
+  <h1>듣기 문장 듣기 점검</h1>
+  <span id="count"></span>
+  <div class="bar"><i id="bar"></i></div>
+  <label><input type="checkbox" id="only-new" checked> 아직 안 들은 것만</label>
+  <select id="stage"><option value="">모든 단계</option></select>
+</header>
+<main>
+  <div id="view"></div>
+  <p class="note">글과 같은 말로, 첫소리·끝소리가 잘리지 않고, 자연스럽게 읽었는지 듣습니다. 게임에서는 단계마다 조금씩 빨라집니다(15단계 1.15배) — 빠르기 단추로 들어 볼 수 있습니다.
+    키: <kbd>Space</kbd> 다시 듣기 · <kbd>P</kbd> 통과 · <kbd>X</kbd> 아님(후보 보기) · <kbd>F</kbd> 빠르기 바꾸기 · <kbd>→</kbd> 건너뛰기 · <kbd>←</kbd> 앞으로</p>
+  <div class="redo" id="redo" hidden>
+    <b>후보가 모두 별로인 소리</b> — 터미널에서 다른 seed 로 후보를 더 만듭니다. 다 만든 뒤 이 화면을 새로 고쳐 그 문장의 새 후보를 듣고
+    <b>[이것으로]</b>를 눌러야 바뀝니다(그대로 두면 앞의 소리가 남습니다). 그래도 안 되면 sentences.json 에 say 를 적어 다시:
+    <code id="redo-cmd"></code>
+    <button id="redo-clear" type="button">목록 비우기</button>
+  </div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+let S = null;          // 서버 상태
+let queue = [];        // [{item, clip}]
+let pos = 0;
+let showTakes = false;
+let speed = 'one';     // 'one' 1배 · 'stage' 그 단계 빠르기 · 'max' 1.15배
+const REDO_KEY = 'jjam-listen:voice-redo';
+const redo = new Set((() => { try { return JSON.parse(localStorage.getItem(REDO_KEY) || '[]'); } catch { return []; } })());
+const saveRedo = () => { try { localStorage.setItem(REDO_KEY, JSON.stringify([...redo])); } catch { /* 없어도 됨 */ } };
+const hashOf = (file) => (/-([0-9a-f]{10})\.mp3$/.exec(file || '') || [])[1];
+// js/stages.js 의 rate(stage) 와 같은 식 — 1단계 1.00 → 15단계 1.15
+const stageRate = (st) => Math.round((1 + (0.15 * (st - 1)) / 14) * 100) / 100;
+const rateOf = (item) => (speed === 'max' ? 1.15 : speed === 'stage' ? stageRate(item.stage) : 1);
+
+async function api(path, body) {
+  const res = await fetch(path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {});
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || res.status);
+  return data;
+}
+
+function allSounds() {
+  const out = [];
+  for (const item of S.sentences) {
+    if (item.hidden) continue;
+    const clip = S.clips[item.id];
+    if (clip && clip.file) out.push({ item, clip });
+    // 거르기를 통과한 후보가 없어 소리가 없는 것 — 사람이 후보를 듣고 고른다
+    else if (S.cands[item.id]) out.push({ item, clip: null });
+  }
+  return out;
+}
+
+function rebuild(keepId) {
+  const passed = new Set(S.passed);
+  const all = allSounds();
+  const done = all.filter((s) => s.clip && passed.has(hashOf(s.clip.file))).length;
+  const missing = all.filter((s) => !s.clip).length;
+  $('count').textContent = `통과 ${done} / 소리 ${all.length}${missing ? ` · 소리 없음 ${missing}` : ''}`;
+  $('bar').style.width = all.length ? `${(100 * done) / all.length}%` : '0';
+  const stage = $('stage').value;
+  queue = all.filter((s) => (!stage || String(s.item.stage) === stage) && (!$('only-new').checked || !s.clip || !passed.has(hashOf(s.clip.file))));
+  pos = Math.max(0, keepId ? queue.findIndex((s) => s.item.id === keepId) : 0);
+  if (pos < 0) pos = 0;
+}
+
+function setRate(a, item) {
+  a.preservesPitch = true;        // 게임과 같이 음높이는 그대로
+  a.webkitPreservesPitch = true;  // 옛 사파리
+  a.playbackRate = rateOf(item);
+}
+
+function applyRates(item) {
+  $('view').querySelectorAll('audio').forEach((a) => setRate(a, item));
+  $('view').querySelectorAll('[data-speed]').forEach((b) => b.classList.toggle('on', b.dataset.speed === speed));
+}
+
+function itemHtml(item) {
+  const alt = (item.alt || []).map((x) => `<b>${esc(x)}</b>`).join(' · ');
+  return `
+      <p class="text">${esc(item.text)}</p>
+      ${alt ? `<p class="alt">숫자로 써도 맞음: ${alt}</p>` : ''}
+      ${item.say ? `<p class="say">엔진에 보낸 글(say): <b>${esc(item.say)}</b></p>` : ''}`;
+}
+
+function ratesHtml(item) {
+  return `
+      <div class="rates">빠르기 <kbd>F</kbd>
+        <button type="button" data-speed="one">1배</button>
+        <button type="button" data-speed="stage">이 단계(${stageRate(item.stage).toFixed(2)}배)</button>
+        <button type="button" data-speed="max">1.15배</button>
+      </div>`;
+}
+
+function bindRates(item) {
+  $('view').querySelectorAll('[data-speed]').forEach((b) => (b.onclick = () => {
+    speed = b.dataset.speed;
+    applyRates(item);
+    const p = $('player');
+    if (p) { p.currentTime = 0; p.play().catch(() => {}); }
+  }));
+  applyRates(item);
+}
+
+function render(autoplay = true) {
+  const v = $('view');
+  showRedo();
+  if (!queue.length) {
+    v.innerHTML = '<div class="card done">들을 소리가 없어요 🎉</div>';
+    return;
+  }
+  if (pos >= queue.length) pos = queue.length - 1;
+  const { item, clip } = queue[pos];
+  if (!clip) return renderMissing(item);
+  const passed = S.passed.includes(hashOf(clip.file));
+  const takes = S.cands[item.id] || [];
+  const pick = S.picks[item.id];
+  v.innerHTML = `
+    <div class="card">
+      <div class="meta"><span>${pos + 1} / ${queue.length}</span><span class="stage">${item.stage}단계</span><span>${item.id}</span>
+        <span>후보 ${clip.take}${pick !== undefined ? ' (사람이 고름)' : ''}</span><span>${clip.dur}초</span>${passed ? '<span>✓ 통과함</span>' : ''}</div>
+      ${itemHtml(item)}
+      <p class="heard">받아쓰기 모델이 들은 것: ${esc(clip.heard || '')}</p>
+      <audio id="player" controls src="/${clip.file}"></audio>
+      <div class="btns">
+        <button class="ok" id="b-pass" type="button">통과<kbd>P</kbd></button>
+        <button class="no" id="b-no" type="button">아님 — 후보 보기<kbd>X</kbd></button>
+        <button id="b-next" type="button">건너뛰기<kbd>→</kbd></button>
+        ${passed ? '<button id="b-unpass" type="button">통과 취소</button>' : ''}
+      </div>
+      ${ratesHtml(item)}
+      ${showTakes ? takesHtml(takes, clip.take) : ''}
+    </div>`;
+  $('b-pass').onclick = pass;
+  $('b-no').onclick = () => { showTakes = !showTakes; render(false); };
+  $('b-next').onclick = () => go(1);
+  if (passed) $('b-unpass').onclick = async () => { S = await api('/api/unpass', { hash: hashOf(clip.file) }); rebuild(item.id); render(false); };
+  v.querySelectorAll('[data-take]').forEach((b) => (b.onclick = () => choose(item.id, Number(b.dataset.take))));
+  const r = v.querySelector('#b-redo');
+  if (r) r.onclick = () => { redo.add(item.id); saveRedo(); showTakes = false; go(1); };
+  bindRates(item);
+  if (autoplay) $('player').play().catch(() => {});
+}
+
+function renderMissing(item) {
+  const takes = S.cands[item.id] || [];
+  $('view').innerHTML = `
+    <div class="card">
+      <div class="meta"><span>${pos + 1} / ${queue.length}</span><span class="stage">${item.stage}단계</span><span>${item.id}</span>
+        <span class="why-bad">만든 소리 없음 — 후보 ${takes.length}개가 모두 거르기에서 떨어짐</span></div>
+      ${itemHtml(item)}
+      <p class="heard">거르기는 받아쓰기 모델이 알아들었는지만 봅니다. 모델이 못 알아들어도 소리는 맞을 수 있어요 — 들어 보고 맞는 후보를 [이것으로] 고르세요.</p>
+      <div class="btns">
+        <button id="b-next" type="button">건너뛰기<kbd>→</kbd></button>
+      </div>
+      ${ratesHtml(item)}
+      ${takesHtml(takes, -1)}
+    </div>`;
+  $('b-next').onclick = () => go(1);
+  $('view').querySelectorAll('[data-take]').forEach((b) => (b.onclick = () => choose(item.id, Number(b.dataset.take))));
+  const r = $('view').querySelector('#b-redo');
+  if (r) r.onclick = () => { redo.add(item.id); saveRedo(); go(1); };
+  bindRates(item);
+}
+
+function takesHtml(takes, current) {
+  if (!takes.length) return '<div class="takes">후보 기록이 없어요(cand/). 터미널에서 build.py --more --only … 로 더 만듭니다.</div>';
+  const id = queue[pos].item.id;
+  const rows = takes.map((t) => `
+    <div class="take${t.take === current ? ' chosen' : ''}">
+      <b>후보 ${t.take}</b>
+      ${t.wav === false ? '<span class="why-bad">소리 없음</span>' : `<audio controls preload="none" src="/scripts/voice/cand/${id}/take${t.take}.wav"></audio>`}
+      ${t.wav === false || t.take === current ? '<span></span>' : `<button type="button" data-take="${t.take}">이것으로</button>`}
+      <small>${t.ok ? '거르기 통과' : `<span class="why-bad">거르기: ${esc(t.why)}</span>`} · 들은 것: ${esc(t.heard || '')}</small>
+    </div>`).join('');
+  return `<div class="takes">${rows}<p><button id="b-redo" type="button">모두 별로 — 새로 만들 목록에 넣기</button></p></div>`;
+}
+
+function showRedo() {
+  $('redo').hidden = redo.size === 0;
+  $('redo-cmd').textContent = `cd "${S.root}/scripts/voice"\ncaffeinate -i ~/.venvs/jjam-dictation/bin/python build.py --more --only ${[...redo].join(' ')}`;
+}
+
+async function pass() {
+  const { item, clip } = queue[pos];
+  S = await api('/api/pass', { hash: hashOf(clip.file) });
+  showTakes = false;
+  const next = queue[pos + 1] ? queue[pos + 1].item.id : null;
+  rebuild(next || item.id);
+  render();
+}
+
+async function choose(id, take) {
+  $('view').querySelector('.takes').insertAdjacentHTML('afterbegin', '<p>후보로 소리를 다시 굽는 중…</p>');
+  try {
+    S = await api('/api/pick', { id, take });
+  } catch (e) {
+    alert(e.message);
+    return;
+  }
+  showTakes = false;
+  rebuild(id);
+  render();
+}
+
+function go(d) {
+  showTakes = false;
+  pos = Math.min(Math.max(0, pos + d), Math.max(0, queue.length - 1));
+  render();
+}
+
+function esc(s) {
+  return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.target.tagName === 'SELECT' || e.metaKey || e.ctrlKey) return;
+  const k = e.key.toLowerCase();
+  const cur = queue[pos];
+  if (k === ' ') { e.preventDefault(); const p = $('player'); if (p) { p.currentTime = 0; p.play().catch(() => {}); } }
+  else if ((k === 'p' || k === 'ㅔ') && cur && cur.clip) pass();
+  else if ((k === 'x' || k === 'ㅌ') && cur && cur.clip) { showTakes = !showTakes; render(false); }
+  else if ((k === 'f' || k === 'ㄹ') && cur) {
+    speed = { one: 'stage', stage: 'max', max: 'one' }[speed];
+    applyRates(cur.item);
+    const p = $('player');
+    if (p) { p.currentTime = 0; p.play().catch(() => {}); }
+  }
+  else if (k === 'arrowright') go(1);
+  else if (k === 'arrowleft') go(-1);
+});
+$('only-new').onchange = () => { rebuild(); render(); };
+$('stage').onchange = () => { rebuild(); render(); };
+$('redo-clear').onclick = () => { redo.clear(); saveRedo(); showRedo(); };
+
+(async () => {
+  S = await api('/api/state');
+  const stages = [...new Set(S.sentences.map((i) => i.stage))].sort((a, b) => a - b);
+  $('stage').insertAdjacentHTML('beforeend', stages.map((t) => `<option value="${t}">${t}단계</option>`).join(''));
+  rebuild();
+  render(false);
+})();
+</script>
+</body>
+</html>

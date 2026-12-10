@@ -1,0 +1,4 @@
+# 후보 소리(문장마다 TAKES 개 wav)와 견본 — 맥에서만 쓰고 커밋하지 않습니다.
+cand/
+samples-out/
+__pycache__/
