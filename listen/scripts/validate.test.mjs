@@ -5,10 +5,20 @@ import fs from 'node:fs';
 import { validate, textHash } from './validate-data.mjs';
 
 const ok = { id: 's02-01', stage: 2, text: '오리가 피자를 굽는다' };
+const S11 = {
+  id: 's11-01', stage: 11,
+  text: '교장 선생님의 모자에서 비둘기 일곱 마리가 나왔다. 그중 한 마리는 영어를 할 줄 안다',
+  num: ['일곱', '한'],
+  alt: [
+    '교장 선생님의 모자에서 비둘기 7마리가 나왔다. 그중 1마리는 영어를 할 줄 안다',
+    '교장 선생님의 모자에서 비둘기 7마리가 나왔다. 그중 한 마리는 영어를 할 줄 안다',
+    '교장 선생님의 모자에서 비둘기 일곱 마리가 나왔다. 그중 1마리는 영어를 할 줄 안다',
+  ],
+};
 const run = (sentences, voice = { version: 1, credit: '', clips: {} }, listened = new Set(), opt = {}) =>
   validate({ version: 1, sentences }, voice, listened, opt);
 
-test('시험용 sentences.json 은 오류가 없다', () => {
+test('sentences.json 은 오류가 없다', () => {
   const d = JSON.parse(fs.readFileSync(new URL('../data/sentences.json', import.meta.url), 'utf8'));
   assert.deepEqual(validate(d, { clips: {} }, new Set(), {}), []);
 });
@@ -91,7 +101,9 @@ test('띄어쓰기·부호만 다른 같은 문장은 중복 오류', () => {
 
 test('s11-01 — 숫자만 쓴 것·섞어 쓴 것 모두 통과', async () => {
   const { judge } = await import('../js/judge.js');
-  const d = JSON.parse(fs.readFileSync(new URL('../data/sentences.json', import.meta.url), 'utf8')).sentences.find((x) => x.id === 's11-01');
+  // 시험용으로 data/sentences.json 에 있던 s11-01 을 여기로 옮겼다(진짜 문장으로 바뀌어도 같은 동작을 시험하도록).
+  const d = S11;
+  assert.deepEqual(run([d]), []);
   const t = d.text;
   for (const inp of [t, t.replace('일곱 마리가', '7마리가').replace('한 마리는', '1마리는'), t.replace('일곱 마리가', '7마리가'), t.replace('한 마리는', '1마리는')]) {
     assert.equal(judge(d, inp).ok, true, inp);
