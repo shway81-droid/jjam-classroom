@@ -1,0 +1,11 @@
+{
+  "name": "jjam-listen",
+  "version": "1.0.0",
+  "private": true,
+  "description": "짬짬이 듣기 — 한 번 들려주는 문장을 기억해 받아 적는 전자칠판 듣기 기억 게임",
+  "type": "module",
+  "scripts": {
+    "test": "node --test && node scripts/validate-data.mjs && node scripts/check-font-coverage.mjs",
+    "start": "npx http-server . -p 8796 -c-1"
+  }
+}

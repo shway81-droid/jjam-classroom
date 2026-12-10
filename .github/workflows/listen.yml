@@ -1,0 +1,28 @@
+name: 듣기 검증
+
+on:
+  pull_request:
+    paths: ['listen/**', '.github/workflows/listen.yml']
+  push:
+    branches: [main]
+    paths: ['listen/**', '.github/workflows/listen.yml']
+  workflow_dispatch:
+
+defaults:
+  run:
+    working-directory: listen
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      # v4 는 Node 20 을 대상으로 해서 러너가 경고를 낸다(곧 지원이 끊긴다). v5 는 Node 24.
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+
+      # 의존성도 잠금 파일도 없다 — npm ci 없이 바로 검사한다.
+      # 소리 만들기(scripts/voice/, 파이썬)는 맥에서만 돌므로 여기서 보지 않는다.
+      - run: npm test
