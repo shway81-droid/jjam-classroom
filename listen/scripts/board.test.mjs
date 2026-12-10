@@ -71,3 +71,13 @@ test('checkName', () => {
   assert.equal(r.why, '다른 이름을 써 주세요');
   assert.equal(checkName(5).ok, false);
 });
+
+test('normalizeBoard — 이름·시각이 이상한 항목은 버림', () => {
+  assert.deepEqual(normalizeBoard([e({ at: 'x' }), e({ name: ' ' }), e({ name: '가나다라마바사' })]), []);
+  assert.equal(normalizeBoard([e({ name: '가나다라마바' })]).length, 1);
+});
+
+test('checkName — 띄어쓰기로 쪼갠 금칙어도 막는다', () => {
+  assert.equal(checkName('바 보').ok, false);
+  assert.equal(checkName('바  보').why, '다른 이름을 써 주세요');
+});

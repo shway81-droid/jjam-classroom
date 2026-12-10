@@ -24,11 +24,13 @@ function wellFormed(x) {
     x !== null &&
     typeof x === 'object' &&
     typeof x.name === 'string' &&
-    x.name.length > 0 &&
+    x.name.trim().length > 0 &&
+    [...x.name].length <= NAME_MAX &&
     isInt(x.stage, 0, STAGES) &&
     isInt(x.replays, 0, Number.MAX_SAFE_INTEGER) &&
     isInt(x.lives, 0, MAX_LIVES) &&
-    typeof x.at === 'string'
+    typeof x.at === 'string' &&
+    Number.isFinite(Date.parse(x.at))
   );
 }
 
@@ -60,6 +62,7 @@ export function checkName(name) {
   const trimmed = typeof name === 'string' ? name.trim() : '';
   if (!trimmed) return { ok: false, why: '이름을 써 주세요' };
   const cut = [...trimmed].slice(0, NAME_MAX).join('').trim();
-  if (violations(cut).length > 0) return { ok: false, why: '다른 이름을 써 주세요' };
+  // 띄어쓰기로 금칙어를 쪼개 쓰는 것도 막는다
+  if (violations(cut).length > 0 || violations(cut.replace(/\s+/g, '')).length > 0) return { ok: false, why: '다른 이름을 써 주세요' };
   return { ok: true, name: cut };
 }
