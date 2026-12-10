@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>짬짬이 듣기 — 한 번 듣고 기억해서 써요!</title>
+  <meta name="description" content="엉뚱한 문장을 한 번 듣고 기억해서 화면 자판으로 써요. 15단계, 목숨 둘, 우리 반 순위표. 설치·로그인 없음.">
+  <meta name="theme-color" content="#B5179E">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <!-- 폰트는 css/style.css 의 @font-face 로 자가 호스팅한다(외부 CDN 없음 → 오프라인 동작). -->
+  <link rel="preload" href="assets/fonts/PretendardVariable.subset.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" id="brand-home">
+      <span class="brand-icon"><img class="ic" src="favicon.svg" alt="" aria-hidden="true"></span>
+      <span class="brand-text">
+        <span class="brand-name">짬짬이 듣기</span>
+        <span class="brand-sub">한 번 듣고 기억해서 써요!</span>
+      </span>
+    </a>
+    <div class="topbar-actions">
+      <!-- 전체화면 — 배율을 올린 칠판에서 주소창·탭 높이를 돌려받는다(받아쓰기와 같은 버튼). -->
+      <button id="btn-fs" class="icon-btn" type="button" aria-label="전체화면" aria-pressed="false" title="전체화면">
+        <svg class="ic-line" viewBox="0 0 24 24" aria-hidden="true"><path class="fs-in" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="fs-out" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg>
+      </button>
+      <!-- 자매 사이트 바로가기 — 내용·스타일은 shared/jjam-switcher.js 안에 있다(상류 game/).
+           듣기는 아직 바로가기 목록에 없다(발행 2단계에서 건다). 목록에 없어도 나머지가 모두 그려진다. -->
+      <div class="jjam-switch" data-site="listen"></div>
+    </div>
+  </header>
+
+  <main id="app">
+    <!-- 1. 첫 화면 — 왼쪽 제목·[시작], 오른쪽 순위표 10줄. 순위표 제목을 3초 누르면 선생님 모드. -->
+    <section id="screen-home" class="screen home">
+      <div class="home-main">
+        <h1 class="home-title">짬짬이 듣기</h1>
+        <p class="home-sub">문장은 <b>딱 한 번</b>만 들려줘요.<br>잘 듣고, 기억해서, 그대로 써요!</p>
+        <ol class="home-steps">
+          <li><span class="step-n">1</span>잘 들어요</li>
+          <li><span class="step-n">2</span>자판으로 써요</li>
+          <li><span class="step-n">3</span>15단계까지!</li>
+        </ol>
+        <button class="btn btn-primary btn-huge" id="btn-start" type="button">시작</button>
+        <p class="home-rules">
+          <span class="rule"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.4C.9 8.2 3 4.5 6.6 4.5c2.2 0 3.6 1.2 5.4 3.2 1.8-2 3.2-3.2 5.4-3.2 3.6 0 5.7 3.7 4.2 7.1C19.5 16.4 12 21 12 21z"/></svg>목숨 둘</span>
+          <span class="rule">다시 듣기는 문장마다 한 번</span>
+        </p>
+        <p class="home-error" id="home-error" hidden>문장을 불러오지 못했어요. 인터넷에 연결한 뒤 새로고침해 주세요.</p>
+        <p class="dev-note" id="dev-note" hidden>개발 모드 — 소리 없는 문장도 나와요</p>
+        <button class="btn btn-ghost btn-sm home-info" id="btn-info" type="button">정보</button>
+      </div>
+
+      <div class="board-card">
+        <!-- 선생님 모드 — 아이들이 실수로 열지 않게 3초 동안 누르고 있어야 열린다(채워지는 띠가 보인다). -->
+        <h2 class="board-title" id="board-title">
+          <span>우리 반 순위표</span>
+          <span class="hold-fill" id="hold-fill" aria-hidden="true"></span>
+        </h2>
+        <p class="board-best" id="board-best"></p>
+        <ol class="board" id="board"></ol>
+      </div>
+    </section>
+
+    <!-- 2. 문제 — 위에 목숨·단계·다시 듣기, 단계 막대. 아래는 단계마다 바뀌는 판(카운트다운·쓰기·맞음·틀림·소리 오류). -->
+    <section id="screen-play" class="screen play" hidden>
+      <div class="play-head">
+        <div class="hearts" id="hearts" aria-label="목숨"></div>
+        <p class="play-stage"><b id="play-stage">1</b>단계 <small>/ 15</small></p>
+        <button class="btn btn-soft btn-big replay" id="btn-replay" type="button">
+          <svg class="spk-ic" viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9.5v5h3.2L12 19V5L7.2 9.5H4z"/><path class="spk-wave" d="M15.5 9c1.6 1.7 1.6 4.3 0 6M18 6.8c2.8 2.9 2.8 7.5 0 10.4"/></svg>
+          <span>다시 듣기 (<span id="replay-n">1</span>)</span>
+        </button>
+      </div>
+      <ol class="stage-bar" id="stage-bar" aria-hidden="true"></ol>
+
+      <!-- 카운트다운 -->
+      <div class="panel count" id="panel-count" hidden>
+        <p class="count-n" id="count-n">3</p>
+        <p class="count-hint">잘 들어요!</p>
+      </div>
+
+      <!-- 쓰기 — 입력 칸은 div 와 가짜 커서다(입력 요소에 포커스가 가면 칠판의 화면 키보드가 뜬다). -->
+      <div class="panel type" id="panel-type" hidden>
+        <div class="answer-box" id="answer-box" aria-live="polite">
+          <div class="listening" id="listening">
+            <span class="speaker" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="spk" d="M4 9.5v5h3.2L12 19V5L7.2 9.5H4z"/><path class="spk-wave" d="M15.5 9c1.6 1.7 1.6 4.3 0 6M18 6.8c2.8 2.9 2.8 7.5 0 10.4"/></svg></span>
+            <span id="listening-text">잘 들어 보세요…</span>
+          </div>
+          <p class="typed" id="typed"><span id="typed-text"></span><span class="caret" aria-hidden="true"></span><span class="typed-hint" id="typed-hint">들은 문장을 그대로 써요</span></p>
+        </div>
+        <div class="kb-slot" id="kb-slot-play"></div>
+        <p class="dev-answer" id="dev-answer" hidden></p>
+      </div>
+
+      <!-- 맞음 — 바른 문장을 크게, 잠깐 뒤 저절로 다음 단계 -->
+      <div class="panel correct" id="panel-correct" hidden>
+        <p class="badge-pass" id="pass-text">1단계 돌파!</p>
+        <p class="big-sentence" id="correct-text"></p>
+      </div>
+
+      <!-- 틀림 — 바른 문장과 쓴 것을 위아래로, 다른 곳만 색 -->
+      <div class="panel wrong" id="panel-wrong" hidden>
+        <p class="wrong-title" id="wrong-title">아쉬워요!</p>
+        <div class="compare">
+          <p class="compare-label">들려준 문장</p>
+          <p class="compare-text is-answer" id="wrong-answer"></p>
+          <p class="compare-label">내가 쓴 것</p>
+          <p class="compare-text is-input" id="wrong-input"></p>
+        </div>
+        <button class="btn btn-primary btn-big" id="btn-continue" type="button">계속</button>
+      </div>
+
+      <!-- 소리 오류 — 기기 음성으로 대신 읽지 않는다. 목숨은 그대로. -->
+      <div class="panel error" id="panel-error" hidden>
+        <p class="error-text" id="error-text">소리를 불러오지 못했어요</p>
+        <p class="error-hint">인터넷 연결을 확인하고 다시 시도해 주세요.</p>
+        <button class="btn btn-primary btn-big" id="btn-retry" type="button">다시 시도</button>
+      </div>
+    </section>
+
+    <!-- 3. 결과 — 몇 단계까지 올랐나. 순위표에 들면 이름 쓰기(같은 화면 자판), 못 들면 몇 단계 남았는지. -->
+    <section id="screen-result" class="screen result" hidden>
+      <div class="confetti" id="confetti" aria-hidden="true"></div>
+      <p class="result-badge" id="result-badge" hidden></p>
+      <h1 class="result-title" id="result-title"></h1>
+      <p class="result-msg" id="result-msg"></p>
+
+      <div class="name-entry" id="name-entry" hidden>
+        <div class="name-row">
+          <p class="name-why" id="name-why" aria-live="polite"></p>
+          <div class="name-box" id="name-box"><span id="name-text"></span><span class="caret" aria-hidden="true"></span><span class="typed-hint" id="name-hint">이름</span></div>
+          <button class="btn btn-ghost btn-sm" id="btn-skip-name" type="button">이름 없이 끝내기</button>
+        </div>
+        <div class="kb-slot" id="kb-slot-name"></div>
+      </div>
+
+      <button class="btn btn-primary btn-big" id="btn-result-home" type="button" hidden>처음으로</button>
+    </section>
+  </main>
+
+  <div id="kb" class="kb"></div>
+
+  <dialog class="info" id="info">
+    <h2>짬짬이 듣기</h2>
+    <p>5·6학년 교실에서 한 명씩 나와 하는 듣기 기억 게임이에요. 엉뚱한 문장을 딱 한 번 듣고, 기억해서 화면 자판으로 써요. 단계가 오를수록 문장이 길어지고 조금 빨라져요.</p>
+    <p>맞춤법·띄어쓰기·문장부호와 자판 실수 하나는 봐줘요. 낱말·조사·숫자·순서가 다르면 틀려요. 목숨은 둘, 다시 듣기는 문장마다 한 번이에요.</p>
+    <p>순위표는 이 컴퓨터(브라우저)에만 남아요. 순위표 제목을 3초 동안 누르고 있으면 선생님 메뉴가 열려요.</p>
+    <p class="info-credit" id="info-credit"></p>
+    <p class="info-maker">만든 곳: 짬짬이 교실</p>
+    <form method="dialog"><button class="btn btn-primary" type="submit">닫기</button></form>
+  </dialog>
+
+  <dialog class="info teacher" id="teacher">
+    <h2>선생님 메뉴</h2>
+    <p>기록을 하나씩 지우거나 순위표를 비울 수 있어요.</p>
+    <ol class="teacher-list" id="teacher-list"></ol>
+    <div class="teacher-actions">
+      <button class="btn btn-ghost" id="btn-clear-board" type="button">순위표 비우기</button>
+      <form method="dialog"><button class="btn btn-primary" type="submit" autofocus>닫기</button></form>
+    </div>
+  </dialog>
+
+  <dialog class="info confirm" id="confirm">
+    <h2>순위표를 비울까요?</h2>
+    <p>기록이 모두 지워지고 되살릴 수 없어요.</p>
+    <div class="confirm-actions">
+      <button class="btn btn-ghost" id="btn-confirm-no" type="button" autofocus>그만두기</button>
+      <button class="btn btn-primary btn-danger" id="btn-confirm-yes" type="button">모두 지우기</button>
+    </div>
+  </dialog>
+
+  <script src="shared/jjam-switcher.js" defer></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
