@@ -32,7 +32,7 @@ const CHECK = process.argv.includes('--check');
 
 const SOURCE = 'game';
 // dictation(받아쓰기)은 2026-12-03 발행 1단계 — 바로가기에는 아직 걸지 않았지만 공통 파일은 받는다.
-const TARGETS = ['quiz', 'video', 'story', 'word', '1min', 'draw', 'home', 'picturebook', 'photo', 'dictation'];
+const TARGETS = ['quiz', 'video', 'story', 'word', '1min', 'draw', 'home', 'picturebook', 'photo', 'dictation', 'listen'];
 
 // 아홉 폴더(여덟 사이트 + 모아보기 home)에서 동일해야 하는 파일 (폴더 기준 상대경로).
 // picturebook/(짬짬이 그림책)은 2026-11-14 부터 발행 중이고, 같은 웹폰트와 바로가기를 쓴다.
