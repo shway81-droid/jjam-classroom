@@ -3,12 +3,13 @@ import assert from 'node:assert/strict';
 import { createComposer, KEYMAP, SHIFT_KEYMAP } from '../js/ime.js';
 import { compose, decompose } from '../js/hangul.js';
 
-/** 낱자 문자열을 눌러 text() 를 돌려준다. '⌫' 는 지우기, '_' 는 띄어쓰기. */
+/** 낱자 문자열을 눌러 text() 를 돌려준다. '⌫' 는 지우기, '_' 는 띄어쓰기, 숫자는 literal. */
 function type(keys) {
   const c = createComposer();
   for (const k of keys) {
     if (k === '⌫') c.backspace();
     else if (k === '_') c.space();
+    else if (k >= '0' && k <= '9') c.literal(k);
     else c.press(k);
   }
   return c.text();
@@ -78,4 +79,14 @@ test('KEYMAP', () => {
   assert.equal(SHIFT_KEYMAP.KeyP, 'ㅖ');
   assert.equal(SHIFT_KEYMAP.KeyK, 'ㅏ');
   assert.equal(Object.keys(SHIFT_KEYMAP).length, 26);
+});
+
+// 숫자 — 설계 5절 규칙 4(아라비아 숫자는 alt 로 맞힌다). 숫자는 조합 중인 글자를 끝내고 한 글자로 붙는다.
+test('숫자는 조합을 끝내고 한 글자로 붙는다', () => {
+  assert.equal(type('ㄱㅏ3ㄴㅏ'), '가3나');
+  assert.equal(type('3⌫'), '');
+  assert.equal(type('ㄱㅏㄴ3'), '간3');
+  assert.equal(type('ㄱㅏㄴ3ㅏ'), '간3ㅏ'); // 받침이 숫자 뒤로 넘어가지 않는다
+  assert.equal(type('ㅍㅔㅇㄱㅟㄴ_3ㅁㅏㄹㅣ'), '펭귄 3마리');
+  assert.equal(type('ㄱㅏ12⌫'), '가1');
 });

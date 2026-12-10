@@ -68,7 +68,12 @@ export function bindTeacher({ isHome, onChange, onOpen }) {
     e.preventDefault();
     cancel();
     title.classList.add('is-holding');
-    hold = setTimeout(() => { cancel(); render(); open('teacher'); }, TEACHER_HOLD_MS);
+    hold = setTimeout(() => {
+      cancel();
+      if (!isHome()) return; // 누르는 사이 판이 시작됐다
+      render();
+      open('teacher');
+    }, TEACHER_HOLD_MS);
   });
   for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) title.addEventListener(ev, cancel);
   title.addEventListener('contextmenu', (e) => e.preventDefault());

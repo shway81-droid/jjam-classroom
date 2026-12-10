@@ -438,6 +438,8 @@ body > .kb { display: none; } /* 쓸 자리에 옮겨 붙기 전 */
   box-shadow: 0 4px 0 var(--outline-variant);
   transition: transform 0.06s, box-shadow 0.06s, background 0.1s;
 }
+/* 숫자 줄 — 자주 쓰지 않으니 낮고 작게 */
+.kb-nums .kb-key { height: 50px; font-size: 1.45rem; color: var(--ink-soft); background: color-mix(in srgb, var(--accent) 4%, #fff); }
 .kb-key.is-down, .kb-key:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--outline-variant); background: var(--surface); }
 .kb-key svg { width: 34px; height: 34px; }
 .kb-back, .kb-space, .kb-shift { background: var(--surface-high); color: var(--accent-deep); font-size: 1.25rem; }
@@ -598,6 +600,7 @@ body > .kb { display: none; } /* 쓸 자리에 옮겨 붙기 전 */
   .home { grid-template-columns: minmax(0, 1fr); }
   .home-info { position: static; }
   .kb-key { min-width: 0; height: 64px; font-size: 1.6rem; }
+  .kb-nums .kb-key { height: 42px; font-size: 1.2rem; }
 }
 @media (max-width: 720px) {
   :root { --gutter: 18px; }
@@ -609,6 +612,7 @@ body > .kb { display: none; } /* 쓸 자리에 옮겨 붙기 전 */
   .home-title { font-size: 3rem; }
   .kb-row, .kb { gap: 4px; }
   .kb-key { height: 52px; font-size: 1.3rem; border-radius: 8px; }
+  .kb-nums .kb-key { height: 36px; font-size: 1rem; }
   .kb-back span, .kb-space span { font-size: 0.85rem; }
 }
 @media (prefers-reduced-motion: reduce) {

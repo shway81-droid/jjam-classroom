@@ -70,10 +70,12 @@ export function createComposer() {
   }
 
   function space() { commit(); done += ' '; }
+  /** 숫자처럼 조합하지 않는 글자 — 조합 중인 글자를 끝내고 그대로 붙인다(지우기는 한 글자씩). */
+  function literal(ch) { commit(); done += ch; }
   function text() { return done + render(); }
   function clear() { done = ''; cho = jung = jong = ''; }
 
-  return { press, backspace, space, text, clear };
+  return { press, backspace, space, literal, text, clear };
 }
 
 // 물리 자판(KeyboardEvent.code) → 자모. 두벌식 표준.

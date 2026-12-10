@@ -3,6 +3,7 @@
    입력 요소가 없으니 OS 키보드는 뜨지 않는다. 실제 키보드가 꽂혀 있으면 한/영 상태와 상관없이
    키 자리(KeyboardEvent.code)를 두벌식으로 읽는다.
 
+   맨 위 숫자 줄(1~0)은 낮게 — 숫자는 조합하지 않고 한 글자로 붙는다(설계 5절 규칙 4, 숫자로 쓴 답은 alt 로 맞힌다).
    [윗글쇠]는 한 글자만 — 쌍자음·ㅒ·ㅖ 하나를 누르면 풀리고, 다시 누르면 그냥 풀린다.
    잠겨 있으면(소리가 나는 동안·대화상자) 화면 단추도 실제 키보드도 받지 않는다 —
    실제 키보드는 기본 동작도 막지 않아 대화상자의 Enter·Esc·Tab 이 그대로 돈다. */
@@ -11,6 +12,7 @@ import { KEYMAP, SHIFT_KEYMAP } from './ime.js';
 
 // 화면 줄 — 실제 두벌식 자판의 키 자리 순서. w 는 너비(자모 단추 = 1).
 const ROWS = [
+  [...'1234567890'].map((d) => ({ digit: d })),
   [...'QWERTYUIOP'].map((k) => ({ code: `Key${k}` })).concat([{ act: 'back', w: 1.6 }]),
   [{ gap: 0.35 }, ...[...'ASDFGHJKL'].map((k) => ({ code: `Key${k}` })), { gap: 0.45 }, { act: 'submit', w: 1.8 }],
   [{ act: 'shift', w: 1.6 }, ...[...'ZXCVBNM'].map((k) => ({ code: `Key${k}` })), { act: 'space', w: 3 }],
@@ -28,9 +30,9 @@ const LABEL = {
 
 /**
  * @param {HTMLElement} el 자판을 그릴 자리
- * @param {{onJamo:(j:string)=>void, onBackspace:()=>void, onSpace:()=>void, onSubmit:()=>void}} h
+ * @param {{onJamo:(j:string)=>void, onDigit?:(d:string)=>void, onBackspace:()=>void, onSpace:()=>void, onSubmit:()=>void}} h
  */
-export function mountKeyboard(el, { onJamo, onBackspace, onSpace, onSubmit }) {
+export function mountKeyboard(el, { onJamo, onDigit = () => {}, onBackspace, onSpace, onSubmit }) {
   let locked = false;
   let shift = false;
   const jamoKeys = []; // [code, button]
@@ -39,7 +41,7 @@ export function mountKeyboard(el, { onJamo, onBackspace, onSpace, onSubmit }) {
   el.replaceChildren();
   for (const row of ROWS) {
     const r = document.createElement('div');
-    r.className = 'kb-row';
+    r.className = row[0].digit ? 'kb-row kb-nums' : 'kb-row';
     for (const k of row) {
       if (k.gap) {
         const s = document.createElement('span');
@@ -52,7 +54,11 @@ export function mountKeyboard(el, { onJamo, onBackspace, onSpace, onSubmit }) {
       b.type = 'button';
       b.tabIndex = -1; // 포커스를 받지 않는다 — Enter 가 마지막에 누른 단추를 다시 누르는 일이 없게
       b.style.flexGrow = String(k.w || 1);
-      if (k.code) {
+      if (k.digit) {
+        b.className = 'kb-key kb-digit';
+        b.dataset.digit = k.digit;
+        b.textContent = k.digit;
+      } else if (k.code) {
         b.className = 'kb-key';
         b.dataset.code = k.code;
         jamoKeys.push([k.code, b]);
@@ -85,6 +91,11 @@ export function mountKeyboard(el, { onJamo, onBackspace, onSpace, onSubmit }) {
     onJamo(j);
   }
 
+  function digit(d) {
+    if (shift) { shift = false; paint(); }
+    onDigit(d);
+  }
+
   function act(name) {
     if (name === 'shift') { shift = !shift; paint(); return; }
     if (name === 'back') onBackspace();
@@ -102,6 +113,7 @@ export function mountKeyboard(el, { onJamo, onBackspace, onSpace, onSubmit }) {
     b.classList.add('is-down');
     setTimeout(() => b.classList.remove('is-down'), 120);
     if (b.dataset.code) jamo(b.dataset.code, shift);
+    else if (b.dataset.digit) digit(b.dataset.digit);
     else act(b.dataset.act);
   }
 
@@ -112,6 +124,9 @@ export function mountKeyboard(el, { onJamo, onBackspace, onSpace, onSubmit }) {
     if (KEYMAP[e.code]) {
       e.preventDefault();
       jamo(e.code, e.shiftKey || shift);
+    } else if (/^(Digit|Numpad)[0-9]$/.test(e.code)) {
+      e.preventDefault();
+      if (!(e.shiftKey && e.code.startsWith('Digit'))) digit(e.code.slice(-1)); // Shift+숫자(!@#…)는 숫자가 아니다
     } else if (e.code === 'Backspace') {
       e.preventDefault();
       onBackspace();

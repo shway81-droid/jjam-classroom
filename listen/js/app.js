@@ -27,6 +27,7 @@ const DEV = new URLSearchParams(location.search).get('dev') === '1';
 const TYPED_MAX = 100; // 입력 칸이 넘치지 않게 — 가장 긴 문장(45음절 + 띄어쓰기)보다 넉넉히
 const COUNT_MS = 800;
 const RESULT_HOME_MS = 9000; // 순위표에 못 든 결과는 잠깐 보여 주고 첫 화면으로
+const HOME_ENTER_MS = 800; // 첫 화면으로 돌아온 직후의 Enter 는 새 판을 열지 않는다(이름 [제출]의 Enter 가 이어 눌리는 일)
 
 const data = { sentences: [], voice: { clips: {} }, failed: false };
 let game = null;
@@ -37,6 +38,7 @@ let kbTarget = null; // 'game' | 'name' | null — 자판이 누구에게 쓰나
 let loadJob = null; // { id, done: Promise<boolean> } — 지금 문장의 소리 받기
 let playToken = 0;
 let timers = [];
+let homeAt = 0;
 const player = createPlayer();
 
 /* —— 쓰는 글 — 두벌식 조합기 + 글자 수 제한 ——
@@ -44,7 +46,7 @@ const player = createPlayer();
 function createTyper(max) {
   let ops = [];
   let comp = createComposer();
-  const run = (c, op) => (op === '\b' ? c.backspace() : op === ' ' ? c.space() : c.press(op));
+  const run = (c, op) => (op === '\b' ? c.backspace() : op === ' ' ? c.space() : op >= '0' && op <= '9' ? c.literal(op) : c.press(op));
   return {
     apply(op) {
       ops.push(op);
@@ -125,15 +127,18 @@ function goHome(highlight = -1) {
   $('confetti').replaceChildren();
   renderHome(highlight);
   show('home');
+  homeAt = Date.now();
 }
 
 /* —— 문장 고르기 —— 최근에 낸 문장을 피하고, 한 바퀴 다 돌았으면 기록을 접는다. */
 function pickFor(stage, used) {
   const recent = store.recent(stage);
-  let s = pickSentence(data.sentences, stage, { recent, usedThisGame: used, playable });
+  const left = data.sentences.filter((x) => x.stage === stage && !x.hidden && playable(x) && !used.has(x.id));
+  // 한 바퀴 다 돌았으면(남은 것이 모두 최근에 낸 것) 기록을 접되, 바로 앞에 낸 문장만은 다른 것이 있는 한 피한다.
+  const cycle = left.length > 0 && left.every((x) => recent.includes(x.id));
+  let s = pickSentence(data.sentences, stage, { recent: cycle ? recent.slice(0, 1) : recent, usedThisGame: used, playable });
   if (s) {
-    const left = data.sentences.filter((x) => x.stage === stage && !x.hidden && playable(x) && !used.has(x.id));
-    if (left.every((x) => recent.includes(x.id))) store.clearRecent(stage);
+    if (cycle) store.clearRecent(stage);
     store.pushRecent(stage, s.id);
   } else if (DEV) {
     // 시험 문장이 몇 개뿐이라 단계가 비어 있으면 다른 단계 문장이라도 낸다(개발 모드만).
@@ -296,11 +301,12 @@ function showWrong({ sentence, input }) {
   const marks = diffMarks(sentence.text, input);
   renderDiff($('wrong-answer'), sentence.text, marks.answer);
   renderDiff($('wrong-input'), input, marks.input);
-  const last = game.lives === 0;
-  $('wrong-title').textContent = last ? '목숨을 모두 썼어요' : '아쉬워요! 같은 단계의 다른 문장으로 다시 해 봐요';
-  $('btn-continue').textContent = last ? '결과 보기' : '계속';
+  game.next(); // 다음 문장을 고르거나 판을 끝낸다 — 제목·단추는 그 결과로 정한다
+  const over = game.state === 'over';
+  $('wrong-title').textContent = !over ? '아쉬워요! 같은 단계의 다른 문장으로 다시 해 봐요'
+    : game.lives === 0 ? '목숨을 모두 썼어요' : '이 단계의 문장을 모두 냈어요';
+  $('btn-continue').textContent = over ? '결과 보기' : '계속';
   showPanel('wrong');
-  game.next();
   syncLock();
   if (game.state === 'loading') prepare(); // [계속]을 누르기 전에 다음 소리를 받아 둔다
 }
@@ -409,6 +415,10 @@ const kb = mountKeyboard($('kb'), {
     if (kbTarget === 'game') { typer.apply(j); renderTyped(); }
     else if (kbTarget === 'name') { nameTyper.apply(j); renderName(); $('name-why').textContent = ''; }
   },
+  // 숫자는 문제 답에만 — 이름에는 받지 않는다("1등" 같은 이름이 순위표를 헷갈리게 하지 않게).
+  onDigit(d) {
+    if (kbTarget === 'game') { typer.apply(d); renderTyped(); }
+  },
   onBackspace() {
     if (kbTarget === 'game') { typer.apply('\b'); renderTyped(); }
     else if (kbTarget === 'name') { nameTyper.apply('\b'); renderName(); $('name-why').textContent = ''; }
@@ -447,7 +457,7 @@ function wire() {
   document.addEventListener('keydown', (e) => {
     if (e.defaultPrevented || e.repeat || e.ctrlKey || e.metaKey || e.altKey || anyDialog()) return;
     if (e.code !== 'Enter' && e.code !== 'NumpadEnter') return;
-    const act = screen === 'home' ? (canStart() ? start : null)
+    const act = screen === 'home' ? (canStart() && Date.now() - homeAt >= HOME_ENTER_MS ? start : null)
       : screen === 'play' && panel === 'wrong' ? continueAfterWrong
       : screen === 'play' && panel === 'error' ? retry
       : screen === 'result' && kbTarget !== 'name' ? () => goHome()
