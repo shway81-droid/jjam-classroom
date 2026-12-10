@@ -178,7 +178,7 @@ function passes(answerText, b, slots, reading) {
       const v = f[i][j];
       if (v > allow) continue;
       if (j < m && isLone(b[j]) && v + 1 < f[i][j + 1]) f[i][j + 1] = v + 1;
-      if (i < n && j < m) {
+      if (i < n && j < m && !(reading.skip && isLone(b[j]))) {
         const d = dist(a[i], b[j]);
         if (d > 1 || (d !== 0 && slots.has(a[i].src))) continue;
         if (v + d < f[i + 1][j + 1]) f[i + 1][j + 1] = v + d;
