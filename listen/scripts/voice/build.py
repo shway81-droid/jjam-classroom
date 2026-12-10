@@ -15,6 +15,7 @@ import json
 import re
 import sys
 import time
+import urllib.error
 from pathlib import Path
 
 import audio
@@ -32,12 +33,30 @@ LISTENED_JSON = ROOT / 'data' / 'listened.json'
 
 TAKES = 4          # 고르는 방법 — build_hash 에 넣지 않는다. 견본(samples.py)의 후보당 시간 × TAKES × 300 이 하룻밤 안에 들게.
 SEED_STEP = 101
+CONN_LIMIT = 3     # VoiceStudio 에 연달아 이만큼 닿지 않으면 멈춘다(밤새 헛돌며 빈 후보를 쌓지 않게)
 STAGES = 15
 TRIM = {'front': 0.25, 'back': 0.35}
 LOUDNESS = -20.0
 BITRATE = '64k'
 
 _END_MARK = re.compile(r'[.?!…]+$')
+STOP_MSG = 'VoiceStudio 를 켜고 같은 명령을 다시 쳐 주세요(이미 만든 소리는 건너뛰고 이어서 굽습니다).'
+
+
+class Abort(Exception):
+    """하룻밤 굽기를 멈춰야 하는 일 — VoiceStudio 가 꺼짐, 준비(받아쓰기 모델 올리기) 실패."""
+
+
+def is_conn_error(ex):
+    """VoiceStudio 에 닿지 못한 오류인가(꺼짐·끊김·시간 초과). 엔진이 답한 오류(HTTP 오류)는 아니다."""
+    if isinstance(ex, urllib.error.HTTPError):
+        return False
+    return isinstance(ex, (urllib.error.URLError, ConnectionError, TimeoutError))
+
+
+class _Conn:
+    """연달아 난 연결 오류 수 — 후보 하나라도 만들어지면 0 으로."""
+    misses = 0
 
 
 def text_hash(text, say):
@@ -132,9 +151,10 @@ class Maker:
         if self.studio is None:
             from engine import Studio
             from judge import Judge
-            self.studio = Studio()
+            studio = Studio()  # 닿지 않으면 SystemExit('VoiceStudio 를 켜 주세요 …')
             print('받아쓰기 모델을 올립니다…', flush=True)
             self.judge = Judge()
+            self.studio = studio  # 둘 다 된 뒤에야 준비된 것으로 본다
 
     def take(self, item, k, twice=None):
         """후보 하나 — (wav 또는 None, sr, 떨어진 까닭). twice 를 안 주면 engine.TWICE 를 따른다."""
@@ -154,7 +174,10 @@ def make_candidates(maker, item, bh, keep=None):
     """TAKES 번 만들어 cand/<id>/take<k>.wav 와 takes.json 을 남긴다.
     keep 에 앞서 만든 후보를 주면 지우지 않고 그 뒤 번호(다른 seed)로 TAKES 개를 더 만든다(--more)."""
     import soundfile as sf
-    maker.ready()
+    try:
+        maker.ready()
+    except Exception as ex:  # noqa: BLE001 — 준비가 안 되면 문장마다 되풀이하지 말고 멈춘다
+        raise Abort(f'준비하다 멈췄습니다: {ex}') from ex
     d = CAND / item['id']
     if keep is None and d.exists():
         for p in d.iterdir():
@@ -165,12 +188,22 @@ def make_candidates(maker, item, bh, keep=None):
         t0 = time.time()
         try:
             wav, sr, why = maker.take(item, k)
+            _Conn.misses = 0
         except Exception as ex:  # noqa: BLE001 — 한 후보가 실패해도 다음 후보를 만든다
             wav, sr, why = None, 0, f'만들기 오류: {ex}'
+            if is_conn_error(ex):
+                _Conn.misses += 1
+                if _Conn.misses >= CONN_LIMIT:
+                    # takes.json 을 쓰지 않고 멈춘다 — 다시 치면 이 문장부터 새로 만든다
+                    raise Abort(f'VoiceStudio 에 {_Conn.misses}번 연달아 닿지 않았습니다({ex}).') from ex
         rec = {'take': k, 'ok': False, 'why': why, 'heard': ''}
         if wav is not None:
             sf.write(str(d / f'take{k}.wav'), wav, sr, subtype='PCM_16')
-            heard = maker.judge.hear(wav, sr)
+            try:
+                heard = maker.judge.hear(wav, sr)
+            except Exception as ex:  # noqa: BLE001 — 듣기가 실패해도 후보(wav)는 남겨 사람이 고를 수 있게
+                heard, why = '', why or f'받아쓰기 모델 오류: {ex}'
+                rec['why'] = why
             rec['heard'] = heard
             if not why:
                 ok, why = passes(heard, item, wav, sr)
@@ -181,6 +214,12 @@ def make_candidates(maker, item, bh, keep=None):
         takes.append(rec)
     _write_json(d / 'takes.json', {'build_hash': bh, 'takes': takes})
     return takes
+
+
+def usable(cand, bh):
+    """앞서 만든 후보 기록을 그대로 써도 되나 — 설정이 같고, 소리가 하나라도 있어야 한다.
+    (VoiceStudio 가 꺼져 있던 밤에 쓰인 '모두 소리 없음' 기록은 버리고 새로 만든다.)"""
+    return bool(cand) and cand.get('build_hash') == bh and any(t.get('wav', True) is not False for t in cand['takes'])
 
 
 def finish(item, k, takes):
@@ -230,6 +269,8 @@ def main(argv=None):
     voice.setdefault('clips', {})
     maker = Maker()
     failed, made, kept = [], 0, 0
+    stopped = None
+    _Conn.misses = 0
     t_start = time.time()
     try:
         for n, item in enumerate(items, 1):
@@ -244,36 +285,47 @@ def main(argv=None):
             if done and not args.redo and not (args.more and not heard_ok):
                 kept += 1
                 continue
-            cand = _read_json(CAND / sid / 'takes.json', None)
-            if args.more and cand and cand.get('build_hash') == bh:
-                takes = make_candidates(maker, item, bh, keep=cand['takes'])
-            elif args.redo or not cand or cand.get('build_hash') != bh:
-                takes = make_candidates(maker, item, bh)
-            else:
-                takes = cand['takes']  # 후보는 그대로 두고 고른 것만 바꿈
-            k = choose(takes, pick)
-            if k is None:
-                why = '; '.join(f'{t["take"]}: {t["why"]}' for t in takes)
-                failed.append(f'{sid} — {"고른 후보가 없음" if pick is not None else why}')
-                voice['clips'].pop(sid, None)
-                for old in own_files(AUDIO, sid):
-                    old.unlink()
-            else:
-                voice['clips'][sid] = {**finish(item, k, takes), 'build_hash': bh, 'text_hash': th}
-                made += 1
+            try:
+                cand = _read_json(CAND / sid / 'takes.json', None)
+                if args.more and usable(cand, bh):
+                    takes = make_candidates(maker, item, bh, keep=cand['takes'])
+                elif args.redo or not usable(cand, bh):
+                    takes = make_candidates(maker, item, bh)
+                else:
+                    takes = cand['takes']  # 후보는 그대로 두고 고른 것만 바꿈
+                k = choose(takes, pick)
+                if k is None:
+                    why = '; '.join(f'{t["take"]}: {t["why"]}' for t in takes)
+                    failed.append(f'{sid} — {"고른 후보가 없음" if pick is not None else why}')
+                    voice['clips'].pop(sid, None)
+                    for old in own_files(AUDIO, sid):
+                        old.unlink()
+                else:
+                    voice['clips'][sid] = {**finish(item, k, takes), 'build_hash': bh, 'text_hash': th}
+                    made += 1
+            except Abort:
+                raise
+            except Exception as ex:  # noqa: BLE001 — 한 문장이 실패해도(ffmpeg 등) 밤새 나머지는 굽는다
+                failed.append(f'{sid} — 오류: {ex}')
             if maker.studio is not None:
                 voice['app'] = maker.studio.versions()
             _write_json(VOICE_JSON, voice)  # 문장마다 — 중간에 멈춰도 이어서 된다
             print(f'[{n}/{len(items)}] {sid} {item["text"]}', flush=True)
+    except Abort as ex:
+        stopped = str(ex)
     finally:
         _write_json(VOICE_JSON, voice)
         mins = (time.time() - t_start) / 60
         print(f'\n만듦 {made} · 그대로 {kept} · 실패 {len(failed)} · {mins:.1f}분')
         if failed:
-            print('통과한 후보가 없는 소리 — 듣기 점검 화면에서 후보를 듣고 고르거나, 후보를 더 만들거나(--more --only …), '
+            print('통과한 후보가 없거나 오류가 난 소리 — 듣기 점검 화면에서 후보를 듣고 고르거나, 후보를 더 만들거나(--more --only …), '
                   'sentences.json 에 say 를 적어 다시:')
             for f in failed:
                 print('  ' + f)
+        if stopped:
+            print(f'\n멈췄습니다 — {stopped}\n{STOP_MSG}')
+    if stopped:
+        return 2
     return 1 if failed else 0
 
 

@@ -1,7 +1,7 @@
 # 받아쓰기 모델로 소리 후보를 거릅니다 — '고르기'가 아니라 '떨어뜨리기'에만 씁니다.
 # 받아쓰기(dictation/scripts/voice/judge.py)를 복사해 고쳤습니다. 듣기 문장에는 표준 발음(pron)이 없어
-# 글(text)과 비교합니다. 다만 받아쓰기 모델은 '열두 자루'를 '12자루'로 적기도 해서, 숫자로 쓴 표기(alt)와
-# 엔진에 보낸 글(say)도 맞는 답으로 인정합니다(한글만 견주므로 숫자는 빠집니다).
+# 글(text)과 비교합니다. 다만 받아쓰기 모델은 '열두 자루'를 '12자루'로 적기도 해서, 들은 것에 숫자가 있을 때만
+# 숫자로 쓴 표기(alt)도 맞는 답으로 인정합니다(한글만 견주므로 숫자는 빠집니다). 엔진에 보낸 글(say)도 인정합니다.
 # 빈 결과·음절 수가 크게 다른 것·전혀 다른 말·긴 멈춤만 떨어뜨리고, 바르게 읽었는지는 사람이 듣기 점검(listen.py)에서 판단합니다.
 import re
 from difflib import SequenceMatcher
@@ -29,9 +29,12 @@ def syllable_slack(n):
     return max(1, (n - 1) // 15)
 
 
-def answers(item):
-    """맞는 답으로 인정할 글 — 글, 숫자로 쓴 표기(alt), 엔진에 보낸 글(say)."""
-    out = [item['text']] + list(item.get('alt') or [])
+def answers(item, heard=''):
+    """맞는 답으로 인정할 글 — 글, 엔진에 보낸 글(say), 그리고 들은 것에 숫자가 있으면 숫자로 쓴 표기(alt).
+    (숫자가 없는데 alt 와 견주면, 숫자 낱말을 통째로 빼먹은 소리가 alt 의 한글과 맞아 통과해 버립니다.)"""
+    out = [item['text']]
+    if any(c.isdigit() for c in heard):
+        out += list(item.get('alt') or [])
     if item.get('say'):
         out.append(item['say'])
     return out
@@ -52,7 +55,7 @@ def passes(heard, item, wav, sr, check_pause=True):
     h = hangul_only(heard)
     if not h:
         return False, '받아쓰기가 빈 결과'
-    forms = answers(item)
+    forms = answers(item, heard)
     n = len(hangul_only(item['text']))
     diff = min(abs(len(h) - len(hangul_only(f))) for f in forms)
     if diff > syllable_slack(n):

@@ -1,4 +1,6 @@
 # samples.py 의 견본 고르기·시간 어림·표 만들기 시험입니다. VoiceStudio 는 필요 없습니다.
+import contextlib
+import io
 import json
 import unittest
 
@@ -38,6 +40,35 @@ class Rate(unittest.TestCase):
         self.assertAlmostEqual(samples.estimate_hours(12.0, 4), 4.0)
 
 
+class WarmUp(unittest.TestCase):
+    def test_데우기는_한_번_만들고_듣는다(self):
+        seen = []
+
+        class M:
+            class judge:
+                @staticmethod
+                def hear(wav, sr):
+                    seen.append('hear')
+
+            def take(self, item, k, twice=None):
+                seen.append(('take', item['id'], k, twice))
+                return [0.0], 16000, ''
+
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            samples.warm_up(M(), {'id': 's01-01'})
+        self.assertEqual(seen, [('take', 's01-01', 0, False), 'hear'])
+        self.assertIn('시간에 넣지 않', out.getvalue())
+
+    def test_데우기_실패는_멈추지_않는다(self):
+        class M:
+            def take(self, item, k, twice=None):
+                raise RuntimeError('꺼짐')
+
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            samples.warm_up(M(), {'id': 's01-01'})
+        self.assertIn('데우기 실패', out.getvalue())
+
+
 class Html(unittest.TestCase):
     def test_성공_행은_오디오와_빠르기_단추(self):
         h = samples.render_index([row(stage=15)], 4)
@@ -62,6 +93,7 @@ class Html(unittest.TestCase):
         self.assertIn('두 번 읽기 켬: 후보 하나 평균 12.0초', h)
         self.assertIn('≈ 4.0시간', h)
         self.assertIn('두 번 읽기 끔: 후보 하나 평균 6.0초', h)
+        self.assertIn('데우기', h)
 
 
 if __name__ == '__main__':

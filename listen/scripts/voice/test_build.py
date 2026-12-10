@@ -270,5 +270,120 @@ class TestMainFlow(unittest.TestCase):
         self.assertEqual(len(takes), 2 * build.TAKES)
 
 
+
+class BrokenMaker(ToneMaker):
+    """take 마다 정해 둔 오류를 낸다(None 이면 삐 소리). errors 는 차례로 꺼내 쓴다."""
+    errors = []
+
+    def take(self, item, k, twice=None):
+        err = BrokenMaker.errors.pop(0) if BrokenMaker.errors else None
+        if err is not None:
+            ToneMaker.calls += 1
+            raise err
+        return super().take(item, k, twice)
+
+
+def refused():
+    import urllib.error
+    return urllib.error.URLError(ConnectionRefusedError(61, 'Connection refused'))
+
+
+@unittest.skipUnless(_can_mp3(), 'soundfile·ffmpeg 없음')
+class TestRobust(TestMainFlow):
+    """밤새 혼자 도는 굽기 — VoiceStudio 꺼짐·한 문장 오류에도 망가지지 않고, 다시 치면 이어서."""
+
+    def setUp(self):
+        super().setUp()
+        build.Maker = BrokenMaker
+        BrokenMaker.errors = []
+
+    def run_main_out(self, *argv):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = build.main(list(argv))
+        return code, out.getvalue()
+
+    def test_is_conn_error(self):
+        import urllib.error
+        self.assertTrue(build.is_conn_error(refused()))
+        self.assertTrue(build.is_conn_error(ConnectionResetError()))
+        self.assertTrue(build.is_conn_error(TimeoutError()))
+        http = urllib.error.HTTPError('u', 500, 'x', {}, None)
+        self.assertFalse(build.is_conn_error(http))
+        http.close()
+        self.assertFalse(build.is_conn_error(RuntimeError('VoiceStudio HTTP 500')))
+
+    def test_usable(self):
+        self.assertFalse(build.usable(None, 'h'))
+        self.assertFalse(build.usable({'build_hash': 'g', 'takes': [{'take': 0}]}, 'h'))
+        self.assertFalse(build.usable({'build_hash': 'h', 'takes': [{'take': 0, 'wav': False}] * 4}, 'h'))
+        self.assertTrue(build.usable({'build_hash': 'h', 'takes': [{'take': 0, 'wav': False}, {'take': 1}]}, 'h'))
+
+    def test_three_connection_errors_abort(self):
+        BrokenMaker.errors = [refused() for _ in range(10)]
+        code, out = self.run_main_out()
+        self.assertEqual(code, 2)
+        self.assertEqual(ToneMaker.calls, build.CONN_LIMIT)  # 셋째에서 멈춘다 — 밤새 헛돌지 않는다
+        self.assertIn('VoiceStudio 를 켜고 같은 명령을 다시 쳐 주세요', out)
+        self.assertFalse((build.CAND / 's01-01' / 'takes.json').exists())  # 빈 후보 기록을 남기지 않는다
+        voice = json.loads(build.VOICE_JSON.read_text(encoding='utf-8'))
+        self.assertEqual(voice['clips'], {})
+        # VoiceStudio 를 켜고 다시 치면 처음부터 이어서 굽는다
+        BrokenMaker.errors = []
+        self.assertEqual(self.run_main(), 0)
+        self.assertEqual(sorted(json.loads(build.VOICE_JSON.read_text(encoding='utf-8'))['clips']), ['s01-01', 's13-01'])
+
+    def test_scattered_connection_errors_do_not_abort(self):
+        BrokenMaker.errors = [refused(), None, refused(), None, refused(), refused(), None, None]
+        code, _ = self.run_main_out()
+        self.assertEqual(code, 0)
+
+    def test_outage_cache_is_remade(self):
+        # 엔진이 답은 하는데 모두 실패(HTTP 오류) → 소리 없는 후보 기록이 남는다
+        BrokenMaker.errors = [RuntimeError('VoiceStudio HTTP 500')] * build.TAKES
+        code, _ = self.run_main_out('--only', 's01-01')
+        self.assertEqual(code, 1)
+        saved = json.loads((build.CAND / 's01-01' / 'takes.json').read_text(encoding='utf-8'))
+        self.assertTrue(all(t.get('wav') is False for t in saved['takes']))
+        # 다시 치면 그 기록을 믿지 않고 엔진을 다시 부른다
+        before = ToneMaker.calls
+        self.assertEqual(self.run_main('--only', 's01-01'), 0)
+        self.assertEqual(ToneMaker.calls, before + build.TAKES)
+        self.assertIn('s01-01', json.loads(build.VOICE_JSON.read_text(encoding='utf-8'))['clips'])
+
+    def test_one_sentence_error_continues(self):
+        real = build.finish
+
+        def bad_finish(item, k, takes):
+            if item['id'] == 's01-01':
+                raise RuntimeError('ffmpeg 실패')
+            return real(item, k, takes)
+
+        build.finish = bad_finish
+        try:
+            code, out = self.run_main_out()
+        finally:
+            build.finish = real
+        self.assertEqual(code, 1)
+        self.assertIn('s01-01 — 오류: ffmpeg 실패', out)
+        self.assertEqual(list(json.loads(build.VOICE_JSON.read_text(encoding='utf-8'))['clips']), ['s13-01'])
+
+    def test_hear_error_keeps_take(self):
+        class DeafMaker(ToneMaker):
+            def hear(self, wav, sr):
+                raise RuntimeError('모델 오류')
+
+        build.Maker = DeafMaker
+        code, _ = self.run_main_out('--only', 's01-01')
+        self.assertEqual(code, 1)  # 거르기를 통과한 후보가 없으니 실패로 알린다
+        takes = json.loads((build.CAND / 's01-01' / 'takes.json').read_text(encoding='utf-8'))['takes']
+        self.assertEqual(len(takes), build.TAKES)
+        self.assertTrue(all('받아쓰기 모델 오류' in t['why'] for t in takes))
+        self.assertTrue((build.CAND / 's01-01' / 'take0.wav').exists())  # 사람이 듣고 고를 수 있게 남는다
+
+    def test_flow(self):  # TestMainFlow 의 흐름은 거기서 한 번만 돈다
+        pass
+
+
 if __name__ == '__main__':
     unittest.main()

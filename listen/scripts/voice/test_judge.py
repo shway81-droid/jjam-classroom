@@ -71,6 +71,15 @@ class TestPasses(unittest.TestCase):
         heard = '색연필 12자루가 필통 안에서 서로 자기가 제일 멋진 색깔이라고 다툰다.'
         self.assertTrue(judge.passes(heard, NUM, _tone(2.0), SR)[0])
 
+    def test_alt_only_when_digits_heard(self):
+        self.assertEqual(judge.answers(NUM, '색연필 열두 자루가'), [NUM['text']])
+        self.assertEqual(judge.answers(NUM, '색연필 12자루가'), [NUM['text']] + NUM['alt'])
+        # 숫자 낱말을 통째로 빼먹은 소리는 alt 의 한글('색연필자루가…')과 같지만, 숫자가 안 들렸으니 글과만 견준다
+        dropped = '색연필 자루가 필통 안에서 서로 자기가 제일 멋진 색깔이라고 다툰다'
+        self.assertEqual(max(judge.score(dropped, f) for f in judge.answers(NUM, dropped)),
+                         judge.score(dropped, NUM['text']))
+        self.assertLess(judge.score(dropped, NUM['text']), 1.0)
+
     def test_say_counts(self):
         item = {**SHORT, 'say': '양파가 우러요'}
         self.assertTrue(judge.passes('양파가 우러요', item, _tone(1.0), SR)[0])

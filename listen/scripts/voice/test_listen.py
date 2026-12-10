@@ -66,6 +66,9 @@ class TestState(unittest.TestCase):
         self.assertGreaterEqual(len(st['sentences']), 300)
         self.assertIn('clips', st)
         self.assertIn('passed', st)
+        # 화면의 '후보 더 만들기' 명령이 어느 폴더에서나 돌게 절대 경로를 준다
+        self.assertTrue(Path(st['root']).is_absolute())
+        self.assertTrue((Path(st['root']) / 'scripts' / 'voice' / 'build.py').exists())
 
 
 if __name__ == '__main__':

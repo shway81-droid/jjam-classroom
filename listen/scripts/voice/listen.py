@@ -65,7 +65,7 @@ def set_pick(path, key, take):
 
 
 def state():
-    """화면이 그릴 것 — 문장, 소리, 통과 목록, 고른 후보, 후보 목록."""
+    """화면이 그릴 것 — 문장, 소리, 통과 목록, 고른 후보, 후보 목록. root 는 화면이 보여 줄 명령의 절대 경로."""
     sentences = _read(ROOT / 'data' / 'sentences.json', {'sentences': []})['sentences']
     voice = _read(ROOT / 'data' / 'voice.json', {'clips': {}})
     cands = {}
@@ -73,7 +73,7 @@ def state():
         t = _read(d / 'takes.json', None)
         if t:
             cands[d.name] = t['takes']
-    return {'sentences': sentences, 'clips': voice.get('clips', {}),
+    return {'root': str(ROOT), 'sentences': sentences, 'clips': voice.get('clips', {}),
             'passed': _read(LISTENED, {'passed': []})['passed'], 'picks': _read(PICKS, {}), 'cands': cands}
 
 
@@ -115,7 +115,10 @@ class Handler(SimpleHTTPRequestHandler):
                 sid, take = body.get('id'), body.get('take')
                 set_pick(PICKS, sid, take)
                 import build  # 고른 후보로 mp3 를 다시 굽는다 — 후보가 그대로면 VoiceStudio 없이 끝난다
-                code = build.main(['--only', sid])
+                try:
+                    code = build.main(['--only', sid])
+                except SystemExit as ex:  # VoiceStudio 가 꺼져 있으면 — 서버는 살려 두고 화면에 알린다
+                    return self._json(500, {'error': str(ex)})
                 if code:
                     return self._json(500, {'error': 'build.py 가 실패했습니다 — 터미널을 보세요'})
             else:

@@ -71,6 +71,7 @@ def render_index(rows, takes):
             '<h1>듣기 읽는 방식 견본</h1>'
             '<p>들어 볼 것: ① 끝소리가 뚝 잘리는지(두 번 읽기 끔 쪽에서 특히) ② 긴 문장(13·15단계)에서 두 번 읽기 켬이 꼭 필요한지 '
             '③ 15단계를 1.15배로 들어도 알아들을 만한지 ④ 13·15단계 문장 사이(마침표) 쉼이 어색하게 길지 않은지.</p>'
+            '<p><small>걸린 시간은 데우기(첫 한 번, 시간에 넣지 않음) 뒤에 잰 것입니다 — 만들기 + 받아쓰기 모델로 거르기까지, build.py 의 후보 하나와 같은 범위.</small></p>'
             f'<ul>{"".join(summary)}</ul><table>'
             '<tr><th>단계</th><th>글</th><th>두 번 읽기</th><th>걸린 시간</th><th>가장 긴 쉼</th>'
             '<th>거르기(받아쓰기 모델)</th><th>듣기</th></tr>'
@@ -112,6 +113,20 @@ def _make(maker, out, item, twice):
     return row
 
 
+def warm_up(maker, item):
+    """시간을 재지 않는 첫 한 번 — 엔진·받아쓰기 모델이 처음 올라오는 시간이 첫 견본 시간에 섞이지 않게."""
+    print('데우는 중 — 엔진과 받아쓰기 모델을 한 번 돌립니다(이 시간은 견본 시간에 넣지 않습니다)…', flush=True)
+    t0 = time.time()
+    try:
+        wav, sr, _ = maker.take(item, 0, twice=False)
+        if wav is not None:
+            maker.judge.hear(wav, sr)
+    except Exception as ex:  # noqa: BLE001 — 데우기가 실패해도 견본은 만들어 봅니다
+        print(f'데우기 실패(계속합니다): {ex}', flush=True)
+        return
+    print(f'데우기 끝({time.time() - t0:.1f}초, 시간에 넣지 않음).', flush=True)
+
+
 def _finish(out, rows, takes):
     (out / 'index.html').write_text(render_index(rows, takes), encoding='utf-8')
     with open(out / 'log.jsonl', 'w', encoding='utf-8') as f:
@@ -140,6 +155,8 @@ def main(argv=None):
     out.mkdir(parents=True, exist_ok=True)
     maker = build.Maker()
     maker.ready()
+    if items:
+        warm_up(maker, items[0])
     rows = []
     try:
         for item in items:
