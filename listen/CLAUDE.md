@@ -22,4 +22,28 @@
 - **브라우저 기본 음성(speechSynthesis)을 어디에서도 쓰지 않는다.** 소리를 못 받으면 "소리를 불러오지 못했어요"와 [다시 시도]만.
 - 크레딧은 `'AI 음성 — '` 으로 시작. 강조색 `--accent: #B5179E`(자매 사이트와 겹치지 않는다).
 - 개발 서버 포트: 사이트 8796(`.claude/launch.json` 의 `listen`), 듣기 점검 8797(`listen-voice`).
+
+## 소리 (`scripts/voice/`, 파이썬)
+
+맥에서 하는 순서는 **`docs/맥_소리_작업.md`**(선생님용 안내, 복사해 붙이는 명령)에 있다.
+
+- **소리는 집 맥에서만 만든다**(VoiceStudio, localhost:3900). 받아쓰기 `dictation/scripts/voice/` 를 **복사해** 문장 하나에 소리 하나로 고쳤다 —
+  공통 도구로 빼지 않는다(받아쓰기 폴더를 고치면 받아쓰기가 다시 발행된다). 목소리 `refs/teacher.wav` 도 받아쓰기와 같은 파일이다.
+- 엔진 VoxCPM2(Apache-2.0). 크레딧 `'AI 음성 — '`(`engine.CREDIT` → `voice.json` 의 `credit`). VoiceStudio AudioSeal 워터마크는 켜 둔다
+  (`/watermark/status` 의 `invisible_enabled: true`).
+- 파이썬 환경은 받아쓰기 것을 같이 쓴다 — `~/.venvs/jjam-dictation`. 시험: `cd scripts/voice && ~/.venvs/jjam-dictation/bin/python -m unittest`
+  (VoiceStudio·받아쓰기 모델 없이 돈다. 윈도우에서도 numpy·soundfile·imageio-ffmpeg 가 있으면 돈다).
+- 읽는 방식(`engine.TWICE` — 두 번 읽혀 앞의 것만 쓰기, 끝소리 잘림 대책)과 후보 수(`build.TAKES`, 기본 4)는 견본 `samples.py`
+  (1·5·10·13·15단계 × 두 번 읽기 켬/끔, `samples-out/index.html`, 커밋 안 함)을 듣고 정한다. 후보 하나 시간 × TAKES × 300 이 하룻밤 안에 들게.
+- 만들기 `build.py`(바뀐 것만, `--stage N`·`--only <id…>`·`--redo`·`--more`, 후보는 `cand/<id>/`, 커밋 안 함) → 듣기 점검 `listen.py`
+  (http://localhost:8797/). `build.py` 는 `caffeinate -i` 로 감싸고 덮개를 연 채 둔다.
+  `build.py` 가 도는 동안 듣기 화면의 [이것으로](다시 굽기)는 누르지 않는다 — 둘이 `voice.json` 을 함께 쓴다. [통과]는 괜찮다.
+- 후보 seed 는 `seed + k × 101` — `--redo` 는 **같은 소리를 다시 낸다**. 후보가 다 별로면 `--more --only <id…>`(앞 후보는 두고 다른 seed 로 더,
+  듣기 점검을 통과한 소리는 그대로). 엔진이 잘못 읽는 말은 `sentences.json` 에 `say`(소리 나는 대로)를 적는다 — 글 해시에 들어가 다시 굽게 된다.
+- `voice.json` 꼴: `clips[id] = { file: 'audio/<id>-<소리 해시>.mp3', dur, take, heard, build_hash, text_hash }`. 손으로 고치지 않는다.
+  `voice-picks.json` = `{ "<id>": 후보 번호 }`(사람이 고른 후보), `listened.json` = `{ passed: [소리 해시] }`(듣기 점검 통과).
+  `text_hash` 는 `validate-data.mjs` 의 `textHash` 와 같은 값이다(`test_build.py` 에 node 로 낸 고정값).
+- 거르기(`judge.py`)는 '떨어뜨리기'에만 쓴다: 빈 결과 · 음절 수 차이(1~30음절 ±1, 31~45음절 ±2 — `syllable_slack`) · 전혀 다른 말(0.6 미만) ·
+  긴 쉼. 맞는 답은 `text`·`alt`(받아쓰기 모델이 숫자를 '12'로 적는 경우)·`say`. 긴 쉼은 문장 안 0.8초, 두 문장짜리 글의 문장 사이(가장 긴 쉼부터
+  마침표 수만큼)는 1.2초까지 봐준다. 바르게 읽었는지는 사람이 듣기 점검에서 판단한다.
 - 화면 기준 1280×720 에서 스크롤 없이 한 화면. 고친 뒤 이 크기에서 본다.
