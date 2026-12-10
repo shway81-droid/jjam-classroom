@@ -113,3 +113,26 @@ test('num: 낱말 가운데 글자는 자리가 아니다', () => {
   assert.deepEqual(r.ambiguous, []);
   assert.deepEqual(findNumSlots('오세요', ['세']).missing, ['세']);
 });
+
+// ── 보강 2차 ──
+for (const [x, y] of [['못해', '모태'], ['맞히다', '마치다']]) {
+  for (const [p, q] of [[x, y], [y, x]]) {
+    test(`fold: ${p} = ${q}`, () => {
+      assert.deepEqual(fold(p), fold(q));
+      assert.equal(fold(p).length, [...p].length);
+    });
+  }
+}
+
+test('섞어 쓴 alt 는 남은 숫자 낱말의 자리를 지킨다', () => {
+  const s = {
+    text: '세 마리와 네 마리가 왔다',
+    num: ['세', '네'],
+    alt: ['3마리와 4마리가 왔다', '3마리와 네 마리가 왔다', '세 마리와 4마리가 왔다'],
+  };
+  assert.equal(judge(s, '3마리와 세 마리가 왔다').ok, false); // 기억 틀림
+  assert.equal(judge(s, '3마리와 네 마리가 왔다').ok, true);
+  assert.equal(judge(s, '세 마리와 4마리가 왔다').ok, true);
+  assert.equal(judge(s, '3마리와 4마리가 왔다').ok, true);
+  assert.equal(judge(s, '세 마리와 네 마리가 왔다').ok, true);
+});

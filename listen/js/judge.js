@@ -38,7 +38,7 @@ function scan(text) {
 }
 
 const ASP_H = { ㄱ: 'ㅋ', ㄷ: 'ㅌ', ㅈ: 'ㅊ' }; // ㅎ 받침 + ㄱ·ㄷ·ㅈ
-const ASP_T = { ㄱ: 'ㅋ', ㄷ: 'ㅌ', ㅂ: 'ㅍ', ㅈ: 'ㅊ' }; // ㄱ·ㄷ·ㅂ·ㅈ 받침 + ㅎ
+const ASP_T = { ㄱ: 'ㅋ', ㄷ: 'ㅌ', ㅅ: 'ㅌ', ㅆ: 'ㅌ', ㅌ: 'ㅌ', ㅂ: 'ㅍ', ㅈ: 'ㅊ', ㅊ: 'ㅊ' }; // ㄱ·ㄷ·ㅅ·ㅆ·ㅌ·ㅂ·ㅈ·ㅊ 받침 + ㅎ
 const tailOf = (j) => SPLIT[j] ?? ['', j]; // [남는 받침, 끝 자음]
 
 function foldTokens(toks) {
@@ -64,10 +64,10 @@ function foldTokens(toks) {
       a.jong = keep;
       b.cho = ASP_H[b.cho];
     } else if (b.cho === 'ㅎ' && ASP_T[tail]) {
-      // 축하[추카] · 입학[이팍] · 맏형[마텽] · 닫히다[다치다]
+      // 축하[추카] · 입학[이팍] · 맏형[마텽] · 못해[모태] · 닫히다[다치다] · 맞히다[마치다]
       a.jong = keep;
       b.cho = ASP_T[tail];
-      if (tail === 'ㄷ' && b.jung === 'ㅣ') b.cho = 'ㅊ';
+      if ((tail === 'ㄷ' || tail === 'ㅌ') && b.jung === 'ㅣ') b.cho = 'ㅊ';
     }
   }
   // ② 남은 받침은 대표음으로, ③ 모음은 소리가 같은 것끼리
@@ -118,7 +118,7 @@ export function findNumSlots(text, num) {
     if (at === undefined) { missing.push(w); continue; }
     if (starts.some((i) => i < at)) ambiguous.push(w);
     from = at + wc.length;
-    const before = chars.slice(0, at).filter(isSyllable).length;
+    const before = chars.slice(0, at).filter((c) => isSyllable(c) || isDigit(c)).length; // 토큰 자리(alt 의 숫자도 한 토큰)
     for (let k = 0; k < wc.filter(isSyllable).length; k++) slots.add(before + k);
   }
   return { slots, ambiguous, missing };
@@ -145,7 +145,9 @@ export function judge(sentence, input) {
   if (!got.length) return { ok: false, empty: true };
   if (passes(sentence.text, got, findNumSlots(sentence.text, sentence.num).slots)) return { ok: true, empty: false };
   for (const alt of sentence.alt || []) {
-    if (passes(alt, got, new Set())) return { ok: true, empty: false };
+    // alt 에 숫자로 바뀌지 않고 남은 num 낱말은 그 자리를 그대로 지킨다(섞어 쓴 표기)
+    const kept = (sentence.num || []).filter((w) => findNumSlots(alt, [w]).missing.length === 0);
+    if (passes(alt, got, findNumSlots(alt, kept).slots)) return { ok: true, empty: false };
   }
   return { ok: false, empty: false };
 }

@@ -85,6 +85,17 @@ export function validate(data, voice, listened, { publish = false, exists = () =
     if (hasNum) {
       const r = findNumSlots(text, s.num);
       for (const w of r.missing) bad(`num "${w}" 이(가) text 의 어절 첫머리에 차례로 나오지 않습니다`);
+      const want = {};
+      for (const w of s.num) want[w] = (want[w] || 0) + 1;
+      const cs = [...text];
+      for (const [w, n] of Object.entries(want)) {
+        const wc = [...w];
+        let found = 0;
+        for (let i = 0; wc.length && i + wc.length <= cs.length; i++) {
+          if ((i === 0 || cs[i - 1] === ' ') && wc.every((c, k) => cs[i + k] === c)) found++;
+        }
+        if (found > n) bad(`num "${w}" 이(가) 어절 첫머리에 ${found}번 나오는데 num 에는 ${n}번만 적혀 있습니다 — 뒤의 것은 지켜지지 않습니다`);
+      }
       for (const w of r.ambiguous) bad(`num "${w}" 이(가) 앞 어절에도 있어 자리가 헷갈립니다 — 낱말이나 num 을 바꾸세요`);
     }
     if (hasAlt) {

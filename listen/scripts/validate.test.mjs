@@ -98,3 +98,9 @@ test('s11-01 — 숫자만 쓴 것·섞어 쓴 것 모두 통과', async () => {
   }
   assert.equal(judge(d, t.replace('일곱', '여덟')).ok, false);
 });
+
+test('num 낱말이 어절 첫머리에 num 에 적은 것보다 많이 나오면 오류', () => {
+  const s = { id: 's08-01', stage: 8, text: '세 마리와 세 마리가 수요일마다 수영장에서 라면을 먹는다', num: ['세'], alt: ['3마리와 세 마리가 수요일마다 수영장에서 라면을 먹는다'] };
+  assert.ok(run([s]).some((m) => /번만/.test(m)), run([s]).join('\n'));
+  assert.ok(!run([{ ...s, num: ['세', '세'] }]).some((m) => /번만/.test(m)));
+});
