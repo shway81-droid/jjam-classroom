@@ -81,3 +81,23 @@ test('checkName — 띄어쓰기로 쪼갠 금칙어도 막는다', () => {
   assert.equal(checkName('바 보').ok, false);
   assert.equal(checkName('바  보').why, '다른 이름을 써 주세요');
 });
+
+// ── 최종 검토 반영: 순위표에 욕설이 오르지 않게 ──
+test('checkName — 초성만 쓴 욕(ㅅㅂ·ㅂㅅ)과 홀로 쓴 자모는 막는다', () => {
+  for (const n of ['ㅅㅂ', 'ㅂㅅ', 'ㅆㅂ', 'ㅅ ㅂ', '하늘ㅋ', 'ㅏ']) {
+    assert.deepEqual(checkName(n), { ok: false, why: '글자를 끝까지 이어서 써 주세요' }, n);
+  }
+});
+
+test('checkName — 이름 전용 욕설 목록, 띄어 써도 막는다', () => {
+  for (const n of ['시발', '씨발놈', '개새끼', '병신', '존나', '지랄', '시 발', '개 새 끼', '존  나', '나는새끼곰']) {
+    assert.deepEqual(checkName(n), { ok: false, why: '다른 이름을 써 주세요' }, n);
+  }
+});
+
+test('checkName — 보통 이름은 그대로 받는다', () => {
+  for (const n of ['하늘별', '김민준', '이서연', '졸라맨', '3반최고', '박 지 우']) {
+    assert.equal(checkName(n).ok, true, n);
+  }
+  assert.equal(checkName('3반최고').name, '3반최고'); // 숫자는 이름 자판에 없어 칠 수 없지만, 들어와도 전처럼 그대로 둔다
+});

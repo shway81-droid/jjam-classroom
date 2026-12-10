@@ -440,6 +440,8 @@ body > .kb { display: none; } /* 쓸 자리에 옮겨 붙기 전 */
 }
 /* 숫자 줄 — 자주 쓰지 않으니 낮고 작게 */
 .kb-nums .kb-key { height: 50px; font-size: 1.45rem; color: var(--ink-soft); background: color-mix(in srgb, var(--accent) 4%, #fff); }
+/* 이름 쓰기에서는 숫자를 받지 않으므로(app.js onDigit) 숫자 줄을 숨긴다 — 자판이 문제 화면으로 돌아가면 다시 보인다 */
+#kb-slot-name .kb-nums { display: none; }
 .kb-key.is-down, .kb-key:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--outline-variant); background: var(--surface); }
 .kb-key svg { width: 34px; height: 34px; }
 .kb-back, .kb-space, .kb-shift { background: var(--surface-high); color: var(--accent-deep); font-size: 1.25rem; }

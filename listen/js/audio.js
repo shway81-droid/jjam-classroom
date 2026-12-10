@@ -11,16 +11,34 @@ export function clipUrl(voice, id) {
   return (c && c.file) || null;
 }
 
-/** 소리 하나를 끝까지 받아 본다. 실패하면 reject(Error(LOAD_ERROR)). */
-export async function loadClip(url, fetchFn = (u) => fetch(u)) {
-  try {
-    const res = await fetchFn(url);
+/** 소리 받기를 기다리는 한도. 망이 멈춰 응답이 끝내 안 오면 이만큼 뒤 실패로 보고 [다시 시도]를 띄운다. */
+export const LOAD_TIMEOUT_MS = 15000;
+
+/** 소리 하나를 끝까지 받아 본다. 실패하거나 timeoutMs 안에 못 받으면 reject(Error(LOAD_ERROR)).
+    fetchFn(url, { signal }) 과 timeoutMs 는 시험용 주입. */
+export async function loadClip(url, fetchFn = (u, init) => fetch(u, init), { timeoutMs = LOAD_TIMEOUT_MS } = {}) {
+  const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+  let timer;
+  const timeout = new Promise((_, reject) => {
+    timer = setTimeout(() => {
+      if (ctrl) ctrl.abort();
+      reject(new Error(`${url}: ${timeoutMs}ms 안에 받지 못함`));
+    }, timeoutMs);
+  });
+  const load = (async () => {
+    const res = await fetchFn(url, ctrl ? { signal: ctrl.signal } : undefined);
     if (!res || !res.ok) throw new Error(`${url}: ${res ? res.status : '응답 없음'}`);
     if (typeof res.arrayBuffer === 'function') await res.arrayBuffer(); // 중간에 끊기면 여기서 실패한다
+  })();
+  try {
+    await Promise.race([load, timeout]);
   } catch (err) {
+    load.catch(() => {}); // 시간이 다 된 뒤 늦게 오는 실패(abort)는 버린다
     const e = new Error(LOAD_ERROR);
     e.cause = err;
     throw e;
+  } finally {
+    clearTimeout(timer);
   }
 }
 

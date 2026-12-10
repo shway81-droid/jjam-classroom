@@ -8,7 +8,7 @@
 ## 규칙
 
 - 빌드 도구 없음. Vanilla HTML/CSS/JS(ES modules). 외부 CDN·라이브러리·폰트 의존 금지. `package.json` 에 dependencies 없음. 줄바꿈 LF.
-- `npm test` = `node --test` + `check-font-coverage`(데이터 검증 `validate-data` 는 B2 에서 더한다).
+- `npm test` = `node --test` + `validate-data`(문장 데이터 검증) + `check-font-coverage`.
 - `shared/jjam-switcher.js`, `scripts/check-font-coverage.mjs`, `assets/fonts/*` 다섯 파일은 **생성물이다. 손으로 고치지 마라.**
   루트에서 `node scripts/sync-shared.mjs` 로만 맞춘다. `game/` 의 공통 파일·폰트 서브셋도 고치지 않는다.
 - 다른 사이트 폴더(특히 `dictation/`)·`home/`·`scripts/gen-og.mjs`·발행 워크플로는 발행 등록(E) 전까지 고치지 않는다.

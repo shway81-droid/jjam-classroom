@@ -3,7 +3,7 @@
    이름은 학생이 쓰므로 길이와 금칙어를 여기서 걸러 낸다. */
 
 import { STAGES, MAX_LIVES, BOARD_SIZE, NAME_MAX } from './stages.js';
-import { violations } from './banned.js';
+import { violations, NAME_SWEARS } from './banned.js';
 
 /** @typedef {{name:string, stage:number, replays:number, lives:number, at:string}} Entry */
 
@@ -57,12 +57,18 @@ export function removeAt(board, index) {
   return board.filter((_, i) => i !== index);
 }
 
-/** 앞뒤 공백을 자르고, NAME_MAX 글자까지만 남기고, 금칙어를 거른다. */
+// 홀로 쓴 자모(호환 자모 U+3131–U+318E) — 이름에는 완성된 글자만 받는다.
+const LONE_JAMO = /[\u3131-\u318E]/;
+
+/** 앞뒤 공백을 자르고, NAME_MAX 글자까지만 남기고, 홀로 쓴 자모·금칙어·욕설을 거른다. */
 export function checkName(name) {
   const trimmed = typeof name === 'string' ? name.trim() : '';
   if (!trimmed) return { ok: false, why: '이름을 써 주세요' };
   const cut = [...trimmed].slice(0, NAME_MAX).join('').trim();
-  // 띄어쓰기로 금칙어를 쪼개 쓰는 것도 막는다
-  if (violations(cut).length > 0 || violations(cut.replace(/\s+/g, '')).length > 0) return { ok: false, why: '다른 이름을 써 주세요' };
+  if (LONE_JAMO.test(cut)) return { ok: false, why: '글자를 끝까지 이어서 써 주세요' };
+  // 띄어쓰기(와 한글 아닌 글자)로 금칙어를 쪼개 쓰는 것도 막는다
+  const squeezed = cut.replace(/[^\uAC00-\uD7A3]/g, '');
+  const bad = (s) => violations(s).length > 0 || NAME_SWEARS.test(s);
+  if (bad(cut) || bad(squeezed)) return { ok: false, why: '다른 이름을 써 주세요' };
   return { ok: true, name: cut };
 }

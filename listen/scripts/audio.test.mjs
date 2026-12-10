@@ -1,7 +1,7 @@
 // 소리 받기·재생 테스트 — 가짜 fetch·가짜 Audio 로 (계획 Task B5)
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { clipUrl, loadClip, createPlayer, warmUp, LOAD_ERROR } from '../js/audio.js';
+import { clipUrl, loadClip, createPlayer, warmUp, LOAD_ERROR, LOAD_TIMEOUT_MS } from '../js/audio.js';
 
 test('clipUrl — 있는 id 는 파일, 없으면 null', () => {
   const voice = { clips: { a: { file: 'audio/a-1234567890.mp3', dur: 2 } } };
@@ -93,4 +93,24 @@ test('sfx — Node 에서 불러와도 던지지 않고 호출도 무해하다',
   const { sfx, devTone } = await import('../js/sfx.js');
   for (const k of ['countdown', 'correct', 'wrong', 'over', 'record']) sfx[k]();
   devTone(1);
+});
+
+// ── 최종 검토 반영: 응답이 끝내 안 오면 "소리를 받고 있어요…" 에 멈추지 않는다 ──
+test('loadClip — 응답이 오지 않으면 시간 한도 뒤 LOAD_ERROR, 받던 요청은 끊는다', async () => {
+  assert.equal(LOAD_TIMEOUT_MS, 15000);
+  let signal = null;
+  const never = (u, init) => { signal = init && init.signal; return new Promise(() => {}); };
+  const t0 = Date.now();
+  await assert.rejects(loadClip('u', never, { timeoutMs: 30 }), { message: LOAD_ERROR });
+  assert.ok(Date.now() - t0 < 1000);
+  assert.equal(signal.aborted, true);
+});
+
+test('loadClip — 응답은 왔는데 몸통이 끝나지 않아도 시간 한도 뒤 LOAD_ERROR', async () => {
+  const stalled = async () => ({ ok: true, arrayBuffer: () => new Promise(() => {}) });
+  await assert.rejects(loadClip('u', stalled, { timeoutMs: 30 }), { message: LOAD_ERROR });
+});
+
+test('loadClip — 한도 안에 받으면 그대로 통과(타이머가 남지 않는다)', async () => {
+  await loadClip('u', async () => ({ ok: true, arrayBuffer: async () => new ArrayBuffer(1) }), { timeoutMs: 50 });
 });

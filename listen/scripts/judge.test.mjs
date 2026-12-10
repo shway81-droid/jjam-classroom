@@ -1,4 +1,4 @@
-// 판정 시험 — 설계 5절 표의 13개 행을 그대로 박았다.
+// 판정 시험 — 설계 5절 표의 14개 행을 그대로 박았다(14번째 준말 행은 2026-12-10 최종 검토에서 더함).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { fold, judge, diffMarks, findNumSlots } from '../js/judge.js';
@@ -11,6 +11,7 @@ const PENG = {
   alt: ['펭귄 3마리가 수요일마다 수영장에서 라면을 끓여 먹는다'],
 };
 const DOG = { text: '강아지가 꽃도 먹었다' };
+const MOON = { text: '천문대 망원경으로 달을 보았더니 토끼 네 마리가 절구로 떡을 만들다가 손을 흔들었다', num: ['네'] };
 
 const ROWS = [
   [ORI, '오리가피자를굽는다', true],
@@ -26,6 +27,7 @@ const ROWS = [
   [ORI, '오리가 피자를 구웠다', false],
   [REF, '우리 집 냉장구가 밤마다 노래를 부른다', true],
   [ORI, '오리가 피지를 굽는다', false],
+  [MOON, '천문대 망원경으로 달을 봤더니 토끼 네 마리가 절구로 떡을 만들다가 손을 흔들었다', true],
 ];
 
 ROWS.forEach(([s, input, ok], i) => {
@@ -135,4 +137,85 @@ test('섞어 쓴 alt 는 남은 숫자 낱말의 자리를 지킨다', () => {
   assert.equal(judge(s, '세 마리와 4마리가 왔다').ok, true);
   assert.equal(judge(s, '3마리와 4마리가 왔다').ok, true);
   assert.equal(judge(s, '세 마리와 네 마리가 왔다').ok, true);
+});
+
+// ── 최종 검토 반영: 자판을 두 번 눌러 생긴 홀로 자모, 준말 ──
+const FROG = { text: '개구리들이 연못에서 합창 연습을 한다' }; // s05-06, 16음절 → 여유 1
+
+test('홀로 자모: 끝에 모음을 한 번 더 누른 것(…한다ㅏ)은 오타 하나로 통과', () => {
+  assert.equal(judge(FROG, '개구리들이 연못에서 합창 연습을 한다ㅏ').ok, true);
+});
+
+test('홀로 자모: 낱말 가운데 자음을 한 번 더 누른 것(합ㅂ창)은 오타 하나로 통과', () => {
+  assert.equal(judge(FROG, '개구리들이 연못에서 합ㅂ창 연습을 한다').ok, true);
+});
+
+test('홀로 자모: 여유를 넘게 끼우면 탈락(16음절, 여유 1에 둘)', () => {
+  assert.equal(judge(FROG, '개구리들이 연못에서 합ㅂ창 연습을 한다ㅏ').ok, false);
+  assert.equal(judge(FROG, '개구리들이 연못에서 합창 연습을 한다ㅏㅏ').ok, false);
+  assert.equal(judge(FROG, '개구리들이 연못에서 합창 연습을 헌다ㅏ').ok, false); // 오타 하나 + 홀로 자모 하나
+});
+
+test('홀로 자모: 모음이 빠져 자음만 남은 것(한ㄷ)은 전처럼 자모 하나 오타', () => {
+  assert.equal(judge(FROG, '개구리들이 연못에서 합창 연습을 한ㄷ').ok, true);
+});
+
+test('홀로 자모: 끼운 자모를 건너뛰고 받침이 넘어가는 소리를 본다(먹ㅇ어 = 먹어)', () => {
+  const s = { text: '염소 다섯 마리가 교실에 들어와 출석부를 먹어 치웠다', num: ['다섯'] }; // 21음절 → 여유 2
+  assert.equal(judge(s, '염소 다섯 마리가 교실에 들어와 출석부를 먹ㅇ어 치웠다').ok, true);
+});
+
+test('홀로 자모: 10음절 미만은 여유 0 이라(설계 5절 3번) 끝에 덧붙은 자모 하나도 탈락', () => {
+  assert.equal(judge({ text: '라면이 목욕을 한다' }, '라면이 목욕을 한다ㅏ').ok, false);
+  assert.equal(judge({ text: '라면이 목욕을 한다' }, '라면이 목욕을 한다').ok, true);
+});
+
+test('홀로 자모만 쓴 입력은 비어 있지는 않지만 탈락', () => {
+  assert.deepEqual(judge(FROG, 'ㅏ'), { ok: false, empty: false });
+});
+
+for (const [x, y] of [['보았더니', '봤더니'], ['되었다', '됐다'], ['주었다', '줬다'], ['두었다', '뒀다'], ['되었다', '됬다'], ['나왔다', '나왓다']]) {
+  for (const [p, q] of [[x, y], [y, x]]) {
+    test(`준말: ${p} 정답에 ${q} 도 통과`, () => {
+      assert.deepEqual(fold(p), fold(q));
+      assert.equal(judge({ text: `동생이 ${p}` }, `동생이 ${q}`).ok, true); // 짧은 문장(여유 0)에서도
+    });
+  }
+}
+
+test('준말: 펴도 음절이 빠진 것은 그대로 탈락(봤다/보다, 구웠다/굽는다)', () => {
+  assert.equal(judge({ text: '동생이 봤다' }, '동생이 보다').ok, false);
+  assert.equal(judge(ORI, '오리가 피자를 구웠다').ok, false);
+});
+
+test('준말: 숫자 낱말 자리는 준말을 편 뒤에도 그 낱말에 있다 — s11-03(보았더니 … 네 마리)', () => {
+  const s = {
+    text: '천문대 망원경으로 달을 보았더니 토끼 네 마리가 절구로 떡을 만들다가 손을 흔들었다',
+    num: ['네'],
+    alt: ['천문대 망원경으로 달을 보았더니 토끼 4마리가 절구로 떡을 만들다가 손을 흔들었다'],
+  };
+  assert.equal(judge(s, '천문대 망원경으로 달을 봤더니 토끼 네 마리가 절구로 떡을 만들다가 손을 흔들었다').ok, true);
+  assert.equal(judge(s, '천문대 망원경으로 달을 봤더니 토끼 4마리가 절구로 떡을 만들다가 손을 흔들었다').ok, true);
+  assert.equal(judge(s, '천문대 망원경으로 달을 봤더니 토끼 세 마리가 절구로 떡을 만들다가 손을 흔들었다').ok, false);
+});
+
+test('준말: 정답 쪽 준말이 숫자 낱말 앞에 있어도 자리가 밀리지 않는다', () => {
+  const s = { text: '강아지가 집에 왔다 고양이 세 마리도 왔다', num: ['세'], alt: ['강아지가 집에 왔다 고양이 3마리도 왔다'] };
+  assert.deepEqual([...findNumSlots(s.text, s.num).slots], [11]); // 펴기 전 번호 — 왔 은 한 자리
+  assert.equal(judge(s, '강아지가 집에 오았다 고양이 세 마리도 왔다').ok, true);
+  assert.equal(judge(s, '강아지가 집에 왔다 고양이 3마리도 왔다').ok, true);
+  assert.equal(judge(s, '강아지가 집에 왔다 고양이 네 마리도 왔다').ok, false);
+  assert.equal(judge(s, '강아지가 집에 왔다 고양이 시 마리도 왔다').ok, false); // 숫자 자리는 자모 하나(ㅔ→ㅣ)도 안 봐준다
+});
+
+test('diffMarks — 준말과 본딧말은 칠하지 않는다', () => {
+  const r = diffMarks('달을 보았더니', '달을 봤더니');
+  assert.deepEqual(r.answer, new Array(7).fill(false));
+  assert.deepEqual(r.input, new Array(6).fill(false));
+});
+
+test('전에 통과하던 자모 하나 오타는 그대로 통과 — 모음을 빠뜨린 감ㄱ에, 준말의 자모 하나(나았다 ← 나왔다)', () => {
+  assert.equal(judge({ text: '선풍기가 감기에 걸렸다' }, '선풍기가 감ㄱ에 걸렸다').ok, true); // 10음절 → 여유 1
+  assert.equal(judge({ text: '오늘 급식에 공룡 알이 나왔다' }, '오늘 급식에 공룡 알이 나았다').ok, true);
+  assert.equal(judge({ text: '강아지가 산책 가자고 목줄을 물고 왔다' }, '강아지가 산책 가자고 목줄을 물고 았다').ok, true);
 });

@@ -7,7 +7,7 @@
    - 소리가 나는 동안(다시 듣기 포함) 자판이 잠긴다. 대화상자가 열려 있어도 잠긴다.
    - 한 번에 소리 하나. 멈췄거나 다른 소리로 바뀐 소리의 끝은 무시한다(playToken).
    - 판을 버리면(처음으로) session 이 늘어, 그 판의 늦게 온 결과(소리 받기·타이머)는 버린다.
-   - ?dev=1 이면 소리 없는 문장도 내고(삐 소리로 대신), 문제 화면 아래에 정답을 작게 보인다(시험용). */
+   - ?dev=1 이면(localhost·127.0.0.1·[::1] 에서만) 소리 없는 문장도 내고(삐 소리로 대신), 문제 화면 아래에 정답을 작게 보인다(시험용). */
 
 import { STAGES, BOARD_SIZE, NAME_MAX, CORRECT_SHOW_MS, rate } from './stages.js';
 import { createComposer } from './ime.js';
@@ -23,7 +23,8 @@ import { renderHearts, renderStageBar, renderBoard, renderDiff, confetti } from 
 import { bindTeacher, bindFullscreen, openModal } from './teacher.js';
 
 const $ = (id) => document.getElementById(id);
-const DEV = new URLSearchParams(location.search).get('dev') === '1';
+// 개발 모드는 이 컴퓨터에서 띄운 사이트에서만 — 발행된 사이트에서 ?dev=1 로 정답을 보거나 순위표를 채우지 못하게.
+const DEV = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname) && new URLSearchParams(location.search).get('dev') === '1';
 const TYPED_MAX = 100; // 입력 칸이 넘치지 않게 — 가장 긴 문장(45음절 + 띄어쓰기)보다 넉넉히
 const COUNT_MS = 800;
 const RESULT_HOME_MS = 9000; // 순위표에 못 든 결과는 잠깐 보여 주고 첫 화면으로

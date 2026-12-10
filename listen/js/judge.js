@@ -1,6 +1,7 @@
 /* —— 너그러운 판정 [순수] ——
    맞춤법·띄어쓰기·문장부호·자판 오타(자모 하나)는 봐주고, 낱말·조사·어미·숫자·순서가 다른 것(잘못 들은 것·잊은 것)은 잡는다.
-   설계 5절. 받아쓰기의 판정과 별개로 이 사이트 규칙으로 둔다. */
+   설계 5절. 받아쓰기의 판정과 별개로 이 사이트 규칙으로 둔다.
+   2026-12-10 최종 검토: 자판을 두 번 눌러 생긴 홀로 자모는 건너뛰되 오타 하나로 세고, 준말(봤·됐·줬·뒀)은 양쪽을 펴서 본다. */
 import { decompose, isSyllable } from './hangul.js';
 
 // 겹받침을 [앞에 남는 받침, 뒤 글자로 넘어갈(또는 거센소리가 될) 끝 자음]으로 가른다.
@@ -78,12 +79,49 @@ function foldTokens(toks) {
   return toks;
 }
 
-/** 글을 접은 토큰 열로. 토큰 수 = 한글 음절·숫자·홀로 자모 수(공백·부호는 버림). */
-export function fold(text) {
-  return foldTokens(scan(text)).map(({ cho, jung, jong }) => ({ cho, jung, jong }));
+const isNumTok = (t) => isDigit(t.cho);
+/** 홀로 쓴 자모(ㄱ·ㅏ 따위) 토큰 — 정답에는 없고, 아이 입력에서 자판을 두 번 누르면 생긴다. */
+const isLone = (t) => !isNumTok(t) && !(t.cho && t.jung);
+
+// 준말을 본딧말로 편다 — 봤/보았, 됐/되었, 줬/주었, 뒀/두었. 양쪽을 다 펴므로 어느 쪽으로 써도 같다.
+// 받침 ㅅ 도 편다: 아이들이 왔다를 왓다로 흔히 쓰는데(소리 같음), ㅆ 만 펴면 둘의 음절 수가 갈라진다.
+// ㅚ+ㅆ(됬다)은 표준이 아니지만 됐다를 그렇게 쓰는 아이가 많아 ㅙ 와 같이 편다(ㅙ·ㅚ 는 원래 같은 소리로 접는다).
+const CONTRACT = { ㅘ: ['ㅗ', 'ㅏ'], ㅝ: ['ㅜ', 'ㅓ'], ㅙ: ['ㅚ', 'ㅓ'], ㅚ: ['ㅚ', 'ㅓ'] };
+function expand(toks) {
+  const out = [];
+  for (const t of toks) {
+    const c = t.cho && CONTRACT[t.jung];
+    if (c && (t.jong === 'ㅆ' || t.jong === 'ㅅ')) {
+      out.push({ ...t, jung: c[0], jong: '' }, { ...t, cho: 'ㅇ', jung: c[1] });
+    } else out.push(t);
+  }
+  return out;
 }
 
-const isNumTok = (t) => isDigit(t.cho);
+/** 글 → 접은 토큰 열. src = 펴기 전 토큰 번호(숫자 낱말 자리와 맞대는 번호), count = 펴기 전 토큰 수.
+    open: 준말을 편다. skip: 홀로 쓴 자모를 자리에 두되, 소리 바뀜(연음 따위)은 그것을 건너뛰고 앞뒤 음절끼리 본다
+    (먹ㅇ어 = 먹어). skip 이 아니면 홀로 자모가 소리 바뀜을 막는다(모음을 빠뜨린 감ㄱ에 는 감기에 와 자모 하나 차이). */
+function prepare(text, { open = true, skip = true } = {}) {
+  const raw = scan(text);
+  raw.forEach((t, i) => { t.src = i; });
+  const toks = open ? expand(raw) : raw;
+  foldTokens(skip ? toks.filter((t) => !isLone(t)) : toks);
+  return { toks, count: raw.length };
+}
+
+// 판정은 아래 읽기 방식 가운데 하나라도 통과하면 통과다. 마지막 것이 준말 펴기·홀로 자모 건너뛰기를 더하기 전의 판정이라,
+// 그때 통과하던 입력은 지금도 통과한다(나았다 ← 나왔다 의 자모 하나 오타처럼 펴면 음절 수가 갈라지는 것).
+const READINGS = [
+  { open: true, skip: true },
+  { open: true, skip: false },
+  { open: false, skip: true },
+  { open: false, skip: false },
+];
+
+/** 글을 접은 토큰 열로. 토큰 수 = 한글 음절·숫자·홀로 자모 수(공백·부호는 버림), 준말(봤·됐·줬·뒀)은 두 토큰. */
+export function fold(text) {
+  return prepare(text).toks.map(({ cho, jung, jong }) => ({ cho, jung, jong }));
+}
 
 /** 토큰 둘이 다른 성분 수(0~3). 숫자는 같으면 0, 다르면 3. */
 function dist(a, b) {
@@ -124,38 +162,52 @@ export function findNumSlots(text, num) {
   return { slots, ambiguous, missing };
 }
 
-function passes(answerText, input, slots) {
-  const a = fold(answerText);
-  const b = input;
-  if (a.length !== b.length) return false;
-  const allow = Math.floor(a.length / 10);
-  let ones = 0;
-  for (let i = 0; i < a.length; i++) {
-    const d = dist(a[i], b[i]);
-    if (d > 1) return false;
-    if (slots.has(i) && d !== 0) return false;
-    if (d === 1) ones++;
+/* 정답 토큰마다 입력 토큰 하나가 차례로 짝을 짓는다(자모 하나까지 다를 수 있다, 숫자 낱말 자리는 똑같이).
+   입력에 홀로 쓴 자모가 끼어 있으면(굽는다ㅏ · 합ㅂ창 — 자판을 두 번 누른 것) 짝 없이 건너뛸 수 있고,
+   그 하나도 자모 하나 오타로 센다. 정답 토큰은 건너뛸 수 없다 — 음절이 빠지면 탈락.
+   오타 수의 가장 작은 값이 여유(펴기 전 정답 음절 10개마다 1) 안이면 통과. */
+function passes(answerText, b, slots, reading) {
+  const { toks: a, count } = prepare(answerText, reading);
+  const allow = Math.floor(count / 10);
+  const n = a.length;
+  const m = b.length;
+  const f = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(Infinity));
+  f[0][0] = 0;
+  for (let i = 0; i <= n; i++) {
+    for (let j = 0; j <= m; j++) {
+      const v = f[i][j];
+      if (v > allow) continue;
+      if (j < m && isLone(b[j]) && v + 1 < f[i][j + 1]) f[i][j + 1] = v + 1;
+      if (i < n && j < m) {
+        const d = dist(a[i], b[j]);
+        if (d > 1 || (d !== 0 && slots.has(a[i].src))) continue;
+        if (v + d < f[i + 1][j + 1]) f[i + 1][j + 1] = v + d;
+      }
+    }
   }
-  return ones <= allow;
+  return f[n][m] <= allow;
 }
 
 /** 판정. sentence = {text, alt?, num?}. 소리는 같고 글자만 다른 것·자모 하나 오타는 봐주고, 낱말·조사·어미·숫자·순서는 잡는다. */
 export function judge(sentence, input) {
-  const got = fold(input);
-  if (!got.length) return { ok: false, empty: true };
-  if (passes(sentence.text, got, findNumSlots(sentence.text, sentence.num).slots)) return { ok: true, empty: false };
+  if (!scan(input).length) return { ok: false, empty: true };
+  const answers = [{ text: sentence.text, slots: findNumSlots(sentence.text, sentence.num).slots }];
   for (const alt of sentence.alt || []) {
     // alt 에 숫자로 바뀌지 않고 남은 num 낱말은 그 자리를 그대로 지킨다(섞어 쓴 표기)
     const kept = (sentence.num || []).filter((w) => findNumSlots(alt, [w]).missing.length === 0);
-    if (passes(alt, got, findNumSlots(alt, kept).slots)) return { ok: true, empty: false };
+    answers.push({ text: alt, slots: findNumSlots(alt, kept).slots });
+  }
+  for (const reading of READINGS) {
+    const got = prepare(input, reading).toks;
+    if (answers.some((a) => passes(a.text, got, a.slots, reading))) return { ok: true, empty: false };
   }
   return { ok: false, empty: false };
 }
 
 /** 틀림 화면용 — 두 글의 글자마다(원문 글자 기준, 공백·부호는 false) 다른 곳을 true 로. 접은 토큰의 LCS 에 짝이 없는 음절을 칠한다. */
 export function diffMarks(answer, input) {
-  const A = foldTokens(scan(answer));
-  const B = foldTokens(scan(input));
+  const A = prepare(answer).toks;
+  const B = prepare(input).toks;
   const n = A.length;
   const m = B.length;
   const L = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
