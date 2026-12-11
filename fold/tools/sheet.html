@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>종이접기 작품 한눈에 보기 (작업용)</title>
+<!-- 작업용 도구 — 사이트 화면이 아니다. 작품마다 처음·단계별 접은 뒤·완성(꾸미기 포함)을 한 줄로 늘어놓는다.
+     작품을 더하거나 고친 뒤 "완성 모습이 그 작품처럼 보이는가"를 눈으로 보는 마지막 관문(CLAUDE.md '작품 더하기' 3). -->
+<style>
+  body { font-family: system-ui, sans-serif; background: #F6F4EC; margin: 16px; }
+  .row { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; }
+  .row h2 { width: 110px; font-size: 16px; margin: 0; }
+  figure { margin: 0; text-align: center; font-size: 11px; }
+  svg { width: 120px; height: 120px; background: #fff; border: 1px solid #ddd; border-radius: 8px; }
+  svg.big { width: 170px; height: 170px; background: #E6F2E3; }
+</style>
+</head>
+<body>
+<div id="out"></div>
+<script type="module">
+  import { MODELS } from '../js/models.js';
+  import { run, bbox } from '../js/engine.js';
+  const fmt = (n) => n.toFixed(2);
+  const poly = (polys, color) => [...polys].sort((a, b) => a.z - b.z).map((p) =>
+    `<polygon points="${p.pts.map((q) => q.map(fmt).join(',')).join(' ')}" fill="${p.up === 'color' ? color : '#FFFDF8'}" stroke="#3B3B36" stroke-width="1.2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>`).join('');
+  const vb = (polys, pad = 0.15) => {
+    const b = bbox(polys); let w = b.x1 - b.x0, h = b.y1 - b.y0; const s = Math.max(w, h) * (1 + pad * 2);
+    return `${fmt((b.x0 + b.x1) / 2 - s / 2)} ${fmt((b.y0 + b.y1) / 2 - s / 2)} ${fmt(s)} ${fmt(s)}`;
+  };
+  const only = new URLSearchParams(location.search).get('id');
+  const { faceSVG } = await import('../js/face.js');
+  document.getElementById('out').innerHTML = MODELS.filter((m) => !only || m.id === only).map((m) => {
+    const st = run(m);
+    const cells = st.map((s, i) => `<figure><svg viewBox="${vb(s.polys)}">${poly(s.polys, m.color)}</svg><figcaption>${i === 0 ? '처음' : i + '. ' + m.steps[i - 1].title}</figcaption></figure>`).join('');
+    const last = st[st.length - 1].polys;
+    return `<div class="row"><h2>${m.name}</h2>${cells}<figure><svg class="big" viewBox="${vb(last, 0.3)}">${poly(last, m.color)}${faceSVG(m)}</svg><figcaption>완성</figcaption></figure></div>`;
+  }).join('');
+</script>
+</body>
+</html>
