@@ -17,6 +17,10 @@ const CUP_L = [-A + A * CUP_T, -A * CUP_T]; // (-29.3, -41.4)
 const TULIP_X = 24;
 const TULIP_Y = A - Math.sqrt(100 * 100 - TULIP_X * TULIP_X); // -26.4
 
+// 펭귄: 양쪽을 아래 끝을 지나는 선으로 접되, 가운데에 흰 배가 남도록 가운데 선보다 조금 덜 접는다
+const PENGUIN_X = 12;
+const PENGUIN_Y = A - Math.sqrt(100 * 100 - PENGUIN_X * PENGUIN_X);
+
 export const MODELS = [
   {
     id: 'dog',
@@ -54,6 +58,64 @@ export const MODELS = [
       { type: 'whisker', at: [-12, 30], dir: -1 }, { type: 'whisker', at: [12, 30], dir: 1 },
     ],
   },
+
+
+  {
+    id: 'pig',
+    name: '돼지 얼굴',
+    level: 1,
+    color: '#F29BB0',
+    start: { diamond: true, up: 'white' },
+    steps: [
+      { from: [0, -A], to: [0, A], title: '반으로 접어 세모', say: '위 끝을 아래 끝에 맞춰 접어요.' },
+      { from: [-A, 0], to: [-46, 24], title: '왼쪽 귀 접기', say: '왼쪽 끝을 조금 아래로 접어요.' },
+      { from: [A, 0], to: [46, 24], title: '오른쪽 귀 접기', say: '오른쪽 끝도 조금 아래로 접어요.' },
+      { from: [0, A], to: [0, 18], title: '코 접기', say: '아래 끝을 크게 접어 올려 코를 만들어요.' },
+    ],
+    finish: '눈과 콧구멍을 그려 주면 돼지 완성!',
+    face: [
+      { type: 'eye', at: [-15, 12] }, { type: 'eye', at: [15, 12] },
+      { type: 'path', d: 'M-10 34 a10 6.5 0 1 0 20 0 a10 6.5 0 1 0 -20 0', fill: '#E07A93', stroke: '#B04F68', width: 1.2 },
+      { type: 'dot', at: [-3.5, 34], r: 1.8, fill: '#7A2E40' }, { type: 'dot', at: [3.5, 34], r: 1.8, fill: '#7A2E40' },
+    ],
+  },
+
+  {
+    id: 'penguin',
+    name: '펭귄',
+    level: 2,
+    color: '#2D3A55',
+    start: { diamond: true, up: 'white' },
+    steps: [
+      { from: [-A, 0], to: [-PENGUIN_X, PENGUIN_Y], title: '왼쪽 접기', say: '왼쪽 끝을 가운데 가까이 접어요. 흰 배를 남겨요!' },
+      { from: [A, 0], to: [PENGUIN_X, PENGUIN_Y], title: '오른쪽 접기', say: '오른쪽 끝도 똑같이 접어요.' },
+      { from: [0, -A], to: [0, -A + 34], title: '머리 접기', say: '위 끝을 아래로 접어 머리를 만들어요.' },
+      { from: [0, A], to: [0, A - 18], title: '발 접기', say: '아래 끝을 조금 접어 올려 발을 만들어요.' },
+    ],
+    finish: '눈과 부리를 그려 주면 펭귄 완성!',
+    face: [
+      { type: 'dot', at: [-6, -46], r: 3.4, fill: '#FFFFFF' }, { type: 'dot', at: [6, -46], r: 3.4, fill: '#FFFFFF' },
+      { type: 'dot', at: [-5.4, -45.6], r: 1.6, fill: '#1B1B1B' }, { type: 'dot', at: [6.6, -45.6], r: 1.6, fill: '#1B1B1B' },
+      { type: 'path', d: 'M-4 -39 L4 -39 L0 -33 Z', fill: '#F2A93B', stroke: '#B8741A', width: 1 },
+    ],
+  },
+  {
+    id: 'fish',
+    name: '물고기',
+    level: 1,
+    color: '#2F8FCE',
+    start: { diamond: true, up: 'white' },
+    steps: [
+      { from: [A, 0], to: [-A, 0], title: '반으로 접어 세모', say: '오른쪽 끝을 왼쪽 끝에 맞춰 접어요.' },
+      { from: [0, -A], to: [26, -30], title: '위 꼬리 접기', say: '위 끝을 오른쪽 밖으로 비스듬히 접어요.' },
+      { from: [0, A], to: [26, 30], title: '아래 꼬리 접기', say: '아래 끝도 오른쪽 밖으로 접어요.' },
+    ],
+    finish: '눈과 비늘을 그려 주면 물고기 완성!',
+    face: [
+      { type: 'eye', at: [-44, -4] },
+      { type: 'path', d: 'M-30 -8 q4 8 0 16 M-20 -12 q5 12 0 24 M-10 -16 q6 16 0 32', stroke: '#1F5E8C', width: 1.4 },
+    ],
+  },
   {
     id: 'tulip',
     name: '튤립',
@@ -67,6 +129,44 @@ export const MODELS = [
     ],
     finish: '초록색으로 줄기와 잎을 그려 주면 튤립 완성!',
     face: [{ type: 'stem', at: [0, A] }],
+  },
+  {
+    id: 'tree',
+    name: '전나무',
+    level: 1,
+    color: '#2E8B57',
+    start: { diamond: true, up: 'white' },
+    steps: [
+      { from: [-A, 0], to: [0, 100 - A], title: '왼쪽 접기', say: '왼쪽 끝을 가운데 선에 닿게 접어요.' },
+      { from: [A, 0], to: [0, 100 - A], title: '오른쪽 접기', say: '오른쪽 끝도 가운데 선에 닿게 접어요.' },
+      { from: [0, A], to: [0, 100 - A - 4], title: '밑동 접기', say: '아래 끝을 위로 접어 올려요.' },
+    ],
+    finish: '나무줄기와 장식을 그려 주면 전나무 완성!',
+    face: [
+      { type: 'rect', x: -7, y: 48, w: 14, h: 14, fill: '#8A5A2B' },
+      { type: 'path', d: 'M0 -84 L3.5 -76 L12 -75.5 L5.5 -70 L7.5 -61.5 L0 -66 L-7.5 -61.5 L-5.5 -70 L-12 -75.5 L-3.5 -76 Z', fill: '#FFD34D', stroke: '#C99A00', width: 1, box: [-12, -84, 12, -61] },
+      { type: 'dot', at: [-6, -20], r: 2.6, fill: '#E5476B' }, { type: 'dot', at: [8, 0], r: 2.6, fill: '#2F8FCE' },
+      { type: 'dot', at: [-12, 18], r: 2.6, fill: '#F2A93B' }, { type: 'dot', at: [14, 30], r: 2.6, fill: '#E5476B' },
+    ],
+  },
+  {
+    id: 'pencil',
+    name: '연필',
+    level: 2,
+    color: '#F2C230',
+    start: { diamond: false, up: 'white' },
+    steps: [
+      { from: [0, -50], to: [0, -36], title: '지우개 접기', say: '위 변을 조금만 아래로 접어요.' },
+      { from: [-50, 0], to: [0, 0], title: '왼쪽 접기', say: '왼쪽 변을 가운데 선에 맞춰 접어요.' },
+      { from: [50, 0], to: [0, 0], title: '오른쪽 접기', say: '오른쪽 변도 가운데 선에 맞춰 접어요.' },
+      { from: [-25, 50], to: [0, 25], title: '왼쪽 연필심 접기', say: '왼쪽 아래 모서리를 가운데로 접어요.' },
+      { from: [25, 50], to: [0, 25], title: '오른쪽 연필심 접기', say: '오른쪽 아래 모서리도 가운데로 접어요.' },
+    ],
+    finish: '연필심을 까맣게 칠하면 연필 완성!',
+    face: [
+      { type: 'rect', x: -25, y: -36, w: 50, h: 9, fill: '#F29BB0', stroke: '#3B3B36' },
+      { type: 'path', d: 'M-6 44 L6 44 L0 50 Z', fill: '#2B2B2B' },
+    ],
   },
   {
     id: 'house',
@@ -103,6 +203,25 @@ export const MODELS = [
       { type: 'dot', at: [12, -37], r: 2.4, fill: '#3F8F3A' }, { type: 'dot', at: [-3, -42], r: 2.4, fill: '#F2A93B' },
       { type: 'dot', at: [22, -33], r: 2.4, fill: '#B5179E' }, { type: 'dot', at: [-24, -33], r: 2.4, fill: '#2F8FCE' },
       { type: 'path', d: 'M-16 -6 L10 30 M16 -6 L-10 30 M-21 8 L4 44 M21 8 L-4 44', stroke: '#8A5A2B', width: 1.4 },
+    ],
+  },
+  {
+    id: 'boat',
+    name: '돛단배',
+    level: 2,
+    color: '#2F6FCE',
+    start: { diamond: true, up: 'color' },
+    steps: [
+      { from: [0, A], to: [0, -A], title: '반으로 접어 세모', say: '아래 끝을 위 끝에 맞춰 접어 올려요.' },
+      { from: [0, 0], to: [0, -30], top: true, title: '배 바닥 접기', say: '아랫변을 맨 앞 한 장만 위로 접어요.' },
+      { from: [-A, 0], to: [-A + 22, -22], title: '왼쪽 뱃머리', say: '왼쪽 끝을 안으로 조금 접어요.' },
+      { from: [A, 0], to: [A - 22, -22], title: '오른쪽 뱃머리', say: '오른쪽 끝도 안으로 조금 접어요.' },
+    ],
+    finish: '깃발을 그려 주면 돛단배 완성!',
+    face: [
+      { type: 'path', d: `M0 ${-A} L0 ${-A - 16}`, stroke: '#3B3B36', width: 1.6, box: [0, -A - 16, 12, -A] },
+      { type: 'path', d: `M0 ${-A - 16} L12 ${-A - 12} L0 ${-A - 8} Z`, fill: '#E5476B' },
+      { type: 'path', d: 'M-50 8 q8 -5 16 0 t16 0 t16 0 t16 0 t16 0 t16 0', stroke: '#7FB8E6', width: 2, box: [-50, 2, 50, 10] },
     ],
   },
   {

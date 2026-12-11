@@ -60,3 +60,20 @@ test('run 은 처음 + 단계 수만큼 상태를 만든다', () => {
   const m = { start: {}, steps: [{ from: [0, -50], to: [0, 50] }, { type: 'flip' }] };
   assert.equal(run(m).length, 3);
 });
+
+test("'맨 위 한 장만'은 잡은 점에 겹친 장들 중 가장 위층을 고른다 — 다른 곳에 올려 둔 날개는 딸려 가지 않는다", () => {
+  // 반으로 접은 두 겹(y 0..50) 위에, 오른쪽 아래 모서리만 접어 올려 다른 곳에 높은 층을 만든다
+  const half = apply(paper(), { from: [0, -50], to: [0, 50] });
+  const flap = apply(half, { from: [50, 50], to: [30, 30] });
+  // 왼쪽 아래 모서리를 '한 장만' 접는다 — 잡은 점 (-50,50) 에는 두 겹뿐이다
+  const step = { from: [-50, 50], to: [-30, 30], top: true };
+  const mid = frame(flap, step, 0.5).filter((p) => p.moving);
+  assert.ok(mid.length > 0);
+  for (const p of mid) for (const [x] of p.pts) assert.ok(x < 0, '오른쪽 날개가 딸려 갔다');
+  const topZ = Math.max(...flap.polys.map((p) => p.z));
+  const after = apply(flap, step);
+  // 아래 겹은 그대로 남아 넓이 합이 같다
+  assert.ok(near(total(after), 10000));
+  assert.ok(topZ >= 2);
+});
+

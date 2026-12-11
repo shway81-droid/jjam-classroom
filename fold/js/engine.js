@@ -77,12 +77,27 @@ function prepareFold(state, step) {
   }
   let moving = movingAll;
   if (step.top) {
-    // 맨 위 한 장만: 접히는 쪽에서 가장 위층만 움직인다
-    const top = Math.max(...movingAll.map((p) => p.z));
+    // 맨 위 한 장만: 잡을 점(from)에 겹친 장들 중 가장 위층만 움직인다.
+    // 접히는 쪽 전체에서 가장 위층을 고르면, 앞서 접어 올린 다른 날개(곰의 첫 귀 등)가 딸려 간다.
+    const under = movingAll.filter((p) => contains(p.pts, step.from));
+    const top = Math.max(...(under.length ? under : movingAll).map((p) => p.z));
     moving = movingAll.filter((p) => p.z === top);
     for (const p of movingAll) if (p.z !== top) stay.push(p);
   }
   return { m, n, stay, moving };
+}
+
+/** 볼록 다각형이 점을 품는가 (가장자리 포함) */
+function contains(pts, pt, eps = 1e-6) {
+  let sign = 0;
+  for (let i = 0; i < pts.length; i++) {
+    const a = pts[i], b = pts[(i + 1) % pts.length];
+    const c = (b[0] - a[0]) * (pt[1] - a[1]) - (b[1] - a[1]) * (pt[0] - a[0]);
+    if (Math.abs(c) < eps * Math.hypot(b[0] - a[0], b[1] - a[1])) continue;
+    if (sign === 0) sign = Math.sign(c);
+    else if (Math.sign(c) !== sign) return false;
+  }
+  return true;
 }
 
 function rerank(polys) {

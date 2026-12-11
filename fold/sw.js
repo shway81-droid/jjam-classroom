@@ -14,6 +14,7 @@ var ASSETS = [
   './css/style.css',
   './js/app.js',
   './js/engine.js',
+  './js/face.js',
   './js/models.js',
   './shared/jjam-switcher.js',
   './favicon.svg',
