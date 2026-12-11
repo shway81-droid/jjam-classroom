@@ -61,7 +61,19 @@ kbd { font: inherit; font-size: 0.6em; opacity: 0.75; border: 1.5px solid curren
 /* 머리: 제목은 왼쪽, 종류별 칸 단추는 오른쪽 */
 .home-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; margin-bottom: 16px; }
 .home-head .home-sub { margin-bottom: 0; }
+/* 난이도(쉬움·보통)는 붙은 단추 한 줄, 그 옆에 종류 칸 */
+.pickers { display: flex; align-items: center; gap: 12px 22px; flex-wrap: wrap; justify-content: flex-end; }
+.tiers { display: flex; background: #fff; border: 3px solid var(--line); border-radius: 999px; padding: 3px; }
+.tier {
+  font: inherit; font-size: clamp(1.05rem, 1.75vw, 1.4rem); font-weight: 900; color: var(--dim);
+  background: transparent; border: 0; border-radius: 999px; padding: 6px 18px; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.tier .tab-n { font-size: 0.8em; }
+.tier[aria-selected="true"] { background: #2B3A2A; color: #fff; }
+.tier:focus-visible { outline: 3px solid var(--target); outline-offset: 2px; }
 .tabs { display: flex; gap: 10px; }
+.tab:disabled { opacity: 0.4; cursor: default; }
 .tab {
   font: inherit; font-size: clamp(1.05rem, 1.75vw, 1.4rem); font-weight: 900; color: var(--ink);
   background: #fff; border: 3px solid var(--line); border-radius: 999px; padding: 8px 20px 8px 22px;
@@ -138,6 +150,8 @@ kbd { font: inherit; font-size: 0.6em; opacity: 0.75; border: 1.5px solid curren
 }
 .chip.top { background: #FFF1D6; color: #8A5300; border-color: #F2C46D; }
 .chip.flip { background: #E5EEFC; color: #1E4F9C; border-color: #A9C4F0; }
+.chip.mountain { background: #F3E8FB; color: #6A2C8F; border-color: #CFA8E8; }
+.chip.crease { background: #E6F4EE; color: #1F6B4A; border-color: #9FD3BA; }
 .step-title { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 900; line-height: 1.12; margin: 18px 0 10px; letter-spacing: -0.02em; }
 .step-say { font-size: clamp(1.25rem, 2.375vw, 1.9rem); font-weight: 600; line-height: 1.35; margin: 0; color: #364335; word-break: keep-all; }
 .check {
