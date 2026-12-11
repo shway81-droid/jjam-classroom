@@ -34,8 +34,10 @@
   (`/watermark/status` 의 `invisible_enabled: true`).
 - 파이썬 환경은 받아쓰기 것을 같이 쓴다 — `~/.venvs/jjam-dictation`. 시험: `cd scripts/voice && ~/.venvs/jjam-dictation/bin/python -m unittest`
   (VoiceStudio·받아쓰기 모델 없이 돈다. 윈도우에서도 numpy·soundfile·imageio-ffmpeg 가 있으면 돈다).
-- 읽는 방식(`engine.TWICE` — 두 번 읽혀 앞의 것만 쓰기, 끝소리 잘림 대책)과 후보 수(`build.TAKES`, 기본 4)는 견본 `samples.py`
+- 읽는 방식(`engine.TWICE` — 두 번 읽혀 앞의 것만 쓰기, 끝소리 잘림 대책)과 후보 수(`build.TAKES`)는 견본 `samples.py`
   (1·5·10·13·15단계 × 두 번 읽기 켬/끔, `samples-out/index.html`, 커밋 안 함)을 듣고 정한다. 후보 하나 시간 × TAKES × 300 이 하룻밤 안에 들게.
+  **정함(2026-12-11): `TWICE = True`, `TAKES = 3`.** 견본에서 끔은 5·15단계(1단계도) 끝소리가 세기를 유지한 채 끊겼고(마지막 20ms 세기가 최대의 0.23~0.47),
+  켬은 열 줄 모두 0.1 아래로 잦아들었다. 켬 후보 하나 평균 25.8초(1단계 12.3 ~ 15단계 37.2) — 4개면 8.6시간, 3개면 약 6.5시간.
 - 만들기 `build.py`(바뀐 것만, `--stage N`·`--only <id…>`·`--redo`·`--more`, 후보는 `cand/<id>/`, 커밋 안 함) → 듣기 점검 `listen.py`
   (http://localhost:8797/). `build.py` 는 `caffeinate -i` 로 감싸고 덮개를 연 채 둔다.
   `build.py` 가 도는 동안 듣기 화면의 [이것으로](다시 굽기)는 누르지 않는다 — 둘이 `voice.json` 을 함께 쓴다. [통과]는 괜찮다.
