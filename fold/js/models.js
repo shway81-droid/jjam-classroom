@@ -21,10 +21,22 @@ const TULIP_Y = A - Math.sqrt(100 * 100 - TULIP_X * TULIP_X); // -26.4
 const PENGUIN_X = 12;
 const PENGUIN_Y = A - Math.sqrt(100 * 100 - PENGUIN_X * PENGUIN_X);
 
+// 왕관 옆 뿔: 양 끝을 세모의 빗변 밖으로 비스듬히 세운다(빗변에 닿으면 세모에 묻혀 안 보인다).
+const CROWN_X = A - 16;
+const CROWN_Y = 34;
+
+// 고르기 화면의 종류별 칸. 한 칸에 8개까지 — 1280×720 에서 4칸 × 2줄로 스크롤 없이 보인다(scripts/models.test.mjs 가 본다).
+export const GROUPS = [
+  { id: 'animal', name: '동물' },
+  { id: 'nature', name: '자연·탈것' },
+  { id: 'thing', name: '물건·선물' },
+];
+
 export const MODELS = [
   {
     id: 'dog',
     name: '강아지 얼굴',
+    group: 'animal',
     level: 1,
     color: '#C98A4B',
     start: { diamond: true, up: 'white' },
@@ -43,6 +55,7 @@ export const MODELS = [
   {
     id: 'cat',
     name: '고양이 얼굴',
+    group: 'animal',
     level: 1,
     color: '#E58A2E',
     start: { diamond: true, up: 'white' },
@@ -58,11 +71,10 @@ export const MODELS = [
       { type: 'whisker', at: [-12, 30], dir: -1 }, { type: 'whisker', at: [12, 30], dir: 1 },
     ],
   },
-
-
   {
     id: 'pig',
     name: '돼지 얼굴',
+    group: 'animal',
     level: 1,
     color: '#F29BB0',
     start: { diamond: true, up: 'white' },
@@ -79,10 +91,31 @@ export const MODELS = [
       { type: 'dot', at: [-3.5, 34], r: 1.8, fill: '#7A2E40' }, { type: 'dot', at: [3.5, 34], r: 1.8, fill: '#7A2E40' },
     ],
   },
-
+  {
+    id: 'frog',
+    name: '개구리 얼굴',
+    group: 'animal',
+    level: 1,
+    color: '#4CAF50',
+    start: { diamond: true, up: 'white' },
+    steps: [
+      { from: [0, -A], to: [0, A], title: '반으로 접어 세모', say: '위 끝을 아래 끝에 맞춰 접어요.' },
+      { from: [-A, 0], to: [-30, -14], title: '왼쪽 눈 접기', say: '왼쪽 끝을 위로 조금 접어 올려요.' },
+      { from: [A, 0], to: [30, -14], title: '오른쪽 눈 접기', say: '오른쪽 끝도 위로 조금 접어 올려요.' },
+      { from: [0, A], to: [0, 8], title: '턱 접기', say: '아래 끝을 크게 접어 올려요.' },
+    ],
+    finish: '눈동자와 웃는 입을 그려 주면 개구리 완성!',
+    face: [
+      { type: 'dot', at: [-37, -2], r: 6.5, fill: '#FFFFFF' }, { type: 'dot', at: [37, -2], r: 6.5, fill: '#FFFFFF' },
+      { type: 'dot', at: [-36, -1], r: 3, fill: '#1B1B1B' }, { type: 'dot', at: [36, -1], r: 3, fill: '#1B1B1B' },
+      { type: 'path', d: 'M-22 18 Q0 34 22 18', stroke: '#1B5E20', width: 2 },
+      { type: 'dot', at: [-26, 12], r: 3.4, fill: '#F29BB0' }, { type: 'dot', at: [26, 12], r: 3.4, fill: '#F29BB0' },
+    ],
+  },
   {
     id: 'penguin',
     name: '펭귄',
+    group: 'animal',
     level: 2,
     color: '#2D3A55',
     start: { diamond: true, up: 'white' },
@@ -102,6 +135,7 @@ export const MODELS = [
   {
     id: 'fish',
     name: '물고기',
+    group: 'animal',
     level: 1,
     color: '#2F8FCE',
     start: { diamond: true, up: 'white' },
@@ -117,8 +151,29 @@ export const MODELS = [
     ],
   },
   {
+    id: 'whale',
+    name: '고래',
+    group: 'animal',
+    level: 2,
+    color: '#3B7DD8',
+    start: { diamond: true, up: 'white' },
+    steps: [
+      { from: [0, -A], to: [100 - A, 0], title: '위쪽 접기', say: '위 끝을 가로 가운데 선에 닿게 접어요.' },
+      { from: [0, A], to: [100 - A, 0], title: '아래쪽 접기', say: '아래 끝도 가로 가운데 선에 닿게 접어요.' },
+      { type: 'flip', title: '뒤집기', say: '종이를 옆으로 뒤집어요.' },
+      { from: [-A, 0], to: [-A + 24, 0], title: '머리 접기', say: '왼쪽 끝을 조금 안으로 접어요.' },
+      { from: [A, 0], to: [A - 26, -26], title: '꼬리 올리기', say: '오른쪽 끝을 위로 비스듬히 접어 올려요.' },
+    ],
+    finish: '눈과 물줄기를 그려 주면 고래 완성!',
+    face: [
+      { type: 'eye', at: [-38, -12] },
+      { type: 'path', d: 'M-24 -40 L-24 -54 M-24 -40 q-2 -9 -11 -13 M-24 -40 q2 -9 11 -13', stroke: '#7FB8E6', width: 2.4, box: [-35, -54, -13, -40] },
+    ],
+  },
+  {
     id: 'tulip',
     name: '튤립',
+    group: 'nature',
     level: 1,
     color: '#E5476B',
     start: { diamond: true, up: 'white' },
@@ -133,6 +188,7 @@ export const MODELS = [
   {
     id: 'tree',
     name: '전나무',
+    group: 'nature',
     level: 1,
     color: '#2E8B57',
     start: { diamond: true, up: 'white' },
@@ -150,27 +206,9 @@ export const MODELS = [
     ],
   },
   {
-    id: 'pencil',
-    name: '연필',
-    level: 2,
-    color: '#F2C230',
-    start: { diamond: false, up: 'white' },
-    steps: [
-      { from: [0, -50], to: [0, -36], title: '지우개 접기', say: '위 변을 조금만 아래로 접어요.' },
-      { from: [-50, 0], to: [0, 0], title: '왼쪽 접기', say: '왼쪽 변을 가운데 선에 맞춰 접어요.' },
-      { from: [50, 0], to: [0, 0], title: '오른쪽 접기', say: '오른쪽 변도 가운데 선에 맞춰 접어요.' },
-      { from: [-25, 50], to: [0, 25], title: '왼쪽 연필심 접기', say: '왼쪽 아래 모서리를 가운데로 접어요.' },
-      { from: [25, 50], to: [0, 25], title: '오른쪽 연필심 접기', say: '오른쪽 아래 모서리도 가운데로 접어요.' },
-    ],
-    finish: '연필심을 까맣게 칠하면 연필 완성!',
-    face: [
-      { type: 'rect', x: -25, y: -36, w: 50, h: 9, fill: '#F29BB0', stroke: '#3B3B36' },
-      { type: 'path', d: 'M-6 44 L6 44 L0 50 Z', fill: '#2B2B2B' },
-    ],
-  },
-  {
     id: 'house',
     name: '집',
+    group: 'nature',
     level: 1,
     color: '#F2A93B',
     start: { diamond: false, up: 'white' },
@@ -188,26 +226,9 @@ export const MODELS = [
     ],
   },
   {
-    id: 'icecream',
-    name: '아이스크림',
-    level: 1,
-    color: '#D9A066',
-    start: { diamond: true, up: 'white' },
-    steps: [
-      { from: [-A, 0], to: [0, A - 100], title: '왼쪽 접기', say: '왼쪽 끝을 가운데 선에 닿게 접어요.' },
-      { from: [A, 0], to: [0, A - 100], title: '오른쪽 접기', say: '오른쪽 끝도 가운데 선에 닿게 접어요.' },
-    ],
-    finish: '알록달록 토핑을 그려 주면 아이스크림 완성!',
-    face: [
-      { type: 'dot', at: [-12, -38], r: 2.4, fill: '#E5476B' }, { type: 'dot', at: [4, -50], r: 2.4, fill: '#2F8FCE' },
-      { type: 'dot', at: [12, -37], r: 2.4, fill: '#3F8F3A' }, { type: 'dot', at: [-3, -42], r: 2.4, fill: '#F2A93B' },
-      { type: 'dot', at: [22, -33], r: 2.4, fill: '#B5179E' }, { type: 'dot', at: [-24, -33], r: 2.4, fill: '#2F8FCE' },
-      { type: 'path', d: 'M-16 -6 L10 30 M16 -6 L-10 30 M-21 8 L4 44 M21 8 L-4 44', stroke: '#8A5A2B', width: 1.4 },
-    ],
-  },
-  {
     id: 'boat',
     name: '돛단배',
+    group: 'nature',
     level: 2,
     color: '#2F6FCE',
     start: { diamond: true, up: 'color' },
@@ -225,8 +246,161 @@ export const MODELS = [
     ],
   },
   {
+    id: 'rocket',
+    name: '로켓',
+    group: 'nature',
+    level: 1,
+    color: '#E5534B',
+    start: { diamond: false, up: 'white' },
+    steps: [
+      { from: [-50, 0], to: [0, 0], title: '왼쪽 접기', say: '왼쪽 변을 가운데 선에 맞춰 접어요.' },
+      { from: [50, 0], to: [0, 0], title: '오른쪽 접기', say: '오른쪽 변도 가운데 선에 맞춰 접어요.' },
+      { from: [-25, -50], to: [0, -25], title: '왼쪽 뾰족 접기', say: '왼쪽 위 모서리를 가운데로 접어요.' },
+      { from: [25, -50], to: [0, -25], title: '오른쪽 뾰족 접기', say: '오른쪽 위 모서리도 가운데로 접어요.' },
+    ],
+    finish: '창문과 불꽃을 그려 주면 로켓 완성!',
+    face: [
+      { type: 'path', d: 'M-8 -8 a8 8 0 1 0 16 0 a8 8 0 1 0 -16 0', fill: '#DDF1FF', stroke: '#3B3B36', width: 1.6 },
+      { type: 'path', d: 'M-25 26 L-37 50 L-25 50 Z M25 26 L37 50 L25 50 Z', fill: '#B83A33', stroke: '#3B3B36', width: 1.2, box: [-37, 26, 37, 50] },
+      { type: 'path', d: 'M-14 50 L-8 64 L-3 55 L0 70 L3 55 L8 64 L14 50 Z', fill: '#F2A93B', stroke: '#E5534B', width: 1.2, box: [-14, 50, 14, 70] },
+    ],
+  },
+  {
+    id: 'kite',
+    name: '가오리연',
+    group: 'nature',
+    level: 1,
+    color: '#E5476B',
+    start: { diamond: true, up: 'white' },
+    steps: [
+      { from: [-A, 0], to: [0, -A + 100], title: '왼쪽 접기', say: '왼쪽 끝을 가운데 선에 닿게 접어요.' },
+      { from: [A, 0], to: [0, -A + 100], title: '오른쪽 접기', say: '오른쪽 끝도 가운데 선에 닿게 접어요.' },
+    ],
+    finish: '꼬리를 그려 주면 가오리연 완성!',
+    face: [
+      { type: 'path', d: `M0 ${-A} L0 ${A} M-41.4 29.3 L41.4 29.3`, stroke: '#8A5A2B', width: 2.2 },
+      { type: 'path', d: `M0 ${A} q12 10 0 20 t0 20 t0 20`, stroke: '#3B3B36', width: 1.8, box: [-12, A, 12, A + 60] },
+      { type: 'path', d: `M-8 ${A + 15} L8 ${A + 25} L8 ${A + 15} L-8 ${A + 25} Z M-8 ${A + 35} L8 ${A + 45} L8 ${A + 35} L-8 ${A + 45} Z`, fill: '#F2A93B', stroke: '#B8741A', width: 1, box: [-8, A + 15, 8, A + 45] },
+    ],
+  },
+  {
+    id: 'icecream',
+    name: '아이스크림',
+    group: 'thing',
+    level: 1,
+    color: '#D9A066',
+    start: { diamond: true, up: 'white' },
+    steps: [
+      { from: [-A, 0], to: [0, A - 100], title: '왼쪽 접기', say: '왼쪽 끝을 가운데 선에 닿게 접어요.' },
+      { from: [A, 0], to: [0, A - 100], title: '오른쪽 접기', say: '오른쪽 끝도 가운데 선에 닿게 접어요.' },
+    ],
+    finish: '알록달록 토핑을 그려 주면 아이스크림 완성!',
+    face: [
+      { type: 'dot', at: [-12, -38], r: 2.4, fill: '#E5476B' }, { type: 'dot', at: [4, -50], r: 2.4, fill: '#2F8FCE' },
+      { type: 'dot', at: [12, -37], r: 2.4, fill: '#3F8F3A' }, { type: 'dot', at: [-3, -42], r: 2.4, fill: '#F2A93B' },
+      { type: 'dot', at: [22, -33], r: 2.4, fill: '#B5179E' }, { type: 'dot', at: [-24, -33], r: 2.4, fill: '#2F8FCE' },
+      { type: 'path', d: 'M-16 -6 L10 30 M16 -6 L-10 30 M-21 8 L4 44 M21 8 L-4 44', stroke: '#8A5A2B', width: 1.4 },
+    ],
+  },
+  {
+    id: 'heart',
+    name: '하트',
+    group: 'thing',
+    level: 2,
+    color: '#E5476B',
+    start: { diamond: true, up: 'white' },
+    steps: [
+      { from: [0, -A], to: [0, 0], title: '위 접기', say: '위 끝을 한가운데에 맞춰 접어요.' },
+      { from: [0, A], to: [0, -A / 2], title: '아래 접기', say: '아래 끝을 위 변에 맞춰 접어 올려요.' },
+      { from: [-(A - A / 4), A / 4], to: [0, -A / 2], title: '왼쪽 올리기', say: '왼쪽 아래 모서리를 가운데 선으로 올려요.' },
+      { from: [A - A / 4, A / 4], to: [0, -A / 2], title: '오른쪽 올리기', say: '오른쪽 아래 모서리도 가운데로 올려요.' },
+    ],
+    finish: '하트 완성! 마음을 담아 선물해요.',
+    face: [
+      { type: 'path', d: 'M-31 -36 Q-37 -28 -31 -20', stroke: '#FFFFFF', width: 3 },
+    ],
+  },
+  {
+    id: 'envelope',
+    name: '편지봉투',
+    group: 'thing',
+    level: 1,
+    color: '#5B9BD5',
+    start: { diamond: true, up: 'white' },
+    steps: [
+      { from: [-A, 0], to: [0, 0], title: '왼쪽 접기', say: '왼쪽 끝을 한가운데에 맞춰 접어요.' },
+      { from: [A, 0], to: [0, 0], title: '오른쪽 접기', say: '오른쪽 끝도 한가운데에 맞춰 접어요.' },
+      { from: [0, A], to: [0, 0], title: '아래 접기', say: '아래 끝도 한가운데에 맞춰 접어 올려요.' },
+      { from: [0, -A], to: [0, 14], title: '뚜껑 접기', say: '위 끝을 아래로 접어 뚜껑을 덮어요.' },
+    ],
+    finish: '하트 스티커를 그려 주면 편지봉투 완성!',
+    face: [
+      { type: 'path', d: 'M0 22 C -12 13, -9 3, 0 8 C 9 3, 12 13, 0 22 Z', fill: '#E5476B', stroke: '#B0304F', width: 1 },
+    ],
+  },
+  {
+    id: 'pencil',
+    name: '연필',
+    group: 'thing',
+    level: 2,
+    color: '#F2C230',
+    start: { diamond: false, up: 'white' },
+    steps: [
+      { from: [0, -50], to: [0, -36], title: '지우개 접기', say: '위 변을 조금만 아래로 접어요.' },
+      { from: [-50, 0], to: [0, 0], title: '왼쪽 접기', say: '왼쪽 변을 가운데 선에 맞춰 접어요.' },
+      { from: [50, 0], to: [0, 0], title: '오른쪽 접기', say: '오른쪽 변도 가운데 선에 맞춰 접어요.' },
+      { from: [-25, 50], to: [0, 25], title: '왼쪽 연필심 접기', say: '왼쪽 아래 모서리를 가운데로 접어요.' },
+      { from: [25, 50], to: [0, 25], title: '오른쪽 연필심 접기', say: '오른쪽 아래 모서리도 가운데로 접어요.' },
+    ],
+    finish: '연필심을 까맣게 칠하면 연필 완성!',
+    face: [
+      { type: 'rect', x: -25, y: -36, w: 50, h: 9, fill: '#F29BB0', stroke: '#3B3B36' },
+      { type: 'path', d: 'M-6 44 L6 44 L0 50 Z', fill: '#2B2B2B' },
+    ],
+  },
+  {
+    id: 'crown',
+    name: '왕관',
+    group: 'thing',
+    level: 2,
+    color: '#E6B422',
+    start: { diamond: true, up: 'white' },
+    steps: [
+      { from: [0, A], to: [0, -A], title: '반으로 접어 세모', say: '아래 끝을 위 끝에 맞춰 접어 올려요.' },
+      { from: [-A, 0], to: [-CROWN_X, -CROWN_Y], title: '왼쪽 뿔 세우기', say: '왼쪽 끝을 위로 세워 접어요.' },
+      { from: [A, 0], to: [CROWN_X, -CROWN_Y], title: '오른쪽 뿔 세우기', say: '오른쪽 끝도 위로 세워 접어요.' },
+      { from: [0, 0], to: [0, -22], top: true, title: '띠 접기', say: '맨 앞 한 장의 아랫변을 위로 접어요.' },
+    ],
+    finish: '보석을 그려 주면 왕관 완성!',
+    face: [
+      { type: 'dot', at: [0, -60], r: 3.4, fill: '#E5476B' },
+      { type: 'dot', at: [-52, -27], r: 2.8, fill: '#2F8FCE' }, { type: 'dot', at: [52, -27], r: 2.8, fill: '#2F8FCE' },
+      { type: 'dot', at: [-22, -16.5], r: 3.4, fill: '#3F8F3A' }, { type: 'dot', at: [0, -16.5], r: 3.8, fill: '#E5476B' },
+      { type: 'dot', at: [22, -16.5], r: 3.4, fill: '#2F8FCE' },
+    ],
+  },
+  {
+    id: 'tie',
+    name: '넥타이',
+    group: 'thing',
+    level: 1,
+    color: '#7B4FB8',
+    start: { diamond: true, up: 'white' },
+    steps: [
+      { from: [-A, 0], to: [0, -A + 100], title: '왼쪽 접기', say: '왼쪽 끝을 가운데 선에 닿게 접어요.' },
+      { from: [A, 0], to: [0, -A + 100], title: '오른쪽 접기', say: '오른쪽 끝도 가운데 선에 닿게 접어요.' },
+      { type: 'flip', title: '뒤집기', say: '종이를 옆으로 뒤집어요.' },
+      { from: [0, -A], to: [0, -A + 30], title: '매듭 접기', say: '위 끝을 조금 접어 내려 매듭을 만들어요.' },
+    ],
+    finish: '줄무늬를 그려 주면 넥타이 완성!',
+    face: [
+      { type: 'path', d: 'M-22 -10 L18 -21 M-31 14 L27 3 M-28 40 L36 28', stroke: '#B79BE0', width: 4 },
+    ],
+  },
+  {
     id: 'cup',
     name: '컵',
+    group: 'thing',
     level: 2,
     color: '#2F8FCE',
     start: { diamond: true, up: 'white' },

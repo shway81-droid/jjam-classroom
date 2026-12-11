@@ -30,9 +30,14 @@
 
   <!-- 1. 작품 고르기 -->
   <main id="home" class="screen">
-    <h1 class="home-title">무엇을 접을까요?</h1>
-    <p class="home-sub">색종이 한 장이면 돼요. 6번 안에 끝나는 쉬운 작품만 모았어요.</p>
-    <div class="cards" id="cards"></div>
+    <div class="home-head">
+      <div>
+        <h1 class="home-title">무엇을 접을까요?</h1>
+        <p class="home-sub">색종이 한 장이면 돼요. 6번 안에 끝나는 쉬운 작품만 모았어요.</p>
+      </div>
+      <div class="tabs" id="tabs" role="tablist" aria-label="작품 종류"></div>
+    </div>
+    <div class="cards" id="cards" role="tabpanel"></div>
   </main>
 
   <!-- 2. 준비 -->

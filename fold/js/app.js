@@ -1,5 +1,5 @@
 // 짬짬이 종이접기 — 화면
-import { MODELS, startWords } from './models.js';
+import { MODELS, GROUPS, startWords } from './models.js';
 import { run, frame, bbox, creaseSegment } from './engine.js';
 import { faceSVG, faceBox } from './face.js';
 
@@ -55,10 +55,27 @@ function thumb(svg, polys, color, { face = null, pad = 0.12, sw = 1.6 } = {}) {
 
 // ---------------------------------------------------------------- 1. 작품 고르기
 
+// 고르던 칸은 새로 고침해도 남긴다(수업 중 다른 작품으로 넘어갈 때 다시 고르지 않게)
+let group = sessionStorage.getItem('fold-group') || GROUPS[0].id;
+if (!GROUPS.some((g) => g.id === group)) group = GROUPS[0].id;
+
 function renderHome() {
+  const tabs = $('tabs');
+  tabs.innerHTML = '';
+  for (const g of GROUPS) {
+    const n = MODELS.filter((m) => m.group === g.id).length;
+    const b = document.createElement('button');
+    b.className = 'tab';
+    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-selected', String(g.id === group));
+    b.innerHTML = `${g.name}<span class="tab-n">${n}</span>`;
+    b.addEventListener('click', () => { group = g.id; sessionStorage.setItem('fold-group', group); renderHome(); });
+    tabs.appendChild(b);
+  }
   const box = $('cards');
   box.innerHTML = '';
   MODELS.forEach((m, i) => {
+    if (m.group !== group) return;
     const st = run(m);
     const card = document.createElement('button');
     card.className = 'card';
