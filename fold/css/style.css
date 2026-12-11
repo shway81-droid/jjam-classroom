@@ -1,4 +1,5 @@
 /* 짬짬이 종이접기
+   글자·칸 크기는 clamp(최소, vw, 최대) — 최대값은 1280 폭에서의 크기다. 1280 보다 좁은 화면(노트북·1024 프로젝터)에서만 줄어든다.
    기준 화면 1280×720(전자칠판), 8~9m 뒤에서 읽히는 크기.
    단계 이름 최소 48px, 설명 최소 30px. */
 
@@ -58,42 +59,43 @@ kbd { font: inherit; font-size: 0.6em; opacity: 0.75; border: 1.5px solid curren
 .home-title { font-size: 2.6rem; font-weight: 900; margin: 0; }
 .home-sub { font-size: 1.25rem; color: var(--dim); margin: 4px 0 18px; font-weight: 600; }
 /* 1280×720 에서 스크롤 없이 3칸 × 2줄 */
-.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px 24px; }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px clamp(12px, 1.9vw, 24px); }
+@media (max-width: 900px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .card {
   background: var(--card); border: 3px solid var(--line); border-radius: 24px; padding: 12px 14px;
-  display: grid; grid-template-columns: 190px 1fr; grid-template-rows: auto auto; column-gap: 16px;
+  display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto; column-gap: clamp(10px, 1.25vw, 16px);
   align-items: center; text-align: left;
   transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
 }
 .card:hover, .card:focus-visible { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 12px 24px rgba(30,70,25,0.15); outline: none; }
-.card svg { grid-row: 1 / 3; width: 190px; height: 190px; background: var(--accent-soft); border-radius: 16px; }
-.card-name { font-size: 1.9rem; font-weight: 900; align-self: end; word-break: keep-all; }
-.card-meta { font-size: 1.15rem; color: var(--dim); font-weight: 700; display: flex; flex-direction: column; gap: 2px; align-self: start; margin-top: 6px; }
+.card svg { grid-row: 1 / 3; width: clamp(90px, 14.84vw, 190px); height: clamp(90px, 14.84vw, 190px); background: var(--accent-soft); border-radius: 16px; }
+.card-name { font-size: clamp(1.2rem, 2.375vw, 1.9rem); font-weight: 900; align-self: end; word-break: keep-all; }
+.card-meta { font-size: clamp(0.95rem, 1.44vw, 1.15rem); color: var(--dim); font-weight: 700; display: flex; flex-direction: column; gap: 2px; align-self: start; margin-top: 6px; }
 .card-meta .stars { color: #E2A500; letter-spacing: 2px; }
 
 /* ---------- 2. 준비 */
-#ready { display: grid; grid-template-columns: 1fr 470px; gap: 32px; padding: 28px 48px 28px 28px; }
+#ready { display: grid; grid-template-columns: minmax(0, 1fr) clamp(280px, 36.7vw, 470px); gap: 32px; padding: 28px 48px 28px 28px; }
 .ready-art, .done-art { background: var(--card); border-radius: 28px; border: 3px solid var(--line); display: flex; min-height: 0; }
 .ready-art svg, .done-art svg { width: 100%; height: 100%; }
 .ready-panel, .done-panel { display: flex; flex-direction: column; justify-content: center; }
 .eyebrow { margin: 0; font-size: 1.35rem; font-weight: 800; color: var(--accent-deep); }
-.ready-title, .done-title { margin: 6px 0 22px; font-size: 3.1rem; font-weight: 900; line-height: 1.15; letter-spacing: -0.02em; }
+.ready-title, .done-title { margin: 6px 0 22px; font-size: clamp(1.9rem, 3.875vw, 3.1rem); font-weight: 900; line-height: 1.15; letter-spacing: -0.02em; }
 .ready-list { list-style: none; padding: 0; margin: 0 0 18px; display: grid; gap: 14px; }
-.ready-list li { font-size: 2rem; font-weight: 600; display: flex; align-items: center; gap: 16px; }
+.ready-list li { font-size: clamp(1.3rem, 2.5vw, 2rem); font-weight: 600; display: flex; align-items: center; gap: 16px; }
 .ready-list b { font-weight: 900; }
 .swatch { width: 44px; height: 44px; flex: none; border: 3px solid #333; border-radius: 4px; background: var(--accent-soft); }
 .swatch.diamond { width: 34px; height: 34px; margin: 5px; background: var(--accent-soft); transform: rotate(45deg); }
 .ready-say { font-size: 1.4rem; color: var(--dim); font-weight: 600; margin: 0 0 30px; }
 .big-btn {
   align-self: flex-start; background: var(--accent); color: #fff; border: 0; border-radius: 18px;
-  font-size: 2.2rem; font-weight: 900; padding: 16px 44px; box-shadow: 0 6px 0 var(--accent-deep);
+  font-size: clamp(1.5rem, 2.75vw, 2.2rem); font-weight: 900; padding: 16px clamp(24px, 3.4vw, 44px); box-shadow: 0 6px 0 var(--accent-deep);
 }
 .big-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--accent-deep); }
 .big-btn.ghost { background: #fff; color: var(--accent-deep); border: 3px solid var(--accent); box-shadow: 0 6px 0 #BFD9BB; }
 
 /* ---------- 3. 따라 접기 */
 #play {
-  display: grid; grid-template-columns: 1fr 430px; grid-template-rows: 1fr 128px;
+  display: grid; grid-template-columns: minmax(0, 1fr) clamp(280px, 33.6vw, 430px); grid-template-rows: minmax(0, 1fr) clamp(96px, 10vw, 128px);
   gap: 16px; padding: 16px 20px 14px;
 }
 .stage {
@@ -111,8 +113,8 @@ kbd { font: inherit; font-size: 0.6em; opacity: 0.75; border: 1.5px solid curren
 .panel { display: flex; flex-direction: column; min-height: 0; padding: 6px 4px 0; }
 .step-head { display: flex; align-items: center; gap: 10px; }
 .step-no {
-  width: 84px; height: 84px; border-radius: 50%; background: var(--accent); color: #fff;
-  display: inline-flex; align-items: center; justify-content: center; font-size: 3.2rem; font-weight: 900;
+  width: clamp(60px, 6.56vw, 84px); height: clamp(60px, 6.56vw, 84px); border-radius: 50%; background: var(--accent); color: #fff;
+  display: inline-flex; align-items: center; justify-content: center; font-size: clamp(2.2rem, 4vw, 3.2rem); font-weight: 900;
 }
 .step-of { font-size: 1.8rem; font-weight: 800; color: var(--dim); }
 .chip {
@@ -121,21 +123,21 @@ kbd { font: inherit; font-size: 0.6em; opacity: 0.75; border: 1.5px solid curren
 }
 .chip.top { background: #FFF1D6; color: #8A5300; border-color: #F2C46D; }
 .chip.flip { background: #E5EEFC; color: #1E4F9C; border-color: #A9C4F0; }
-.step-title { font-size: 3.2rem; font-weight: 900; line-height: 1.12; margin: 18px 0 10px; letter-spacing: -0.02em; }
-.step-say { font-size: 1.9rem; font-weight: 600; line-height: 1.35; margin: 0; color: #364335; word-break: keep-all; }
+.step-title { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 900; line-height: 1.12; margin: 18px 0 10px; letter-spacing: -0.02em; }
+.step-say { font-size: clamp(1.25rem, 2.375vw, 1.9rem); font-weight: 600; line-height: 1.35; margin: 0; color: #364335; word-break: keep-all; }
 .check {
   margin-top: auto; background: var(--card); border: 3px dashed #9CC896; border-radius: 22px;
   padding: 10px 14px 6px; display: flex; align-items: center; gap: 12px;
 }
 .check-label { margin: 0; font-size: 1.35rem; font-weight: 900; color: var(--accent-deep); flex: 1; line-height: 1.3; }
-.check svg { width: 150px; height: 150px; flex: none; }
+.check svg { width: clamp(80px, 11.7vw, 150px); height: clamp(80px, 11.7vw, 150px); flex: none; }
 
 .strip { grid-column: 1 / -1; display: flex; align-items: stretch; gap: 12px; }
 .nav-btn {
   flex: none; width: 96px; border: 3px solid var(--line); border-radius: 20px; background: var(--card);
   font-size: 2rem; font-weight: 900; color: var(--dim);
 }
-.nav-btn.next { width: 210px; background: var(--accent); border-color: var(--accent); color: #fff; font-size: 2.1rem; box-shadow: 0 5px 0 var(--accent-deep); }
+.nav-btn.next { width: clamp(130px, 16.4vw, 210px); background: var(--accent); border-color: var(--accent); color: #fff; font-size: clamp(1.4rem, 2.625vw, 2.1rem); box-shadow: 0 5px 0 var(--accent-deep); }
 .nav-btn:disabled { opacity: 0.35; cursor: default; }
 .strip-list { flex: 1; display: flex; gap: 10px; list-style: none; margin: 0; padding: 0; min-width: 0; }
 .strip-item {
@@ -159,7 +161,7 @@ kbd { font: inherit; font-size: 0.6em; opacity: 0.75; border: 1.5px solid curren
 .target-ring { animation: pulse 0.9s ease-in-out infinite; }
 
 /* ---------- 4. 완성 */
-#done { display: grid; grid-template-columns: 1fr 470px; gap: 32px; padding: 28px 48px 28px 28px; }
-.done-say { font-size: 2rem; font-weight: 600; margin: 0 0 34px; word-break: keep-all; line-height: 1.35; }
+#done { display: grid; grid-template-columns: minmax(0, 1fr) clamp(280px, 36.7vw, 470px); gap: 32px; padding: 28px 48px 28px 28px; }
+.done-say { font-size: clamp(1.3rem, 2.5vw, 2rem); font-weight: 600; margin: 0 0 34px; word-break: keep-all; line-height: 1.35; }
 .done-btns { display: flex; gap: 16px; }
 .done-btns .big-btn { font-size: 1.7rem; padding: 14px 28px; }
