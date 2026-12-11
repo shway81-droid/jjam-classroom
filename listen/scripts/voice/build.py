@@ -31,7 +31,8 @@ VOICE_JSON = ROOT / 'data' / 'voice.json'
 PICKS_JSON = ROOT / 'data' / 'voice-picks.json'
 LISTENED_JSON = ROOT / 'data' / 'listened.json'
 
-TAKES = 4          # 고르는 방법 — build_hash 에 넣지 않는다. 견본(samples.py)의 후보당 시간 × TAKES × 300 이 하룻밤 안에 들게.
+TAKES = 3          # 고르는 방법 — build_hash 에 넣지 않는다. 견본(samples.py)의 후보당 시간 × TAKES × 300 이 하룻밤 안에 들게.
+                   # 2026-12-11 견본: 두 번 읽기 켬 후보 하나 평균 25.8초 → 4개면 8.6시간이라 3개(약 6.5시간)로 정함(사용자 결정).
 SEED_STEP = 101
 CONN_LIMIT = 3     # VoiceStudio 에 연달아 이만큼 닿지 않으면 멈춘다(밤새 헛돌며 빈 후보를 쌓지 않게)
 STAGES = 15
