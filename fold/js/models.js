@@ -2,12 +2,22 @@
 // 좌표: 한 변 100인 색종이, 가운데가 (0,0), 아래로 갈수록 y 가 커진다.
 // 마름모로 놓으면 꼭짓점은 위 (0,-A) · 오른쪽 (A,0) · 아래 (0,A) · 왼쪽 (-A,0).
 // 네모로 놓으면 꼭짓점은 (-50,-50) · (50,-50) · (50,50) · (-50,50).
-// 접기 한 단계: { from: 잡을 점, to: 갖다 댈 점, top: 맨 위 한 장만? } · 뒤집기: { type: 'flip' }
+// 접기 한 단계: { from: 잡을 점, to: 갖다 댈 점, top: 맨 위 한 장만?(숫자면 앞 n 겹), mountain: 뒤로 접기?, crease: 접었다 펴기? }
+// 뒤집기: { type: 'flip' }
 // start: { diamond: 마름모로 놓나, up: 위로 오는 면 'white' | 'color' }
 // face: 완성 화면에 덧그리는 꾸미기(눈·코·문 등). 종이 계산과는 상관없다.
-// 단계 이름(title)은 12자 이내, 한 작품은 6단계 이하 — scripts/models.test.mjs 가 본다.
+// 단계 이름(title)은 12자 이내, 단계 수는 난이도별 한도(TIERS) 이하 — scripts/models.test.mjs 가 본다.
 
 const A = 50 * Math.SQRT2; // 70.71
+
+/** 점 p 를 a·b 를 지나는 선에 대해 뒤집은 자리 — "이 선으로 접으면 모서리가 어디에 닿나"를 계산할 때 쓴다. */
+function reflect(p, a, b) {
+  const dx = b[0] - a[0], dy = b[1] - a[1];
+  const t = ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy);
+  return [2 * (a[0] + t * dx) - p[0], 2 * (a[1] + t * dy) - p[1]];
+}
+/** 오른쪽으로 거울처럼 뒤집은 점(좌우 같은 접기에 쓴다) */
+const mirror = ([x, y]) => [-x, y];
 
 // 컵: 오른쪽 끝을 왼쪽 비탈에 대되, 접힌 윗변이 바닥과 나란하도록 — 계산하면 t = 2 - √2
 const CUP_T = 2 - Math.SQRT2;
@@ -39,19 +49,57 @@ const KABUTO_H = 22;
 const KABUTO_V = 22;
 // 여우 귀: 세모의 왼쪽 끝을, 윗변 (-45, 0) 과 왼쪽 빗변 (-20, A-20) 을 잇는 선으로 접어 올렸을 때 닿는 자리.
 // 선이 아래 꼭짓점보다 왼쪽을 지나야 코끝이 귀에 딸려 가지 않는다.
-const FOX_EAR = (() => {
-  const a = [-45, 0], b = [-20, A - 20], p = [-A, 0];
-  const dx = b[0] - a[0], dy = b[1] - a[1];
-  const t = ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy);
-  return [2 * (a[0] + t * dx) - p[0], 2 * (a[1] + t * dy) - p[1]]; // (-29.3, -20.4)
-})();
+const FOX_EAR = reflect([-A, 0], [-45, 0], [-20, A - 20]); // (-29.3, -20.4)
+// 토끼 귀: 위 끝에 모은 날개(두 겹)의 끝을, 가운데 선 (0, -RABBIT_Y) 와 날개 변 (RABBIT_E, -A + RABBIT_E) 을 잇는 선으로 바깥 위로 접는다.
+// 두 겹을 함께 접어야 귀가 색 면으로 나온다.
+const RABBIT_Y = 16;
+const RABBIT_E = 6;
+const RABBIT_EAR = reflect([0, -A], [0, -RABBIT_Y], [RABBIT_E, -A + RABBIT_E]);
+// 곰·판다 귀: 고양이와 같은 자리
+const BEAR_EAR = [-38, -16];
+// 자동차: 위 모서리를 (-50, CAR_Y) – (CAR_X, 0) 선으로 뒤로 접어 지붕을 만든다
+const CAR_Y = 24;
+const CAR_X = -24;
+const CAR_ROOF = reflect([-50, 0], [-50, CAR_Y], [CAR_X, 0]);
+const CAR_FRONT = reflect([50, 0], [50, CAR_Y], [-CAR_X - 8, 0]);
+// 해님: 네 모서리를 가운데에 모은 뒤, 네 꼭짓점을 SUN_K 만큼 뒤로 접어 팔각형으로
+const SUN_K = 14;
+// 부엉이: 위 끝을 OWL_Y 까지 접어 내려 흰 얼굴을 만든다
+const OWL_Y = 10;
+// 나뭇잎: 양 끝을 x = ±LEAF_X 에서 뒤로 접고, 남은 모서리(±LEAF_X, ±(A − LEAF_X))를 한 번 더 다듬는다
+const LEAF_X = A - 20;
+const LEAF_CUT = reflect([-LEAF_X, -(A - LEAF_X)], [-LEAF_X, -(A - LEAF_X) + 12], [-LEAF_X + 9, -(A - LEAF_X + 9)]);
+const LEAF_CUT2 = reflect([-LEAF_X, A - LEAF_X], [-LEAF_X, A - LEAF_X - 12], [-LEAF_X + 9, A - LEAF_X + 9]);
+// 텐트: 양옆을 가운데로 모은 뒤(문 두 짝), 옆을 (0,-50)–(-25,50) 선으로 뒤로 접어 세모로.
+// 문은 왼쪽 짝의 아래 안쪽 모서리 (−TENT_G, 50) 를 (0, TENT_D) – (−TENT_W, 50) 선으로 바깥으로 젖힌다.
+const TENT_SIDE = reflect([-25, -50], [0, -50], [-25, 50]);
+const TENT_D = 4;
+const TENT_W = 16;
+const TENT_G = 2;
+const TENT_DOOR = reflect([-TENT_G, 50], [0, TENT_D], [-TENT_W, 50]);
 // 매미 날개 끝 가로 위치
 const CICADA_W = 26;
+// 종이 모자: 지붕은 위 가운데 (0,0) 에서 옆변 (-50, 30) 으로 접는다. 챙은 아랫변을 HAT_B 까지 올린다.
+const HAT_ROOF = reflect([-50, 0], [0, 0], [-50, 30]); // (-23.5, 44.1)
+const HAT_B = 34;
+// 치마: 윗변의 (-DRESS_TOP, 위) 에서 아랫변 (-50, 50) 으로 이어지는 선으로 옆을 뒤로 접는다
+const DRESS_Y = -42; // 목둘레를 접어 내린 뒤 윗변
+const DRESS_TOP = 22;
+const DRESS_SIDE = reflect([-50, DRESS_Y], [-DRESS_TOP, DRESS_Y], [-50, 50]);
+// 버섯: 갓은 위를 접어 내린 색 면, 기둥은 그 아래 흰 면. 기둥 옆은 뒤 한 장만 (-20, 16)–(-16, 50) 선으로 뒤로 접는다.
+const MUSH_CAP = 16; // 갓 아랫변
+const MUSH_STEM = reflect([-50, 50], [-20, MUSH_CAP], [-16, 50]);
+const MUSH_ROUND = reflect([-50, -17], [-50, 3], [-30, -17]); // 갓 위 모서리를 둥글게
+// 보석: 위 끝과 양 끝을 뒤로 접어 윗면이 평평한 보석 모양으로
+const GEM_TOP = 34; // 위 끝에서 접어 내리는 거리의 두 배
+const GEM_SIDE = 10;
+const GEM_Y = -A + GEM_TOP; // 평평한 윗면의 높이. 윗면은 x = ±GEM_TOP 까지
+const GEM_X = A - GEM_SIDE; // 옆 세로 변의 자리. 세로 변은 y = ±GEM_SIDE
 
 // 난이도. 쉬움은 6번 이하·앞으로 접기만, 보통은 10번 이하·뒤로 접기·접었다 펴기까지(scripts/models.test.mjs 가 본다).
 // 안으로 접어 넣기·벌려 눌러 접기는 '어려움'에서 넣는다(PRD 6장).
 export const TIERS = [
-  { id: 'easy', name: '쉬움', maxSteps: 6, say: '6번 안에 끝나는 쉬운 작품이에요.' },
+  { id: 'easy', name: '쉬움', maxSteps: 6, say: '색종이 한 장으로 6번 안에 끝나요.' },
   { id: 'medium', name: '보통', maxSteps: 10, say: '10번 안에 끝나요. 뒤로 접기·접었다 펴기가 나와요.' },
 ];
 
@@ -572,6 +620,343 @@ export const MODELS = [
     face: [
       { type: 'eye', at: [-12, 14] }, { type: 'eye', at: [12, 14] },
       { type: 'nose', at: [0, A - 20] },
+    ],
+  },
+  {
+    id: 'hat',
+    name: '종이 모자',
+    group: 'thing',
+    tier: 'medium',
+    level: 2,
+    color: '#2F80ED',
+    start: { diamond: false, up: 'white' },
+    steps: [
+      { from: [-50, 0], to: [50, 0], crease: true, title: '가운데 선 만들기', say: '왼쪽과 오른쪽을 반으로 접었다가 다시 펴요.' },
+      { from: [0, -50], to: [0, 50], title: '반으로 접기', say: '위쪽 변을 아래쪽 변에 맞춰 접어요.' },
+      { from: [-50, 0], to: HAT_ROOF, title: '왼쪽 지붕 접기', say: '왼쪽 위 모서리를 가운데 쪽으로 비스듬히 접어요.' },
+      { from: [50, 0], to: mirror(HAT_ROOF), title: '오른쪽 지붕 접기', say: '오른쪽 위 모서리도 똑같이 접어요.' },
+      { from: [0, 50], to: [0, HAT_B], top: true, title: '앞 챙 올리기', say: '맨 앞 한 장의 아래쪽을 위로 접어 올려요.' },
+      { from: [0, 50], to: [0, HAT_B], top: true, mountain: true, title: '뒤 챙 올리기', say: '남은 뒤쪽 한 장은 뒤로 접어 올려요.' },
+    ],
+    finish: '머리에 쓰면 종이 모자 완성!',
+    face: [],
+  },
+  {
+    id: 'frame',
+    name: '액자',
+    group: 'thing',
+    tier: 'medium',
+    level: 2,
+    color: '#C2185B',
+    start: { diamond: false, up: 'white' },
+    steps: [
+      { from: [-50, -50], to: [0, 0], title: '왼쪽 위 모서리', say: '왼쪽 위 모서리를 가운데에 맞춰 접어요.' },
+      { from: [50, -50], to: [0, 0], title: '오른쪽 위 모서리', say: '오른쪽 위 모서리도 가운데에 맞춰요.' },
+      { from: [50, 50], to: [0, 0], title: '오른쪽 아래 모서리', say: '오른쪽 아래 모서리도 가운데에 맞춰요.' },
+      { from: [-50, 50], to: [0, 0], title: '왼쪽 아래 모서리', say: '마지막 모서리도 가운데에 맞춰요.' },
+      { from: [0, 0], to: [-25, 25], top: true, title: '끝 접어 내기 1', say: '맨 위 한 장의 끝을 바깥 변 가운데로 접어요.' },
+      { from: [0, 0], to: [25, 25], top: true, title: '끝 접어 내기 2', say: '다음 한 장의 끝도 바깥으로 접어요.' },
+      { from: [0, 0], to: [25, -25], top: true, title: '끝 접어 내기 3', say: '다음 한 장의 끝도 바깥으로 접어요.' },
+      { from: [0, 0], to: [-25, -25], top: true, title: '끝 접어 내기 4', say: '마지막 한 장의 끝도 바깥으로 접어요.' },
+    ],
+    finish: '가운데에 그림을 그려 넣으면 액자 완성!',
+    face: [],
+  },
+  {
+    id: 'skirt',
+    name: '치마',
+    group: 'thing',
+    tier: 'medium',
+    level: 2,
+    color: '#E5568A',
+    start: { diamond: false, up: 'color' },
+    steps: [
+      { from: [-50, 0], to: [50, 0], crease: true, title: '가운데 선 만들기', say: '왼쪽과 오른쪽을 반으로 접었다가 다시 펴요.' },
+      { from: [0, -50], to: [0, 2 * DRESS_Y + 50], title: '허리띠 접기', say: '위쪽 변을 조금만 접어 내려 허리띠를 만들어요.' },
+      { from: [-50, DRESS_Y], to: DRESS_SIDE, mountain: true, title: '왼쪽 뒤로 접기', say: '왼쪽을 비스듬히 뒤로 접어 치마 모양을 만들어요.' },
+      { from: [50, DRESS_Y], to: mirror(DRESS_SIDE), mountain: true, title: '오른쪽 뒤로 접기', say: '오른쪽도 똑같이 뒤로 접어요.' },
+    ],
+    finish: '무늬를 그려 주면 치마 완성!',
+    face: [],
+  },
+  {
+    id: 'gem',
+    name: '보석',
+    group: 'thing',
+    tier: 'medium',
+    level: 2,
+    color: '#7E57C2',
+    start: { diamond: true, up: 'color' },
+    steps: [
+      { from: [-A, 0], to: [A, 0], crease: true, title: '세로 선 만들기', say: '왼쪽과 오른쪽을 반으로 접었다가 다시 펴요.' },
+      { from: [0, -A], to: [0, A], crease: true, title: '가로 선 만들기', say: '위와 아래를 반으로 접었다가 다시 펴요.' },
+      { from: [0, -A], to: [0, -A + GEM_TOP * 2], mountain: true, title: '위 끝 뒤로', say: '위 끝을 뒤로 접어 윗면을 평평하게 해요.' },
+      { from: [-A, 0], to: [-A + GEM_SIDE * 2, 0], mountain: true, title: '왼쪽 끝 뒤로', say: '왼쪽 끝을 조금 뒤로 접어요.' },
+      { from: [A, 0], to: [A - GEM_SIDE * 2, 0], mountain: true, title: '오른쪽 끝 뒤로', say: '오른쪽 끝도 조금 뒤로 접어요.' },
+    ],
+    finish: '반짝이는 선을 그려 주면 보석 완성!',
+    face: [
+      {
+        type: 'path', stroke: 'rgba(255,255,255,0.75)', width: 1.6,
+        d: `M${-GEM_X} ${-GEM_SIDE} L${GEM_X} ${-GEM_SIDE} M${-GEM_TOP} ${GEM_Y} L${-GEM_TOP / 2} ${-GEM_SIDE} L0 ${GEM_Y} L${GEM_TOP / 2} ${-GEM_SIDE} L${GEM_TOP} ${GEM_Y}` +
+          ` M${-GEM_TOP / 2} ${-GEM_SIDE} L0 ${A} L${GEM_TOP / 2} ${-GEM_SIDE}`,
+      },
+    ],
+  },
+  {
+    id: 'mushroom',
+    name: '버섯',
+    group: 'nature',
+    tier: 'medium',
+    level: 2,
+    color: '#D84315',
+    start: { diamond: false, up: 'white' },
+    steps: [
+      { from: [0, -50], to: [0, MUSH_CAP], title: '갓 접기', say: '위쪽 변을 아래로 많이 접어 내려요.' },
+      { from: [-50, 50], to: MUSH_STEM, top: true, mountain: true, title: '기둥 왼쪽', say: '뒤쪽 한 장의 왼쪽 아래를 비스듬히 뒤로 접어요.' },
+      { from: [50, 50], to: mirror(MUSH_STEM), top: true, mountain: true, title: '기둥 오른쪽', say: '오른쪽 아래도 똑같이 뒤로 접어요.' },
+      { from: [-50, -17], to: MUSH_ROUND, mountain: true, title: '갓 왼쪽 둥글게', say: '갓의 왼쪽 위 모서리를 뒤로 접어요.' },
+      { from: [50, -17], to: mirror(MUSH_ROUND), mountain: true, title: '갓 오른쪽 둥글게', say: '오른쪽 위 모서리도 뒤로 접어요.' },
+    ],
+    finish: '갓에 하얀 점을 그려 주면 버섯 완성!',
+    face: [
+      { type: 'dot', at: [-22, -4], r: 5, fill: '#fff' }, { type: 'dot', at: [6, -10], r: 6, fill: '#fff' },
+      { type: 'dot', at: [28, 2], r: 4, fill: '#fff' },
+    ],
+  },
+  {
+    id: 'rabbit',
+    name: '토끼 얼굴',
+    group: 'animal',
+    tier: 'medium',
+    level: 2,
+    color: '#F28DB2',
+    start: { diamond: true, up: 'white' },
+    steps: [
+      { from: [0, A], to: [0, -A], title: '반으로 접어 세모', say: '아래 끝을 위 끝에 맞춰 접어 올려요.' },
+      { from: [-A, 0], to: [0, -A], title: '왼쪽 끝 올리기', say: '왼쪽 끝을 위 끝에 맞춰 접어요.' },
+      { from: [A, 0], to: [0, -A], title: '오른쪽 끝 올리기', say: '오른쪽 끝도 위 끝에 맞춰 접어요.' },
+      { from: [0, -A], to: RABBIT_EAR, top: 2, chip: '앞 날개만', title: '오른쪽 귀 세우기', say: '앞 날개의 끝을 오른쪽 위로 비스듬히 접어 귀를 만들어요.' },
+      { from: [0, -A], to: mirror(RABBIT_EAR), top: 2, chip: '다음 날개만', title: '왼쪽 귀 세우기', say: '다른 날개의 끝도 왼쪽 위로 접어요.' },
+      { from: [0, -A], to: [0, -A + 52], top: 2, mountain: true, chip: '귀 사이만 뒤로', title: '머리 뒤로 접기', say: '귀 사이의 뾰족한 끝을 뒤로 접어요.' },
+      { from: [0, 0], to: [0, -12], mountain: true, title: '턱 뒤로 접기', say: '아래 끝을 조금 뒤로 접어요.' },
+    ],
+    finish: '눈과 코를 그려 주면 토끼 완성!',
+    face: [
+      { type: 'eye', at: [-11, -30] }, { type: 'eye', at: [11, -30] },
+      { type: 'nose', at: [0, -17] },
+    ],
+  },
+  {
+    id: 'bear',
+    name: '곰 얼굴',
+    group: 'animal',
+    tier: 'medium',
+    level: 2,
+    color: '#8D5A3B',
+    start: { diamond: true, up: 'white' },
+    steps: [
+      { from: [-A, 0], to: [A, 0], crease: true, title: '가운데 선 만들기', say: '왼쪽과 오른쪽을 반으로 접었다가 다시 펴요.' },
+      { from: [0, -A], to: [0, A], title: '반으로 접어 세모', say: '위 끝을 아래 끝에 맞춰 접어요.' },
+      { from: [-A, 0], to: BEAR_EAR, title: '왼쪽 귀 접기', say: '왼쪽 끝을 위로 올려 접어요.' },
+      { from: [A, 0], to: mirror(BEAR_EAR), title: '오른쪽 귀 접기', say: '오른쪽 끝도 똑같이 올려 접어요.' },
+      { from: BEAR_EAR, to: [BEAR_EAR[0], 0], mountain: true, title: '귀 끝 뒤로', say: '두 귀의 뾰족한 끝을 한꺼번에 뒤로 접어요.' },
+      { from: [0, A], to: [0, A - 26], mountain: true, title: '턱 뒤로 접기', say: '아래 끝을 뒤로 접어 턱을 둥글게 해요.' },
+    ],
+    finish: '눈과 코를 그려 주면 곰 완성!',
+    face: [
+      { type: 'eye', at: [-12, 14] }, { type: 'eye', at: [12, 14] },
+      { type: 'nose', at: [0, 28] },
+    ],
+  },
+  {
+    id: 'panda',
+    name: '판다 얼굴',
+    group: 'animal',
+    tier: 'medium',
+    level: 2,
+    color: '#2E2E2E',
+    start: { diamond: true, up: 'color' },
+    steps: [
+      { from: [-A, 0], to: [A, 0], crease: true, title: '가운데 선 만들기', say: '왼쪽과 오른쪽을 반으로 접었다가 다시 펴요.' },
+      { from: [0, -A], to: [0, A], title: '반으로 접어 세모', say: '위 끝을 아래 끝에 맞춰 접어요. 흰 면이 보여요.' },
+      { from: [-A, 0], to: BEAR_EAR, top: true, title: '왼쪽 귀 접기', say: '맨 앞 한 장의 왼쪽 끝만 위로 올려 접어요.' },
+      { from: [A, 0], to: mirror(BEAR_EAR), top: true, title: '오른쪽 귀 접기', say: '맨 앞 한 장의 오른쪽 끝도 올려 접어요.' },
+      { from: [-A, 0], to: BEAR_EAR, top: true, mountain: true, title: '왼쪽 뒤 장 접기', say: '남은 뒤쪽 왼쪽 끝은 뒤로 접어 숨겨요.' },
+      { from: [A, 0], to: mirror(BEAR_EAR), top: true, mountain: true, title: '오른쪽 뒤 장 접기', say: '오른쪽 끝도 뒤로 접어 숨겨요.' },
+      { from: BEAR_EAR, to: [BEAR_EAR[0], 0], mountain: true, title: '귀 끝 뒤로', say: '두 귀의 뾰족한 끝을 한꺼번에 뒤로 접어요.' },
+    ],
+    finish: '눈 둘레를 검게 칠하면 판다 완성!',
+    face: [
+      { type: 'path', fill: '#2E2E2E', d: 'M-22 16 a8 6 -30 1 0 14 -6 a8 6 -30 1 0 -14 6 Z M22 16 a8 6 30 1 1 -14 -6 a8 6 30 1 1 14 6 Z' },
+      { type: 'dot', at: [-14, 12], r: 2.4, fill: '#fff' }, { type: 'dot', at: [14, 12], r: 2.4, fill: '#fff' },
+      { type: 'nose', at: [0, 28] },
+    ],
+  },
+  {
+    id: 'car',
+    name: '자동차',
+    group: 'nature',
+    tier: 'medium',
+    level: 2,
+    color: '#E53935',
+    start: { diamond: false, up: 'white' },
+    steps: [
+      { from: [0, -50], to: [0, 50], title: '반으로 접기', say: '위쪽 변을 아래쪽 변에 맞춰 접어요.' },
+      { from: [-50, 0], to: CAR_ROOF, mountain: true, title: '뒤쪽 지붕', say: '왼쪽 위 모서리를 비스듬히 뒤로 접어요.' },
+      { from: [50, 0], to: CAR_FRONT, mountain: true, title: '앞쪽 창', say: '오른쪽 위 모서리도 비스듬히 뒤로 접어요.' },
+      { from: [0, 50], to: [0, 40], top: true, title: '범퍼 접기', say: '맨 앞 한 장의 아래쪽을 조금 접어 올려요.' },
+      { from: [50, 50], to: [42, 50], mountain: true, title: '앞 끝 다듬기', say: '오른쪽 아래 끝을 조금 뒤로 접어요.' },
+    ],
+    finish: '창문과 바퀴를 그려 주면 자동차 완성!',
+    face: [
+      { type: 'rect', x: -24, y: 5, w: 20, h: 13, fill: '#CFE8FF', stroke: '#1B1B1B' },
+      { type: 'rect', x: 0, y: 5, w: 18, h: 13, fill: '#CFE8FF', stroke: '#1B1B1B' },
+      // 바퀴는 종이 아래로 조금 나간다 — box 로 자리를 알린다
+      { type: 'dot', at: [-28, 47], r: 9, fill: '#1B1B1B', box: [-50, 0, 50, 56] }, { type: 'dot', at: [-28, 47], r: 3.5, fill: '#BDBDBD' },
+      { type: 'dot', at: [28, 47], r: 9, fill: '#1B1B1B' }, { type: 'dot', at: [28, 47], r: 3.5, fill: '#BDBDBD' },
+    ],
+  },
+  {
+    id: 'sun',
+    name: '해님',
+    group: 'nature',
+    tier: 'medium',
+    level: 2,
+    color: '#F5A623',
+    start: { diamond: false, up: 'white' },
+    steps: [
+      { from: [-50, -50], to: [0, 0], title: '왼쪽 위 모서리', say: '왼쪽 위 모서리를 가운데에 맞춰 접어요.' },
+      { from: [50, -50], to: [0, 0], title: '오른쪽 위 모서리', say: '오른쪽 위 모서리도 가운데에 맞춰요.' },
+      { from: [50, 50], to: [0, 0], title: '오른쪽 아래 모서리', say: '오른쪽 아래 모서리도 가운데에 맞춰요.' },
+      { from: [-50, 50], to: [0, 0], title: '왼쪽 아래 모서리', say: '마지막 모서리도 가운데에 맞춰요.' },
+      { from: [0, -50], to: [0, -50 + SUN_K], mountain: true, title: '위 끝 뒤로', say: '위 끝을 조금 뒤로 접어요.' },
+      { from: [50, 0], to: [50 - SUN_K, 0], mountain: true, title: '오른쪽 끝 뒤로', say: '오른쪽 끝도 조금 뒤로 접어요.' },
+      { from: [0, 50], to: [0, 50 - SUN_K], mountain: true, title: '아래 끝 뒤로', say: '아래 끝도 조금 뒤로 접어요.' },
+      { from: [-50, 0], to: [-50 + SUN_K, 0], mountain: true, title: '왼쪽 끝 뒤로', say: '왼쪽 끝도 조금 뒤로 접어요.' },
+    ],
+    finish: '눈과 웃는 입을 그려 주면 해님 완성!',
+    face: [
+      { type: 'eye', at: [-12, -6] }, { type: 'eye', at: [12, -6] },
+      { type: 'path', stroke: '#1B1B1B', width: 2.4, d: 'M-12 10 Q0 20 12 10' },
+      { type: 'dot', at: [-20, 6], r: 4, fill: 'rgba(229,57,53,0.45)' }, { type: 'dot', at: [20, 6], r: 4, fill: 'rgba(229,57,53,0.45)' },
+    ],
+  },
+  {
+    id: 'owl',
+    name: '부엉이',
+    group: 'animal',
+    tier: 'medium',
+    level: 2,
+    color: '#8D6E63',
+    start: { diamond: true, up: 'color' },
+    steps: [
+      { from: [-A, 0], to: [A, 0], crease: true, title: '가운데 선 만들기', say: '왼쪽과 오른쪽을 반으로 접었다가 다시 펴요.' },
+      { from: [0, -A], to: [0, OWL_Y], title: '얼굴 접기', say: '위 끝을 가운데보다 조금 아래까지 접어 내려요.' },
+      { from: [0, OWL_Y], to: [0, -6], top: true, title: '부리 접기', say: '접은 끝을 조금 접어 올려 부리를 만들어요.' },
+      { from: [-A, 0], to: [-A + 36, 0], mountain: true, title: '왼쪽 날개 뒤로', say: '왼쪽 끝을 뒤로 접어요.' },
+      { from: [A, 0], to: [A - 36, 0], mountain: true, title: '오른쪽 날개 뒤로', say: '오른쪽 끝도 뒤로 접어요.' },
+      { from: [0, A], to: [0, A - 30], mountain: true, title: '아래 끝 뒤로', say: '아래 끝을 뒤로 접어 발 쪽을 평평하게 해요.' },
+    ],
+    finish: '동그란 눈을 그려 주면 부엉이 완성!',
+    face: [
+      { type: 'dot', at: [-14, -16], r: 7.5, fill: '#F5C518' }, { type: 'dot', at: [14, -16], r: 7.5, fill: '#F5C518' },
+      { type: 'eye', at: [-14, -16] }, { type: 'eye', at: [14, -16] },
+    ],
+  },
+  {
+    id: 'leaf',
+    name: '나뭇잎',
+    group: 'nature',
+    tier: 'medium',
+    level: 2,
+    color: '#43A047',
+    start: { diamond: true, up: 'color' },
+    steps: [
+      { from: [-A, 0], to: [A, 0], crease: true, title: '잎맥 만들기', say: '왼쪽과 오른쪽을 반으로 접었다가 다시 펴요.' },
+      { from: [-A, 0], to: [-2 * LEAF_X + A, 0], mountain: true, title: '왼쪽 뒤로 접기', say: '왼쪽 끝을 뒤로 접어요.' },
+      { from: [A, 0], to: [2 * LEAF_X - A, 0], mountain: true, title: '오른쪽 뒤로 접기', say: '오른쪽 끝도 뒤로 접어요.' },
+      { from: [-LEAF_X, -(A - LEAF_X)], to: LEAF_CUT, mountain: true, title: '왼쪽 위 다듬기', say: '왼쪽 위 모서리를 조금 뒤로 접어요.' },
+      { from: [LEAF_X, -(A - LEAF_X)], to: mirror(LEAF_CUT), mountain: true, title: '오른쪽 위 다듬기', say: '오른쪽 위 모서리도 뒤로 접어요.' },
+      { from: [-LEAF_X, A - LEAF_X], to: LEAF_CUT2, mountain: true, title: '왼쪽 아래 다듬기', say: '왼쪽 아래 모서리도 뒤로 접어요.' },
+      { from: [LEAF_X, A - LEAF_X], to: mirror(LEAF_CUT2), mountain: true, title: '오른쪽 아래 다듬기', say: '오른쪽 아래 모서리도 뒤로 접어요.' },
+    ],
+    finish: '잎맥을 그려 주면 나뭇잎 완성!',
+    face: [
+      {
+        type: 'path', stroke: 'rgba(255,255,255,0.6)', width: 1.6,
+        d: 'M0 -30 L-18 -44 M0 -6 L-24 -22 M0 18 L-22 4 M0 -30 L18 -44 M0 -6 L24 -22 M0 18 L22 4',
+      },
+      { type: 'path', stroke: '#6D4C41', width: 3, d: `M0 ${A - 2} L4 ${A + 12}`, box: [-10, 0, 10, A + 14] },
+    ],
+  },
+  {
+    id: 'tent',
+    name: '텐트',
+    group: 'nature',
+    tier: 'medium',
+    level: 2,
+    color: '#FB8C00',
+    start: { diamond: false, up: 'white' },
+    steps: [
+      { from: [-50, 0], to: [50, 0], crease: true, title: '가운데 선 만들기', say: '왼쪽과 오른쪽을 반으로 접었다가 다시 펴요.' },
+      { from: [-50, 0], to: [0, 0], title: '왼쪽 문 접기', say: '왼쪽 변을 가운데 선에 맞춰 접어요.' },
+      { from: [50, 0], to: [0, 0], title: '오른쪽 문 접기', say: '오른쪽 변도 가운데 선에 맞춰 접어요.' },
+      { from: [-25, -50], to: TENT_SIDE, mountain: true, title: '왼쪽 뒤로 접기', say: '위 가운데에서 왼쪽 아래로 비스듬히 뒤로 접어요.' },
+      { from: [25, -50], to: mirror(TENT_SIDE), mountain: true, title: '오른쪽 뒤로 접기', say: '오른쪽도 똑같이 뒤로 접어 세모를 만들어요.' },
+      { from: [-TENT_G, 50], to: TENT_DOOR, top: true, chip: '왼쪽 문만', title: '왼쪽 문 젖히기', say: '왼쪽 문의 아래 안쪽 모서리를 바깥으로 젖혀요.' },
+      { from: [TENT_G, 50], to: mirror(TENT_DOOR), top: true, chip: '오른쪽 문만', title: '오른쪽 문 젖히기', say: '오른쪽 문도 똑같이 젖혀요.' },
+    ],
+    finish: '깃발을 그려 주면 텐트 완성!',
+    face: [
+      { type: 'path', stroke: '#5D4037', width: 2.4, d: 'M0 -50 L0 -70', box: [-4, -72, 20, 0] },
+      { type: 'path', fill: '#E53935', d: 'M0 -70 L16 -65 L0 -60 Z' },
+    ],
+  },
+  {
+    id: 'bag',
+    name: '가방',
+    group: 'thing',
+    tier: 'medium',
+    level: 2,
+    color: '#1E88E5',
+    start: { diamond: false, up: 'white' },
+    steps: [
+      { from: [-50, 0], to: [50, 0], crease: true, title: '가운데 선 만들기', say: '왼쪽과 오른쪽을 반으로 접었다가 다시 펴요.' },
+      { from: [0, 50], to: [0, -30], title: '주머니 접기', say: '아래쪽 변을 위로 많이 접어 올려요.' },
+      { from: [0, -50], to: [0, -6], title: '뚜껑 접기', say: '위쪽 변을 접어 내려 주머니를 덮어요.' },
+      { from: [-50, -6], to: [-38, -18], top: true, title: '뚜껑 왼쪽 접기', say: '뚜껑의 왼쪽 아래 모서리를 조금 접어 올려요.' },
+      { from: [50, -6], to: [38, -18], top: true, title: '뚜껑 오른쪽 접기', say: '뚜껑의 오른쪽 아래 모서리도 접어 올려요.' },
+      { from: [-50, 0], to: [-38, 0], mountain: true, title: '왼쪽 뒤로 접기', say: '왼쪽 끝을 조금 뒤로 접어요.' },
+      { from: [50, 0], to: [38, 0], mountain: true, title: '오른쪽 뒤로 접기', say: '오른쪽 끝도 조금 뒤로 접어요.' },
+    ],
+    finish: '손잡이를 그려 주면 가방 완성!',
+    face: [
+      { type: 'path', stroke: '#1B1B1B', width: 3, d: 'M-16 -28 C -16 -46, 16 -46, 16 -28', box: [-20, -46, 20, 0] },
+      { type: 'dot', at: [0, -8], r: 3.2, fill: '#F5C518' },
+    ],
+  },
+  {
+    id: 'book',
+    name: '펼친 책',
+    group: 'thing',
+    tier: 'medium',
+    level: 2,
+    color: '#6D4C41',
+    start: { diamond: false, up: 'white' },
+    steps: [
+      { from: [-50, 0], to: [50, 0], crease: true, title: '책등 만들기', say: '왼쪽과 오른쪽을 반으로 접었다가 다시 펴요.' },
+      { from: [0, -50], to: [0, -38], title: '위 표지 접기', say: '위쪽 변을 조금 접어 내려요.' },
+      { from: [0, 50], to: [0, 38], title: '아래 표지 접기', say: '아래쪽 변도 조금 접어 올려요.' },
+      { from: [-50, 0], to: [-38, 0], title: '왼쪽 표지 접기', say: '왼쪽 변도 조금 접어요.' },
+      { from: [50, 0], to: [38, 0], title: '오른쪽 표지 접기', say: '오른쪽 변도 조금 접어요.' },
+    ],
+    finish: '글씨를 써 넣으면 펼친 책 완성!',
+    face: [
+      {
+        type: 'path', stroke: '#9E9E9E', width: 1.8,
+        d: 'M-34 -24 L-8 -24 M-34 -14 L-8 -14 M-34 -4 L-12 -4 M-34 6 L-8 6 M-34 16 L-14 16 M8 -24 L34 -24 M8 -14 L34 -14 M8 -4 L30 -4 M8 6 L34 6 M8 16 L28 16',
+      },
     ],
   },
 ];

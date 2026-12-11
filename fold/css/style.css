@@ -72,7 +72,9 @@ kbd { font: inherit; font-size: 0.6em; opacity: 0.75; border: 1.5px solid curren
 .tier .tab-n { font-size: 0.8em; }
 .tier[aria-selected="true"] { background: #2B3A2A; color: #fff; }
 .tier:focus-visible { outline: 3px solid var(--target); outline-offset: 2px; }
-.tabs { display: flex; gap: 10px; }
+.tabs { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+/* 좁은 화면에서 단추 글자가 세로로 쪼개지지 않게 — 넘치면 줄을 바꾼다 */
+.tab, .tier { white-space: nowrap; flex-shrink: 0; }
 .tab:disabled { opacity: 0.4; cursor: default; }
 .tab {
   font: inherit; font-size: clamp(1.05rem, 1.75vw, 1.4rem); font-weight: 900; color: var(--ink);
@@ -95,7 +97,7 @@ kbd { font: inherit; font-size: 0.6em; opacity: 0.75; border: 1.5px solid curren
 }
 .card:hover, .card:focus-visible { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 12px 24px rgba(30,70,25,0.15); outline: none; }
 /* 그림을 위에, 이름을 아래에 — 가로로 놓으면 '아이스크림' 같은 이름이 카드 밖으로 넘친다 */
-.card svg { width: 100%; height: clamp(84px, 12.5vw, 160px); background: var(--accent-soft); border-radius: 14px; }
+.card svg { width: 100%; height: clamp(84px, min(12.5vw, 21vh), 160px); background: var(--accent-soft); border-radius: 14px; }
 .card-name { font-size: clamp(1.1rem, 2.1vw, 1.7rem); line-height: 1.15; font-weight: 900; word-break: keep-all; }
 .card-meta { font-size: clamp(0.85rem, 1.25vw, 1rem); color: var(--dim); font-weight: 700; display: flex; gap: 10px; justify-content: center; }
 .card-meta .stars { color: #E2A500; letter-spacing: 2px; }
