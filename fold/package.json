@@ -1,0 +1,11 @@
+{
+  "name": "jjam-fold",
+  "version": "1.0.0",
+  "private": true,
+  "description": "짬짬이 종이접기 — 한 번씩 접히는 모습을 보고 색종이를 따라 접는 전자칠판용 웹서비스",
+  "type": "module",
+  "scripts": {
+    "test": "node --test && node scripts/check-font-coverage.mjs",
+    "start": "python3 -m http.server 8798"
+  }
+}
