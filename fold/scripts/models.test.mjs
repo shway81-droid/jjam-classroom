@@ -1,7 +1,7 @@
 // 작품 데이터(js/models.js) 검증 — PRD 원칙 1·6: 한 작품 6단계 이하, 단계 이름 12자 이내, 한 단계 = 한 번 접기.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { MODELS, startWords } from '../js/models.js';
+import { MODELS, GROUPS, startWords } from '../js/models.js';
 import { run, frame, bbox } from '../js/engine.js';
 
 const area = (pts) => Math.abs(pts.reduce((s, p, i) => {
@@ -25,6 +25,15 @@ function onPaper(st, pt, eps = 0.05) {
     return true;
   });
 }
+
+test('종류별 칸: 작품마다 칸이 있고, 한 칸에 8개까지(4칸 × 2줄)', () => {
+  const ids = GROUPS.map((g) => g.id);
+  for (const m of MODELS) assert.ok(ids.includes(m.group), `${m.name}: 칸 '${m.group}'`);
+  for (const g of GROUPS) {
+    const n = MODELS.filter((m) => m.group === g.id).length;
+    assert.ok(n >= 1 && n <= 8, `${g.name}: ${n}개`);
+  }
+});
 
 test('작품 id 는 겹치지 않는다', () => {
   const ids = MODELS.map((m) => m.id);
