@@ -154,6 +154,8 @@ kbd { font: inherit; font-size: 0.6em; opacity: 0.75; border: 1.5px solid curren
 .chip.flip { background: #E5EEFC; color: #1E4F9C; border-color: #A9C4F0; }
 .chip.mountain { background: #F3E8FB; color: #6A2C8F; border-color: #CFA8E8; }
 .chip.crease { background: #E6F4EE; color: #1F6B4A; border-color: #9FD3BA; }
+.chip.reverse { background: #FDE8E6; color: #9C2A1F; border-color: #F0ADA6; }
+.chip.squash { background: #FFF0E0; color: #8A3B00; border-color: #F5B878; }
 .step-title { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 900; line-height: 1.12; margin: 18px 0 10px; letter-spacing: -0.02em; }
 .step-say { font-size: clamp(1.25rem, 2.375vw, 1.9rem); font-weight: 600; line-height: 1.35; margin: 0; color: #364335; word-break: keep-all; }
 .check {

@@ -9,6 +9,17 @@ const area = (pts) => Math.abs(pts.reduce((s, p, i) => {
 }, 0) / 2);
 const total = (st) => st.polys.reduce((s, p) => s + area(p.pts), 0);
 const near = (a, b, eps = 1e-6) => Math.abs(a - b) < eps;
+/** 볼록 다각형이 점을 품는가 */
+function contains(pts, [x, y]) {
+  let sign = 0;
+  for (let i = 0; i < pts.length; i++) {
+    const a = pts[i], b = pts[(i + 1) % pts.length];
+    const c = (b[0] - a[0]) * (y - a[1]) - (b[1] - a[1]) * (x - a[0]);
+    if (Math.abs(c) < 1e-9) continue;
+    if (!sign) sign = Math.sign(c); else if (Math.sign(c) !== sign) return false;
+  }
+  return true;
+}
 
 test('색종이 한 장은 넓이 10000(한 변 100)이다 — 네모든 마름모든', () => {
   assert.ok(near(total(paper()), 10000));
@@ -117,3 +128,71 @@ test('앞에서 n 겹만: top 이 숫자면 잡을 점에서 앞 n 겹을 함께
   assert.ok(near(total(after), 10000));
 });
 
+
+test('안으로 접어 넣기: 반으로 접은 종이의 끝이 두 겹 사이로 들어간다', () => {
+  // 위 반을 아래로 접어 두 겹(뒤 0, 앞 1) — 오른쪽 아래 끝을 안으로 접어 넣는다
+  const st = apply(paper(), { from: [0, -50], to: [0, 50] });
+  const step = { from: [50, 50], to: [30, 30], reverse: true };
+  const after = apply(st, step);
+  assert.ok(near(total(after), 10000));
+  // 보통 접기와 모양(테두리)은 같다
+  const plain = apply(st, { from: [50, 50], to: [30, 30] });
+  assert.deepEqual(bbox(after.polys), bbox(plain.polys));
+  // 다 접힐 무렵: 접힌 조각이 겹친 자리에서 맨 위·맨 아래는 움직이지 않은 장(앞 장·뒤 장)이다
+  const f = frame(st, step, 0.99);
+  const at = f.filter((p) => p.pts.length && contains(p.pts, [36, 36])).sort((x, y) => x.z - y.z);
+  assert.equal(at.length, 4);
+  assert.ok(!at[0].moving && !at[3].moving, '바깥 두 장은 그대로');
+  assert.ok(at[1].moving && at[2].moving, '접힌 두 조각은 사이에');
+});
+
+test('안으로 접어 넣기: 앞 장이 접힌 조각을 덮는다(앞에서 보면 앞 장이 맨 위)', () => {
+  let st = apply(paper({ up: 'white' }), { from: [0, -50], to: [0, 50] }); // 앞 장은 색 면
+  const after = apply(st, { from: [50, 25], to: [25, 50], reverse: true });
+  const top = [...after.polys].sort((a, b) => b.z - a.z)[0];
+  // 맨 위 장은 접히지 않은 앞 장(색 면, 오른쪽 위 모서리 쪽)
+  assert.equal(top.up, 'color');
+  assert.ok(top.pts.some(([x, y]) => x < 0));
+});
+
+test('벌려 눌러 접기: 작은 접기 여러 개를 한 단계로 — 끝 모습은 차례로 접은 것과 같다', () => {
+  // 세모를 반으로 접은 뒤 위 날개를 벌려 눌러 네모(정사각 밑접기의 앞쪽 반)
+  const A = 50 * Math.SQRT2;
+  let st = apply(paper({ diamond: true }), { from: [0, -A], to: [0, A] });
+  st = apply(st, { from: [A, 0], to: [-A, 0] });
+  const parts = [
+    { from: [-A, 0], to: [A, 0], top: true, mountain: true }, // 뒤 장을 오른쪽으로
+    { from: [A, 0], to: [0, A], top: true },
+    { from: [-A, 0], to: [0, A], top: true },
+  ];
+  const step = { from: [-A, 0], to: [0, A], parts };
+  let seq = st;
+  for (const p of parts) seq = apply(seq, p);
+  const after = apply(st, step);
+  assert.ok(near(total(after), 10000));
+  assert.deepEqual(bbox(after.polys), bbox(seq.polys));
+  // 중간 모습: 움직이는 조각이 있고 넓이는 그대로
+  const mid = frame(st, step, 0.5);
+  assert.ok(mid.some((p) => p.moving));
+});
+
+test('가운데 한 장만: layer 가 n 이면 잡을 점에서 위에서 n 번째 장만 움직인다', () => {
+  // 반으로 두 번 접어 네 겹 — 위에서 둘째 장만 접는다
+  let st = apply(paper(), { from: [0, -50], to: [0, 50] });
+  st = apply(st, { from: [-50, 25], to: [50, 25] });
+  const at = (s) => s.polys.filter((p) => p.pts.some(([x]) => x > 10)).length;
+  const before = st.polys.length;
+  const f = frame(st, { from: [40, 45], to: [40, 5], layer: 2 }, 0.5).filter((p) => p.moving);
+  assert.equal(new Set(f.map((p) => p.z)).size, 1);
+  assert.ok(before >= 4 && at(st) >= 4);
+});
+
+test('이름 붙은 조각만 접기: name 으로 붙인 조각을 piece 로 골라 그것만 접는다', () => {
+  // 오른쪽 반을 접어 이름 'flap' — 다음 접기는 flap 만, 선이 몸 전체를 지나도 몸은 그대로
+  let st = apply(paper(), { from: [50, 0], to: [10, 0], name: 'flap' });
+  assert.ok(st.polys.some((p) => p.piece === 'flap'));
+  const after = apply(st, { from: [30, -50], to: [30, -10], piece: 'flap' });
+  assert.ok(near(total(after), 10000));
+  const body = after.polys.filter((p) => !p.piece);
+  assert.deepEqual(bbox(body), bbox(st.polys.filter((p) => !p.piece)));
+});

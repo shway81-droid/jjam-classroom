@@ -1,6 +1,6 @@
 // 짬짬이 종이접기 — 화면
 import { MODELS, GROUPS, TIERS, startWords } from './models.js';
-import { run, frame, bbox, creaseSegment } from './engine.js';
+import { run, frame, bbox, creaseSegment, partSegments } from './engine.js';
 import { faceSVG, faceBox } from './face.js';
 
 const WHITE = '#FFFDF8';
@@ -207,12 +207,16 @@ function goStep(i) {
   $('step-say').textContent = step.say;
   const chip = $('step-chip');
   const [chipClass, chipText] = step.type === 'flip' ? ['flip', '↔ 뒤집기']
+    : step.parts ? ['squash', '벌려 눌러 접기']
+    : step.reverse ? ['reverse', '안으로 접어 넣기']
     : step.crease ? ['crease', '접었다 펴기']
     : step.mountain ? ['mountain', step.top ? `맨 뒤 ${layersWord(step.top)}만 뒤로` : '뒤로 접기']
     : step.top ? ['top', `맨 앞 ${layersWord(step.top)}만`] : ['', '접기'];
   chip.className = 'chip' + (chipClass ? ' ' + chipClass : '');
   chip.textContent = step.chip || chipText; // 작품이 칩 글자를 따로 정할 수 있다(비행기 '앞쪽 반만')
-  const how = step.crease ? '여기에 맞춰 접었다가 다시 펴요' : step.mountain ? '뒤쪽으로 넘겨 여기에 맞춰요' : '여기에 맞춰 접어요';
+  const how = step.parts ? '벌려서 여기에 맞춰 눌러요'
+    : step.reverse ? '접힌 사이로 밀어 넣어 여기에 맞춰요'
+    : step.crease ? '여기에 맞춰 접었다가 다시 펴요' : step.mountain ? '뒤쪽으로 넘겨 여기에 맞춰요' : '여기에 맞춰 접어요';
   $('stage-hint').innerHTML = step.type === 'flip'
     ? '종이를 옆으로 뒤집어요'
     : `<span class="mark grab"></span> 여기를 잡고 → <span class="mark ring"></span> ${how}`;
@@ -285,15 +289,16 @@ function tick(now) {
   // 표시: 접는 동안만 보이고, 접은 뒤에는 사라진다
   const markOpacity = e < T_BEFORE + T_FOLD * 0.75 ? 1 : Math.max(0, 1 - (e - T_BEFORE - T_FOLD * 0.75) / 300);
   if (!step.type && markOpacity > 0) {
-    const seg = creaseSegment(states[idx], step);
-    if (seg) {
-      // 접는 선: 앞으로 접기는 점선(골선), 뒤로 접기는 긴 점 짧은 점(산선)
-      const dash = step.mountain ? '18 7 3 7' : '14 10';
+    // 벌려 눌러 접기는 장마다 접히는 선이 여럿이라 모두 그린다
+    const segs = step.parts ? partSegments(states[idx], step) : [creaseSegment(states[idx], step)].filter(Boolean);
+    // 접는 선: 앞으로 접기는 점선(골선), 뒤로 접기·안으로 접어 넣기는 긴 점 짧은 점(산선 — 앞 장이 뒤로 들어간다)
+    const dash = step.mountain || step.reverse ? '18 7 3 7' : '14 10';
+    for (const seg of segs) {
       html += `<line x1="${fmt(seg[0][0])}" y1="${fmt(seg[0][1])}" x2="${fmt(seg[1][0])}" y2="${fmt(seg[1][1])}" stroke="#2B2B2B" stroke-width="3.5" stroke-dasharray="${dash}" vector-effect="non-scaling-stroke" opacity="${fmt(markOpacity * 0.85)}"/>`;
     }
     const b = bbox(states[idx].polys);
     const center = [(b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2];
-    if (t === 0) html += arrowSVG(step.from, step.to, center, k, markOpacity, step.mountain);
+    if (t === 0) html += arrowSVG(step.from, step.to, center, k, markOpacity, step.mountain || step.reverse);
     // 갖다 댈 곳: 깜빡이는 고리
     html += `<g opacity="${fmt(markOpacity)}"><circle class="target-ring" cx="${fmt(step.to[0])}" cy="${fmt(step.to[1])}" r="${fmt(22 * k)}" fill="none" stroke="${TARGET}" stroke-width="6" vector-effect="non-scaling-stroke"/>` +
       `<circle cx="${fmt(step.to[0])}" cy="${fmt(step.to[1])}" r="${fmt(4 * k)}" fill="${TARGET}"/></g>`;
@@ -303,7 +308,8 @@ function tick(now) {
     const c = Math.cos(Math.PI * u);
     const g = [step.from[0] + (step.to[0] - step.from[0]) * (1 - c) / 2, step.from[1] + (step.to[1] - step.from[1]) * (1 - c) / 2];
     // 뒤로 접으면 잡은 점이 종이 뒤로 가므로 반을 넘으면 흐리게
-    const behind = step.mountain && c < 0 ? 0.45 : 1;
+    // 안으로 접어 넣으면 잡은 점이 두 겹 사이로 들어간다 — 마찬가지로 흐리게
+    const behind = (step.mountain || step.reverse) && c < 0 ? 0.45 : 1;
     html += `<circle cx="${fmt(g[0])}" cy="${fmt(g[1])}" r="${fmt(15 * k)}" fill="${GRAB}" stroke="#fff" stroke-width="4" vector-effect="non-scaling-stroke" opacity="${fmt(markOpacity * behind)}"/>`;
     if (t === 0) {
       // 글자는 화살표 바깥쪽에: '잡고'는 잡을 점 뒤로, '여기에'는 갖다 댈 점 너머로
@@ -311,7 +317,7 @@ function tick(now) {
       const dl = Math.hypot(dx, dy), ux = dx / dl, uy = dy / dl;
       const off = 46 * k, base = 10 * k; // 글자 높이 절반만큼 아래로 내려 가운데를 맞춘다
       html += label('잡고', step.from[0] - ux * off, step.from[1] - uy * off + base, k, GRAB);
-      html += label(step.mountain ? '뒤로' : '여기에', step.to[0] + ux * (off + 14 * k), step.to[1] + uy * off + base, k, TARGET);
+      html += label(step.mountain ? '뒤로' : step.reverse ? '안으로' : '여기에', step.to[0] + ux * (off + 14 * k), step.to[1] + uy * off + base, k, TARGET);
     }
   }
   if (step.type === 'flip' && t < 1) {

@@ -48,10 +48,14 @@ for (const m of MODELS) {
     assert.ok(m.name && m.finish, '이름·완성 문장');
     assert.match(m.color, /^#[0-9A-F]{6}$/i);
     assert.ok([1, 2, 3].includes(m.level));
+    // 벌려 눌러 접기의 작은 접기는 2개 이상, 각각 잡을 점·갖다 댈 점이 있다
+    for (const st of m.steps.filter((x) => x.parts)) assert.ok(st.parts.length >= 2 && st.parts.every((q) => q.from && q.to), `${st.title}: parts`);
     const tier = TIERS.find((t) => t.id === m.tier);
     assert.ok(m.steps.length >= 1 && m.steps.length <= tier.maxSteps, `${tier.name}: ${tier.maxSteps}단계 이하 (지금 ${m.steps.length})`);
     // 쉬움은 앞으로 접기·한 장만·뒤집기만 — 뒤로 접기·접었다 펴기는 보통부터
     if (m.tier === 'easy') assert.ok(m.steps.every((s) => !s.mountain && !s.crease), '쉬움에 뒤로 접기·접었다 펴기');
+    // 안으로 접어 넣기·벌려 눌러 접기는 어려움에만
+    if (m.tier !== 'hard') assert.ok(m.steps.every((s) => !s.reverse && !s.parts), `${tier.name}에 넣어 접기·벌려 눌러 접기`);
     assert.ok(startWords(m.start).say);
   });
 
