@@ -2,7 +2,9 @@
 // 좌표: 한 변 100인 색종이, 가운데가 (0,0), 아래로 갈수록 y 가 커진다.
 // 마름모로 놓으면 꼭짓점은 위 (0,-A) · 오른쪽 (A,0) · 아래 (0,A) · 왼쪽 (-A,0).
 // 네모로 놓으면 꼭짓점은 (-50,-50) · (50,-50) · (50,50) · (-50,50).
-// 접기 한 단계: { from: 잡을 점, to: 갖다 댈 점, top: 맨 위 한 장만?(숫자면 앞 n 겹), mountain: 뒤로 접기?, crease: 접었다 펴기? }
+// 접기 한 단계: { from: 잡을 점, to: 갖다 댈 점, top: 맨 위 한 장만?(숫자면 앞 n 겹), mountain: 뒤로 접기?, crease: 접었다 펴기?,
+//                reverse: 안으로 접어 넣기? }
+// 벌려 눌러 접기: { from, to(화면의 화살표), parts: [작은 접기, …] } — 작은 접기를 차례로 적용한 모습이 끝 모습이다.
 // 뒤집기: { type: 'flip' }
 // start: { diamond: 마름모로 놓나, up: 위로 오는 면 'white' | 'color' }
 // face: 완성 화면에 덧그리는 꾸미기(눈·코·문 등). 종이 계산과는 상관없다.
@@ -77,6 +79,56 @@ const TENT_D = 4;
 const TENT_W = 16;
 const TENT_G = 2;
 const TENT_DOOR = reflect([-TENT_G, 50], [0, TENT_D], [-TENT_W, 50]);
+// 물풍선 밑접기(세모): 반으로 접은 직사각형의 양 끝을 벌려 눌러 세모로 — 앞 장 두 모서리는 앞으로, 뒤 장 두 모서리는 뒤로
+// 아래 가운데 (0, 50) 에 맞춘다. 세모의 꼭짓점은 (0, 0), 밑변은 y = 50.
+const WATERBOMB = [
+  { from: [-50, 0], to: [0, 50], top: true },
+  { from: [50, 0], to: [0, 50], top: true },
+  { from: [-50, 0], to: [0, 50], top: true, mountain: true },
+  { from: [50, 0], to: [0, 50], top: true, mountain: true },
+];
+// 공룡·비둘기 몸: 연 모양(가운데 선에 위·아래 끝을 맞춤)을 뒤로 반 접은 옆모습. 오른쪽 끝이 뾰족하다.
+const KITE = [
+  { from: [0, -A], to: [0, A], crease: true, title: '가운데 선 만들기', say: '위아래를 반으로 접었다가 다시 펴요.' },
+  { from: [0, -A], to: [100 - A, 0], title: '위쪽 접기', say: '위 끝을 가운데 선에 닿게 접어요.' },
+  { from: [0, A], to: [100 - A, 0], title: '아래쪽 접기', say: '아래 끝도 가운데 선에 닿게 접어요.' },
+];
+// 공룡: 연 모양을 반 접은 몸(뾰족한 끝이 왼쪽). 목은 선 y = x + DINO_NECK 으로 안으로 접어 넣어 세우고,
+// 머리는 목 끝을 선 y = x + DINO_HEAD 로 다시 안으로 접어 넣어 왼쪽으로 꺾는다. 기울기 1 인 선이라 끝이 정확히 직각으로 돈다.
+const DINO_NECK = 20;
+const DINO_TIP = [-DINO_NECK, DINO_NECK - A]; // 목 끝: (−A, 0) 을 선에 비춘 자리
+const DINO_HEAD = 2 * DINO_NECK - A + 13; // 목 끝(y − x = 2·NECK − A)에서 13 만큼 — 머리 길이
+// 뛰는 개구리: 반으로 접은 긴 종이(x −50~0)의 위 네모(y −50~0)를 벌려 눌러 세모로. 세모 꼭짓점 (−25, −25), 밑변 y = 0.
+const FROG_BOMB = [
+  { from: [-25, -50], to: [-25, 0] },
+  { from: [-50, -25], to: [-25, 0], top: 2 },
+  { from: [0, -25], to: [-25, 0], top: 2 },
+  { from: [-50, -25], to: [-25, 0], top: 2, mountain: true },
+  { from: [0, -25], to: [-25, 0], top: 2, mountain: true },
+];
+// 바람개비: 양옆을 가운데로 접은 뒤(x −25~25) 위·아래를 벌려 눌러 날개 네 개를 만든다(풍차 밑접기).
+// 한 번 벌려 눌러 접을 때: 띠 전체를 가운데로 내리고, 사이에 낀 날개를 밖으로 꺼내 대각선으로 접어 세모로.
+const MILL_TOP = [
+  { from: [0, -50], to: [0, 0] },
+  { from: [-12.5, -12.5], to: [-37.5, -12.5], layer: 2, name: 'tl' },
+  { from: [-50, 0], to: [-25, -25], piece: 'tl' },
+  { from: [12.5, -12.5], to: [37.5, -12.5], layer: 2, name: 'tr' },
+  { from: [50, 0], to: [25, -25], piece: 'tr' },
+];
+const MILL_BOTTOM = MILL_TOP.map((q) => ({
+  ...q, from: [q.from[0], -q.from[1]], to: [q.to[0], -q.to[1]],
+  ...(q.name ? { name: 'b' + q.name[1] } : {}), ...(q.piece ? { piece: 'b' + q.piece[1] } : {}),
+}));
+// 바람개비·요트가 함께 쓰는 풍차 밑접기 (7단계)
+const MILL_BASE = [
+  { from: [-50, 0], to: [50, 0], crease: true, title: '가운데 선 만들기', say: '왼쪽과 오른쪽을 반으로 접었다가 다시 펴요.' },
+  { from: [-50, 0], to: [0, 0], title: '왼쪽 접기', say: '왼쪽 변을 가운데 선에 맞춰 접어요.' },
+  { from: [50, 0], to: [0, 0], title: '오른쪽 접기', say: '오른쪽 변도 가운데 선에 맞춰 접어요.' },
+  { from: [0, -50], to: [0, 0], crease: true, title: '위쪽 선 만들기', say: '위쪽 변을 가운데에 맞춰 접었다가 펴요.' },
+  { from: [0, 50], to: [0, 0], crease: true, title: '아래쪽 선 만들기', say: '아래쪽 변도 가운데에 맞춰 접었다가 펴요.' },
+  { from: [0, -50], to: [0, 0], title: '위쪽 벌려 누르기', say: '위쪽 안 모서리를 양옆으로 빼며 위를 내려 눌러요.', parts: MILL_TOP },
+  { from: [0, 50], to: [0, 0], title: '아래쪽 벌려 누르기', say: '아래쪽도 안 모서리를 양옆으로 빼며 올려 눌러요.', parts: MILL_BOTTOM },
+];
 // 매미 날개 끝 가로 위치
 const CICADA_W = 26;
 // 종이 모자: 지붕은 위 가운데 (0,0) 에서 옆변 (-50, 30) 으로 접는다. 챙은 아랫변을 HAT_B 까지 올린다.
@@ -96,11 +148,12 @@ const GEM_SIDE = 10;
 const GEM_Y = -A + GEM_TOP; // 평평한 윗면의 높이. 윗면은 x = ±GEM_TOP 까지
 const GEM_X = A - GEM_SIDE; // 옆 세로 변의 자리. 세로 변은 y = ±GEM_SIDE
 
-// 난이도. 쉬움은 6번 이하·앞으로 접기만, 보통은 10번 이하·뒤로 접기·접었다 펴기까지(scripts/models.test.mjs 가 본다).
-// 안으로 접어 넣기·벌려 눌러 접기는 '어려움'에서 넣는다(PRD 6장).
+// 난이도. 쉬움은 6번 이하·앞으로 접기만, 보통은 10번 이하·뒤로 접기·접었다 펴기까지,
+// 어려움은 15번 이하·안으로 접어 넣기(reverse)·벌려 눌러 접기(parts)까지(scripts/models.test.mjs 가 본다).
 export const TIERS = [
   { id: 'easy', name: '쉬움', maxSteps: 6, say: '색종이 한 장으로 6번 안에 끝나요.' },
   { id: 'medium', name: '보통', maxSteps: 10, say: '10번 안에 끝나요. 뒤로 접기·접었다 펴기가 나와요.' },
+  { id: 'hard', name: '어려움', maxSteps: 15, say: '15번 안에 끝나요. 넣어 접기·벌려 눌러 접기가 나와요.' },
 ];
 
 // 고르기 화면의 종류별 칸. 난이도마다 한 칸에 8개까지 — 1280×720 에서 4칸 × 2줄로 스크롤 없이 보인다(scripts/models.test.mjs 가 본다).
@@ -958,6 +1011,124 @@ export const MODELS = [
         d: 'M-34 -24 L-8 -24 M-34 -14 L-8 -14 M-34 -4 L-12 -4 M-34 6 L-8 6 M-34 16 L-14 16 M8 -24 L34 -24 M8 -14 L34 -14 M8 -4 L30 -4 M8 6 L34 6 M8 16 L28 16',
       },
     ],
+  },
+  // ---------------------------------------------------------------- 어려움 (15번까지, 안으로 접어 넣기·벌려 눌러 접기)
+  {
+    id: 'house2',
+    name: '지붕 있는 집',
+    group: 'nature',
+    tier: 'hard',
+    level: 3,
+    color: '#C0392B',
+    start: { diamond: false, up: 'color' },
+    steps: [
+      { from: [0, -50], to: [0, 50], title: '반으로 접기', say: '위쪽 변을 아래쪽 변에 맞춰 접어요.' },
+      { from: [-50, 25], to: [50, 25], crease: true, title: '가운데 선 만들기', say: '왼쪽과 오른쪽을 반으로 접었다가 다시 펴요.' },
+      { from: [-50, 25], to: [0, 25], title: '왼쪽 접기', say: '왼쪽 변을 가운데 선에 맞춰 접어요.' },
+      { from: [50, 25], to: [0, 25], title: '오른쪽 접기', say: '오른쪽 변도 가운데 선에 맞춰 접어요.' },
+      {
+        from: [-4, 4], to: [-37.5, 12.5], title: '왼쪽 지붕 만들기', say: '왼쪽 날개 위를 벌려서 세모 지붕으로 눌러요.',
+        parts: [
+          { from: [-10, 40], to: [-40, 40], layer: 2 },
+          { from: [-4, 0], to: [-25, 21], top: true },
+          { from: [-50, 0], to: [-25, 25], top: true },
+        ],
+      },
+      {
+        from: [4, 4], to: [37.5, 12.5], title: '오른쪽 지붕 만들기', say: '오른쪽 날개 위도 벌려서 세모 지붕으로 눌러요.',
+        parts: [
+          { from: [10, 40], to: [40, 40], layer: 2 },
+          { from: [4, 0], to: [25, 21], top: true },
+          { from: [50, 0], to: [25, 25], top: true },
+        ],
+      },
+    ],
+    finish: '문과 창문을 그려 주면 집 완성!',
+    face: [
+      { type: 'rect', x: -34, y: 32, w: 14, h: 18, fill: '#8D5A3B' },
+      { type: 'rect', x: 20, y: 32, w: 14, h: 18, fill: '#8D5A3B' },
+      { type: 'rect', x: -8, y: 30, w: 16, h: 12, fill: '#CFE8FF', stroke: '#1B1B1B' },
+    ],
+  },
+  {
+    id: 'dino',
+    name: '공룡',
+    group: 'animal',
+    tier: 'hard',
+    level: 3,
+    color: '#4CAF50',
+    start: { diamond: true, up: 'white' },
+    steps: [
+      ...KITE,
+      { from: [-20, 20], to: [-20, -20], mountain: true, title: '뒤로 반 접기', say: '가운데 선을 따라 아래쪽을 뒤로 접어요.' },
+      { from: [-A, 0], to: DINO_TIP, reverse: true, name: 'neck', title: '목 세우기', say: '뾰족한 끝을 두 겹 사이로 밀어 넣으며 세워요.' },
+      { from: DINO_TIP, to: [DINO_TIP[1] - DINO_HEAD, DINO_TIP[0] + DINO_HEAD], reverse: true, piece: 'neck', chip: '목 끝만 안으로', title: '머리 만들기', say: '목 끝을 안으로 밀어 넣어 앞으로 꺾어요.' },
+    ],
+    finish: '다리를 그려 주면 목이 긴 공룡 완성!',
+    face: [
+      { type: 'rect', x: -6, y: 0, w: 9, h: 16, fill: '#4CAF50', stroke: '#1B1B1B' },
+      { type: 'rect', x: 32, y: 0, w: 9, h: 16, fill: '#4CAF50', stroke: '#1B1B1B' },
+      { type: 'dot', at: [-26, -41], r: 2.4, fill: '#1B1B1B' },
+    ],
+  },
+  {
+    id: 'pinwheel',
+    name: '바람개비',
+    group: 'thing',
+    tier: 'hard',
+    level: 3,
+    color: '#2E86DE',
+    start: { diamond: false, up: 'white' },
+    steps: [
+      ...MILL_BASE,
+      { from: [50, -25], to: [25, -50], piece: 'tr', chip: '날개 하나만', title: '오른쪽 날개 올리기', say: '오른쪽 위 날개를 위로 올려 접어요.' },
+      { from: [-50, 25], to: [-25, 50], piece: 'bl', chip: '날개 하나만', title: '왼쪽 날개 내리기', say: '왼쪽 아래 날개를 아래로 내려 접어요.' },
+    ],
+    finish: '가운데에 핀을 꽂으면 빙글빙글 바람개비!',
+    face: [
+      { type: 'path', d: 'M0 0 L0 96', stroke: '#8D5A3B', width: 4, box: [-4, 0, 4, 96] },
+      { type: 'dot', at: [0, 0], r: 4, fill: '#F2C230' },
+    ],
+  },
+  {
+    id: 'yacht',
+    name: '요트',
+    group: 'nature',
+    tier: 'hard',
+    level: 3,
+    color: '#1F7A8C',
+    start: { diamond: false, up: 'white' },
+    steps: [
+      ...MILL_BASE,
+      { from: [0, 20], to: [0, -20], mountain: true, title: '뒤로 반 접기', say: '아래쪽 반을 뒤로 접어 배 모양을 만들어요.' },
+      { from: [50, -25], to: [25, -50], piece: 'tr', chip: '날개 하나만', title: '돛 올리기', say: '오른쪽 날개를 위로 올려 돛을 세워요.' },
+    ],
+    finish: '물결을 그려 주면 요트 완성!',
+    face: [{ type: 'path', d: 'M-56 8 q7 -6 14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0', stroke: '#3B8ED0', width: 3, fill: 'none', box: [-56, 0, 56, 10] }],
+  },
+  {
+    id: 'jumpfrog',
+    name: '뛰는 개구리',
+    group: 'animal',
+    tier: 'hard',
+    level: 3,
+    color: '#5DAE3C',
+    start: { diamond: false, up: 'white' },
+    steps: [
+      { from: [50, 0], to: [-50, 0], title: '반으로 접기', say: '오른쪽 변을 왼쪽 변에 맞춰 접어 길쭉하게 만들어요.' },
+      { from: [-25, 50], to: [-25, -50], crease: true, title: '가로 선 만들기', say: '아래쪽 변을 위쪽 변에 맞춰 접었다가 펴요.' },
+      { from: [0, -50], to: [-50, 0], crease: true, title: '대각선 만들기', say: '위쪽 네모에 대각선을 접었다가 펴요.' },
+      { from: [-50, -50], to: [0, 0], crease: true, title: '반대 대각선', say: '반대쪽 대각선도 접었다가 펴요.' },
+      { from: [-50, -25], to: [-25, 0], title: '벌려 눌러 세모', say: '위쪽을 벌려서 눌러 세모 모자를 만들어요.', parts: FROG_BOMB },
+      { from: [-50, 0], to: [-25, -25], top: 2, title: '왼쪽 앞다리', say: '세모의 왼쪽 아래 끝을 꼭짓점에 맞춰 올려요.' },
+      { from: [0, 0], to: [-25, -25], top: 2, title: '오른쪽 앞다리', say: '세모의 오른쪽 아래 끝도 꼭짓점에 맞춰요.' },
+      { from: [-50, 25], to: [-25, 25], within: [-60, 0, 10, 60], chip: '몸통만', title: '몸통 왼쪽 접기', say: '몸통 왼쪽 변을 가운데에 맞춰 세모 밑으로 접어요.' },
+      { from: [0, 25], to: [-25, 25], within: [-60, 0, 10, 60], chip: '몸통만', title: '몸통 오른쪽 접기', say: '몸통 오른쪽 변도 가운데에 맞춰 접어요.' },
+      { from: [-25, 50], to: [-25, 0], name: 'legs', title: '뒷몸 올리기', say: '아래쪽 변을 세모 밑변에 맞춰 올려 접어요.' },
+      { from: [-25, 0], to: [-25, 25], piece: 'legs', chip: '올린 부분만', title: '용수철 만들기', say: '올린 부분을 반만 다시 내려 접어요.' },
+    ],
+    finish: '눈을 그리고 엉덩이를 톡 누르면 폴짝!',
+    face: [{ type: 'eye', at: [-31, -10] }, { type: 'eye', at: [-19, -10] }],
   },
 ];
 
