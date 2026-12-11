@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>짬짬이 종이접기 — 한 번씩 보고 따라 접어요</title>
+  <meta name="description" content="색종이 한 장으로 6번 안에 끝나는 쉬운 종이접기. 접히는 모습을 한 번씩 되풀이해 보여 줘서 전자칠판을 보며 바로 따라 접어요. 설치·로그인 없음.">
+  <meta name="theme-color" content="#3F8F3A">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <!-- 폰트는 css/style.css 의 @font-face 로 자가 호스팅한다(외부 CDN 없음 → 오프라인 동작). -->
+  <link rel="preload" href="assets/fonts/PretendardVariable.subset.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" data-go="home">
+      <span class="brand-icon"><img src="favicon.svg" alt="" aria-hidden="true"></span>
+      <span class="brand-text">
+        <span class="brand-name">짬짬이 종이접기</span>
+        <span class="brand-sub">한 번씩 보고 따라 접어요</span>
+      </span>
+    </a>
+    <div class="topbar-actions">
+      <div class="topbar-right" id="topbar-right"></div>
+      <!-- 자매 사이트 바로가기 — 내용·스타일은 shared/jjam-switcher.js 안에 있다(상류 game/).
+           종이접기는 아직 바로가기 목록에 없다(발행할 때 건다). 목록에 없어도 나머지가 모두 그려진다. -->
+      <div class="jjam-switch" data-site="fold"></div>
+    </div>
+  </header>
+
+  <!-- 1. 작품 고르기 -->
+  <main id="home" class="screen">
+    <h1 class="home-title">무엇을 접을까요?</h1>
+    <p class="home-sub">색종이 한 장이면 돼요. 6번 안에 끝나는 쉬운 작품만 모았어요.</p>
+    <div class="cards" id="cards"></div>
+  </main>
+
+  <!-- 2. 준비 -->
+  <main id="ready" class="screen" hidden>
+    <div class="ready-art"><svg id="ready-svg"></svg></div>
+    <div class="ready-panel">
+      <p class="eyebrow" id="ready-name"></p>
+      <h2 class="ready-title">색종이를 이렇게 놓아요</h2>
+      <ul class="ready-list" id="ready-list"></ul>
+      <p class="ready-say" id="ready-say"></p>
+      <button class="big-btn" id="start-btn">시작 <kbd>Space</kbd></button>
+    </div>
+  </main>
+
+  <!-- 3. 따라 접기 -->
+  <main id="play" class="screen" hidden>
+    <section class="stage">
+      <svg id="stage-svg" preserveAspectRatio="xMidYMid meet"></svg>
+      <div class="stage-hint" id="stage-hint"></div>
+    </section>
+    <aside class="panel">
+      <div class="step-head">
+        <span class="step-no" id="step-no">1</span>
+        <span class="step-of" id="step-of">/ 4</span>
+        <span class="chip" id="step-chip">접기</span>
+      </div>
+      <h2 class="step-title" id="step-title"></h2>
+      <p class="step-say" id="step-say"></p>
+      <div class="check">
+        <p class="check-label">✔ 이렇게 되면 성공</p>
+        <svg id="check-svg"></svg>
+      </div>
+    </aside>
+    <nav class="strip">
+      <button class="nav-btn" id="prev-btn" aria-label="이전 단계">◀</button>
+      <ol class="strip-list" id="strip"></ol>
+      <button class="nav-btn next" id="next-btn" aria-label="다음 단계">다음 ▶</button>
+    </nav>
+  </main>
+
+  <!-- 4. 완성 -->
+  <main id="done" class="screen" hidden>
+    <div class="done-art"><svg id="done-svg"></svg></div>
+    <div class="done-panel">
+      <p class="eyebrow">다 접었어요!</p>
+      <h2 class="done-title" id="done-title"></h2>
+      <p class="done-say" id="done-say"></p>
+      <div class="done-btns">
+        <button class="big-btn ghost" id="again-btn">처음부터 다시</button>
+        <button class="big-btn" id="other-btn">다른 작품</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="shared/jjam-switcher.js" defer></script>
+  <script type="module" src="js/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator && location.protocol === 'https:') {
+      navigator.serviceWorker.register('sw.js');
+    }
+  </script>
+</body>
+</html>

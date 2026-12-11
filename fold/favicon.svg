@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="짬짬이 종이접기">
+  <!-- 짬짬이 가족 공통 모양: 둥근 타일 + 오른쪽 위 '자투리 시간' 시계 배지.
+       배지 자리를 비우려고 접힌 색종이를 왼쪽 아래에 둔다. 색은 css/style.css 의 accent 색과 같다(XML 주석 안에는 하이픈 두 개를 쓸 수 없다). -->
+  <rect width="100" height="100" rx="24" fill="#3F8F3A"/>
+  <!-- 색종이: 흰 면 위에 한 모서리를 접어 내린 모습 -->
+  <path d="M16 36 H64 V84 H16 Z" fill="#FFFFFF"/>
+  <path d="M16 36 L64 84 L16 84 Z" fill="#FFD34D"/>
+  <path d="M16 36 L64 84" stroke="#1F4D1C" stroke-width="3" stroke-dasharray="5 4" stroke-linecap="round"/>
+  <circle cx="76" cy="24" r="14" fill="#FFFFFF"/>
+  <path d="M76 15.5 V24.5 L82.5 28.5" fill="none" stroke="#152447" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
