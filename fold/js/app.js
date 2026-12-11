@@ -83,7 +83,8 @@ function renderHome() {
       tier = t.id; sessionStorage.setItem('fold-tier', tier); renderHome();
     }, 'tier'));
   }
-  $('home-sub').textContent = '색종이 한 장이면 돼요. ' + TIERS.find((t) => t.id === tier).say;
+  // 안내 문구는 짧게 — 길면 난이도·칸 단추가 다음 줄로 밀려 1280×720 에서 카드 둘째 줄이 잘린다
+  $('home-sub').textContent = TIERS.find((t) => t.id === tier).say;
   const tabs = $('tabs');
   tabs.innerHTML = '';
   for (const g of GROUPS) {
