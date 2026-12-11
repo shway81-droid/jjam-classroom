@@ -1,7 +1,7 @@
 // 작품 데이터(js/models.js) 검증 — PRD 원칙 1·6: 한 작품 6단계 이하, 단계 이름 12자 이내, 한 단계 = 한 번 접기.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { MODELS, GROUPS, startWords } from '../js/models.js';
+import { MODELS, GROUPS, TIERS, startWords } from '../js/models.js';
 import { run, frame, bbox } from '../js/engine.js';
 
 const area = (pts) => Math.abs(pts.reduce((s, p, i) => {
@@ -26,12 +26,15 @@ function onPaper(st, pt, eps = 0.05) {
   });
 }
 
-test('종류별 칸: 작품마다 칸이 있고, 한 칸에 8개까지(4칸 × 2줄)', () => {
-  const ids = GROUPS.map((g) => g.id);
-  for (const m of MODELS) assert.ok(ids.includes(m.group), `${m.name}: 칸 '${m.group}'`);
-  for (const g of GROUPS) {
-    const n = MODELS.filter((m) => m.group === g.id).length;
-    assert.ok(n >= 1 && n <= 8, `${g.name}: ${n}개`);
+test('난이도·종류별 칸: 작품마다 칸이 있고, 한 칸에 8개까지(4칸 × 2줄)', () => {
+  const gids = GROUPS.map((g) => g.id), tids = TIERS.map((t) => t.id);
+  for (const m of MODELS) {
+    assert.ok(gids.includes(m.group), `${m.name}: 칸 '${m.group}'`);
+    assert.ok(tids.includes(m.tier), `${m.name}: 난이도 '${m.tier}'`);
+  }
+  for (const t of TIERS) for (const g of GROUPS) {
+    const n = MODELS.filter((m) => m.tier === t.id && m.group === g.id).length;
+    assert.ok(n <= 8, `${t.name}·${g.name}: ${n}개`);
   }
 });
 
@@ -45,7 +48,10 @@ for (const m of MODELS) {
     assert.ok(m.name && m.finish, '이름·완성 문장');
     assert.match(m.color, /^#[0-9A-F]{6}$/i);
     assert.ok([1, 2, 3].includes(m.level));
-    assert.ok(m.steps.length >= 1 && m.steps.length <= 6, `6단계 이하 (지금 ${m.steps.length})`);
+    const tier = TIERS.find((t) => t.id === m.tier);
+    assert.ok(m.steps.length >= 1 && m.steps.length <= tier.maxSteps, `${tier.name}: ${tier.maxSteps}단계 이하 (지금 ${m.steps.length})`);
+    // 쉬움은 앞으로 접기·한 장만·뒤집기만 — 뒤로 접기·접었다 펴기는 보통부터
+    if (m.tier === 'easy') assert.ok(m.steps.every((s) => !s.mountain && !s.crease), '쉬움에 뒤로 접기·접었다 펴기');
     assert.ok(startWords(m.start).say);
   });
 

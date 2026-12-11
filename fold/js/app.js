@@ -1,5 +1,5 @@
 // 짬짬이 종이접기 — 화면
-import { MODELS, GROUPS, startWords } from './models.js';
+import { MODELS, GROUPS, TIERS, startWords } from './models.js';
 import { run, frame, bbox, creaseSegment } from './engine.js';
 import { faceSVG, faceBox } from './face.js';
 
@@ -55,27 +55,46 @@ function thumb(svg, polys, color, { face = null, pad = 0.12, sw = 1.6 } = {}) {
 
 // ---------------------------------------------------------------- 1. 작품 고르기
 
-// 고르던 칸은 새로 고침해도 남긴다(수업 중 다른 작품으로 넘어갈 때 다시 고르지 않게)
+// 고르던 난이도·칸은 새로 고침해도 남긴다(수업 중 다른 작품으로 넘어갈 때 다시 고르지 않게)
+let tier = sessionStorage.getItem('fold-tier') || TIERS[0].id;
+if (!TIERS.some((t) => t.id === tier)) tier = TIERS[0].id;
 let group = sessionStorage.getItem('fold-group') || GROUPS[0].id;
 if (!GROUPS.some((g) => g.id === group)) group = GROUPS[0].id;
 
+function tabButton(text, n, selected, onClick, cls = 'tab') {
+  const b = document.createElement('button');
+  b.className = cls;
+  b.setAttribute('role', 'tab');
+  b.setAttribute('aria-selected', String(selected));
+  b.disabled = n === 0;
+  b.innerHTML = `${text}<span class="tab-n">${n}</span>`;
+  b.addEventListener('click', onClick);
+  return b;
+}
+
 function renderHome() {
+  const inTier = MODELS.filter((m) => m.tier === tier);
+  // 고른 칸이 이 난이도에서 비어 있으면 작품이 있는 첫 칸으로
+  if (!inTier.some((m) => m.group === group)) group = (GROUPS.find((g) => inTier.some((m) => m.group === g.id)) || GROUPS[0]).id;
+  const tiers = $('tiers');
+  tiers.innerHTML = '';
+  for (const t of TIERS) {
+    tiers.appendChild(tabButton(t.name, MODELS.filter((m) => m.tier === t.id).length, t.id === tier, () => {
+      tier = t.id; sessionStorage.setItem('fold-tier', tier); renderHome();
+    }, 'tier'));
+  }
+  $('home-sub').textContent = '색종이 한 장이면 돼요. ' + TIERS.find((t) => t.id === tier).say;
   const tabs = $('tabs');
   tabs.innerHTML = '';
   for (const g of GROUPS) {
-    const n = MODELS.filter((m) => m.group === g.id).length;
-    const b = document.createElement('button');
-    b.className = 'tab';
-    b.setAttribute('role', 'tab');
-    b.setAttribute('aria-selected', String(g.id === group));
-    b.innerHTML = `${g.name}<span class="tab-n">${n}</span>`;
-    b.addEventListener('click', () => { group = g.id; sessionStorage.setItem('fold-group', group); renderHome(); });
-    tabs.appendChild(b);
+    tabs.appendChild(tabButton(g.name, inTier.filter((m) => m.group === g.id).length, g.id === group, () => {
+      group = g.id; sessionStorage.setItem('fold-group', group); renderHome();
+    }));
   }
   const box = $('cards');
   box.innerHTML = '';
   MODELS.forEach((m, i) => {
-    if (m.group !== group) return;
+    if (m.tier !== tier || m.group !== group) return;
     const st = run(m);
     const card = document.createElement('button');
     card.className = 'card';
@@ -171,6 +190,12 @@ function stepBox(i) {
   return union(bbox(states[i].polys), bbox(states[i + 1].polys), pts.length ? bbox(pts) : null);
 }
 
+/** top: true → '한 장', 숫자 n → '두 겹'·'세 겹'… */
+function layersWord(top) {
+  if (typeof top !== 'number' || top === 1) return '한 장';
+  return (['', '', '두', '세', '네', '다섯', '여섯'][top] || String(top)) + ' 겹';
+}
+
 function goStep(i) {
   idx = Math.max(0, Math.min(model.steps.length - 1, i));
   const step = model.steps[idx];
@@ -180,11 +205,16 @@ function goStep(i) {
   $('step-title').textContent = step.title;
   $('step-say').textContent = step.say;
   const chip = $('step-chip');
-  chip.className = 'chip' + (step.type === 'flip' ? ' flip' : step.top ? ' top' : '');
-  chip.textContent = step.type === 'flip' ? '↔ 뒤집기' : step.top ? '맨 앞 한 장만' : '접기';
+  const [chipClass, chipText] = step.type === 'flip' ? ['flip', '↔ 뒤집기']
+    : step.crease ? ['crease', '접었다 펴기']
+    : step.mountain ? ['mountain', step.top ? `맨 뒤 ${layersWord(step.top)}만 뒤로` : '뒤로 접기']
+    : step.top ? ['top', `맨 앞 ${layersWord(step.top)}만`] : ['', '접기'];
+  chip.className = 'chip' + (chipClass ? ' ' + chipClass : '');
+  chip.textContent = step.chip || chipText; // 작품이 칩 글자를 따로 정할 수 있다(비행기 '앞쪽 반만')
+  const how = step.crease ? '여기에 맞춰 접었다가 다시 펴요' : step.mountain ? '뒤쪽으로 넘겨 여기에 맞춰요' : '여기에 맞춰 접어요';
   $('stage-hint').innerHTML = step.type === 'flip'
     ? '종이를 옆으로 뒤집어요'
-    : '<span class="mark grab"></span> 여기를 잡고 → <span class="mark ring"></span> 여기에 맞춰 접어요';
+    : `<span class="mark grab"></span> 여기를 잡고 → <span class="mark ring"></span> ${how}`;
   thumb($('check-svg'), states[idx + 1].polys, model.color, { pad: 0.1, sw: 1.4 });
   [...$('strip').children].forEach((li, k) => {
     li.className = 'strip-item' + (k < idx ? ' done' : '') + (k === idx ? ' now' : '');
@@ -202,7 +232,7 @@ function goStep(i) {
   loopStart = performance.now();
 }
 
-function arrowSVG(from, to, center, k, opacity) {
+function arrowSVG(from, to, center, k, opacity, dashed = false) {
   const mx = (from[0] + to[0]) / 2, my = (from[1] + to[1]) / 2;
   const dx = to[0] - from[0], dy = to[1] - from[1];
   const len = Math.hypot(dx, dy);
@@ -222,8 +252,9 @@ function arrowSVG(from, to, center, k, opacity) {
     [end[0] - ux * h - uy * h * 0.6, end[1] - uy * h + ux * h * 0.6],
     [end[0] - ux * h + uy * h * 0.6, end[1] - uy * h - ux * h * 0.6],
   ];
-  return `<g opacity="${fmt(opacity)}"><path d="M${fmt(from[0])} ${fmt(from[1])} Q ${fmt(c[0])} ${fmt(c[1])} ${fmt(end[0])} ${fmt(end[1])}" fill="none" stroke="${GRAB}" stroke-width="5" stroke-linecap="round" vector-effect="non-scaling-stroke"/>` +
-    `<polygon points="${head.map((p) => p.map(fmt).join(',')).join(' ')}" fill="${GRAB}"/></g>`;
+  return `<g opacity="${fmt(opacity)}"><path d="M${fmt(from[0])} ${fmt(from[1])} Q ${fmt(c[0])} ${fmt(c[1])} ${fmt(end[0])} ${fmt(end[1])}" fill="none" stroke="${GRAB}" stroke-width="5" stroke-linecap="round" vector-effect="non-scaling-stroke"${dashed ? ' stroke-dasharray="10 9"' : ''}/>` +
+    // 뒤로 접기는 화살촉을 속이 빈 모양으로(종이접기 그림의 약속)
+    `<polygon points="${head.map((p) => p.map(fmt).join(',')).join(' ')}" fill="${dashed ? '#fff' : GRAB}" stroke="${GRAB}" stroke-width="${dashed ? 3 : 0}" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></g>`;
 }
 
 function label(text, x, y, k, color, anchor = 'middle') {
@@ -255,25 +286,31 @@ function tick(now) {
   if (!step.type && markOpacity > 0) {
     const seg = creaseSegment(states[idx], step);
     if (seg) {
-      html += `<line x1="${fmt(seg[0][0])}" y1="${fmt(seg[0][1])}" x2="${fmt(seg[1][0])}" y2="${fmt(seg[1][1])}" stroke="#2B2B2B" stroke-width="3.5" stroke-dasharray="14 10" vector-effect="non-scaling-stroke" opacity="${fmt(markOpacity * 0.85)}"/>`;
+      // 접는 선: 앞으로 접기는 점선(골선), 뒤로 접기는 긴 점 짧은 점(산선)
+      const dash = step.mountain ? '18 7 3 7' : '14 10';
+      html += `<line x1="${fmt(seg[0][0])}" y1="${fmt(seg[0][1])}" x2="${fmt(seg[1][0])}" y2="${fmt(seg[1][1])}" stroke="#2B2B2B" stroke-width="3.5" stroke-dasharray="${dash}" vector-effect="non-scaling-stroke" opacity="${fmt(markOpacity * 0.85)}"/>`;
     }
     const b = bbox(states[idx].polys);
     const center = [(b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2];
-    if (t === 0) html += arrowSVG(step.from, step.to, center, k, markOpacity);
+    if (t === 0) html += arrowSVG(step.from, step.to, center, k, markOpacity, step.mountain);
     // 갖다 댈 곳: 깜빡이는 고리
     html += `<g opacity="${fmt(markOpacity)}"><circle class="target-ring" cx="${fmt(step.to[0])}" cy="${fmt(step.to[1])}" r="${fmt(22 * k)}" fill="none" stroke="${TARGET}" stroke-width="6" vector-effect="non-scaling-stroke"/>` +
       `<circle cx="${fmt(step.to[0])}" cy="${fmt(step.to[1])}" r="${fmt(4 * k)}" fill="${TARGET}"/></g>`;
     // 잡을 곳: 접히는 종이와 함께 움직이는 점
-    const c = Math.cos(Math.PI * t);
+    // 접었다 펴기는 끝까지 갔다가 돌아온다
+    const u = step.crease ? 1 - Math.abs(1 - 2 * t) : t;
+    const c = Math.cos(Math.PI * u);
     const g = [step.from[0] + (step.to[0] - step.from[0]) * (1 - c) / 2, step.from[1] + (step.to[1] - step.from[1]) * (1 - c) / 2];
-    html += `<circle cx="${fmt(g[0])}" cy="${fmt(g[1])}" r="${fmt(15 * k)}" fill="${GRAB}" stroke="#fff" stroke-width="4" vector-effect="non-scaling-stroke" opacity="${fmt(markOpacity)}"/>`;
+    // 뒤로 접으면 잡은 점이 종이 뒤로 가므로 반을 넘으면 흐리게
+    const behind = step.mountain && c < 0 ? 0.45 : 1;
+    html += `<circle cx="${fmt(g[0])}" cy="${fmt(g[1])}" r="${fmt(15 * k)}" fill="${GRAB}" stroke="#fff" stroke-width="4" vector-effect="non-scaling-stroke" opacity="${fmt(markOpacity * behind)}"/>`;
     if (t === 0) {
       // 글자는 화살표 바깥쪽에: '잡고'는 잡을 점 뒤로, '여기에'는 갖다 댈 점 너머로
       const dx = step.to[0] - step.from[0], dy = step.to[1] - step.from[1];
       const dl = Math.hypot(dx, dy), ux = dx / dl, uy = dy / dl;
       const off = 46 * k, base = 10 * k; // 글자 높이 절반만큼 아래로 내려 가운데를 맞춘다
       html += label('잡고', step.from[0] - ux * off, step.from[1] - uy * off + base, k, GRAB);
-      html += label('여기에', step.to[0] + ux * (off + 14 * k), step.to[1] + uy * off + base, k, TARGET);
+      html += label(step.mountain ? '뒤로' : '여기에', step.to[0] + ux * (off + 14 * k), step.to[1] + uy * off + base, k, TARGET);
     }
   }
   if (step.type === 'flip' && t < 1) {

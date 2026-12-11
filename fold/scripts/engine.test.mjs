@@ -77,3 +77,43 @@ test("'맨 위 한 장만'은 잡은 점에 겹친 장들 중 가장 위층을 �
   assert.ok(topZ >= 2);
 });
 
+test('뒤로 접기: 접힌 쪽은 뒤로 가서 맨 아래, 앞에는 원래 면이 남는다', () => {
+  const st = apply(paper({ up: 'white' }), { from: [50, 0], to: [-50, 0], mountain: true });
+  assert.ok(near(total(st), 10000));
+  const b = bbox(st.polys);
+  assert.ok(near(b.x1, 0) && near(b.x0, -50));
+  const top = st.polys.reduce((a, p) => (p.z > a.z ? p : a));
+  const bottom = st.polys.reduce((a, p) => (p.z < a.z ? p : a));
+  assert.equal(top.up, 'white');
+  assert.equal(bottom.up, 'color');
+  // 앞으로 접기라면 반대다
+  const v = apply(paper({ up: 'white' }), { from: [50, 0], to: [-50, 0] });
+  assert.equal(v.polys.reduce((a, p) => (p.z > a.z ? p : a)).up, 'color');
+});
+
+test('접었다 펴기: 모양·넓이·면은 그대로, 접힌 자리에 선(장의 경계)이 생기고 가운데에선 다 접혀 있다', () => {
+  const start = paper({ up: 'white' });
+  const step = { from: [-50, 0], to: [50, 0], crease: true };
+  const st = apply(start, step);
+  assert.equal(st.polys.length, 2);
+  assert.ok(near(total(st), 10000));
+  assert.deepEqual(bbox(st.polys), bbox(start.polys));
+  assert.ok(st.polys.every((p) => p.up === 'white'));
+  // 반쯤에서는 다 접힌 모습(폭이 반)
+  const mid = frame(start, step, 0.5);
+  const b = bbox(mid);
+  assert.ok(near(b.x0, 0) && near(b.x1, 50));
+});
+
+test('앞에서 n 겹만: top 이 숫자면 잡을 점에서 앞 n 겹을 함께 움직인다', () => {
+  // 세 번 반으로 접어 여덟 겹을 만들고, 앞 두 겹만 접는다
+  let st = apply(paper(), { from: [0, -50], to: [0, 50] });
+  st = apply(st, { from: [-50, 25], to: [50, 25] });
+  const before = st.polys.length;
+  const mid = frame(st, { from: [0, 50], to: [0, 0], top: 2 }, 0.5).filter((p) => p.moving);
+  assert.equal(new Set(mid.map((p) => p.z)).size, 2);
+  assert.ok(before >= 4);
+  const after = apply(st, { from: [0, 50], to: [0, 0], top: 2 });
+  assert.ok(near(total(after), 10000));
+});
+

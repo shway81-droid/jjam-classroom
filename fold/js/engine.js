@@ -2,6 +2,8 @@
 // 종이는 평평한 다각형 여러 장(층)이다. 각 장: { pts: [[x,y],...], up: 'color'|'white', z: 층 번호 }
 // 접기 = 선으로 자르고, 한쪽을 선에 대해 뒤집어 맨 위로 올린다.
 // 모든 접기는 "잡을 점(from)을 갖다 댈 점(to)에 맞춘다"로 적는다. 접는 선은 두 점의 수직이등분선이다.
+// 뒤로 접기(mountain: true)는 뒤집은 쪽을 맨 아래로 보낸다. 접었다 펴기(crease: true)는 접었다가 제자리로 돌아와
+// 접힌 자리에 선만 남는다(장이 그 선에서 둘로 갈라져 테두리가 선으로 보인다).
 
 const EPS = 1e-7;
 
@@ -77,12 +79,26 @@ function prepareFold(state, step) {
   }
   let moving = movingAll;
   if (step.top) {
-    // 맨 위 한 장만: 잡을 점(from)에 겹친 장들 중 가장 위층만 움직인다.
+    // 맨 위 한 장만: 잡을 점(from)에 겹친 장들 중 가장 위층만 움직인다(뒤로 접기면 맨 뒤 한 장).
     // 접히는 쪽 전체에서 가장 위층을 고르면, 앞서 접어 올린 다른 날개(곰의 첫 귀 등)가 딸려 간다.
-    const under = movingAll.filter((p) => contains(p.pts, step.from));
-    const top = Math.max(...(under.length ? under : movingAll).map((p) => p.z));
-    moving = movingAll.filter((p) => p.z === top);
-    for (const p of movingAll) if (p.z !== top) stay.push(p);
+    // top 이 숫자 n 이면 잡을 점에 겹친 장을 앞에서부터(뒤로 접기면 뒤에서부터) n 겹 세고, 그 층 범위에 드는 장을
+    // 접히는 쪽에서 모두 함께 움직인다 — 두 겹 날개(투구·매미), 여러 겹인 비행기 앞쪽 반 등.
+    // 범위는 잡을 점의 맨 앞 층까지라, 다른 곳에 먼저 접어 올린 날개(더 위층)는 딸려 가지 않는다.
+    let pick;
+    if (typeof step.top === 'number') {
+      const under = movingAll.filter((p) => contains(p.pts, step.from));
+      const zs = [...new Set(under.map((p) => p.z))].sort((a, b) => (step.mountain ? a - b : b - a));
+      const lo = Math.min(zs[0], zs[Math.min(step.top, zs.length) - 1]);
+      const hi = Math.max(zs[0], zs[Math.min(step.top, zs.length) - 1]);
+      pick = (p) => p.z >= lo && p.z <= hi;
+    } else {
+      const under = movingAll.filter((p) => contains(p.pts, step.from));
+      const zs = (under.length ? under : movingAll).map((p) => p.z);
+      const top = step.mountain ? Math.min(...zs) : Math.max(...zs);
+      pick = (p) => p.z === top;
+    }
+    moving = movingAll.filter(pick);
+    for (const p of movingAll) if (!pick(p)) stay.push(p);
   }
   return { m, n, stay, moving };
 }
@@ -147,19 +163,30 @@ export function frame(state, step, t) {
   }
   // 접기: 접히는 부분은 선을 축으로 돌아간다. 위에서 내려다보면 법선 방향 거리가 cos 만큼 줄어든다.
   const { m, n, stay, moving } = prepareFold(state, step);
-  const c = Math.cos(Math.PI * t);
+  // 접었다 펴기: 끝까지 접었다가(t=½) 제자리로 돌아온다. 다 펴면 층 순서도 그대로다.
+  if (step.crease && t >= 1) return [...stay, ...moving];
+  const u = step.crease ? 1 - Math.abs(1 - 2 * t) : t;
+  const c = Math.cos(Math.PI * u);
   const maxStay = stay.length ? Math.max(...stay.map((p) => p.z)) : 0;
+  const minStay = stay.length ? Math.min(...stay.map((p) => p.z)) : 0;
   const maxMove = moving.length ? Math.max(...moving.map((p) => p.z)) : 0;
-  const moved = moving.map((p) => ({
-    pts: p.pts.map((pt) => {
-      const d = dot(sub(pt, m), n);
-      return [pt[0] - (1 - c) * d * n[0], pt[1] - (1 - c) * d * n[1]];
-    }),
-    up: c < 0 ? flipUp(p.up) : p.up,
-    // 반을 넘기 전에는 원래 순서, 넘은 뒤에는 뒤집힌 순서로 맨 위에 쌓인다
-    z: maxStay + 1 + (c < 0 ? maxMove - p.z : p.z),
-    moving: t > 0 && t < 1,
-  }));
+  const minMove = moving.length ? Math.min(...moving.map((p) => p.z)) : 0;
+  const moved = moving.map((p) => {
+    let z = maxStay + 1 + p.z; // 반을 넘기 전: 원래 순서
+    if (c < 0) {
+      // 반을 넘은 뒤: 뒤집힌 순서로 — 앞으로 접기는 맨 위에, 뒤로 접기는 맨 아래에 쌓인다
+      z = step.mountain ? minStay - 1 - (p.z - minMove) : maxStay + 1 + (maxMove - p.z);
+    }
+    return {
+      pts: p.pts.map((pt) => {
+        const d = dot(sub(pt, m), n);
+        return [pt[0] - (1 - c) * d * n[0], pt[1] - (1 - c) * d * n[1]];
+      }),
+      up: c < 0 ? flipUp(p.up) : p.up,
+      z,
+      moving: t > 0 && t < 1,
+    };
+  });
   return [...stay, ...moved];
 }
 

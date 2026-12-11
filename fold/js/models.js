@@ -25,7 +25,37 @@ const PENGUIN_Y = A - Math.sqrt(100 * 100 - PENGUIN_X * PENGUIN_X);
 const CROWN_X = A - 16;
 const CROWN_Y = 34;
 
-// 고르기 화면의 종류별 칸. 한 칸에 8개까지 — 1280×720 에서 4칸 × 2줄로 스크롤 없이 보인다(scripts/models.test.mjs 가 본다).
+// 종이비행기 날개: 반 접은 몸통(위 반쪽)을 접는 선 y = -PLANE_K 에서 앞뒤로 내린다. 잡을 점에는 앞쪽 두 겹·뒤쪽 두 겹이 겹쳐 있다.
+const PLANE_K = 12;
+const PLANE_FROM = [-50, -PLANE_K - 20];
+const PLANE_TO = [-50, -PLANE_K + 20];
+// 백조: 뒤집은 연의 모서리(오른쪽 뾰족한 끝에서 √(100² + (2A−100)²) 떨어짐)를 가운데 선 위 같은 거리에 맞춘다
+const SWAN_C = [A - 100, -(2 * A - 100)]; // (-29.3, -41.4)
+const SWAN_T = A - Math.hypot(100, 2 * A - 100); // -37.5
+// 백조 목: 뾰족한 끝을 x = SWAN_NECK 에서 45° 로 세운다(끝이 그 바로 위로 간다)
+const SWAN_NECK = 16;
+// 투구 뿔: 날개 끝을 위 바깥으로. 앞자락 끝은 KABUTO_V 까지만 올려 위쪽 투구 몸이 보이게 한다.
+const KABUTO_H = 22;
+const KABUTO_V = 22;
+// 여우 귀: 세모의 왼쪽 끝을, 윗변 (-45, 0) 과 왼쪽 빗변 (-20, A-20) 을 잇는 선으로 접어 올렸을 때 닿는 자리.
+// 선이 아래 꼭짓점보다 왼쪽을 지나야 코끝이 귀에 딸려 가지 않는다.
+const FOX_EAR = (() => {
+  const a = [-45, 0], b = [-20, A - 20], p = [-A, 0];
+  const dx = b[0] - a[0], dy = b[1] - a[1];
+  const t = ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy);
+  return [2 * (a[0] + t * dx) - p[0], 2 * (a[1] + t * dy) - p[1]]; // (-29.3, -20.4)
+})();
+// 매미 날개 끝 가로 위치
+const CICADA_W = 26;
+
+// 난이도. 쉬움은 6번 이하·앞으로 접기만, 보통은 10번 이하·뒤로 접기·접었다 펴기까지(scripts/models.test.mjs 가 본다).
+// 안으로 접어 넣기·벌려 눌러 접기는 '어려움'에서 넣는다(PRD 6장).
+export const TIERS = [
+  { id: 'easy', name: '쉬움', maxSteps: 6, say: '6번 안에 끝나는 쉬운 작품이에요.' },
+  { id: 'medium', name: '보통', maxSteps: 10, say: '10번 안에 끝나요. 뒤로 접기·접었다 펴기가 나와요.' },
+];
+
+// 고르기 화면의 종류별 칸. 난이도마다 한 칸에 8개까지 — 1280×720 에서 4칸 × 2줄로 스크롤 없이 보인다(scripts/models.test.mjs 가 본다).
 export const GROUPS = [
   { id: 'animal', name: '동물' },
   { id: 'nature', name: '자연·탈것' },
@@ -37,6 +67,7 @@ export const MODELS = [
     id: 'dog',
     name: '강아지 얼굴',
     group: 'animal',
+    tier: 'easy',
     level: 1,
     color: '#C98A4B',
     start: { diamond: true, up: 'white' },
@@ -56,6 +87,7 @@ export const MODELS = [
     id: 'cat',
     name: '고양이 얼굴',
     group: 'animal',
+    tier: 'easy',
     level: 1,
     color: '#E58A2E',
     start: { diamond: true, up: 'white' },
@@ -75,6 +107,7 @@ export const MODELS = [
     id: 'pig',
     name: '돼지 얼굴',
     group: 'animal',
+    tier: 'easy',
     level: 1,
     color: '#F29BB0',
     start: { diamond: true, up: 'white' },
@@ -95,6 +128,7 @@ export const MODELS = [
     id: 'frog',
     name: '개구리 얼굴',
     group: 'animal',
+    tier: 'easy',
     level: 1,
     color: '#4CAF50',
     start: { diamond: true, up: 'white' },
@@ -116,6 +150,7 @@ export const MODELS = [
     id: 'penguin',
     name: '펭귄',
     group: 'animal',
+    tier: 'easy',
     level: 2,
     color: '#2D3A55',
     start: { diamond: true, up: 'white' },
@@ -136,6 +171,7 @@ export const MODELS = [
     id: 'fish',
     name: '물고기',
     group: 'animal',
+    tier: 'easy',
     level: 1,
     color: '#2F8FCE',
     start: { diamond: true, up: 'white' },
@@ -154,6 +190,7 @@ export const MODELS = [
     id: 'whale',
     name: '고래',
     group: 'animal',
+    tier: 'easy',
     level: 2,
     color: '#3B7DD8',
     start: { diamond: true, up: 'white' },
@@ -174,6 +211,7 @@ export const MODELS = [
     id: 'tulip',
     name: '튤립',
     group: 'nature',
+    tier: 'easy',
     level: 1,
     color: '#E5476B',
     start: { diamond: true, up: 'white' },
@@ -189,6 +227,7 @@ export const MODELS = [
     id: 'tree',
     name: '전나무',
     group: 'nature',
+    tier: 'easy',
     level: 1,
     color: '#2E8B57',
     start: { diamond: true, up: 'white' },
@@ -209,6 +248,7 @@ export const MODELS = [
     id: 'house',
     name: '집',
     group: 'nature',
+    tier: 'easy',
     level: 1,
     color: '#F2A93B',
     start: { diamond: false, up: 'white' },
@@ -229,6 +269,7 @@ export const MODELS = [
     id: 'boat',
     name: '돛단배',
     group: 'nature',
+    tier: 'easy',
     level: 2,
     color: '#2F6FCE',
     start: { diamond: true, up: 'color' },
@@ -249,6 +290,7 @@ export const MODELS = [
     id: 'rocket',
     name: '로켓',
     group: 'nature',
+    tier: 'easy',
     level: 1,
     color: '#E5534B',
     start: { diamond: false, up: 'white' },
@@ -269,6 +311,7 @@ export const MODELS = [
     id: 'kite',
     name: '가오리연',
     group: 'nature',
+    tier: 'easy',
     level: 1,
     color: '#E5476B',
     start: { diamond: true, up: 'white' },
@@ -287,6 +330,7 @@ export const MODELS = [
     id: 'icecream',
     name: '아이스크림',
     group: 'thing',
+    tier: 'easy',
     level: 1,
     color: '#D9A066',
     start: { diamond: true, up: 'white' },
@@ -306,6 +350,7 @@ export const MODELS = [
     id: 'heart',
     name: '하트',
     group: 'thing',
+    tier: 'easy',
     level: 2,
     color: '#E5476B',
     start: { diamond: true, up: 'white' },
@@ -324,6 +369,7 @@ export const MODELS = [
     id: 'envelope',
     name: '편지봉투',
     group: 'thing',
+    tier: 'easy',
     level: 1,
     color: '#5B9BD5',
     start: { diamond: true, up: 'white' },
@@ -342,6 +388,7 @@ export const MODELS = [
     id: 'pencil',
     name: '연필',
     group: 'thing',
+    tier: 'easy',
     level: 2,
     color: '#F2C230',
     start: { diamond: false, up: 'white' },
@@ -362,6 +409,7 @@ export const MODELS = [
     id: 'crown',
     name: '왕관',
     group: 'thing',
+    tier: 'easy',
     level: 2,
     color: '#E6B422',
     start: { diamond: true, up: 'white' },
@@ -383,6 +431,7 @@ export const MODELS = [
     id: 'tie',
     name: '넥타이',
     group: 'thing',
+    tier: 'easy',
     level: 1,
     color: '#7B4FB8',
     start: { diamond: true, up: 'white' },
@@ -401,6 +450,7 @@ export const MODELS = [
     id: 'cup',
     name: '컵',
     group: 'thing',
+    tier: 'easy',
     level: 2,
     color: '#2F8FCE',
     start: { diamond: true, up: 'white' },
@@ -414,6 +464,115 @@ export const MODELS = [
     ],
     finish: '벌어진 입구를 살짝 벌리면 컵 완성!',
     face: [],
+  },
+  // ---------------------------------------------------------------- 보통 (10번까지, 뒤로 접기·접었다 펴기)
+  {
+    id: 'plane',
+    name: '종이비행기',
+    group: 'nature',
+    tier: 'medium',
+    level: 2,
+    color: '#3A7BD5',
+    start: { diamond: false, up: 'white' },
+    steps: [
+      { from: [0, -50], to: [0, 50], crease: true, title: '가운데 선 만들기', say: '위아래를 반으로 접었다가 다시 펴요.' },
+      { from: [50, -50], to: [0, 0], title: '위 모서리 접기', say: '오른쪽 위 모서리를 가운데 선에 맞춰 접어요.' },
+      { from: [50, 50], to: [0, 0], title: '아래 모서리 접기', say: '오른쪽 아래 모서리도 가운데 선에 맞춰요.' },
+      { from: [0, -50], to: [50 - 50 * Math.SQRT2, 0], title: '위 비탈 접기', say: '위쪽 비스듬한 변을 가운데 선에 맞춰 접어요.' },
+      { from: [0, 50], to: [50 - 50 * Math.SQRT2, 0], title: '아래 비탈 접기', say: '아래쪽 비스듬한 변도 가운데 선에 맞춰요.' },
+      { from: [-30, 20], to: [-30, -20], mountain: true, title: '뒤로 반 접기', say: '가운데 선을 따라 아래쪽을 뒤로 접어요.' },
+      { from: PLANE_FROM, to: PLANE_TO, top: 2, chip: '앞쪽 반만', title: '앞 날개 접기', say: '앞쪽 반만 아래로 접어 날개를 만들어요.' },
+      { from: PLANE_FROM, to: PLANE_TO, top: 2, mountain: true, chip: '뒤쪽 반만 뒤로', title: '뒤 날개 접기', say: '뒤쪽 반도 같은 선에서 뒤로 접어요.' },
+    ],
+    finish: '날개를 양쪽으로 펴서 날려 봐요!',
+    face: [],
+  },
+  {
+    id: 'swan',
+    name: '백조',
+    group: 'animal',
+    tier: 'medium',
+    level: 2,
+    color: '#5DA9E9',
+    start: { diamond: true, up: 'white' },
+    steps: [
+      { from: [0, -A], to: [0, A], crease: true, title: '가운데 선 만들기', say: '위아래를 반으로 접었다가 다시 펴요.' },
+      { from: [0, -A], to: [100 - A, 0], title: '위쪽 접기', say: '위 끝을 가운데 선에 닿게 접어요.' },
+      { from: [0, A], to: [100 - A, 0], title: '아래쪽 접기', say: '아래 끝도 가운데 선에 닿게 접어요.' },
+      { type: 'flip', title: '뒤집기', say: '종이를 옆으로 뒤집어요.' },
+      { from: SWAN_C, to: [SWAN_T, 0], title: '위쪽 한 번 더', say: '위쪽 변을 가운데 선에 맞춰 한 번 더 접어요.' },
+      { from: [SWAN_C[0], -SWAN_C[1]], to: [SWAN_T, 0], title: '아래쪽 한 번 더', say: '아래쪽 변도 가운데 선에 맞춰 접어요.' },
+      { from: [-40, 10], to: [-40, -10], mountain: true, title: '뒤로 반 접기', say: '가운데 선을 따라 아래쪽을 뒤로 접어요.' },
+      { from: [A, 0], to: [SWAN_NECK, -(A - SWAN_NECK)], title: '목 세우기', say: '뾰족한 끝을 위로 세워 접어요.' },
+      { from: [SWAN_NECK, -(A - SWAN_NECK)], to: [SWAN_NECK + 6, -(A - SWAN_NECK) + 13], title: '머리 접기', say: '목 끝을 조금 앞으로 접어 내려요.' },
+    ],
+    finish: '눈을 그려 주면 백조 완성!',
+    face: [],
+  },
+  {
+    id: 'kabuto',
+    name: '투구',
+    group: 'thing',
+    tier: 'medium',
+    level: 2,
+    color: '#C0392B',
+    start: { diamond: true, up: 'white' },
+    steps: [
+      { from: [0, -A], to: [0, A], title: '반으로 접어 세모', say: '위 끝을 아래 끝에 맞춰 접어요.' },
+      { from: [-A, 0], to: [0, A], title: '왼쪽 끝 내리기', say: '왼쪽 끝을 아래 끝에 맞춰 접어요.' },
+      { from: [A, 0], to: [0, A], title: '오른쪽 끝 내리기', say: '오른쪽 끝도 아래 끝에 맞춰 접어요.' },
+      { from: [0, A], to: [0, 0], top: 4, title: '날개 올리기', say: '앞쪽 두 날개의 아래 끝을 위 끝에 맞춰 올려요.' },
+      { from: [0, 0], to: [-KABUTO_H, -6], top: 2, title: '왼쪽 뿔 접기', say: '앞쪽 날개 끝을 왼쪽 위 밖으로 접어요.' },
+      { from: [0, 0], to: [KABUTO_H, -6], top: 2, title: '오른쪽 뿔 접기', say: '다음 날개 끝을 오른쪽 위 밖으로 접어요.' },
+      { from: [0, A], to: [0, KABUTO_V], top: true, title: '앞자락 올리기', say: '맨 앞 한 장의 아래 끝을 위로 올려요.' },
+      { from: [0, (A + KABUTO_V) / 2], to: [0, (A + KABUTO_V) / 2 - 18], top: 2, title: '한 번 더 올리기', say: '올린 자락의 아랫변을 한 번 더 접어 올려요.' },
+      { from: [0, A], to: [0, KABUTO_V + 10], mountain: true, title: '뒷자락 뒤로', say: '남은 뒤쪽 끝을 뒤로 접어 올려요.' },
+    ],
+    finish: '머리에 쓰면 장군 투구 완성!',
+    face: [],
+  },
+  {
+    id: 'cicada',
+    name: '매미',
+    group: 'animal',
+    tier: 'medium',
+    level: 2,
+    color: '#7A8B3A',
+    start: { diamond: true, up: 'white' },
+    steps: [
+      { from: [0, A], to: [0, -A], title: '반으로 접어 세모', say: '아래 끝을 위 끝에 맞춰 접어 올려요.' },
+      { from: [-A, 0], to: [0, -A], title: '왼쪽 끝 올리기', say: '왼쪽 끝을 위 끝에 맞춰 접어요.' },
+      { from: [A, 0], to: [0, -A], title: '오른쪽 끝 올리기', say: '오른쪽 끝도 위 끝에 맞춰 접어요.' },
+      { from: [0, -A], to: [CICADA_W, 8], top: 2, title: '오른쪽 날개', say: '오른쪽 날개 끝을 아래 밖으로 접어 내려요.' },
+      { from: [0, -A], to: [-CICADA_W, 8], top: 2, title: '왼쪽 날개', say: '왼쪽 날개 끝도 아래 밖으로 접어 내려요.' },
+      { from: [0, -A], to: [0, -A + 26], top: true, title: '머리 접기 1', say: '맨 앞 한 장의 위 끝을 접어 내려요.' },
+      { from: [0, -A], to: [0, -A + 18], top: true, title: '머리 접기 2', say: '다음 한 장도 조금 덜 접어 내려요.' },
+      { from: [-A / 2, -A / 2], to: [-A / 2 + 16, -A / 2], mountain: true, title: '왼쪽 뒤로 접기', say: '왼쪽 끝을 조금 뒤로 접어요.' },
+      { from: [A / 2, -A / 2], to: [A / 2 - 16, -A / 2], mountain: true, title: '오른쪽 뒤로 접기', say: '오른쪽 끝도 조금 뒤로 접어요.' },
+    ],
+    finish: '눈을 그려 주면 매미 완성!',
+    face: [],
+  },
+  {
+    id: 'fox',
+    name: '여우 얼굴',
+    group: 'animal',
+    tier: 'medium',
+    level: 2,
+    color: '#E5734B',
+    start: { diamond: true, up: 'white' },
+    steps: [
+      { from: [-A, 0], to: [A, 0], crease: true, title: '가운데 선 만들기', say: '왼쪽과 오른쪽을 반으로 접었다가 다시 펴요.' },
+      { from: [0, -A], to: [0, A], title: '반으로 접어 세모', say: '위 끝을 아래 끝에 맞춰 접어요.' },
+      { from: [-A, 0], to: FOX_EAR, title: '왼쪽 귀 세우기', say: '왼쪽 끝을 가운데 선 옆으로 세워 접어요.' },
+      { from: [A, 0], to: [-FOX_EAR[0], FOX_EAR[1]], title: '오른쪽 귀 세우기', say: '오른쪽 끝도 똑같이 세워 접어요.' },
+      { from: [0, A], to: [0, A - 22], top: true, title: '코끝 접기', say: '맨 앞 한 장의 아래 끝을 조금 접어 올려요.' },
+    ],
+    finish: '눈과 코를 그려 주면 여우 완성!',
+    face: [
+      { type: 'eye', at: [-12, 14] }, { type: 'eye', at: [12, 14] },
+      { type: 'nose', at: [0, A - 20] },
+    ],
   },
 ];
 
