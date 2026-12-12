@@ -34,6 +34,7 @@ on:
       - 'picturebook/data/books.json'
       - 'photo/data/photos.json'
       - 'dictation/data/items.json'
+      - 'fold/js/models.js'
   push:
     branches: [main]
     paths:
@@ -50,6 +51,7 @@ on:
       - 'picturebook/data/books.json'
       - 'photo/data/photos.json'
       - 'dictation/data/items.json'
+      - 'fold/js/models.js'
   workflow_dispatch:
 
 permissions:
