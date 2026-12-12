@@ -49,7 +49,9 @@ export const SITES = [
 export const HOME = { folder: 'home', repo: 'jjam-classroom', name: '모아보기', cache: 'jjam-classroom-' };
 
 // 같은 주소(shway81-droid.github.io)를 쓰는 이 저장소 밖의 사이트들. 접두어가 겹치면 안 된다.
-// (쉼·스트레칭·옛 교실은 2026-12-02 에 아직 남의 캐시를 모두 지운다 — 이 저장소 밖이라 여기서 고치지 못한다.)
+// (옛 교실은 2026-12-02 에 아직 남의 캐시를 모두 지운다 — 이 저장소 밖이라 여기서 고치지 못한다.)
+// 쉼(jjam-rest)·스트레칭(jjam-stretch)은 2026-12-12 저장소째 지웠다. 교실 기기에 옛 캐시가 남아 있을 수 있어
+// 접두어는 빼지 않는다 — 새 사이트가 이 이름을 쓰면 남은 옛 캐시와 섞인다.
 export const OUTSIDE_CACHES = ['jjam-rest-', 'jjam-stretch-', 'jjamjjami-gyosil-', 'ttalkkak-bogyul-'];
 
 // 만들고 있지만 아직 발행하지 않는 사이트. 공통 파일(sync-shared)은 미리 받고, 서비스 워커 캐시 규칙도
