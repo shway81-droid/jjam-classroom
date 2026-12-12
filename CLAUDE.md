@@ -236,6 +236,7 @@ cd history && npm test
 - 접두어 줄의 변수 이름은 `PREFIX` 다. **`CACHE…`·`VERSION` 으로 시작하는 이름을 쓰지 마라** — `verify-publish.mjs` 가
   첫 `CACHE|CACHE_NAME|VERSION = '…'` 를 발행 버전으로 읽는다. 발행 sed 가 바꾸는 캐시 이름 줄의 모양도 그대로 둔다.
 - 각 사이트의 `scripts/sw-cache.test.mjs`(사진·그림책·그리기는 `sw.test.mjs`)가 `node:vm` 으로 activate 를 돌려 막아 준다.
+- **설치 때 받는 파일은 `scripts/check-precache.mjs` 가 본다(2026-12-12, CI '공통 파일 일치 확인')** — 목록의 파일이 모두 있는지(하나라도 없으면 설치가 실패해 기기가 옛 화면에 머문다), 캐시 우선 사이트는 `new Request(u, { cache: 'no-cache' })` 로 **HTTP 캐시(10분)를 건너뛰고** 받는지(안 그러면 발행 직후 기기에 옛 파일이 굳는다). 인터넷 먼저 사이트는 `NETWORK_FIRST` 에 적혀 있다 — 캐시 우선으로 바꾸면 거기서 뺀다.
 - 같은 주소의 이 저장소 밖 사이트(`jjamjjami-gyosil`)는 아직 남의 캐시를 지운다.
   짬짬이 쉼(`jjam-rest`)·스트레칭(`jjam-stretch`)은 **2026-12-12 저장소째 지웠다**(사용자 결정 — 더 만들지 않는다).
   교실 기기에 옛 캐시(`jjam-rest-v5`)가 남아 있을 수 있어, 두 접두어는 `sites.mjs` 의 `OUTSIDE_CACHES` 에 그대로 둔다(새 사이트가 그 이름을 쓰지 않게).
