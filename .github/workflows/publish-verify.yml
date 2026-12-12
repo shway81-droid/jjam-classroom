@@ -1,6 +1,6 @@
 name: 발행 확인
 
-# 열한 사이트(열 발행 저장소 + 모아보기)에 지금 main 내용이 실제로 올라가 있는지 본다.
+# 열두 사이트(열한 발행 저장소 + 모아보기)에 지금 main 내용이 실제로 올라가 있는지 본다.
 # 판정은 scripts/verify-publish.mjs 가 한다(루트 CLAUDE.md 5절 '아홉 줄' 확인을 기계가 하는 것).
 #
 # 왜 — 2026-11-14 퀴즈가 1분 사이에 두 번 발행됐고, 나중 배포가 '성공'인데도 사이트에는 앞 배포의
@@ -31,6 +31,7 @@ on:
       - 'picturebook/**'
       - 'photo/**'
       - 'dictation/**'
+      - 'fold/**'
       - 'home/**'
       - '.github/workflows/home.yml'
       - 'scripts/sync-counts.mjs'
@@ -95,6 +96,7 @@ jobs:
               picturebook) echo "jjam-picturebook" ;;
               photo) echo "jjam-photo" ;;
               dictation) echo "jjam-dictation" ;;
+              fold)  echo "jjam-fold" ;;
             esac
           }
           for f in ${{ steps.first.outputs.bad }}; do
