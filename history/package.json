@@ -1,0 +1,11 @@
+{
+  "name": "jjam-history",
+  "version": "1.0.0",
+  "private": true,
+  "description": "짬짬이 한국사 — 초등 5학년 사회(천재교과서 5-2) 한국사 주제로 번호 뽑힌 학생 2~4명이 겨루는 전자칠판용 게임",
+  "type": "module",
+  "scripts": {
+    "test": "node --test && node scripts/check-font-coverage.mjs",
+    "start": "python3 -m http.server 8799"
+  }
+}

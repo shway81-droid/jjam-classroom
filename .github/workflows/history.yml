@@ -1,0 +1,28 @@
+name: 한국사 검증
+
+on:
+  pull_request:
+    paths: ['history/**', '.github/workflows/history.yml']
+  push:
+    branches: [main]
+    paths: ['history/**', '.github/workflows/history.yml']
+  workflow_dispatch:
+
+defaults:
+  run:
+    working-directory: history
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      # v4 는 Node 20 을 대상으로 해서 러너가 경고를 낸다(곧 지원이 끊긴다). v5 는 Node 24.
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+
+      # 의존성도 잠금 파일도 없다 — npm ci 없이 바로 검사한다.
+      # 문제 자료(보기 4개·정답 번호·자물쇠마다 3문제·방탈출 낱말), 서비스 워커 캐시, 웹폰트 글자를 본다.
+      - run: npm test

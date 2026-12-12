@@ -61,6 +61,8 @@ export const OUTSIDE_CACHES = ['jjam-rest-', 'jjam-stretch-', 'jjamjjami-gyosil-
 // (깜짝사진은 2026-12-07 하루 여기 있다가 사이트가 아니라 사진 안의 한 쪽 photo/surprise/ 가 되어 빠졌다.)
 export const UPCOMING = [
   { folder: 'listen', repo: 'jjam-listen', name: '듣기', cache: 'jjam-listen-', listed: true },
+  // 2026-12-12 짬짬이 한국사 — Claude 아티팩트 「한국사 게임방」을 옮겨 왔다. 발행 저장소 jjam-history.
+  { folder: 'history', repo: 'jjam-history', name: '한국사', cache: 'jjam-history-', listed: true },
 ];
 
 // 사이트처럼 생겼지만(폴더 바로 아래 index.html 이나 sw.js) 사이트가 아닌 폴더.
