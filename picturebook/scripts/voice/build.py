@@ -314,7 +314,10 @@ def main(argv):
         out['books'][b['id']] = entry
 
     # 목록에서 빠진 책의 파일도 지웁니다.
+    # 다만 옛 이름 사본(<책>-<글 해시>.mp3, 2026-12-02 #121)은 남깁니다 — 업데이트 뒤 첫 화면이 이전 판 voice.json 으로
+    # 그 이름을 찾기 때문입니다(picturebook/CLAUDE.md). 예전에는 여기서 그 22개를 모두 지웠습니다(2026-12-12 혹부리 영감을 더하다 발견).
     live = {e[v]['file'] for e in out['books'].values() for v in VOICES}
+    live |= {f'audio/{v}/{i}-{e["hash"]}.mp3' for i, e in out['books'].items() for v in VOICES}
     for f in AUDIO.glob('*/*.mp3'):
         if f.relative_to(ROOT).as_posix() not in live:
             f.unlink()
