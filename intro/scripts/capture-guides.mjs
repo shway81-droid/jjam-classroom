@@ -441,6 +441,50 @@ const FLOWS = {
     await g.shot(t, 'onebyone', { mark: '#opt-reveal' });
     await t.close();
   },
+
+  // 짬짬이 종이접기: 난이도 → 작품 카드 → 준비 [시작] → 따라 접기(잡고 → 여기에) → [다음 ▶] → 완성
+  // 꿀팁: 다시·멈춤·느리게. 1280×720 보다 큰 창은 <html> 의 zoom 으로 통째로 키운다(1920 이면 1.5배) —
+  // 단추 자리는 boundingBox 가 zoom 을 넣어 잰다. 접는 움직임은 0.9초 멈춤 → 1.7초 접기 → 1.7초 머묾을 되풀이한다.
+  async fold(g) {
+    const dog = '#cards .card:has(.card-name:text-is("강아지 얼굴"))';
+    const p = await g.open('fold/');
+    await g.must(p, dog, '강아지 얼굴 카드');
+    await g.shot(p, 'home', { target: '#tiers .tier:has-text("쉬움")' });
+    await g.shot(p, 'cards', { target: dog, click: true, wait: 900 });
+    await g.must(p, '#ready:not([hidden])', '준비 화면');
+    await g.shot(p, 'ready', { target: '#start-btn', click: true, wait: 600 });
+    await g.must(p, '#play:not([hidden])', '따라 접기 화면');
+    // 둘째 단계(왼쪽 귀). 움직이기 전 0.9초 동안만 '잡고 → 여기에' 화살표가 보이므로 바로 찍는다
+    await p.keyboard.press('ArrowRight');
+    await p.waitForTimeout(60);
+    // 단추가 아니라 무대를 짚는다 — 단추 쪽으로 당기면 '잡고' 화살표가 화면 밖으로 밀린다
+    await g.shot(p, 'play', { mark: '#stage-svg' });
+    // 셋째 단계(오른쪽 귀)가 반쯤 접힌 모습 — 접히는 움직임이 보이게
+    await p.keyboard.press('ArrowRight');
+    await p.waitForTimeout(1500);
+    await g.shot(p, 'next', { target: '#next-btn' });
+    for (let i = 0; i < 6; i++) {
+      if (await p.locator('#done:not([hidden])').count()) break;
+      await p.keyboard.press('ArrowRight');
+      await p.waitForTimeout(400);
+    }
+    await g.must(p, '#done:not([hidden])', '완성 화면');
+    await p.waitForTimeout(600);
+    await g.shot(p, 'done', { target: '#other-btn' });
+    await p.close();
+
+    // 꿀팁: 무대 위 다시·멈춤·느리게 — [느리게]를 눌러 둔 모습
+    const t = await g.open('fold/');
+    await (await g.must(t, dog, '강아지 얼굴 카드')).click();
+    await t.waitForTimeout(600);
+    await (await g.must(t, '#start-btn', '[시작] 단추')).click();
+    await t.waitForTimeout(300);
+    await t.keyboard.press('ArrowRight');
+    await (await g.must(t, '#slow-btn', '[느리게] 단추')).click();
+    await t.waitForTimeout(2600);
+    await g.shot(t, 'controls', { mark: '.stage-ctl' });
+    await t.close();
+  },
 };
 
 // ── 실행 ───────────────────────────────────────────────────────────────
