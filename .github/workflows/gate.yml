@@ -1,0 +1,91 @@
+name: 합격 관문
+
+# 2026-12-12. 이 저장소는 main 에 들어가는 순간 발행된다(발행 신호 → 각 발행 저장소, home/ → 짬짬이.com).
+# 그런데 main 에 보호가 없어서 검사가 빨간불이어도 머지할 수 있었고, 열 사이트의 본체 코드는
+# 실제로 실행해 보는 검사가 없었다. 그래서 관문을 하나 둔다.
+#
+#   첫 화면 확인   열두 사이트와 모아보기를 크로미움으로 열어 오류·빈 화면·빠진 파일을 본다
+#                  (scripts/smoke-sites.mjs). 경로 필터 없이 모든 PR 에서 돈다 — 1분 남짓.
+#   합격 관문      이 커밋에 붙은 **다른 모든 검사**(사이트별 검증·브라우저 실동작·공통 파일·첫 화면 …)가
+#                  끝나길 기다렸다가, 하나라도 실패면 실패한다.
+#
+# main 브랜치 보호의 '필수 검사'는 **'합격 관문' 하나만** 건다. 사이트별 검사는 경로 필터가 있어
+# 안 도는 PR 에서는 결과가 아예 없으므로 필수로 걸면 머지가 영영 막힌다 — 그래서 이 관문이
+# "돈 것은 모두 통과했는가"를 대신 본다. 사이트별 경로 필터는 그대로 둔다(루트 CLAUDE.md '검증').
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  checks: read
+
+concurrency:
+  group: gate-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  smoke:
+    name: 첫 화면 확인
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: game/package-lock.json
+      - name: 브라우저 준비 (game/ 의 playwright)
+        working-directory: game
+        run: |
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: 열두 사이트 + 모아보기 첫 화면
+        run: node scripts/smoke-sites.mjs
+
+  gate:
+    name: 합격 관문
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - name: 다른 검사가 모두 끝나고 통과했는지
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          SELF: 합격 관문
+        run: |
+          # 경로 필터 때문에 어떤 검사가 붙을지는 PR 마다 다르다. 다른 워크플로가 검사를 등록할 시간을
+          # 주고(처음 40초), 그 뒤로는 "끝나지 않은 것이 없고, 목록이 두 번 연속 그대로"일 때 판정한다.
+          sleep 40
+          prev=''; stable=0
+          for i in $(seq 1 220); do               # 20초 × 220 ≈ 73분 (퀴즈·게임 브라우저 검사까지 기다린다)
+            runs=$(gh api "repos/$REPO/commits/$SHA/check-runs?per_page=100" \
+              --jq ".check_runs[] | select(.name != \"$SELF\") | \"\(.name)\t\(.status)\t\(.conclusion // \"-\")\"" | sort)
+            pending=$(printf '%s\n' "$runs" | awk -F'\t' 'NF && $2 != "completed"' | wc -l | tr -d ' ')
+            if [ "$pending" = "0" ] && [ -n "$runs" ] && [ "$runs" = "$prev" ]; then
+              stable=$((stable + 1))
+              [ "$stable" -ge 1 ] && break
+            else
+              stable=0
+            fi
+            prev="$runs"
+            echo "기다리는 중 — 끝나지 않은 검사 ${pending}개"
+            sleep 20
+          done
+
+          echo "── 이 커밋의 검사 ──"
+          printf '%s\n' "$runs" | awk -F'\t' 'NF {printf "  %-12s %s\n", $3, $1}'
+          left=$(printf '%s\n' "$runs" | awk -F'\t' 'NF && $2 != "completed"' | wc -l | tr -d ' ')
+          bad=$(printf '%s\n' "$runs" | awk -F'\t' 'NF && $2 == "completed" && $3 !~ /^(success|skipped|neutral)$/ {print $1 " (" $3 ")"}')
+          if [ "$left" != "0" ]; then
+            echo "::error::시간 안에 끝나지 않은 검사가 ${left}개 있습니다. 다 끝난 뒤 이 검사를 다시 돌려 주세요(Re-run)."
+            exit 1
+          fi
+          if [ -n "$bad" ]; then
+            echo "::error::통과하지 못한 검사가 있어 머지할 수 없습니다:"
+            printf '%s\n' "$bad" | sed 's/^/  ✗ /'
+            exit 1
+          fi
+          echo "✅ 모든 검사 통과 — 머지해도 됩니다."
