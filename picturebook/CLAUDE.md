@@ -103,6 +103,8 @@
 - 파일: `index.html` · `css/app.css` · `js/app.js` · `favicon.svg` · `sw.js`. 빌드 단계 없음.
 - 화면은 `data/books.json` 하나만 받습니다. **생성물**이니 `book.json` 을 고친 뒤 `node scripts/gen-books.mjs` 를 돌립니다.
   `npm test` = books.json 대조 + `validate-data.mjs`(책·그림·음성 — 글 해시가 음성과 맞는지, 음성 파일 이름의 해시가 소리 내용과 맞는지까지) + 폰트 커버리지. CI 도 이것을 돌립니다.
+- **서가 작은 그림(2026-12-12)**: 서가·오늘의 그림책은 원본 표지(1600×900, 약 170KB) 대신 `books/<책>/thumb.webp`(480×270, 약 30KB)를 받습니다
+  (11권 1.8MB → 333KB, 학교망 첫 화면). **표지를 넣거나 바꾸면 `node scripts/gen-thumbs.mjs`**(cwebp 필요 — `brew install webp`). 없으면 `npm test` 가 막습니다.
 - 서가: 필터 세 가지(시간 3·5분, 이야기 옛이야기·우화·명작(그림 형제+안데르센), 읽음)는 이 기기에 기억합니다(`jjam-picturebook:filter`).
   오늘의 그림책은 날짜(이 기기 시각)로 고르고 최근 읽은 5권(`read` 의 맨 뒤 5개)을 뺍니다. 책이 한 권뿐이면 숨깁니다.
 - 서비스 워커(`sw.js`): 틀은 첫 방문에 캐시(`VERSION` 은 발행 저장소 `jjam-picturebook` 의 `publish.yml` 이 커밋 번호로 바꿉니다), 그림·음성은 `jjam-picturebook-books` 에

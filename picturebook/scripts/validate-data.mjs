@@ -27,6 +27,8 @@ const LINES = [1, 3];            // 장면당 문장 수(PRD 3.2)
 const LINE_WARN = 30;            // 한 문장 글자 수 — 25자 안팎이 기준(PRD 3.5), 넘으면 경고
 const LINE_MAX = 45;             // 이보다 길면 글 띠 한 줄에 다 들어가지 않습니다
 const IMAGE_SIZE = [1600, 900];  // 그림 크기(PRD 7장)
+const THUMB_SIZE = [480, 270];   // 서가 작은 그림
+const THUMB_BYTES = 60 * 1024;
 const BOOK_BYTES = 2_000_000;    // 권당 그림 합계 목표(PRD 7장) — 넘으면 경고
 
 // ── js/app.js 에서 읽는 기준 ─────────────────────────────────────────
@@ -127,6 +129,20 @@ for (const b of books) {
     }
   });
   if (new Set(pages.map((p) => p.image)).size !== pages.length) err(`${where}: 같은 그림을 두 장면에 썼습니다`);
+
+  // 서가 작은 그림(2026-12-12) — 서가·오늘의 그림책은 원본 표지(약 170KB) 대신 이것을 받습니다.
+  // 만들기: node scripts/gen-thumbs.mjs (cwebp 필요 — brew install webp)
+  const thumb = path.join(dir, 'thumb.webp');
+  if (!fs.existsSync(thumb)) err(`${rel(thumb)}: 서가 작은 그림이 없습니다 — node scripts/gen-thumbs.mjs`);
+  else {
+    const ts = webpSize(thumb);
+    if (!ts) err(`${rel(thumb)}: webp 그림이 아닙니다`);
+    else if (ts[0] !== THUMB_SIZE[0] || ts[1] !== THUMB_SIZE[1]) err(`${rel(thumb)}: ${ts.join('×')} — ${THUMB_SIZE.join('×')} 이어야 합니다`);
+    if (fs.statSync(thumb).size > THUMB_BYTES) warn(`${rel(thumb)}: ${(fs.statSync(thumb).size / 1024).toFixed(0)}KB — ${THUMB_BYTES / 1024}KB 이하 목표`);
+    if (fs.existsSync(path.join(dir, 'cover.webp')) && fs.statSync(path.join(dir, 'cover.webp')).mtimeMs > fs.statSync(thumb).mtimeMs + 1000) {
+      warn(`${rel(thumb)}: 표지보다 오래됐습니다 — 표지를 바꿨다면 node scripts/gen-thumbs.mjs`);
+    }
+  }
   if (bytes > BOOK_BYTES) warn(`${where}: 그림 합계 ${(bytes / 1e6).toFixed(1)}MB — 2MB 이하 목표`);
 }
 

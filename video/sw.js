@@ -34,8 +34,9 @@ const PRECACHE = [
   './assets/fonts/PretendardVariable.subset.woff2'
 ];
 
+// HTTP 캐시(Pages 10분)를 건너뛰고 새로 받는다(2026-12-12) — 발행 직후 새로 고친 기기에 옛 파일이 새 캐시로 굳지 않게 (scripts/check-precache.mjs)
 self.addEventListener('install', function (event) {
-  event.waitUntil(caches.open(CACHE_NAME).then(function (cache) { return cache.addAll(PRECACHE); }));
+  event.waitUntil(caches.open(CACHE_NAME).then(function (cache) { return cache.addAll(PRECACHE.map(function (u) { return new Request(u, { cache: 'no-cache' }); })); }));
   self.skipWaiting();
 });
 

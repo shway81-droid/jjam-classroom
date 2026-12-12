@@ -41,8 +41,13 @@ self.addEventListener('activate', function (e) {
 /* 네트워크 우선, 실패 시 캐시 (콘텐츠 갱신 반영) */
 self.addEventListener('fetch', function (e) {
   if (e.request.method !== 'GET') return;
+  // 자기 출처만 다룬다(2026-12-12) — 다른 출처는 캐시해도 쓸 일이 없다(낱말과 같게).
+  if (new URL(e.request.url).origin !== self.location.origin) return;
   e.respondWith(
     fetch(e.request).then(function (res) {
+      // 정상 응답만 캐시한다(2026-12-12) — 발행 중 잠깐 난 404·503 이 받아 둔 좋은 사본을 덮으면
+      // 그 뒤 인터넷이 끊긴 교실에서 오류 화면이 뜬다.
+      if (!res.ok) return res;
       var copy = res.clone();
       caches.open(CACHE).then(function (c) { c.put(e.request, copy); });
       return res;
