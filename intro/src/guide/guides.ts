@@ -145,4 +145,18 @@ export const GUIDES: Record<string, Guide> = {
     ],
     tips: [{ shot: "onebyone", title: "정답 하나씩 공개", sub: "한 줄씩 열며 반 전체가 함께 맞춰 봐요" }],
   },
+
+  // 시작 단추 글자에 키 안내(<kbd>Space</kbd>)가 붙어 있어 그 단추만 이름을 글자로 적는다.
+  fold: {
+    hook: ["색종이 한 장만 있으면", "반 전체가 같은 작품을 접어요"],
+    steps: [
+      { shot: "home", title: "난이도 고르기", sub: "쉬움은 6번, 보통은 10번, 어려움은 15번 안에 끝나요" },
+      { shot: "cards", title: "작품 고르기", sub: "동물·자연·탈것·물건·선물 — 칸마다 모여 있어요" },
+      { shot: "ready", title: "색종이 놓고 [시작]", sub: "어느 면이 위로, 어떤 모양으로 놓을지 먼저 알려 줘요" },
+      { shot: "play", title: "잡고 → 여기에 맞춰 접기", sub: "접히는 모습을 한 번씩 되풀이해 보여 줘요" },
+      { shot: "next", title: "다 접었으면 [{btn}]", sub: "키보드 → · Space 로도 넘어가요 · 아래 줄에 다음 모습이 보여요" },
+      { shot: "done", title: "완성!", sub: "눈·코를 그려 꾸미고 — [{btn}]으로 또 접어요" },
+    ],
+    tips: [{ shot: "controls", title: "다시 · 멈춤 · 느리게", sub: "칠판 앞에서 손가락으로 — 키보드 R · P · S 도 돼요" }],
+  },
 };
