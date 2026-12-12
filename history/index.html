@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>짬짬이 한국사 — 교과서로 겨루는 한국사 게임</title>
+  <meta name="description" content="초등 5학년 사회(천재교과서 5-2) 한국사 주제 7개로 즐기는 교실 게임. 말판 놀이·방탈출·기차 경주 가운데 골라, 번호로 뽑힌 학생 2~4명이 겨뤄요. 설치·로그인 없음.">
+  <meta name="theme-color" content="#0B4248">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <!-- 글꼴은 css/style.css 의 @font-face 로 자가 호스팅한다(외부 CDN 없음 → 오프라인 동작). -->
+  <link rel="preload" href="assets/fonts/PretendardVariable.subset.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="./" aria-label="짬짬이 한국사 처음 화면"><img src="favicon.svg" alt="" aria-hidden="true">짬짬이 한국사</a>
+  <nav class="crumb" id="crumb"></nav>
+  <button class="fs" id="fsBtn" type="button">전체 화면</button>
+  <!-- 자매 사이트 바로가기 — 내용·스타일은 shared/jjam-switcher.js 안에 있다(상류 game/).
+       한국사는 아직 바로가기 목록에 없다(발행 2단계에서 건다). 목록에 없어도 나머지가 모두 그려진다. -->
+  <div class="jjam-switch" data-site="history"></div>
+</header>
+<main id="app"><p>불러오는 중…</p></main>
+<div class="modal" id="modal" hidden><div class="box" id="mbox"></div></div>
+<div class="toast" id="toast" hidden></div>
+<script>var TOPICS = [];</script>
+<script src="data/topic1.js"></script>
+<script src="data/topic2.js"></script>
+<script src="data/topic3.js"></script>
+<script src="data/topic4.js"></script>
+<script src="data/topic5.js"></script>
+<script src="data/topic6.js"></script>
+<script src="data/topic7.js"></script>
+<script src="js/app.js"></script>
+<script src="shared/jjam-switcher.js" defer></script>
+<script>
+  // 인터넷이 끊겨도 열리도록 — 처음 한 번 인터넷으로 열면 sw.js 가 화면·문제를 모두 받아 둔다.
+  if ('serviceWorker' in navigator) addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+</script>
+</body>
+</html>

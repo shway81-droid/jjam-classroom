@@ -33,9 +33,9 @@ const CHECK = process.argv.includes('--check');
 const SOURCE = 'game';
 // dictation(받아쓰기)은 2026-12-03 발행, 2026-12-07 바로가기에도 걸었다.
 // listen(짬짬이 듣기)은 아직 발행 전(scripts/sites.mjs 의 UPCOMING)이지만 같은 웹폰트·바로가기를 쓰므로 공통 파일을 미리 받는다.
-const TARGETS = ['quiz', 'video', 'story', 'word', '1min', 'draw', 'home', 'picturebook', 'photo', 'dictation', 'listen', 'fold'];
+const TARGETS = ['quiz', 'video', 'story', 'word', '1min', 'draw', 'home', 'picturebook', 'photo', 'dictation', 'listen', 'fold', 'history'];
 
-// 열세 폴더(사이트 열둘 + 모아보기 home — game 과 TARGETS 열둘, 그중 listen·fold 는 발행 전)에서 동일해야 하는 파일 (폴더 기준 상대경로).
+// 열네 폴더(사이트 열셋 + 모아보기 home — game 과 TARGETS 열셋, 그중 listen 은 발행 전, history 는 2026-12-12 발행 준비)에서 동일해야 하는 파일 (폴더 기준 상대경로).
 // picturebook/(짬짬이 그림책)은 2026-11-14 부터 발행 중이고, 같은 웹폰트와 바로가기를 쓴다.
 // 여기 없는 파일은 사이트마다 다른 것이 정상 — index.html·sw.js·데이터가 그렇다.
 // game/shared/style.css 와 game/shared/engine.js 는 게임 전용이라 들어가지 않는다.
