@@ -14,7 +14,7 @@
      <div class="jjam-switch" data-site="game"></div>
      <script src="shared/jjam-switcher.js" defer></script>
 
-   data-site 는 "지금 있는 곳"이다(game | quiz | video | story | word | 1min | draw | picturebook | photo | dictation).
+   data-site 는 "지금 있는 곳"이다(game | quiz | video | story | word | 1min | draw | picturebook | photo | dictation | fold).
    그 항목은 빠지고 SITES 의 나머지가 그려진 뒤, 맨 끝에 '전체 보기'(모아보기)가 붙는다.
 
    이 파일은 여섯 저장소에서 글자 하나까지 같아야 한다.
@@ -30,13 +30,13 @@
   // label — 화면에 보이는 이름. 폭을 맞추려고 띄어쓰기를 넣지 않았다.
   // go    — 화면 낭독기가 읽는 문장. 조사(으로/로)가 이름마다 달라 통째로 적는다.
   //
-  // 헤더에 거는 것은 **아홉**이다 — 게임·퀴즈·영상·이야기·낱말·사진·그리기·그림책·받아쓰기.
+  // 헤더에 거는 것은 **열**이다 — 게임·퀴즈·영상·이야기·낱말·사진·그리기·그림책·받아쓰기·종이접기.
   // 수업영상(1min, 옛 1분사회)은 발행은 계속하지만 2026-11-24 바로가기·모아보기 카드에서 뺐다(사용자 요청).
   // 수업영상 사이트 안에서는 여전히 나머지 아홉 + '전체 보기'가 보인다. 되살릴 때는 아래 한 벌을 SITES 에 다시 넣는다
   // (아이콘은 ART['1min'] 에 그대로 있다).
   //   { key: '1min',  label: '짬짬이수업영상', go: '짬짬이 수업영상으로 가기',
   //     url: 'https://shway81-droid.github.io/jjam-1min/' },
-  // (그리기는 2026-10-01, 그림책은 2026-11-14, 사진은 2026-12-01, 받아쓰기는 2026-12-07 에 더했다.) 쉼·스트레칭은 저장소는 있지만 아직 작업 중이라 넣지 않는다.
+  // (그리기는 2026-10-01, 그림책은 2026-11-14, 사진은 2026-12-01, 받아쓰기는 2026-12-07, 종이접기는 2026-12-12 에 더했다.) 쉼·스트레칭은 저장소는 있지만 아직 작업 중이라 넣지 않는다.
   // (완성되면 여기에 한 벌씩 더하면 된다.)
   //
   // 나중에 쉼을 걸 때는 아래 한 벌만 되살리면 된다(아이콘은 ART.rest 에 그대로 있다).
@@ -60,7 +60,9 @@
     { key: 'picturebook', label: '짬짬이그림책', go: '짬짬이 그림책으로 가기',
       url: 'https://shway81-droid.github.io/jjam-picturebook/' },
     { key: 'dictation', label: '짬짬이받아쓰기', go: '짬짬이 받아쓰기로 가기',
-      url: 'https://shway81-droid.github.io/jjam-dictation/' }
+      url: 'https://shway81-droid.github.io/jjam-dictation/' },
+    { key: 'fold', label: '짬짬이종이접기', go: '짬짬이 종이접기로 가기',
+      url: 'https://shway81-droid.github.io/jjam-fold/' }
   ];
 
   // 맨 끝의 '전체 보기' — 짬짬이 사이트를 모두 모은 모아보기(짬짬이 교실, 2026-10-01).
@@ -141,6 +143,12 @@
       '<path d="M61 70h11l-5.5 10z" fill="#F6E7C8"/>' +
       '<path d="M64.4 76.5h4.2l-2.1 3.5z" fill="#152447"/>' +
       '<rect x="61" y="33" width="11" height="5" rx="1.5" fill="#F28B82"/></g>' + BADGE,
+    // jjam-fold 의 favicon.svg 와 같은 한 모서리를 접어 내린 색종이(2026-12-12). 배지 자리를 비우려고 왼쪽 아래에 둔다.
+    fold:
+      '<rect width="100" height="100" rx="24" fill="#3F8F3A"/>' +
+      '<path d="M16 36 H64 V84 H16 Z" fill="#FFFFFF"/>' +
+      '<path d="M16 36 L64 84 L16 84 Z" fill="#FFD34D"/>' +
+      '<path d="M16 36 L64 84" stroke="#1F4D1C" stroke-width="3" stroke-dasharray="5 4" stroke-linecap="round"/>' + BADGE,
     // 모아보기(짬짬이 교실) 로고 — home/favicon.svg 와 같은 그림. 흰 타일이라 네이비 헤더 위에서 구분된다.
     home:
       '<rect width="100" height="100" rx="24" fill="#FFFFFF"/>' +
@@ -162,7 +170,9 @@
     /* 간격은 2026-12-07 받아쓰기를 더하며 좁혔다(단추 사이 4→2px, 좌우 여백 6→4px, 구분선 여백 3→1px).
        영상 헤더는 막대 폭이 1200px 로 고정이라 화면이 넓어도 남는 자리가 없다 — 아이콘이 하나 늘자
        '전체 보기'가 막대 밖으로 45px 삐져나왔다. 좁힌 뒤 영상의 여유는 저장함 숫자가 한 자리일 때 19px,
-       두 자리 10px, 세 자리 2px 다. 사이트를 또 더하면 영상부터 재 본다. */
+       두 자리 10px, 세 자리 2px 다. 사이트를 또 더하면 영상부터 재 본다.
+       2026-12-12 종이접기를 더하자 영상은 이름까지 두면 59~73px 넘쳐, 영상 쪽(video/style.css)에서
+       어느 폭에서나 아이콘만 두게 했다. 다른 사이트는 1281px 에서 이름까지 들어간다(머리띠 폭이 화면 폭이다). */
     '.jjam-switch{position:relative;display:flex;align-items:center;gap:2px;flex:none}',
     '.jjam-switch[hidden]{display:none}',
     '.jjam-switch-sep{width:1px;height:30px;background:rgba(255,255,255,.28);margin:0 1px;flex:none}',
