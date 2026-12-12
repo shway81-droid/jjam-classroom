@@ -31,6 +31,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import vm from 'node:vm';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CHECK = process.argv.includes('--check');
@@ -90,12 +91,24 @@ const SITES = [
   { key: 'dictation', label: '낱말·문장', count: () => shown('dictation/data/items.json', 'items') },
   // 종이접기는 2026-12-12 모아보기에 들어왔다. 작품은 JSON 이 아니라 js/models.js 의 MODELS 배열이다(import 없는 순수 모듈).
   { key: 'fold', label: '작품', count: () => FOLD_MODELS.length },
+  // 한국사는 2026-12-12 모아보기에 들어왔다. 문제는 history/data/topic1~7.js 가 TOPICS 에 넣는 주제마다의 quiz 다(JSON 이 아닌 스크립트).
+  { key: 'history', label: '문제', count: () => HISTORY_TOPICS.reduce((n, t) => n + t.quiz.length, 0) },
 ];
 
 // 종이접기 작품 목록 — 모양이 다르면(배열이 아니거나 비면) 0 을 돌려주지 않고 멈춘다(머리말 '키를 추측하지 않는 이유').
 const { MODELS: FOLD_MODELS } = await import(pathToFileURL(path.join(ROOT, 'fold/js/models.js')).href);
 if (!Array.isArray(FOLD_MODELS) || !FOLD_MODELS.length) {
   console.error('✗ fold/js/models.js 의 MODELS 가 비었거나 배열이 아닙니다.');
+  process.exit(1);
+}
+
+// 한국사 문제 — 주제 파일 일곱을 차례로 돌린다. 주제가 일곱이 아니거나 문제가 없으면 멈춘다.
+const HISTORY_TOPICS = [];
+for (let n = 1; n <= 7; n++) {
+  vm.runInNewContext(fs.readFileSync(path.join(ROOT, `history/data/topic${n}.js`), 'utf8'), { TOPICS: HISTORY_TOPICS });
+}
+if (HISTORY_TOPICS.length !== 7 || HISTORY_TOPICS.some((t) => !Array.isArray(t.quiz) || !t.quiz.length)) {
+  console.error('✗ history/data/topic1~7.js 에서 주제 일곱과 문제를 읽지 못했습니다.');
   process.exit(1);
 }
 
