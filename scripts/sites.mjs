@@ -43,6 +43,8 @@ export const SITES = [
   { folder: 'dictation',   repo: 'jjam-dictation',   name: '받아쓰기', cache: 'jjam-dictation-',    listed: true },
   // 2026-12-12 발행. 같은 날 모아보기 카드·공유 카드·헤더 바로가기·깨워 두기까지 모두 걸었다.
   { folder: 'fold',        repo: 'jjam-fold',        name: '종이접기', cache: 'jjam-fold-',         listed: true },
+  // 2026-12-12 발행 1단계 — 발행 신호·발행 확인까지. 깨워 두기·모아보기 카드·바로가기·공유 카드는 2단계에서(그때 listed: true).
+  { folder: 'history',     repo: 'jjam-history',     name: '한국사',   cache: 'jjam-history-',      listed: false, keepalive: false, og: false },
 ];
 
 // 모아보기는 사이트 폴더와 따로 간다 — 이 저장소가 짬짬이.com 으로 직접 발행한다(home.yml).
@@ -61,8 +63,6 @@ export const OUTSIDE_CACHES = ['jjam-rest-', 'jjam-stretch-', 'jjamjjami-gyosil-
 // (깜짝사진은 2026-12-07 하루 여기 있다가 사이트가 아니라 사진 안의 한 쪽 photo/surprise/ 가 되어 빠졌다.)
 export const UPCOMING = [
   { folder: 'listen', repo: 'jjam-listen', name: '듣기', cache: 'jjam-listen-', listed: true },
-  // 2026-12-12 짬짬이 한국사 — Claude 아티팩트 「한국사 게임방」을 옮겨 왔다. 발행 저장소 jjam-history.
-  { folder: 'history', repo: 'jjam-history', name: '한국사', cache: 'jjam-history-', listed: true },
 ];
 
 // 사이트처럼 생겼지만(폴더 바로 아래 index.html 이나 sw.js) 사이트가 아닌 폴더.
