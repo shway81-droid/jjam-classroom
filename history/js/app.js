@@ -48,7 +48,9 @@ function crumb(){
  const c=[`<button data-go="home">주제 고르기</button>`];
  if(S.topic)c.push(`<button data-go="topic">${S.topic.id}. ${esc(S.topic.title)}</button>`);
  if(S.game)c.push(`<button data-go="setup">${esc(GAMES.find(g=>g.id===S.game).name)}</button>`);
- $("#crumb").innerHTML=c.join("");
+ // 첫 화면에서는 '주제 고르기' 하나뿐이라 숨긴다
+ $("#crumb").hidden=!S.topic;
+ $("#crumb").innerHTML=c.join(`<span aria-hidden="true">›</span>`);
 }
 $("#crumb").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const g=b.dataset.go;
  if(g==="home")home();else if(g==="topic")topicView(S.topic);else if(g==="setup")setup()});
@@ -397,7 +399,7 @@ function escapeGame(){
  function render(msg=""){
   if(over)return;if(room>=4)return drawLid();
   const L=t.locks[room],q=QS[room][step],p=P();
-  vault(head(`${room+1}번 자물쇠 · ${esc(L.name)}`)+chestHtml()+`<div class="sheet" id="sheet">
+  vault(head(`${room+1}번째 · ${esc(L.name)}`)+chestHtml()+`<div class="sheet" id="sheet">
    <div class="row"><span class="pl turn" style="--pc:${p.c}"><i>${p.num}</i>${p.num}번이 풀어요</span><span class="muted" style="flex:1">${esc(t.subs[q.s])} · 다이얼 3칸 중 ${step+1}번째</span><span class="vtag">맞히면 다이얼이 딸깍!</span></div>
    <h2 class="vq">${esc(q.q)}</h2>
    <div class="opts">${q.a.map((a,i)=>`<button class="opt${gone.has(i)?" gone":""}" data-i="${i}" ${gone.has(i)?"disabled":""}><b>${i+1}</b>${esc(a)}</button>`).join("")}</div><div id="fb">${msg}</div></div>`);
