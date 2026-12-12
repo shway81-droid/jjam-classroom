@@ -31,9 +31,12 @@ const SOURCE = path.join(ROOT, 'data', 'lessons.json');
 // 옛 이름·옛 핸들은 유튜브 캐시가 한동안 옛 값을 돌려주므로 남겨 둔다.
 //   2026-09-24  Shway Song(@shway81) → 짬짬이 1분수업(@jjam1min)
 //   2026-09-28  짬짬이 1분수업 → 짬짬이 1분사회 (핸들 @jjam1min 그대로)
-const CHANNEL = '짬짬이 1분사회';
-const CHANNEL_NAMES = ['짬짬이 1분사회', '짬짬이 1분수업', 'Shway Song'];
+//   2026-12 초  짬짬이 1분사회(@jjam1min) → 딸깍쌤(@ttalkkakssaem) — 채널 ID 는 같다.
+//               이걸 몰라 12-07 부터 1374편이 모두 '내 채널 영상이 아닙니다'로 떨어졌다.
+const CHANNEL = '딸깍쌤';
+const CHANNEL_NAMES = ['딸깍쌤', '짬짬이 1분사회', '짬짬이 1분수업', 'Shway Song'];
 const CHANNEL_URLS = [
+  'https://www.youtube.com/@ttalkkakssaem',
   'https://www.youtube.com/@jjam1min',
   'https://www.youtube.com/@shway81',
   'https://www.youtube.com/channel/UCHdWtZJyxVsA7hT9aOGjdXA',
