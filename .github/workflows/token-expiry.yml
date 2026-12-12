@@ -4,85 +4,159 @@ name: 발행 토큰 만료 확인
 # 하루 한 번 크론이 대신 하지만, 만료된 줄 모르고 지나가면 "왜 반영이 늦지?" 로
 # 시간을 버린다. 그래서 만료 전에 미리 알린다.
 #
-# 어떻게 아는가 — GitHub API 에 토큰으로 아무 요청이나 보내면 응답 헤더에
-# 만료일이 실려 온다.
+# 무엇을 보는가 (2026-12-12 보강)
+#   1. 만료일 — GitHub API 에 토큰으로 요청하면 응답 헤더에 실려 온다.
+#        github-authentication-token-expiration: 2027-01-27 07:00:00 UTC
+#      **30일** 전부터 알린다(예전 14일). 1년에 한 번 하는 일이라 잊기 쉽다.
+#   2. 저장소 목록 — 명부(`scripts/sites.mjs` 의 SITES)의 발행 저장소마다, 토큰으로
+#      실제 발행 신호와 **같은 권한**이 드는 요청(repository_dispatch)을 보내 본다.
+#      종류는 `token-check` 라서 발행 저장소의 publish.yml(종류 `classroom-published` 만 받음)은
+#      움직이지 않는다 — 아무것도 발행되지 않는다. 2026-12-12 한국사(jjam-history)를 발행 신호에
+#      걸었는데 토큰 목록에 없어 403 으로 실패한 일이 있었다. 이제 그런 PR 은 **머지 전에** 빨간불이다.
+#   3. 이상한 응답 — 예전에는 401 이 아니면서 만료 헤더가 없으면(403·5xx 등) "만료 없는 토큰"으로
+#      보고 조용히 넘어갔다. 이제는 확인 못 함으로 알린다.
 #
-#   github-authentication-token-expiration: 2026-09-06 07:00:00 UTC
-#
-# 알리는 방법은 이슈다. 메일 알림이 오고, 고칠 때까지 목록에 남고, 다 하면
-# 닫으면 된다. 매주 새 이슈를 만들지 않고 열려 있는 것을 갱신한다.
-# 토큰을 갱신해 여유가 생기면 그 이슈를 자동으로 닫는다.
+# 언제 도는가
+#   - 매주 월요일 07:00 KST, 손 실행 — 문제가 있으면 이슈를 열고, **고칠 때까지 매주 댓글**을 단다
+#     (댓글이 달릴 때마다 메일이 온다 — 본문만 고치면 메일이 오지 않는다).
+#   - 발행 목록을 건드리는 PR — 이슈는 열지 않고, 저장소가 빠졌으면 PR 을 실패시킨다.
 #
 # 이슈 본문 틀은 `.github/token-expiry-issue.md` 에 따로 두었다. 워크플로 안에
 # heredoc 으로 넣으면 백틱이 명령으로 실행되거나 들여쓰기가 마크다운을
-# 코드블록으로 만들어 버린다.
+# 코드블록으로 만들어 버린다. 틀의 저장소 목록(__REPOS__)은 명부에서 채운다.
 
 on:
   schedule:
-    - cron: '0 22 * * 1'      # 매주 월요일 07:00 KST
+    - cron: '0 22 * * 0'      # 매주 월요일 07:00 KST (= 일요일 22:00 UTC. 예전 '* * 1' 은 화요일 아침이었다)
   workflow_dispatch:
+  pull_request:
+    paths:
+      - 'scripts/sites.mjs'
+      - '.github/workflows/publish-dispatch.yml'
+      - '.github/workflows/publish-keepalive.yml'
+      - '.github/workflows/publish-verify.yml'
+      - '.github/workflows/token-expiry.yml'
+      - '.github/token-expiry-issue.md'
 
 permissions:
   issues: write
   contents: read
 
 env:
-  WARN_DAYS: '14'                                   # 남은 날이 이 이하면 알린다
-  TITLE: '발행 토큰(PUBLISH_TOKEN) 만료가 다가옵니다'
+  WARN_DAYS: '30'                                   # 남은 날이 이 이하면 알린다
+  TITLE: '발행 토큰(PUBLISH_TOKEN)을 손봐야 합니다'
+  OLD_TITLE: '발행 토큰(PUBLISH_TOKEN) 만료가 다가옵니다'   # 2026-12-12 전 제목 — 열려 있으면 이어서 쓴다
 
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4     # 이슈 본문 틀을 읽어야 한다
+      - uses: actions/checkout@v4     # 명부와 이슈 본문 틀을 읽어야 한다
 
-      - name: 만료일 확인
+      - name: 토큰 확인 (만료일 · 저장소 목록)
         id: check
         env:
           TOKEN: ${{ secrets.PUBLISH_TOKEN }}
+          OWNER: ${{ github.repository_owner }}
         run: |
+          say() { echo "$1=$2" >> "$GITHUB_OUTPUT"; }
+
+          REPOS=$(node --input-type=module -e \
+            "import { SITES } from './scripts/sites.mjs'; console.log(SITES.map(s => s.repo).join(' '))")
+          echo "명부의 발행 저장소: $REPOS"
+          say repos "$REPOS"
+
           if [ -z "$TOKEN" ]; then
-            echo "state=missing" >> "$GITHUB_OUTPUT"
-            echo "detail=PUBLISH_TOKEN 시크릿이 등록돼 있지 않습니다." >> "$GITHUB_OUTPUT"
+            say state missing
+            say detail "PUBLISH_TOKEN 시크릿이 등록돼 있지 않습니다."
             exit 0
           fi
 
-          HDRS=$(curl -sS -D - -o /dev/null \
-            -H "Authorization: Bearer $TOKEN" \
-            -H "X-GitHub-Api-Version: 2022-11-28" \
-            https://api.github.com/ | tr -d '\r')
-          CODE=$(printf '%s' "$HDRS" | head -1 | awk '{print $2}')
-
+          # 1·3. 만료일 — 일시적인 오류일 수 있어 세 번까지 다시 묻는다
+          for i in 1 2 3; do
+            HDRS=$(curl -sS -D - -o /dev/null \
+              -H "Authorization: Bearer $TOKEN" \
+              -H "X-GitHub-Api-Version: 2022-11-28" \
+              https://api.github.com/ | tr -d '\r') || HDRS=''
+            CODE=$(printf '%s' "$HDRS" | head -1 | awk '{print $2}')
+            [ "$CODE" = "200" ] || [ "$CODE" = "401" ] && break
+            sleep 10
+          done
           if [ "$CODE" = "401" ]; then
-            echo "state=invalid" >> "$GITHUB_OUTPUT"
-            echo "detail=토큰이 이미 만료됐거나 폐기됐습니다 (HTTP 401)." >> "$GITHUB_OUTPUT"
+            say state invalid
+            say detail "토큰이 이미 만료됐거나 폐기됐습니다 (HTTP 401)."
             exit 0
           fi
-
+          if [ "$CODE" != "200" ]; then
+            say state error
+            say detail "GitHub 가 HTTP ${CODE:-응답 없음} 으로 답해 토큰 상태를 확인하지 못했습니다."
+            exit 0
+          fi
           EXP=$(printf '%s' "$HDRS" \
             | grep -i '^github-authentication-token-expiration:' \
-            | cut -d: -f2- | sed 's/^ *//')
+            | cut -d: -f2- | sed 's/^ *//' || true)   # 헤더가 없으면 grep 이 1 — 단계가 멈추지 않게
+          LEFT=''
+          if [ -n "$EXP" ]; then
+            DAY=$(printf '%s' "$EXP" | cut -c1-10)          # YYYY-MM-DD
+            LEFT=$(( ( $(date -u -d "$DAY" +%s) - $(date -u +%s) ) / 86400 ))
+            echo "만료일 $DAY — $LEFT 일 남음"
+            say expiry "$DAY"
+            say left "$LEFT"
+          else
+            echo "만료일 없는 토큰"
+          fi
 
-          if [ -z "$EXP" ]; then
-            # 만료 없는 토큰이면 이 헤더가 오지 않는다. 알릴 것이 없다.
-            echo "state=no-expiry" >> "$GITHUB_OUTPUT"
-            echo "만료일 없는 토큰 — 확인할 것 없음"
+          # 2. 저장소마다 발행 신호와 같은 권한이 드는지 — 종류가 달라 아무것도 발행되지 않는다
+          MISSING=''
+          for r in $REPOS; do
+            C=$(curl -sS -o /dev/null -w '%{http_code}' -X POST \
+              -H "Authorization: Bearer $TOKEN" \
+              -H "Accept: application/vnd.github+json" \
+              -H "X-GitHub-Api-Version: 2022-11-28" \
+              "https://api.github.com/repos/$OWNER/$r/dispatches" \
+              -d '{"event_type":"token-check"}') || C='000'
+            if [ "$C" = "204" ]; then
+              echo "  ✓ $r"
+            else
+              echo "  ✗ $r (HTTP $C)"
+              MISSING="$MISSING $r"
+            fi
+          done
+          MISSING=$(echo $MISSING)
+          if [ -n "$MISSING" ]; then
+            say state norepo
+            say missing "$MISSING"
             exit 0
           fi
 
-          DAY=$(printf '%s' "$EXP" | cut -c1-10)          # YYYY-MM-DD
-          LEFT=$(( ( $(date -u -d "$DAY" +%s) - $(date -u +%s) ) / 86400 ))
-          echo "만료일 $DAY — $LEFT 일 남음"
-          echo "expiry=$DAY" >> "$GITHUB_OUTPUT"
-          echo "left=$LEFT" >> "$GITHUB_OUTPUT"
-          if [ "$LEFT" -le "$WARN_DAYS" ]; then
-            echo "state=soon" >> "$GITHUB_OUTPUT"
+          if [ -n "$LEFT" ] && [ "$LEFT" -le "$WARN_DAYS" ]; then
+            say state soon
           else
-            echo "state=ok" >> "$GITHUB_OUTPUT"
+            say state ok
           fi
 
-      - name: 알림 이슈 열기 · 갱신
-        if: contains(fromJSON('["soon","invalid","missing"]'), steps.check.outputs.state)
+      - name: PR 이면 — 토큰이 못 닿는 발행 저장소가 있으면 막는다
+        if: github.event_name == 'pull_request'
+        env:
+          STATE: ${{ steps.check.outputs.state }}
+          MISSING: ${{ steps.check.outputs.missing }}
+          DETAIL: ${{ steps.check.outputs.detail }}
+        run: |
+          case "$STATE" in
+            norepo)
+              echo "::error::PUBLISH_TOKEN 이 이 발행 저장소에 닿지 않습니다: $MISSING"
+              echo "GitHub → Settings → Developer settings → Fine-grained tokens → jjam-classroom-publish"
+              echo "→ Repository access 의 Edit 에서 위 저장소를 더하고 이 검사를 다시 돌리세요(시크릿은 그대로)."
+              exit 1 ;;
+            missing)
+              # 다른 사람이 연 PR(포크·dependabot)에는 시크릿이 오지 않는다 — 막지 않고 알리기만 한다
+              echo "::warning::$DETAIL — 이 PR 에서는 저장소 목록을 확인하지 못했습니다." ;;
+            *)
+              echo "토큰 상태: $STATE ${DETAIL}" ;;
+          esac
+
+      - name: 알림 이슈 열기 · 갱신 (매주 댓글로 메일)
+        if: github.event_name != 'pull_request' && contains(fromJSON('["soon","invalid","missing","error","norepo"]'), steps.check.outputs.state)
         env:
           GH_TOKEN: ${{ github.token }}
           OWNER: ${{ github.repository_owner }}
@@ -90,40 +164,46 @@ jobs:
           EXPIRY: ${{ steps.check.outputs.expiry }}
           LEFT: ${{ steps.check.outputs.left }}
           DETAIL: ${{ steps.check.outputs.detail }}
+          MISSING: ${{ steps.check.outputs.missing }}
+          REPOS: ${{ steps.check.outputs.repos }}
         run: |
           case "$STATE" in
-            soon)    HEAD="**$EXPIRY 에 만료됩니다 (${LEFT}일 남음).**" ;;
-            invalid) HEAD="**토큰이 이미 만료됐거나 폐기됐습니다.** $DETAIL" ;;
+            soon)    HEAD="**$EXPIRY 에 만료됩니다 (${LEFT}일 남음).** 아래 '새로 발급하는 법'을 1번부터 해 주세요." ;;
+            invalid) HEAD="**토큰이 이미 만료됐거나 폐기됐습니다.** $DETAIL 아래 '새로 발급하는 법'을 1번부터 해 주세요." ;;
             missing) HEAD="**토큰이 등록돼 있지 않습니다.** $DETAIL" ;;
+            error)   HEAD="**토큰 상태를 확인하지 못했습니다.** $DETAIL 다음 주에도 같으면 토큰을 직접 확인해 주세요." ;;
+            norepo)  HEAD="**토큰이 이 발행 저장소에 닿지 않습니다: \`$MISSING\`** — 그 사이트만 발행 신호를 못 받습니다(하루 한 번 크론이 대신 올려 반영이 늦을 뿐 사이트는 죽지 않습니다). 토큰 화면의 Repository access 에서 이 저장소를 더하면 됩니다(아래 3번 · 토큰 값은 그대로라 6번은 하지 않습니다). 그 뒤 Actions 에서 실패했던 \`발행 신호 보내기\`·\`발행 저장소 깨워 두기\` 실행을 **Re-run failed jobs** 로 다시 돌려 주세요." ;;
           esac
-
+          LIST=$(for r in $REPOS; do printf '`%s` · ' "$r"; done | sed 's/ · $//')
           {
             printf '%s\n\n' "$HEAD"
-            sed "s/__OWNER__/$OWNER/g" .github/token-expiry-issue.md
+            sed -e "s/__OWNER__/$OWNER/g" -e "s/__REPOS__/$LIST/g" .github/token-expiry-issue.md
           } > /tmp/body.md
-
           NUM=$(gh issue list --state open --limit 100 --json number,title \
-                 -q ".[] | select(.title == \"$TITLE\") | .number" | head -1)
-
+                 -q ".[] | select(.title == \"$TITLE\" or .title == \"$OLD_TITLE\") | .number" | head -1)
           if [ -n "$NUM" ]; then
-            gh issue edit "$NUM" --body-file /tmp/body.md
-            echo "기존 이슈 #$NUM 갱신"
+            gh issue edit "$NUM" --title "$TITLE" --body-file /tmp/body.md
+            # 본문만 고치면 메일이 오지 않는다 — 고칠 때까지 매주 댓글로 다시 알린다
+            gh issue comment "$NUM" --body "아직 해결되지 않았습니다 ($(TZ=Asia/Seoul date +%F) 확인). $HEAD"
+            echo "기존 이슈 #$NUM 갱신 · 댓글"
           else
             gh issue create --title "$TITLE" --body-file /tmp/body.md
           fi
 
-      - name: 여유가 생겼으면 열린 알림 닫기
-        if: steps.check.outputs.state == 'ok'
+      - name: 다 괜찮으면 열린 알림 닫기
+        if: github.event_name != 'pull_request' && steps.check.outputs.state == 'ok'
         env:
           GH_TOKEN: ${{ github.token }}
           EXPIRY: ${{ steps.check.outputs.expiry }}
           LEFT: ${{ steps.check.outputs.left }}
         run: |
+          if [ -n "$EXPIRY" ]; then MSG="$EXPIRY 까지 여유가 있고(${LEFT}일 남음) 발행 저장소 모두에 닿습니다."
+          else MSG="만료일 없는 토큰이고 발행 저장소 모두에 닿습니다."; fi
           NUM=$(gh issue list --state open --limit 100 --json number,title \
-                 -q ".[] | select(.title == \"$TITLE\") | .number" | head -1)
+                 -q ".[] | select(.title == \"$TITLE\" or .title == \"$OLD_TITLE\") | .number" | head -1)
           if [ -n "$NUM" ]; then
-            gh issue close "$NUM" --comment "토큰이 갱신되어 $EXPIRY 까지 여유가 생겼습니다 (${LEFT}일 남음)."
+            gh issue close "$NUM" --comment "확인됐습니다 — $MSG"
             echo "이슈 #$NUM 닫음"
           else
-            echo "알릴 것 없음 — $EXPIRY 까지 ${LEFT}일 남음"
+            echo "알릴 것 없음 — $MSG"
           fi
