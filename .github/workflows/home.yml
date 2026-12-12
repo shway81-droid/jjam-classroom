@@ -35,6 +35,7 @@ on:
       - 'photo/data/photos.json'
       - 'dictation/data/items.json'
       - 'fold/js/models.js'
+      - 'history/data/**'
   push:
     branches: [main]
     paths:
@@ -52,6 +53,7 @@ on:
       - 'photo/data/photos.json'
       - 'dictation/data/items.json'
       - 'fold/js/models.js'
+      - 'history/data/**'
   workflow_dispatch:
 
 permissions:
