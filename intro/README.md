@@ -136,6 +136,7 @@ cd intro && npm run render:guides
 | 그림책 | https://youtu.be/rzgJEgzTC8g |
 | 받아쓰기 | https://youtu.be/9bNVRiUjt18 |
 | 종이접기 | https://youtu.be/gaUe-_yRvRM |
+| 한국사 | https://youtu.be/Z0r78Fljg8Q |
 | 수업영상 | 모아보기 카드에서 빠져(2026-11-24) 걸지 않음 |
 
 ## 저작권
