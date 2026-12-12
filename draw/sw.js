@@ -26,7 +26,10 @@ const ASSETS = [
 self.addEventListener('install', (e) => {
   e.waitUntil((async () => {
     const cache = await caches.open(VERSION);
-    await cache.addAll(ASSETS);
+    // 브라우저 HTTP 캐시(GitHub Pages 는 10분)를 건너뛰고 새로 받습니다(2026-12-12). 그냥 받으면 발행 직후 새로 고친
+    // 기기에 10분 전 옛 파일이 새 이름의 캐시로 굳고, 캐시 우선이라 이 폴더가 다음에 바뀔 때까지 남습니다.
+    // (게임 sw.js 의 fresh() 와 같은 까닭 — scripts/check-precache.mjs 가 봅니다)
+    await cache.addAll(ASSETS.map((u) => new Request(u, { cache: 'no-cache' })));
     self.skipWaiting();
   })());
 });
