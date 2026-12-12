@@ -485,6 +485,90 @@ const FLOWS = {
     await g.shot(t, 'controls', { mark: '.stage-ctl' });
     await t.close();
   },
+
+  // 짬짬이 한국사: 주제 → 게임 → 인원·[번호 뽑기] → [게임 시작] → 주사위 → 문제·풀이
+  // 꿀팁: 방탈출(열쇠 글자) · 기차 경주(화면 나눠 동시에). 화면은 #app 을 통째로 바꿔 그린다(js/app.js).
+  // 정답은 데이터(window.TOPICS)에서 문제 글로 찾아 누른다 — 화면에 정답 표시가 없어서다.
+  async history(g) {
+    const topic = '.tcard[data-t="4"]'; // 조선 시대의 유교 문화
+    const answerOf = (p, sel) => p.evaluate((s) => {
+      const text = document.querySelector(s)?.innerText.trim();
+      for (const t of window.TOPICS) for (const q of t.quiz) if (q.q === text) return q.c;
+      throw new Error(`정답을 찾지 못한 문제: ${text}`);
+    }, sel);
+    // 주제 → 게임 → 3명 뽑기까지(본 흐름과 꿀팁이 같이 쓴다)
+    const toDrawn = async (p, game, shoot) => {
+      await g.must(p, topic, '주제 4 카드');
+      if (shoot) await g.shot(p, 'home', { target: topic, click: true, wait: 700 });
+      else { await p.locator(topic).click(); await p.waitForTimeout(500); }
+      const card = `.gcard[data-g="${game}"]`;
+      await g.must(p, card, `${game} 게임 카드`);
+      if (shoot) await g.shot(p, 'topic', { target: card, click: true, wait: 700 });
+      else { await p.locator(card).click(); await p.waitForTimeout(500); }
+      await (await g.must(p, '#seg button[data-n="3"]', '[3명] 단추')).click();
+      await (await g.must(p, '#drawBtn', '[번호 뽑기] 단추')).click();
+      await p.waitForFunction(() => !document.getElementById('goBtn').disabled && document.querySelectorAll('#drawn .pchip').length === 3, null, { timeout: 8000 });
+      await p.waitForTimeout(700); // 번호 칩이 튀어나오는 움직임이 끝나게
+    };
+
+    const p = await g.open('history/');
+    await toDrawn(p, 'board', true);
+    await g.shot(p, 'draw', { target: '#goBtn', click: true, wait: 1200 });
+    await g.must(p, '#dice', '주사위');
+    await g.shot(p, 'board', { target: '#dice', click: true, wait: 300 });
+    // 주사위 → 말이 걸어가고 → 문제 창
+    await g.must(p, '#modal:not([hidden]) .opt', '문제 창', 15000);
+    await p.waitForTimeout(500);
+    const c = await answerOf(p, '#mbox .q h2');
+    await p.locator(`#mbox .opt[data-i="${c}"]`).click();
+    await p.waitForTimeout(700);
+    await g.shot(p, 'answer', { mark: '#mbox' });
+    await p.close();
+
+    // 꿀팁 1: 방탈출 — 첫 자물쇠를 열어 열쇠 글자가 나온 모습
+    const e = await g.open('history/');
+    await toDrawn(e, 'escape', false);
+    await (await g.must(e, '#goBtn', '[게임 시작] 단추')).click();
+    await (await g.must(e, '#go', '[궤짝 열기 도전] 단추')).click();
+    for (let i = 0; i < 3; i++) {
+      await g.must(e, '#sheet .opt', `방탈출 ${i + 1}번째 문제`);
+      const k = await answerOf(e, '#sheet h2.vq');
+      await e.locator(`#sheet .opt[data-i="${k}"]`).click();
+      await e.waitForTimeout(400);
+      if (i < 2) await (await g.must(e, '#nx', '[다음 문제] 단추')).click();
+    }
+    await (await g.must(e, '#key', '[자물쇠 열기] 단추')).click();
+    await g.must(e, '.kchar', '열쇠 글자');
+    await e.waitForTimeout(900);
+    await e.evaluate(() => window.scrollTo(0, 0));
+    await g.shot(e, 'escape', { mark: '#chest' });
+    await e.close();
+
+    // 꿀팁 2: 기차 경주 — 셋이 동시에. 1번은 두 역, 2번은 한 역, 3번은 틀려서 석탄 보충(힌트) 중
+    const r = await g.open('history/');
+    await toDrawn(r, 'race', false);
+    await (await g.must(r, '#goBtn', '[게임 시작] 단추')).click();
+    await g.must(r, '#pp0 [data-k]:not([disabled])', '기차 경주 문제', 8000);
+    const pressLane = async (i, right) => {
+      const ans = await r.evaluate((i) => {
+        const text = document.querySelector(`#pp${i} .pq`).innerText.trim();
+        for (const t of window.TOPICS) for (const q of t.quiz) if (q.q === text) return q.a[q.c];
+        throw new Error(`정답을 찾지 못한 문제: ${text}`);
+      }, i);
+      const btns = r.locator(`#pp${i} [data-k]`);
+      for (let k = 0; k < (await btns.count()); k++) {
+        if (((await btns.nth(k).innerText()).trim() === ans) === right) { await btns.nth(k).click(); break; }
+      }
+      await r.waitForTimeout(350);
+    };
+    await pressLane(0, true);
+    await pressLane(1, true);
+    await pressLane(0, true);
+    await pressLane(2, false);
+    await r.waitForTimeout(900);
+    await g.shot(r, 'race', { mark: '.lanes' });
+    await r.close();
+  },
 };
 
 // ── 실행 ───────────────────────────────────────────────────────────────

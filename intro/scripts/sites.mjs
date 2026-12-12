@@ -53,11 +53,11 @@ try {
     });
   }
 
-  // 모아보기 카드는 열(2026-12-01 사진, 2026-12-07 받아쓰기, 2026-12-12 종이접기가 들어옴 — 셋째 줄의 '추가 예정' 칸은
+  // 모아보기 카드는 열하나(2026-12-01 사진, 2026-12-07 받아쓰기, 2026-12-12 종이접기·한국사가 들어옴 — 셋째 줄의 '추가 예정' 칸은
   // <div class="card soon"> 이라 위 정규식에 잡히지 않는다). 수업영상(1min)은 2026-11-24 카드에서 빠졌지만
   // (사이트 발행은 그대로) 영상에는 나오므로, 모아보기에 없는 곳은 앞서 만든 sites.json 의 항목을 이어 쓴다.
-  if (sites.length !== 10) {
-    throw new Error(`모아보기 카드 열이 나와야 하는데 ${sites.length}개를 읽었습니다. home/index.html 의 카드 모양이 바뀌었나요?`);
+  if (sites.length !== 11) {
+    throw new Error(`모아보기 카드 열하나가 나와야 하는데 ${sites.length}개를 읽었습니다. home/index.html 의 카드 모양이 바뀌었나요?`);
   }
   let prev = [];
   try { prev = JSON.parse(readFileSync(OUT, 'utf8')); } catch {}
@@ -76,8 +76,8 @@ try {
       home: false,
     });
   }
-  if (sites.length !== 11) {
-    throw new Error(`열한 사이트가 나와야 하는데 ${sites.length}개입니다(모아보기 + 앞선 sites.json 의 수업영상).`);
+  if (sites.length !== 12) {
+    throw new Error(`열두 사이트가 나와야 하는데 ${sites.length}개입니다(모아보기 + 앞선 sites.json 의 수업영상).`);
   }
 
   writeFileSync(OUT, JSON.stringify(sites, null, 2) + '\n');
