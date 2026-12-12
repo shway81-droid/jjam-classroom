@@ -11,7 +11,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const HERE = join(dirname(fileURLToPath(import.meta.url)), '..');
-const ALL = ['game', 'quiz', 'word', 'story', 'video', '1min', 'draw', 'picturebook', 'photo', 'dictation', 'fold'];
+const ALL = ['game', 'quiz', 'word', 'story', 'video', '1min', 'draw', 'picturebook', 'photo', 'dictation', 'fold', 'history'];
 const want = process.argv.slice(2);
 const keys = want.length ? want : ALL;
 for (const k of keys) if (!ALL.includes(k)) throw new Error(`'${k}' 는 없는 사이트입니다. (${ALL.join(', ')})`);
