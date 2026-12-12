@@ -1,6 +1,6 @@
 name: 발행 신호 보내기
 
-# 이 저장소가 소스이고, 실제 발행은 발행 저장소 열한 곳이 한다 (주소가 저장소
+# 이 저장소가 소스이고, 실제 발행은 발행 저장소 열두 곳이 한다 (주소가 저장소
 # 이름에서 나오기 때문). 여기서 머지되면 바뀐 폴더의 저장소에 "지금 발행해" 신호를 보내
 # 몇 분 안에 사이트에 반영되게 한다.
 #
@@ -33,6 +33,7 @@ on:
       - 'photo/**'
       - 'dictation/**'
       - 'fold/**'
+      - 'history/**'
   # 손으로 눌러 모든 곳을 발행시킬 때 (토큰 확인용으로도 쓴다)
   workflow_dispatch:
 
@@ -53,7 +54,7 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             echo "손으로 실행 → 모든 곳"
-            echo "folders=game quiz video story word 1min draw picturebook photo dictation fold" >> "$GITHUB_OUTPUT"
+            echo "folders=game quiz video story word 1min draw picturebook photo dictation fold history" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           BEFORE="${{ github.event.before }}"
@@ -63,7 +64,7 @@ jobs:
             BEFORE="HEAD^"
           fi
           FOLDERS=$(git diff --name-only "$BEFORE" "${{ github.sha }}" \
-            | grep -E '^(game|quiz|video|story|word|1min|draw|picturebook|photo|dictation|fold)/' | cut -d/ -f1 | sort -u | tr '\n' ' ')
+            | grep -E '^(game|quiz|video|story|word|1min|draw|picturebook|photo|dictation|fold|history)/' | cut -d/ -f1 | sort -u | tr '\n' ' ')
           echo "바뀐 폴더: ${FOLDERS:-(없음)}"
           echo "folders=$FOLDERS" >> "$GITHUB_OUTPUT"
 
@@ -92,6 +93,7 @@ jobs:
               photo) echo "jjam-photo" ;;
               dictation) echo "jjam-dictation" ;;
               fold)  echo "jjam-fold" ;;
+              history) echo "jjam-history" ;;
             esac
           }
 
