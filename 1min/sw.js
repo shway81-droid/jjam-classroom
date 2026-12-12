@@ -38,8 +38,9 @@ self.addEventListener('install', function (event) {
   event.waitUntil(
     caches.open(CACHE_NAME).then(function (cache) {
       // 하나가 404 여도 설치가 실패하지 않게 개별로 넣는다
+      // HTTP 캐시(Pages 10분)를 건너뛰고 새로 받는다(2026-12-12) — 발행 직후 새로 고친 기기에 옛 파일이 새 캐시로 굳지 않게 (scripts/check-precache.mjs)
       return Promise.all(PRECACHE.map(function (u) {
-        return cache.add(u).catch(function () {});
+        return cache.add(new Request(u, { cache: 'no-cache' })).catch(function () {});
       }));
     })
   );

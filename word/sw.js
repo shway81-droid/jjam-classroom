@@ -52,6 +52,8 @@ self.addEventListener('fetch', function (e) {
   if (new URL(e.request.url).origin !== self.location.origin) return;
   e.respondWith(
     fetch(e.request).then(function (res) {
+      // 정상 응답만 캐시한다(2026-12-12) — 발행 중 잠깐 난 404·503 이 받아 둔 좋은 사본을 덮지 않게.
+      if (!res.ok) return res;
       var copy = res.clone();
       caches.open(CACHE).then(function (c) { c.put(e.request, copy); });
       return res;
