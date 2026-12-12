@@ -1,5 +1,7 @@
 /* 짬짬이 종이접기
    글자·칸 크기는 clamp(최소, vw, 최대) — 최대값은 1280 폭에서의 크기다. 1280 보다 좁은 화면(노트북·1024 프로젝터)에서만 줄어든다.
+   1280×720 보다 큰 화면(1920×1080 전자칠판)은 index.html 머리의 스크립트가 화면 전체를 zoom 으로 같은 비율로 키운다 —
+   그래서 여기서는 1280×720 하나만 맞추면 된다.
    기준 화면 1280×720(전자칠판), 8~9m 뒤에서 읽히는 크기.
    단계 이름 최소 48px, 설명 최소 30px. */
 
@@ -131,11 +133,29 @@ kbd { font: inherit; font-size: 0.6em; opacity: 0.75; border: 1.5px solid curren
   position: relative; background: var(--card); border: 3px solid var(--line); border-radius: 28px; min-height: 0; overflow: hidden;
   background-image: radial-gradient(circle, #E9E5D8 1.4px, transparent 1.5px); background-size: 28px 28px;
 }
-.stage svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* 종이는 맨 위 띠(안내 글·움직임 단추) 아래에만 그린다 — 단추가 종이를 가리지 않게 */
+.stage > svg { position: absolute; left: 0; right: 0; bottom: 0; top: 60px; width: 100%; height: calc(100% - 60px); }
 .stage-hint {
-  position: absolute; left: 18px; top: 14px; font-size: 1.15rem; font-weight: 800; color: var(--dim);
+  position: absolute; left: 18px; top: 14px; font-size: clamp(0.95rem, 1.44vw, 1.15rem); font-weight: 800; color: var(--dim);
   background: rgba(255,255,255,0.9); padding: 6px 12px; border-radius: 10px;
 }
+/* 움직임 단추 — 무대 맨 위 띠의 오른쪽(왼쪽은 안내 글). 손가락으로 누르기 좋게 44px 넘게 */
+.stage-ctl { position: absolute; right: 12px; top: 8px; display: flex; gap: 8px; }
+.ctl {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 4px 14px 4px 10px;
+  font-size: 1.15rem; font-weight: 900; color: var(--dim);
+  background: rgba(255,255,255,0.92); border: 3px solid var(--line); border-radius: 14px;
+}
+.ctl svg { width: 24px; height: 24px; flex: none; }
+.ctl[aria-pressed="true"] { background: #2B3A2A; border-color: #2B3A2A; color: #fff; }
+.ctl:focus-visible { outline: 3px solid var(--target); outline-offset: 2px; }
+/* 1280 보다 좁으면 안내 글과 부딪히니 그림만 (aria 이름은 title 이 아니라 숨긴 글자가 맡는다) */
+@media (max-width: 1279px) {
+  .ctl { padding: 4px 10px; }
+  .ctl-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+#pause-btn .ic-play, #pause-btn[aria-pressed="true"] .ic-pause { display: none; }
+#pause-btn[aria-pressed="true"] .ic-play { display: inline; }
 .stage-hint .mark { display: inline-block; width: 16px; height: 16px; border-radius: 50%; vertical-align: -2px; }
 .stage-hint .mark.grab { background: var(--grab); }
 .stage-hint .mark.ring { border: 4px solid var(--target); }

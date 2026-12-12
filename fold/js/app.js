@@ -20,6 +20,10 @@ const fmt = (n) => n.toFixed(2);
 
 let model = null, states = [], idx = 0, loopStart = 0, vb = null, vbFrom = null, vbTo = null, vbStart = 0, raf = 0;
 
+// 움직임 시계: 멈추면 서고, 느리게면 반 빠르기로 간다(loopStart 도 이 시계로 잰다)
+const SLOW = 0.5;
+let clock = 0, lastNow = 0, paused = false, slow = sessionStorage.getItem('fold-slow') === '1';
+
 // ---------------------------------------------------------------- 그리기 도구
 
 function polysSVG(polys, color, sw) {
@@ -234,7 +238,23 @@ function goStep(i) {
   vbFrom = vb || fit(stepBox(idx), aspect);
   vbTo = fit(stepBox(idx), aspect, 0.16);
   vbStart = performance.now();
-  loopStart = performance.now();
+  replay();
+}
+
+/** 지금 단계의 움직임을 처음부터 — 멈춰 있었으면 다시 움직인다 */
+function replay() {
+  loopStart = clock;
+  setPaused(false);
+}
+function setPaused(v) {
+  paused = v;
+  $('pause-btn').setAttribute('aria-pressed', String(paused));
+  $('pause-text').textContent = paused ? '계속' : '멈춤';
+}
+function setSlow(v) {
+  slow = v;
+  sessionStorage.setItem('fold-slow', slow ? '1' : '0');
+  $('slow-btn').setAttribute('aria-pressed', String(slow));
 }
 
 function arrowSVG(from, to, center, k, opacity, dashed = false) {
@@ -269,6 +289,9 @@ function label(text, x, y, k, color, anchor = 'middle') {
 
 function tick(now) {
   raf = requestAnimationFrame(tick);
+  const dt = lastNow ? Math.min(100, now - lastNow) : 0; // 탭이 숨었다 돌아와도 한꺼번에 건너뛰지 않게
+  lastNow = now;
+  if (!paused) clock += dt * (slow ? SLOW : 1);
   if ($('play').hidden) return;
   const step = model.steps[idx];
   const svg = $('stage-svg');
@@ -280,7 +303,7 @@ function tick(now) {
   const k = vb[2] / Math.max(1, svg.clientWidth); // 화면 1px 에 해당하는 종이 단위
 
   // 되풀이 시간
-  const e = (now - loopStart) % T_LOOP;
+  const e = (clock - loopStart) % T_LOOP;
   let t = 0;
   if (e > T_BEFORE) t = e < T_BEFORE + T_FOLD ? ease((e - T_BEFORE) / T_FOLD) : 1;
   const polys = frame(states[idx], step, t);
@@ -361,15 +384,27 @@ $('next-btn').addEventListener('click', next);
 $('prev-btn').addEventListener('click', prev);
 $('again-btn').addEventListener('click', () => openPlay(0));
 $('other-btn').addEventListener('click', renderHome);
+// 움직임 단추: 누른 뒤 초점을 놓아 Space·Enter 가 계속 '다음'으로 가게 한다
+const ctl = (id, fn) => $(id).addEventListener('click', (ev) => { fn(); ev.currentTarget.blur(); });
+ctl('replay-btn', replay);
+ctl('pause-btn', () => setPaused(!paused));
+ctl('slow-btn', () => setSlow(!slow));
+setSlow(slow);
 document.addEventListener('click', (ev) => {
   const go = ev.target.closest('[data-go="home"]');
   if (go) { ev.preventDefault(); renderHome(); }
 });
 document.addEventListener('keydown', (ev) => {
   const c = ev.code;
+  // 보이는 단추·링크에 초점이 있으면 Space·Enter 는 그 단추를 누른다(작품 카드·'다른 작품'·바로가기를 키보드로 고르게).
+  // 숨은 화면에 남은 초점(방금 누른 카드 등)은 무시하고 '다음'으로 간다.
+  const focused = ev.target.closest?.('button, a');
+  if ((c === 'Space' || c === 'Enter') && focused && focused.offsetParent !== null) return;
   if (['Space', 'ArrowRight', 'PageDown', 'Enter'].includes(c)) { ev.preventDefault(); next(); }
   else if (['ArrowLeft', 'PageUp'].includes(c)) { ev.preventDefault(); prev(); }
-  else if (c === 'KeyR' && !$('play').hidden) loopStart = performance.now();
+  else if (c === 'KeyR' && !$('play').hidden) replay();
+  else if (c === 'KeyP' && !$('play').hidden) setPaused(!paused);
+  else if (c === 'KeyS' && !$('play').hidden) setSlow(!slow);
   else if (c === 'Escape') renderHome();
   else if (c === 'KeyF') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
 });
