@@ -15,6 +15,8 @@
 - 다른 사이트 폴더·`home/`·`scripts/gen-og.mjs`·발행 워크플로는 발행 등록 전까지 고치지 않는다.
 - 캐시: `var CACHE = 'jjam-fold-v1';`, `var PREFIX = 'jjam-fold-';`. activate 는 `k.startsWith(PREFIX) && k !== CACHE` 만 지운다.
 - 강조색 `--accent: #3F8F3A`(잎 초록). 화면 기준 1280×720 에서 스크롤 없이 한 화면. 고친 뒤 이 크기에서 본다.
+  더 큰 화면은 `index.html` 머리의 스크립트가 `<html>` 에 `zoom`(가로·세로 중 작은 배율)을 걸어 통째로 키운다 — CSS 는 1280×720 하나만 맞춘다.
+  1920×1080 에서도 한 번 본다(머리띠 바로가기는 실제 폭으로 미디어 쿼리를 보니 이름이 보이는 채로 1280 폭에 들어가야 한다).
 - 화면 글자는 웹폰트 서브셋에 있는 글자만 쓴다(`●`·`◎` 같은 기호는 없다 — CSS 도형으로 그린다). `check-font-coverage` 가 알려 준다.
 
 ## 종이 계산 (`js/engine.js`)
@@ -50,4 +52,6 @@
 ## 미리보기
 
 `python3 -m http.server 8798 --directory fold` → http://localhost:8798/ (서비스 워커는 https 에서만 등록한다).
-조작: `→` `Space` `PageDown` `Enter` 다음 · `←` `PageUp` 이전 · `R` 움직임 처음부터 · `Esc` 처음 화면 · `F` 전체화면.
+조작: `→` `Space` `PageDown` `Enter` 다음 · `←` `PageUp` 이전 · `R` 움직임 처음부터 · `P` 멈춤/계속 · `S` 느리게 · `Esc` 처음 화면 · `F` 전체화면.
+무대 오른쪽 아래의 다시·멈춤·느리게 단추가 R·P·S 와 같다. 움직임은 `clock`(멈추면 서고 느리게면 반 빠르기)으로 잰다 — `performance.now()` 를 바로 쓰지 않는다.
+보이는 단추·링크에 초점이 있으면 `Space`·`Enter` 를 가로채지 않는다(키보드로 카드 고르기). 움직임 단추는 누른 뒤 초점을 놓는다.

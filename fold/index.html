@@ -10,6 +10,19 @@
   <!-- 폰트는 css/style.css 의 @font-face 로 자가 호스팅한다(외부 CDN 없음 → 오프라인 동작). -->
   <link rel="preload" href="assets/fonts/PretendardVariable.subset.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
+  <script>
+    // 1280×720 보다 큰 화면(1920×1080 전자칠판 등)은 화면 전체를 같은 비율로 키운다.
+    // 글자·칸 크기는 1280×720 에서 8~9m 뒤에서 읽히게 맞췄고(css/style.css 머리), 더 큰 화면에서는 커지지 않았다.
+    // 그리기 전에 맞추려고 <head> 에 둔다. 더 작은 화면은 그대로(CSS 의 clamp 가 줄인다).
+    (function () {
+      function fitZoom() {
+        var z = Math.min(innerWidth / 1280, innerHeight / 720);
+        document.documentElement.style.zoom = z > 1 ? String(Math.floor(z * 1000) / 1000) : '';
+      }
+      fitZoom();
+      addEventListener('resize', fitZoom);
+    })();
+  </script>
 </head>
 <body>
   <header class="topbar">
@@ -60,6 +73,12 @@
     <section class="stage">
       <svg id="stage-svg" preserveAspectRatio="xMidYMid meet"></svg>
       <div class="stage-hint" id="stage-hint"></div>
+      <!-- 칠판 앞에서 손가락으로: 움직임 다시 보기·멈춤·느리게 (키보드 R·P·S). 무대 맨 위 띠, 종이는 그 아래에 그린다 -->
+      <div class="stage-ctl" role="group" aria-label="움직임">
+        <button class="ctl" id="replay-btn" type="button" title="움직임 다시 보기 (R)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.2-5.1" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M4.2 3.6v5h5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ctl-t">다시</span></button>
+        <button class="ctl" id="pause-btn" type="button" aria-pressed="false" title="멈춤·계속 (P)"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ic-pause" d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z" fill="currentColor"/><path class="ic-play" d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg><span class="ctl-t" id="pause-text">멈춤</span></button>
+        <button class="ctl" id="slow-btn" type="button" aria-pressed="false" title="느리게 (S)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15.5c0-4 3.4-7 7.6-7s7.4 3 7.4 7z" fill="currentColor"/><path d="M17.4 13.2c1.6-.4 2.6-1.4 3.1-2.8M3 17.8h18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="ctl-t">느리게</span></button>
+      </div>
     </section>
     <aside class="panel">
       <div class="step-head">
