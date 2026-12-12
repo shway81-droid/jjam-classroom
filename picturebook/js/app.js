@@ -224,7 +224,7 @@ function paintToday() {
   $('today').hidden = !b || books.length < 2;   // 책이 한 권뿐이면 고를 것이 없습니다
   if (!b) return;
   $('today').dataset.id = b.id;
-  $('todayImg').src = `books/${b.id}/cover.webp`;
+  $('todayImg').src = `books/${b.id}/thumb.webp`;   // 작은 그림(480×270) — 서가는 원본 표지를 받지 않습니다
   $('todayTitle').textContent = b.title;
   $('todayFacts').textContent = bookFacts(b);
 }
@@ -256,7 +256,7 @@ function paintShelf() {
     card.type = 'button';
     card.className = 'book';
     const img = document.createElement('img');
-    img.src = `books/${b.id}/cover.webp`;
+    img.src = `books/${b.id}/thumb.webp`;   // 원본 표지(1600×900, 약 170KB)는 표지 화면에서만 받습니다(2026-12-12)
     img.alt = '';
     img.loading = 'lazy';
     const name = document.createElement('div');
@@ -344,7 +344,8 @@ const offline = {
     const dir = `books/${b.id}/`;
     const audio = Object.values(voiceData?.books?.[b.id] || {})
       .filter((v) => v && typeof v === 'object' && v.file).map((v) => v.file);
-    return [`${dir}cover.webp`, ...b.pages.map((p) => dir + p.image), ...audio];
+    // 서가 작은 그림(thumb)도 함께 — 받아 둔 책은 오프라인 서가에도 그림이 보입니다
+    return [`${dir}thumb.webp`, `${dir}cover.webp`, ...b.pages.map((p) => dir + p.image), ...audio];
   },
 
   send(b, check) {
