@@ -149,6 +149,21 @@ p { margin: 0; }
   .soon .time { border-top: 0; padding-top: 0; margin: 0 0 0 auto; }
 }
 
+/* 넓은 화면은 6열 2줄(2026-12-12) — 사이트가 열하나(+추가 예정 한 칸)가 되자 4열 3줄의 셋째 줄이
+   1080p 화면(브라우저 창 높이 약 950px)에서 아이콘 윗부분만 보였다. 폭 제한을 1640px 로 풀고 6열로 놓고,
+   카드·머리띠를 조금 줄여 1366×650 노트북에서도 거의 한 화면에 들게 했다. 1200px 보다 좁으면 위의 2열·1열 그대로.
+   칸이 열둘을 넘으면 다시 셋째 줄이 생긴다 — 그때는 배치부터 다시 정한다. */
+@media (min-width: 1200px) {
+  .wrap { max-width: 1640px; }
+  .hero { padding-block: 24px 80px; }
+  .hero h1 { font-size: 2.6rem; }
+  .promise-line { margin-top: 6px; font-size: 1.35rem; }
+  .grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
+  .card { padding: 16px; gap: 8px; }
+  .card .icon, .soon-tile { width: 56px; height: 56px; }
+  .card h3 { font-size: 1.2rem; }
+  .time { padding-top: 10px; }
+}
 
 /* 아래 줄 */
 .foot { padding-bottom: 56px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
