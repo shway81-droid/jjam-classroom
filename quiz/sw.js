@@ -32,6 +32,11 @@ const GAME_PRECACHE_CONCURRENCY = 6;
 // Install: 런처·공통 파일은 반드시, 전 게임은 할 수 있는 만큼 미리 받는다.
 // 예전에는 런처만 받아서, 온라인일 때 한 번도 안 열어 본 게임은 오프라인에서
 // (룰렛으로 뽑혀도) 뜨지 않았다.
+// HTTP 캐시(Pages 10분)를 건너뛰고 새로 받는다(2026-12-12) — 발행 직후 새로 고친 기기에 옛 파일이 새 캐시로 굳지 않게 (scripts/check-precache.mjs)
+function fresh(url) {
+  return new Request(url, { cache: 'no-cache' });
+}
+
 self.addEventListener('install', function(event) {
   event.waitUntil(
     caches.open(CACHE_NAME).then(function(cache) {
@@ -48,7 +53,7 @@ self.addEventListener('install', function(event) {
         './og-image.png',
         './manifest.json',
         './assets/fonts/PretendardVariable.subset.woff2'
-      ]).then(function() { return precacheGames(cache); });
+      ].map(fresh)).then(function() { return precacheGames(cache); });
     })
   );
   self.skipWaiting();
@@ -71,7 +76,7 @@ function precacheGames(cache) {
       var url = urls[next++];
       return cache.match(url).then(function(hit) {
         if (hit) return;
-        return cache.add(url);
+        return cache.add(fresh(url));
       }).then(null, function() {}).then(worker);
     }
     var workers = [];

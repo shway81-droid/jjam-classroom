@@ -29,10 +29,7 @@ const ORIGIN = 'https://check.invalid';
 // 캐시 우선으로 바꾸는 사이트가 생기면 여기서 빼야 한다.
 const NETWORK_FIRST = new Set(['story', 'word', 'photo', 'dictation', 'fold', 'history', 'home']);
 
-// '새로 받기'를 아직 고치는 중인 캐시 우선 사이트 — 경고만 하고 실패시키지 않는다.
-// 여러 사이트를 한꺼번에 다시 발행하지 않으려고(루트 CLAUDE.md 2번) 그리기부터 고치고 나머지는 다음 PR 에서 고친다.
-// 고치면 여기서 뺀다. **비면 이 줄을 지운다.**
-const PENDING = new Set(['quiz', 'video', '1min', 'picturebook']);
+const PENDING = new Set();   // 고치는 중이라 경고만 할 캐시 우선 사이트(지금은 없음)
 
 const fileOf = (u, folder) => {
   const url = new URL(u);
