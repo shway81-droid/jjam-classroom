@@ -1,6 +1,7 @@
 // 짬짬이 그림책 서비스 워커 — 학교 와이파이가 끊겨도 한 번 연 책은 다시 읽을 수 있게(PRD F7·11장).
 //
 //  - 틀(화면·글·목록): 첫 방문에 전부 받아 둡니다. 캐시 우선이라 인터넷이 끊겨도 같은 속도로 열립니다.
+//    머리띠 바로가기(shared/jjam-switcher.js) 하나만 인터넷 먼저입니다(아래 switcherFirst).
 //  - 책(그림·음성): 30권을 다 받으면 무거우므로 **연 책만** 받아 둡니다. 서가 표지는 본 것만 남습니다.
 //    표지의 [이 책 미리 받기]나 [읽어 주기 시작]이 그 책의 그림 전부와 두 목소리 음성을 받아 둡니다.
 //  - 책 캐시는 VERSION 과 따로 둡니다 — 화면을 고쳐도 받아 둔 책을 다시 받지 않게.
@@ -57,9 +58,32 @@ async function putBookFile(cache, url, res) {
   await cache.put(url, res);
 }
 
+// 머리띠의 자매 사이트 바로가기(shared/jjam-switcher.js)만은 인터넷 먼저 받습니다(2026-12-12).
+// 짬짬이 사이트가 하나 늘면 이 파일만 바뀌는데, 캐시 우선이면 업데이트 뒤 첫 방문에 옛 아이콘 줄이 한 번 나왔습니다.
+// 이 파일은 화면 시작보다 앞서 실행되므로 오래 기다리지 않습니다 — SWITCHER_TIMEOUT_MS 안에 못 받으면
+// 받아 둔 것으로 답하고, 받던 새 파일은 끝까지 받아 다음 방문에 씁니다. 인터넷이 끊기면 받아 둔 것으로 바로 답합니다.
+const SWITCHER_TIMEOUT_MS = 1500;
+const isSwitcher = (url) => new URL(url).pathname.endsWith('/shared/jjam-switcher.js');
+
+async function switcherFirst(e, req) {
+  const net = fetch(req, { cache: 'no-cache' }).then(async (res) => {
+    if (res.ok) await (await caches.open(VERSION)).put(req, res.clone());
+    return res;
+  });
+  e.waitUntil(net.catch(() => { /* 오프라인이면 다음에 */ }));
+  const quick = await Promise.race([
+    net.catch(() => null),
+    new Promise((resolve) => setTimeout(() => resolve(null), SWITCHER_TIMEOUT_MS)),
+  ]);
+  if (quick && quick.ok) return quick;
+  const cached = await caches.match(req, { ignoreSearch: true });
+  return cached || quick || net;
+}
+
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
+  if (isSwitcher(req.url)) { e.respondWith(switcherFirst(e, req)); return; }
   e.respondWith((async () => {
     const book = isBookFile(req.url);
     const cached = await caches.match(req, { ignoreSearch: true });
