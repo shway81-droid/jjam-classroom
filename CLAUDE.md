@@ -12,7 +12,7 @@ picturebook/ 짬짬이 그림책 — 옛이야기를 넘기며 읽어 주는 그
 photo/  짬짬이 사진 — 사진을 보고 이름을 외치는 놀이 (2026-12-01 발행)
         └ surprise/  열려라 사진(첫 이름 깜짝사진) — 사진을 조금씩 공개하며 맞히는 놀이. 사이트가 아니라 사진 안의 한 쪽 (2026-12-07)
 dictation/ 짬짬이 받아쓰기 — 미리 녹음한 소리로 받아쓰고 스스로 고치기 (2026-12-03 발행 1단계)
-fold/   짬짬이 종이접기 — 접히는 모습을 한 번씩 보고 색종이를 따라 접기 (2026-12-12 발행 · 모아보기 카드·바로가기·공유 카드 · fold/CLAUDE.md)
+fold/   짬짬이 종이접기 — 접히는 모습을 한 번씩 보고 색종이를 따라 접기 (2026-12-12 발행 · 모아보기 카드·바로가기·공유 카드·깨워 두기 · fold/CLAUDE.md)
 ```
 
 **`dictation/` 은 2026-12-03 부터 발행한다 — 다만 1단계다.** 발행 저장소 `shway81-droid/jjam-dictation`(Pages = GitHub Actions),
@@ -103,7 +103,7 @@ CI 는 걸지 않았다(크로미움과 캡처가 있어야 검사가 된다).
 | `picturebook/` | `shway81-droid/jjam-picturebook` | Pages Source = **GitHub Actions** (`publish.yml` → `actions/deploy-pages`). 2026-11-14 첫 발행. `docs/`·`scripts/`·`books/*/book.json` 은 배포하지 않는다, sw.js 의 `VERSION` 을 커밋 번호로 |
 | `photo/` | `shway81-droid/jjam-photo` | Pages Source = **GitHub Actions** (`publish.yml` → `actions/deploy-pages`). 2026-12-01 발행. 바로가기(`jjam-switcher.js`)·모아보기 카드도 2026-12-01 에 걸었다, sw.js 의 `CACHE` 를 커밋 번호로 |
 | `dictation/` | `shway81-droid/jjam-dictation` | Pages Source = **GitHub Actions** (`publish.yml` → `actions/deploy-pages`). 2026-12-03 첫 발행(1단계). 2026-12-07 모아보기 카드·헤더 바로가기·공유 카드. 발행 직전 `npm test && validate-data --publish`, `scripts/`·`docs/`·`voice-picks.json`·`listened.json` 은 배포하지 않는다, `voice.json` 이 가리키는 소리가 하나라도 없으면 실패, sw.js 의 `CACHE` 를 커밋 번호로 |
-| `fold/` | `shway81-droid/jjam-fold` | Pages Source = **GitHub Actions** (`publish.yml` → `actions/deploy-pages`). 2026-12-12 첫 발행, 같은 날 모아보기 카드·헤더 바로가기·공유 카드(깨워 두기는 따로). 발행 직전 `npm test`, `scripts/`·`tools/`·문서는 배포하지 않는다, sw.js 의 `CACHE` 를 커밋 번호로 |
+| `fold/` | `shway81-droid/jjam-fold` | Pages Source = **GitHub Actions** (`publish.yml` → `actions/deploy-pages`). 2026-12-12 첫 발행, 같은 날 모아보기 카드·헤더 바로가기·공유 카드·깨워 두기. 발행 직전 `npm test`, `scripts/`·`tools/`·문서는 배포하지 않는다, sw.js 의 `CACHE` 를 커밋 번호로 |
 
 **`home/` 만 예외다 — 이 저장소가 직접 발행한다.** 주소 **`https://짬짬이.com/`**(퓨니코드 `xn--hu5b58ba.com`,
 2026-11-21 연결 — 도메인은 호스팅케이알, DNS 는 A 4개 185.199.108~111.153 + `www` CNAME `shway81-droid.github.io`,
@@ -164,7 +164,7 @@ GitHub 기록은 나중 배포가 '성공'인데 사이트에는 **앞 배포의
 
 **발행 저장소가 잠들지 않게 한다.** 여덟 발행 저장소는 사람이 커밋하지 않으므로, 60일이
 지나면 GitHub 가 크론 달린 `publish.yml` 을 통째로 끈다 — 그러면 발행 신호도 받지 못한다.
-`publish-keepalive.yml` 이 **매달 2일** 발행 저장소 열 곳에 `.github/keepalive.txt` 를 커밋해
+`publish-keepalive.yml` 이 **매달 2일** 발행 저장소 열한 곳에 `.github/keepalive.txt` 를 커밋해
 활동 중으로 만든다(`[skip ci]` 라 거기서 검증이 돌지 않는다). "곧 꺼진다"는 메일이 오면
 이 워크플로가 실패했는지부터 본다.
 

@@ -5,8 +5,7 @@
 
 **2026-12-12 부터 발행한다** — 발행 저장소 `shway81-droid/jjam-fold`(Pages = GitHub Actions, `publish.yml` 이 `npm test` 뒤 `scripts/`·`tools/`·문서를 빼고 올린다).
 `fold/` 가 바뀐 채 main 에 머지되면 몇 분 안에 다시 발행된다 — **이 폴더의 커밋 하나가 곧 배포다.**
-같은 날 발행 신호·발행 확인·모아보기 카드(개수는 `sync-counts.mjs` 가 `MODELS` 에서 센다)·공유 카드(`og-image.*`, 생성물)·헤더 바로가기를 걸었다.
-깨워 두기는 명부(`scripts/sites.mjs`)의 `keepalive: false` 가 풀릴 때 걸린다.
+같은 날 발행 신호·발행 확인·모아보기 카드(개수는 `sync-counts.mjs` 가 `MODELS` 에서 센다)·공유 카드(`og-image.*`, 생성물)·헤더 바로가기·깨워 두기를 모두 걸었다.
 
 ## 규칙
 
