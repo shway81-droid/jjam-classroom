@@ -145,6 +145,9 @@ Pages Source = **GitHub Actions**, 워크플로 `.github/workflows/home.yml`. �
 저장소에 대한 Contents 쓰기 권한만 가진 fine-grained PAT)이 필요하다.
 
 `PUBLISH_TOKEN` 에는 발행 저장소 열두 곳(jjam-draw·jjam-picturebook·jjam-photo·jjam-dictation·jjam-fold·jjam-history 포함)이 모두 들어 있어야 한다.
+토큰 이름은 **`jjam-classroom-publish`**(fine-grained, 만료 2027-01-27)다. **발행 저장소를 새로 만들면 이 토큰의 Repository access 에
+그 저장소를 더한다**(GitHub → Settings → Developer settings → Fine-grained tokens → 토큰 → Access 의 Edit → Select repositories → Update.
+권한·토큰 값은 그대로라 시크릿을 다시 넣지 않는다). 아래 '사이트를 더하거나 뺄 때'의 ⚠️ 참고.
 
 **토큰이 만료돼도 사이트는 죽지 않는다.** `publish-dispatch.yml` 만 빨간불이 되고,
 각 저장소의 하루 한 번 크론(KST 새벽 4시대)이 안전망으로 남아 반영이 최대 하루
@@ -318,6 +321,16 @@ node scripts/check-sites.mjs   # 명부와 어긋난 자리를 이름으로 알�
 이 검사가 가리키는 자리를 모두 채운다. 서비스 워커의 캐시 접두어가 다른 사이트의 앞부분이 되지 않는지,
 activate 가 자기 접두어만 지우는지도 여기서 본다(위 '서비스 워커는 자기 캐시만 지운다' 참고). 사진은 공유 카드 목록에서만 빠져 손으로 만든
 카드로 하루를 지냈다 — 이 검사가 생긴 까닭이다.
+
+**⚠️ 검사가 못 보는 단계 — 토큰에 새 발행 저장소 더하기 (2026-12-12).** `check-sites` 는 저장소 안의 파일만 맞대어 본다.
+GitHub 웹 설정인 **`PUBLISH_TOKEN`(토큰 `jjam-classroom-publish`)의 저장소 목록은 못 본다.** 한국사(`jjam-history`)를
+깨워 두기·발행 신호에 건 #173 머지 직후, 토큰에 그 저장소가 없어 `발행 신호 보내기`·`발행 저장소 깨워 두기`가 그곳만
+HTTP 403(`Resource not accessible by personal access token`)으로 실패하고 실패 메일이 갔다. 그래서 새 사이트는
+
+1. 발행 저장소를 만든 **바로 그때** 토큰 Repository access 에 그 저장소를 더하고(방법은 위 '반영은 자동이다'),
+2. 발행 신호·깨워 두기 목록에 그 저장소를 거는 PR 을 **머지하기 전에** 토큰 화면에서 목록에 들어 있는지 눈으로 본다.
+
+빠뜨렸으면 토큰에 더한 뒤 실패한 두 실행을 `gh run rerun <id> --failed` 로 다시 돌리면 된다(사이트는 그동안 죽지 않는다 — 하루 한 번 크론이 안전망).
 
 ## 공유 카드 — `favicon.svg` 에서 나온다
 
