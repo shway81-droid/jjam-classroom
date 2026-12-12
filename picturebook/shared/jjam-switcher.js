@@ -14,7 +14,7 @@
      <div class="jjam-switch" data-site="game"></div>
      <script src="shared/jjam-switcher.js" defer></script>
 
-   data-site 는 "지금 있는 곳"이다(game | quiz | video | story | word | 1min | draw | picturebook | photo | dictation | fold).
+   data-site 는 "지금 있는 곳"이다(game | quiz | video | story | word | 1min | draw | picturebook | photo | dictation | fold | history).
    그 항목은 빠지고 SITES 의 나머지가 그려진 뒤, 맨 끝에 '전체 보기'(모아보기)가 붙는다.
 
    이 파일은 여섯 저장소에서 글자 하나까지 같아야 한다.
@@ -30,13 +30,13 @@
   // label — 화면에 보이는 이름. 폭을 맞추려고 띄어쓰기를 넣지 않았다.
   // go    — 화면 낭독기가 읽는 문장. 조사(으로/로)가 이름마다 달라 통째로 적는다.
   //
-  // 헤더에 거는 것은 **열**이다 — 게임·퀴즈·영상·이야기·낱말·사진·그리기·그림책·받아쓰기·종이접기.
+  // 헤더에 거는 것은 **열하나**다 — 게임·퀴즈·영상·이야기·낱말·사진·그리기·그림책·받아쓰기·종이접기·한국사.
   // 수업영상(1min, 옛 1분사회)은 발행은 계속하지만 2026-11-24 바로가기·모아보기 카드에서 뺐다(사용자 요청).
   // 수업영상 사이트 안에서는 여전히 나머지 아홉 + '전체 보기'가 보인다. 되살릴 때는 아래 한 벌을 SITES 에 다시 넣는다
   // (아이콘은 ART['1min'] 에 그대로 있다).
   //   { key: '1min',  label: '짬짬이수업영상', go: '짬짬이 수업영상으로 가기',
   //     url: 'https://shway81-droid.github.io/jjam-1min/' },
-  // (그리기는 2026-10-01, 그림책은 2026-11-14, 사진은 2026-12-01, 받아쓰기는 2026-12-07, 종이접기는 2026-12-12 에 더했다.) 쉼·스트레칭은 저장소는 있지만 아직 작업 중이라 넣지 않는다.
+  // (그리기는 2026-10-01, 그림책은 2026-11-14, 사진은 2026-12-01, 받아쓰기는 2026-12-07, 종이접기·한국사는 2026-12-12 에 더했다.) 쉼·스트레칭은 저장소는 있지만 아직 작업 중이라 넣지 않는다.
   // (완성되면 여기에 한 벌씩 더하면 된다.)
   //
   // 나중에 쉼을 걸 때는 아래 한 벌만 되살리면 된다(아이콘은 ART.rest 에 그대로 있다).
@@ -62,7 +62,9 @@
     { key: 'dictation', label: '짬짬이받아쓰기', go: '짬짬이 받아쓰기로 가기',
       url: 'https://shway81-droid.github.io/jjam-dictation/' },
     { key: 'fold', label: '짬짬이종이접기', go: '짬짬이 종이접기로 가기',
-      url: 'https://shway81-droid.github.io/jjam-fold/' }
+      url: 'https://shway81-droid.github.io/jjam-fold/' },
+    { key: 'history', label: '짬짬이한국사', go: '짬짬이 한국사로 가기',
+      url: 'https://shway81-droid.github.io/jjam-history/' }
   ];
 
   // 맨 끝의 '전체 보기' — 짬짬이 사이트를 모두 모은 모아보기(짬짬이 교실, 2026-10-01).
@@ -149,6 +151,16 @@
       '<path d="M16 36 H64 V84 H16 Z" fill="#FFFFFF"/>' +
       '<path d="M16 36 L64 84 L16 84 Z" fill="#FFD34D"/>' +
       '<path d="M16 36 L64 84" stroke="#1F4D1C" stroke-width="3" stroke-dasharray="5 4" stroke-linecap="round"/>' + BADGE,
+    // jjam-history 의 favicon.svg 와 같은 기와집(2026-12-12). 배지 자리를 비우려고 왼쪽 아래에 둔다.
+    history:
+      '<rect width="100" height="100" rx="24" fill="#0F5C63"/>' +
+      '<path d="M8 52 Q20 50 28 40 L40 30 H50 L62 40 Q70 50 82 52 Q70 56 45 56 Q20 56 8 52 Z" fill="#FFFFFF"/>' +
+      '<rect x="18" y="56" width="54" height="6" fill="#F3B51B"/>' +
+      '<rect x="18" y="62" width="54" height="3" fill="#D9462B"/>' +
+      '<rect x="22" y="65" width="6" height="21" fill="#FFFFFF"/>' +
+      '<rect x="62" y="65" width="6" height="21" fill="#FFFFFF"/>' +
+      '<rect x="34" y="68" width="22" height="18" rx="2" fill="#FFFFFF" opacity=".55"/>' +
+      '<rect x="14" y="86" width="62" height="5" rx="2" fill="#FFFFFF"/>' + BADGE,
     // 모아보기(짬짬이 교실) 로고 — home/favicon.svg 와 같은 그림. 흰 타일이라 네이비 헤더 위에서 구분된다.
     home:
       '<rect width="100" height="100" rx="24" fill="#FFFFFF"/>' +

@@ -105,11 +105,12 @@ body {
 /* 자매 바로가기(shared/jjam-switcher.js) — 영상만 따로 줄인다(2026-12-12, 종이접기를 더하며 잼).
    이 헤더는 막대 폭이 1200px 로 고정이라 화면이 넓어도 자리가 늘지 않는다. 아이콘이 열 개가 되자
    이름까지 두면(1281px 이상) 59~73px, 아이콘만 둬도 1101~1135px 에서 21~35px 가 막대 밖으로 나갔다
-   (저장함 숫자 한~세 자리). 그래서 영상에서는 어느 폭에서나 아이콘만 두고, 1140px 이하에서는
+   (저장함 숫자 한~세 자리). 그래서 영상에서는 어느 폭에서나 아이콘만 두고, 1170px 이하에서는
    '전체 보기' 하나만 남긴다. 바로가기 공통 규칙보다 앞서도록 .topbar 를 붙였다. */
 .topbar .jjam-switch-btn:not(.is-home) span { display: none; }
 .topbar .jjam-switch-btn:not(.is-home) { padding: 6px; }
-@media (max-width: 1140px) {
+/* 2026-12-12 한국사를 더해 아이콘이 열하나가 되자 1141~1150px 에서 2~11px 넘쳐 1140 → 1170 으로 올렸다(1171px 에서 여유 약 20px). */
+@media (max-width: 1170px) {
   .topbar .jjam-switch-btn:not(.is-home), .topbar .jjam-switch-sep { display: none; }
 }
 

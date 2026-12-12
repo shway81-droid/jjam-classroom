@@ -13,7 +13,7 @@ photo/  짬짬이 사진 — 사진을 보고 이름을 외치는 놀이 (2026-1
         └ surprise/  열려라 사진(첫 이름 깜짝사진) — 사진을 조금씩 공개하며 맞히는 놀이. 사이트가 아니라 사진 안의 한 쪽 (2026-12-07)
 dictation/ 짬짬이 받아쓰기 — 미리 녹음한 소리로 받아쓰고 스스로 고치기 (2026-12-03 발행 1단계)
 fold/   짬짬이 종이접기 — 접히는 모습을 한 번씩 보고 색종이를 따라 접기 (2026-12-12 발행 · 모아보기 카드·바로가기·공유 카드·깨워 두기 · fold/CLAUDE.md)
-history/ 짬짬이 한국사 — 5-2 사회 한국사 주제로 번호 뽑힌 학생 2~4명이 겨루는 게임 셋(말판·방탈출·기차 경주) (2026-12-12 발행 · 모아보기 카드·공유 카드 · history/README.md)
+history/ 짬짬이 한국사 — 5-2 사회 한국사 주제로 번호 뽑힌 학생 2~4명이 겨루는 게임 셋(말판·방탈출·기차 경주) (2026-12-12 발행 · 모아보기 카드·바로가기·공유 카드·깨워 두기 · history/README.md)
 ```
 
 **`dictation/` 은 2026-12-03 부터 발행한다 — 다만 1단계다.** 발행 저장소 `shway81-droid/jjam-dictation`(Pages = GitHub Actions),
@@ -105,7 +105,7 @@ CI 는 걸지 않았다(크로미움과 캡처가 있어야 검사가 된다).
 | `photo/` | `shway81-droid/jjam-photo` | Pages Source = **GitHub Actions** (`publish.yml` → `actions/deploy-pages`). 2026-12-01 발행. 바로가기(`jjam-switcher.js`)·모아보기 카드도 2026-12-01 에 걸었다, sw.js 의 `CACHE` 를 커밋 번호로 |
 | `dictation/` | `shway81-droid/jjam-dictation` | Pages Source = **GitHub Actions** (`publish.yml` → `actions/deploy-pages`). 2026-12-03 첫 발행(1단계). 2026-12-07 모아보기 카드·헤더 바로가기·공유 카드. 발행 직전 `npm test && validate-data --publish`, `scripts/`·`docs/`·`voice-picks.json`·`listened.json` 은 배포하지 않는다, `voice.json` 이 가리키는 소리가 하나라도 없으면 실패, sw.js 의 `CACHE` 를 커밋 번호로 |
 | `fold/` | `shway81-droid/jjam-fold` | Pages Source = **GitHub Actions** (`publish.yml` → `actions/deploy-pages`). 2026-12-12 첫 발행, 같은 날 모아보기 카드·헤더 바로가기·공유 카드·깨워 두기. 발행 직전 `npm test`, `scripts/`·`tools/`·문서는 배포하지 않는다, sw.js 의 `CACHE` 를 커밋 번호로 |
-| `history/` | `shway81-droid/jjam-history` | Pages Source = **GitHub Actions** (`publish.yml` → `actions/deploy-pages`). 2026-12-12 첫 발행(1단계 — 발행 신호·발행 확인까지). 발행 직전 `npm test`, `scripts/`·문서·`package.json` 은 배포하지 않는다, sw.js 의 `CACHE` 를 커밋 번호로 |
+| `history/` | `shway81-droid/jjam-history` | Pages Source = **GitHub Actions** (`publish.yml` → `actions/deploy-pages`). 2026-12-12 첫 발행, 같은 날 모아보기 카드·헤더 바로가기·공유 카드·깨워 두기. 발행 직전 `npm test`, `scripts/`·문서·`package.json` 은 배포하지 않는다, sw.js 의 `CACHE` 를 커밋 번호로 |
 
 **`home/` 만 예외다 — 이 저장소가 직접 발행한다.** 주소 **`https://짬짬이.com/`**(퓨니코드 `xn--hu5b58ba.com`,
 2026-11-21 연결 — 도메인은 호스팅케이알, DNS 는 A 4개 185.199.108~111.153 + `www` CNAME `shway81-droid.github.io`,
@@ -166,7 +166,7 @@ GitHub 기록은 나중 배포가 '성공'인데 사이트에는 **앞 배포의
 
 **발행 저장소가 잠들지 않게 한다.** 여덟 발행 저장소는 사람이 커밋하지 않으므로, 60일이
 지나면 GitHub 가 크론 달린 `publish.yml` 을 통째로 끈다 — 그러면 발행 신호도 받지 못한다.
-`publish-keepalive.yml` 이 **매달 2일** 발행 저장소 열한 곳에 `.github/keepalive.txt` 를 커밋해
+`publish-keepalive.yml` 이 **매달 2일** 발행 저장소 열두 곳에 `.github/keepalive.txt` 를 커밋해
 활동 중으로 만든다(`[skip ci]` 라 거기서 검증이 돌지 않는다). "곧 꺼진다"는 메일이 오면
 이 워크플로가 실패했는지부터 본다.
 
@@ -290,7 +290,7 @@ node scripts/sync-shared.mjs --check   # 어긋난 곳만 알려 준다 (CI 가 
 `game/shared/style.css` 와 `game/shared/engine.js` 는 **공통이 아니다** — 게임 전용이고
 `SHARED` 목록에 없다.
 
-바로가기에 걸린 곳은 열이다 — 게임·퀴즈·영상·이야기·낱말·그리기(2026-10-01)·그림책(2026-11-14)·사진(2026-12-01)·받아쓰기(2026-12-07)·종이접기(2026-12-12).
+바로가기에 걸린 곳은 열하나다 — 게임·퀴즈·영상·이야기·낱말·그리기(2026-10-01)·그림책(2026-11-14)·사진(2026-12-01)·받아쓰기(2026-12-07)·종이접기·한국사(2026-12-12).
 **수업영상(`1min/`, 옛 1분사회)은 2026-11-24 바로가기와 모아보기 카드에서 뺐다(사용자 요청).** 사이트 발행(jjam-1min)·
 발행 확인·깨워 두기는 그대로다 — 화면에서 링크만 뺀 것이다. 되살릴 때는 `jjam-switcher.js` 의 주석 한 벌,
 `sync-counts.mjs` 의 주석 한 줄, `home.yml`·`verify-publish.mjs` 의 `1min/data/lessons.json` 을 함께 되살린다.
@@ -298,8 +298,8 @@ node scripts/sync-shared.mjs --check   # 어긋난 곳만 알려 준다 (CI 가 
 '전체 보기' 하나만 남기고, 1280px 이하에서는 아이콘의 이름만 숨긴다 — 영상·1분사회 헤더가 눌리지 않게 잡은 폭이다.
 **영상 헤더가 가장 빠듯하다**(막대 폭 1200px 고정 + 자기 단추 셋). 받아쓰기를 더할 때(2026-12-07) '전체 보기'가 막대 밖으로
 45px 삐져나와 바로가기 간격을 좁혔다 — 남은 여유는 저장함 숫자 한 자리일 때 19px 뿐이었다. 종이접기를 더할 때(2026-12-12) 이름까지 두면
-59~73px 넘쳐, **영상만 어느 폭에서나 아이콘만** 두고 1140px 이하에서는 '전체 보기' 하나만 남긴다(`video/style.css`, `.topbar` 를 붙여 공통 규칙보다 앞서게).
-지금 영상의 여유는 91px 이상(1141px 에서 16px). 다른 사이트는 머리띠가 화면 폭이라 1281px 에서도 이름까지 들어간다. 사이트를 또 더하면 영상과 1min(1281px 에서 10px)부터 잰다.
+59~73px 넘쳐, **영상만 어느 폭에서나 아이콘만** 두고 1170px 이하에서는 '전체 보기' 하나만 남긴다(한국사를 더한 2026-12-12 에 1140 → 1170, `video/style.css`, `.topbar` 를 붙여 공통 규칙보다 앞서게).
+한국사를 더한 뒤(아이콘 열하나) 영상의 여유는 1171px 이상에서 약 19px. 다른 사이트는 머리띠가 화면 폭이라 1281px 에서도 이름까지 들어간다. 사이트를 또 더하면 영상과 1min(1281px 에서 10px)부터 잰다.
 쉼·스트레칭은 2026-12-12 에 지웠다(위 '서비스 워커는 자기 캐시만 지운다' 참고). 사이트를 더 걸 때는
 `game/shared/jjam-switcher.js` 의 `SITES`·`ART` 에 한 벌 더하고 `sync-shared` 를 돌린다.
 
