@@ -7,17 +7,19 @@
 --ok:light-dark(#1a8a4c,#46c27f);--no:light-dark(#c3322a,#ff6b5e);--soft:light-dark(#eaf0ef,#183538)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--fb);overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--fb);overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
 h1,h2,h3,.disp{font-family:var(--fd);font-weight:900;line-height:1.1;margin:0}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;min-height:44px}
 button:focus-visible{outline:3px solid var(--hwang);outline-offset:2px}
 button:disabled{cursor:default;opacity:.45}
-.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;padding:8px 16px;background:var(--deep);color:#fff;border-bottom:4px solid var(--ju)}
-.top .logo{font-family:var(--fd);font-weight:900;font-size:22px;letter-spacing:.5px;display:flex;align-items:center;gap:8px}
-.top .logo{color:#fff;text-decoration:none;white-space:nowrap}.top .logo img{width:34px;height:34px;border-radius:9px;flex:none}
-.top .jjam-switch{margin-left:4px}
-.crumb{display:flex;gap:6px;flex-wrap:wrap;font-size:14px;opacity:.9;flex:1}
-.crumb button{min-height:32px;padding:2px 10px;border-radius:99px;background:rgba(255,255,255,.12)}
+/* 머리띠 — 짬짬이 가족 공통 구조: 색 띠, 본문(main)과 같은 폭으로 가운데 정렬 */
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;width:calc(100% - 32px);max-width:1248px;margin:0 auto;padding:10px 20px;background:var(--deep);color:#fff;border-bottom:4px solid var(--ju);box-shadow:0 10px 24px rgba(11,66,72,.28)}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;white-space:nowrap}.brand img{width:46px;height:46px;border-radius:12px;flex:none}
+.brand-text{display:flex;flex-direction:column;line-height:1.25}.brand-name{font-weight:800;font-size:1.28rem}.brand-sub{font-size:.78rem;font-weight:600;opacity:.85}
+.top-actions{display:flex;align-items:center;gap:10px}
+.top .jjam-switch{margin-left:2px}
+.crumb{display:flex;align-items:center;gap:6px;flex-wrap:wrap;max-width:1280px;margin:0 auto;padding:14px 16px 0;font-size:14px;color:var(--sub)}.crumb[hidden]{display:none}
+.crumb button{min-height:34px;padding:2px 12px;border-radius:99px;background:var(--soft);color:var(--cheong);font-weight:700}.crumb button:last-child{background:none;color:var(--ink)}
 .top .fs{padding:6px 12px;border-radius:10px;background:rgba(255,255,255,.14);font-size:14px;white-space:nowrap}
 main{max-width:1280px;margin:0 auto;padding:18px 16px 48px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 20px;border-radius:14px;font-weight:700;font-size:17px;background:var(--cheong);color:#fff}
@@ -173,7 +175,7 @@ main{max-width:1280px;margin:0 auto;padding:18px 16px 48px}
 .vault{position:relative;overflow:hidden;background:#2a1f17;color:#f6e7c4;border-radius:22px;padding:18px 20px 22px;display:flex;flex-direction:column;gap:16px}
 .vault::before{content:"";position:absolute;left:-160px;top:-180px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(246,190,90,.26),rgba(246,190,90,0) 70%);pointer-events:none}
 .vhead{position:relative;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.vhead h2{flex:1;min-width:0;color:#f6d36b;font-size:clamp(24px,3.4vw,34px)}
+.vhead h2{flex:1 1 340px;min-width:0;color:#f6d36b;font-size:clamp(22px,3vw,32px);text-wrap:balance}
 .vstat{font-size:16px;font-weight:700}
 .timer{font-family:var(--fd);font-weight:900;font-size:30px;font-variant-numeric:tabular-nums;background:#c4432b;color:#fff;border-radius:12px;padding:0 14px}
 .timer.low{background:#e0563c;animation:pulse 1s ease-in-out infinite}
@@ -215,7 +217,7 @@ main{max-width:1280px;margin:0 auto;padding:18px 16px 48px}
 .sheet .opt b{background:#f6e7c4;color:#8f2d1c}
 .sheet .opt.ok{background:#2f8a4f;color:#fff}.sheet .opt.no{background:#c4432b;color:#fff}
 .sheet .opt.gone{opacity:.25;text-decoration:line-through}
-.sheet .pl{background:#fff}
+.sheet .pl,.vault .pl{background:#fff;color:#182326} /* 방탈출은 늘 같은 나무색 — 밝은 칩에 어두운 글자 */
 .vtag{font-size:14px;font-weight:700;background:#f6e7c4;border-radius:999px;padding:3px 12px}
 .fbk{border-radius:12px;padding:12px 16px;font-size:18px}
 .fbk.ok{background:#dfeee2;border:2px solid #2f8a4f}.fbk.bad{background:#f7e0d9;border:2px solid #c4432b}.fbk.hint{background:#f6e7c4}
@@ -302,5 +304,5 @@ main{max-width:1280px;margin:0 auto;padding:18px 16px 48px}
 .toast[hidden]{display:none}
 .note{font-size:14px;color:var(--sub);margin-top:22px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media(max-width:600px){.top .logo{font-size:18px}.crumb{display:none}.stations span{display:none}.st b{width:40px;height:40px;font-size:18px;border-width:4px}.line .rail{top:17px}.lane{grid-template-columns:minmax(0,1fr)}.pchip{width:84px;height:84px;font-size:34px}}
+@media(max-width:600px){.top{padding:8px 12px}.brand img{width:38px;height:38px}.brand-sub{display:none}.stations span{display:none}.st b{width:40px;height:40px;font-size:18px;border-width:4px}.line .rail{top:17px}.lane{grid-template-columns:minmax(0,1fr)}.pchip{width:84px;height:84px;font-size:34px}}
 @media(max-width:600px){.hero .dan{display:none}}

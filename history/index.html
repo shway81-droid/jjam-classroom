@@ -29,13 +29,15 @@
 </head>
 <body>
 <header class="top">
-  <a class="logo" href="./" aria-label="짬짬이 한국사 처음 화면"><img src="favicon.svg" alt="" aria-hidden="true">짬짬이 한국사</a>
-  <nav class="crumb" id="crumb"></nav>
-  <button class="fs" id="fsBtn" type="button">전체 화면</button>
-  <!-- 자매 사이트 바로가기 — 내용·스타일은 shared/jjam-switcher.js 안에 있다(상류 game/).
-       한국사는 아직 바로가기 목록에 없다(발행 2단계에서 건다). 목록에 없어도 나머지가 모두 그려진다. -->
-  <div class="jjam-switch" data-site="history"></div>
+  <a class="brand" href="./" aria-label="짬짬이 한국사 처음 화면"><img src="favicon.svg" alt="" aria-hidden="true"><span class="brand-text"><span class="brand-name">짬짬이 한국사</span><span class="brand-sub">교과서로 겨루는 한국사 게임</span></span></a>
+  <div class="top-actions">
+    <button class="fs" id="fsBtn" type="button">전체 화면</button>
+    <!-- 자매 사이트 바로가기 — 내용·스타일은 shared/jjam-switcher.js 안에 있다(상류 game/). -->
+    <div class="jjam-switch" data-site="history"></div>
+  </div>
 </header>
+<!-- 지금 자리(주제 › 게임). 머리띠에 두면 본문 폭을 넘어서 본문 위로 내렸다. 첫 화면에서는 숨긴다. -->
+<nav class="crumb" id="crumb" aria-label="지금 자리" hidden></nav>
 <main id="app"><p>불러오는 중…</p></main>
 <div class="modal" id="modal" hidden><div class="box" id="mbox"></div></div>
 <div class="toast" id="toast" hidden></div>
