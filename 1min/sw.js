@@ -91,12 +91,36 @@ function staleWhileRevalidate(request) {
   });
 }
 
+// ── 머리띠 바로가기(shared/jjam-switcher.js)만 인터넷 먼저(2026-12-12) ──────────────
+// 짬짬이 사이트가 하나 늘면 이 파일만 바뀌는데, 캐시로 먼저 답하면 업데이트 뒤 첫 방문에 옛 아이콘 줄이 한 번 나왔다.
+// 이 파일은 화면 시작보다 앞서 실행되므로 오래 기다리지 않는다 — SWITCHER_TIMEOUT_MS 안에 못 받으면
+// 받아 둔 것으로 답하고, 받던 새 파일은 끝까지 받아 다음 방문에 쓴다. 인터넷이 끊기면 받아 둔 것으로 바로 답한다.
+var SWITCHER_TIMEOUT_MS = 1500;
+function isSwitcher(url) { return new URL(url).pathname.endsWith('/shared/jjam-switcher.js'); }
+function switcherFirst(event, cacheName) {
+  var req = event.request;
+  var net = fetch(req, { cache: 'no-cache' }).then(function (res) {
+    if (!res.ok) return res;
+    var copy = res.clone();
+    return caches.open(cacheName).then(function (c) { return c.put(req, copy); }).then(function () { return res; });
+  });
+  event.waitUntil(net.then(null, function () {}));
+  return Promise.race([
+    net.then(null, function () { return null; }),
+    new Promise(function (resolve) { setTimeout(function () { resolve(null); }, SWITCHER_TIMEOUT_MS); })
+  ]).then(function (quick) {
+    if (quick && quick.ok) return quick;
+    return caches.match(req, { ignoreSearch: true }).then(function (cached) { return cached || quick || net; });
+  });
+}
+
 self.addEventListener('fetch', function (event) {
   var req = event.request;
   if (req.method !== 'GET') return;
 
   var url = new URL(req.url);
   if (url.origin !== self.location.origin) return;   // 유튜브는 건드리지 않는다
+  if (isSwitcher(req.url)) { event.respondWith(switcherFirst(event, CACHE_NAME)); return; }
 
   var isDoc = req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('.html');
   var isData = url.pathname.indexOf('/data/') >= 0;

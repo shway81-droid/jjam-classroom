@@ -212,6 +212,14 @@ cd fold && npm test
 - 각 사이트의 `scripts/sw-cache.test.mjs`(사진·그림책·그리기는 `sw.test.mjs`)가 `node:vm` 으로 activate 를 돌려 막아 준다.
 - 같은 주소의 이 저장소 밖 사이트(`jjam-rest`·`jjam-stretch`·`jjamjjami-gyosil`)는 아직 남의 캐시를 지운다.
 
+### 머리띠 바로가기는 인터넷 먼저 (2026-12-12)
+
+바로가기에 사이트가 늘면 `shared/jjam-switcher.js` 하나만 바뀌는데, 틀을 캐시 우선(또는 캐시로 먼저 답하는 SWR)으로 내는
+게임·퀴즈·영상·수업영상·그리기·그림책은 **업데이트 뒤 첫 방문에 옛 아이콘 줄**을 보여 줬다(선생님 화면에서 받아쓰기·종이접기가 빠져 보임).
+그래서 이 여섯 곳의 `sw.js` 는 이 파일만 `switcherFirst` 로 인터넷 먼저 받는다 — **1.5초**(`SWITCHER_TIMEOUT_MS`) 안에 못 받거나 끊기면
+받아 둔 것으로 답하고, 받던 새 파일은 끝까지 받아 다음 방문에 쓴다. 나머지 다섯 곳(이야기·낱말·사진·받아쓰기·종이접기)은 원래 인터넷 먼저다.
+사이트별 sw 검사(`sw-cache.test.mjs`·`sw.test.mjs`)가 새 파일·오프라인·느린 회선 세 경우를 본다. 새 사이트를 캐시 우선으로 만들면 이것도 넣는다.
+
 CI 는 `.github/workflows/{game,quiz,video,story,word,1min,draw,picturebook,photo,dictation,fold}.yml` 열한 벌이고 각각
 **경로 필터**가 걸려 있다. 필터를 지우지 마라 — 지우면 낱말 문항 하나를 고쳐도
 게임 105종 검증이 따라 돌아 커밋 하나에 수십 분이 걸린다.
