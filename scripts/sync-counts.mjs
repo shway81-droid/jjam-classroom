@@ -30,7 +30,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CHECK = process.argv.includes('--check');
@@ -88,7 +88,16 @@ const SITES = [
   { key: 'photo', label: '사진', count: () => rows('photo/data/photos.json', 'items') },
   // 받아쓰기는 2026-12-07 모아보기에 들어왔다. items.json 의 items 한 줄이 낱말 또는 문장 하나다(숨긴 것은 빼고).
   { key: 'dictation', label: '낱말·문장', count: () => shown('dictation/data/items.json', 'items') },
+  // 종이접기는 2026-12-12 모아보기에 들어왔다. 작품은 JSON 이 아니라 js/models.js 의 MODELS 배열이다(import 없는 순수 모듈).
+  { key: 'fold', label: '작품', count: () => FOLD_MODELS.length },
 ];
+
+// 종이접기 작품 목록 — 모양이 다르면(배열이 아니거나 비면) 0 을 돌려주지 않고 멈춘다(머리말 '키를 추측하지 않는 이유').
+const { MODELS: FOLD_MODELS } = await import(pathToFileURL(path.join(ROOT, 'fold/js/models.js')).href);
+if (!Array.isArray(FOLD_MODELS) || !FOLD_MODELS.length) {
+  console.error('✗ fold/js/models.js 의 MODELS 가 비었거나 배열이 아닙니다.');
+  process.exit(1);
+}
 
 const fmt = (n) => n.toLocaleString('ko-KR'); // 1944 → 1,944
 

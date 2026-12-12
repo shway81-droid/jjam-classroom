@@ -3,8 +3,10 @@
 색종이 한 장으로 따라 접는 종이접기(쉬움 6번·보통 10번·어려움 15번까지)를, 화면이 **한 번씩 접히는 모습**으로 되풀이해 보여 주는 전자칠판용 정적 사이트.
 요구사항·화면 원칙은 [짬짬이_종이접기_PRD.md](짬짬이_종이접기_PRD.md). **이 시리즈의 핵심은 화면 설계다** — PRD 2장의 원칙 7가지를 깨는 변경은 먼저 사용자에게 묻는다.
 
-**아직 발행하지 않는다.** `scripts/sites.mjs` 의 `UPCOMING` 에 있다. 발행 신호·발행 확인·깨워 두기·바로가기·모아보기·공유 카드는
-발행할 때 건다(명부 줄을 `SITES` 로 옮기고 `node scripts/check-sites.mjs` 가 가리키는 자리를 채운다).
+**2026-12-12 부터 발행한다** — 발행 저장소 `shway81-droid/jjam-fold`(Pages = GitHub Actions, `publish.yml` 이 `npm test` 뒤 `scripts/`·`tools/`·문서를 빼고 올린다).
+`fold/` 가 바뀐 채 main 에 머지되면 몇 분 안에 다시 발행된다 — **이 폴더의 커밋 하나가 곧 배포다.**
+같은 날 발행 신호·발행 확인·모아보기 카드(개수는 `sync-counts.mjs` 가 `MODELS` 에서 센다)·공유 카드(`og-image.*`, 생성물)를 걸었다.
+헤더 바로가기·깨워 두기는 명부(`scripts/sites.mjs`)의 `switcher: false`·`keepalive: false` 가 풀릴 때 걸린다.
 
 ## 규칙
 
@@ -12,7 +14,7 @@
 - `npm test` = `node --test`(종이 계산·작품 데이터·서비스 워커) + `check-font-coverage`.
 - `shared/jjam-switcher.js`, `scripts/check-font-coverage.mjs`, `assets/fonts/*` 다섯 파일은 **생성물이다. 손으로 고치지 마라.**
   루트에서 `node scripts/sync-shared.mjs` 로만 맞춘다.
-- 다른 사이트 폴더·`home/`·`scripts/gen-og.mjs`·발행 워크플로는 발행 등록 전까지 고치지 않는다.
+- 다른 사이트 폴더·`home/`·발행 워크플로는 이 폴더 작업에서 함께 고치지 않는다(각각 따로 발행된다).
 - 캐시: `var CACHE = 'jjam-fold-v1';`, `var PREFIX = 'jjam-fold-';`. activate 는 `k.startsWith(PREFIX) && k !== CACHE` 만 지운다.
 - 강조색 `--accent: #3F8F3A`(잎 초록). 화면 기준 1280×720 에서 스크롤 없이 한 화면. 고친 뒤 이 크기에서 본다.
   더 큰 화면은 `index.html` 머리의 스크립트가 `<html>` 에 `zoom`(가로·세로 중 작은 배율)을 걸어 통째로 키운다 — CSS 는 1280×720 하나만 맞춘다.

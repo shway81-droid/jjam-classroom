@@ -41,8 +41,8 @@ export const SITES = [
   { folder: 'photo',       repo: 'jjam-photo',       name: '사진',     cache: 'jjam-photo-',        listed: true },
   // 2026-12-03 발행 1단계 — 발행 신호·발행 확인·깨워 두기까지. 2026-12-07 모아보기 카드·헤더 바로가기·공유 카드.
   { folder: 'dictation',   repo: 'jjam-dictation',   name: '받아쓰기', cache: 'jjam-dictation-',    listed: true },
-  // 2026-12-12 발행 1단계 — 발행 신호·발행 확인까지. 깨워 두기·모아보기 카드·바로가기·공유 카드는 2단계에서(그때 listed: true).
-  { folder: 'fold',        repo: 'jjam-fold',        name: '종이접기', cache: 'jjam-fold-',         listed: false, keepalive: false, og: false },
+  // 2026-12-12 발행. 같은 날 모아보기 카드·공유 카드. 헤더 바로가기·깨워 두기는 따로(둘 다 머지하면 여러 사이트를 다시 발행시킨다).
+  { folder: 'fold',        repo: 'jjam-fold',        name: '종이접기', cache: 'jjam-fold-',         listed: true, switcher: false, keepalive: false },
 ];
 
 // 모아보기는 사이트 폴더와 따로 간다 — 이 저장소가 짬짬이.com 으로 직접 발행한다(home.yml).
