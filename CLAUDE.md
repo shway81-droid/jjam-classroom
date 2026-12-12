@@ -12,7 +12,7 @@ picturebook/ 짬짬이 그림책 — 옛이야기를 넘기며 읽어 주는 그
 photo/  짬짬이 사진 — 사진을 보고 이름을 외치는 놀이 (2026-12-01 발행)
         └ surprise/  열려라 사진(첫 이름 깜짝사진) — 사진을 조금씩 공개하며 맞히는 놀이. 사이트가 아니라 사진 안의 한 쪽 (2026-12-07)
 dictation/ 짬짬이 받아쓰기 — 미리 녹음한 소리로 받아쓰고 스스로 고치기 (2026-12-03 발행 1단계)
-fold/   짬짬이 종이접기 — 접히는 모습을 한 번씩 보고 색종이를 따라 접기 (발행 전, 2026-12-11 시작 · fold/CLAUDE.md)
+fold/   짬짬이 종이접기 — 접히는 모습을 한 번씩 보고 색종이를 따라 접기 (2026-12-12 발행 1단계 · fold/CLAUDE.md)
 ```
 
 **`dictation/` 은 2026-12-03 부터 발행한다 — 다만 1단계다.** 발행 저장소 `shway81-droid/jjam-dictation`(Pages = GitHub Actions),
@@ -47,7 +47,7 @@ CI 는 걸지 않았다(크로미움과 캡처가 있어야 검사가 된다).
 커밋 하나가 옛 내용 전체를 다시 발행시켰다. 이 표(아래 "지금 배포는…")에 이미 적혀 있던 사실을
 확인하지 않은 것이 원인이다. 선생님들이 수업 중에 쓰는 사이트다 — 다음 규칙은 예외 없다.
 
-1. **발행 대상 저장소(jjam · jjam-quiz · jjam-video · jjam-story · jjam-word · jjam-1min · jjam-draw · jjam-picturebook · jjam-photo · jjam-dictation)에
+1. **발행 대상 저장소(jjam · jjam-quiz · jjam-video · jjam-story · jjam-word · jjam-1min · jjam-draw · jjam-picturebook · jjam-photo · jjam-dictation · jjam-fold)에
    무엇이든 쓰기 전에** 그 저장소가 어떻게 발행되는지(Pages Source, 워크플로) 먼저 확인한다.
    "이 파일은 사이트와 무관하다"고 단정하지 않는다 — **커밋이 생기는 것 자체가 발행을 일으킬 수 있다.**
    **이 저장소(jjam-classroom)도 2026-10-01 부터 발행처다** — `home/`(모아보기 첫 화면)을
@@ -61,15 +61,15 @@ CI 는 걸지 않았다(크로미움과 캡처가 있어야 검사가 된다).
 4. **사고가 나면 먼저 되돌린다.** 여덟 곳에 발행 신호를 다시 보내 최신으로 덮어쓰고
    (jjam-classroom `발행 신호 보내기` 수동 실행, 또는 각 저장소 발행 워크플로 Run workflow),
    여덟 사이트 sw.js 의 커밋 번호가 jjam-classroom main 과 같은지 확인한 다음 원인을 고친다.
-5. 확인 명령(열 사이트와 모아보기, 열한 곳의 발행 버전):
-   `for r in jjam jjam-quiz jjam-video jjam-story jjam-word jjam-1min jjam-draw jjam-picturebook jjam-photo jjam-dictation jjam-classroom; do curl -sL https://shway81-droid.github.io/$r/sw.js | grep -oE "(CACHE(_NAME)?|VERSION) = '[^']*'"; done`
+5. 확인 명령(열한 사이트와 모아보기, 열두 곳의 발행 버전):
+   `for r in jjam jjam-quiz jjam-video jjam-story jjam-word jjam-1min jjam-draw jjam-picturebook jjam-photo jjam-dictation jjam-fold jjam-classroom; do curl -sL https://shway81-droid.github.io/$r/sw.js | grep -oE "(CACHE(_NAME)?|VERSION) = '[^']*'"; done`
    — 커밋 번호 없이 `jjamquiz-v3` 같은 이름이 나오면 옛 내용이 발행된 것이다.
-   **줄 수를 세라. 열한 줄이 나와야 한다**(2026-12-01 사진이 더해져 아홉에서 열, 2026-12-03 받아쓰기가 더해져 열한). 어느 사이트가 `sw.js` 를 안 돌려주면 그 자리는
+   **줄 수를 세라. 열두 줄이 나와야 한다**(2026-12-01 사진이 더해져 아홉에서 열, 2026-12-03 받아쓰기가 더해져 열한, 2026-12-12 종이접기가 더해져 열두). 어느 사이트가 `sw.js` 를 안 돌려주면 그 자리는
    **빈 줄이 아니라 아예 빠진 채** 결과가 짧아진다. `grep` 은 못 찾아도 0 으로 끝나기 때문에
    **"조용하다"가 "정상이다"로 보인다** — 9/30 사고와 같은 종류의 함정이다.
    줄이 모자라면 그 사이트는 "정상"도 "고장"도 아니라 **판정 불가**이니 따로 열어 봐야 한다.
    **같은 확인을 판정까지 해 주는 명령**(2026-11-14): `node scripts/verify-publish.mjs`
-   — 열한 줄을 늘 다 찍고(`?` 판정 불가도 줄로 남김), 커밋 번호가 main 과 달라도 그 뒤로 **그 사이트
+   — 열두 줄을 늘 다 찍고(`?` 판정 불가도 줄로 남김), 커밋 번호가 main 과 달라도 그 뒤로 **그 사이트
    파일이 안 바뀌었으면 ✓** 로 본다(사이트는 자기 폴더가 바뀔 때만 다시 발행되므로). `--wait 900` 이면
    다 맞을 때까지 기다린다. 이 명령을 `발행 확인`(`publish-verify.yml`)이 머지 뒤와 매일 아침 돌린다(아래 '반영은 자동이다').
 6. **`home/`(모아보기)은 서비스워커의 성격이 다르다.** 여덟 발행 사이트는 캐시 우선인데
@@ -103,6 +103,7 @@ CI 는 걸지 않았다(크로미움과 캡처가 있어야 검사가 된다).
 | `picturebook/` | `shway81-droid/jjam-picturebook` | Pages Source = **GitHub Actions** (`publish.yml` → `actions/deploy-pages`). 2026-11-14 첫 발행. `docs/`·`scripts/`·`books/*/book.json` 은 배포하지 않는다, sw.js 의 `VERSION` 을 커밋 번호로 |
 | `photo/` | `shway81-droid/jjam-photo` | Pages Source = **GitHub Actions** (`publish.yml` → `actions/deploy-pages`). 2026-12-01 발행. 바로가기(`jjam-switcher.js`)·모아보기 카드도 2026-12-01 에 걸었다, sw.js 의 `CACHE` 를 커밋 번호로 |
 | `dictation/` | `shway81-droid/jjam-dictation` | Pages Source = **GitHub Actions** (`publish.yml` → `actions/deploy-pages`). 2026-12-03 첫 발행(1단계). 2026-12-07 모아보기 카드·헤더 바로가기·공유 카드. 발행 직전 `npm test && validate-data --publish`, `scripts/`·`docs/`·`voice-picks.json`·`listened.json` 은 배포하지 않는다, `voice.json` 이 가리키는 소리가 하나라도 없으면 실패, sw.js 의 `CACHE` 를 커밋 번호로 |
+| `fold/` | `shway81-droid/jjam-fold` | Pages Source = **GitHub Actions** (`publish.yml` → `actions/deploy-pages`). 2026-12-12 첫 발행(1단계 — 발행 신호·발행 확인까지). 발행 직전 `npm test`, `scripts/`·`tools/`·문서는 배포하지 않는다, sw.js 의 `CACHE` 를 커밋 번호로 |
 
 **`home/` 만 예외다 — 이 저장소가 직접 발행한다.** 주소 **`https://짬짬이.com/`**(퓨니코드 `xn--hu5b58ba.com`,
 2026-11-21 연결 — 도메인은 호스팅케이알, DNS 는 A 4개 185.199.108~111.153 + `www` CNAME `shway81-droid.github.io`,
@@ -141,7 +142,7 @@ Pages Source = **GitHub Actions**, 워크플로 `.github/workflows/home.yml`. �
 신호를 보내려면 다른 저장소를 두드려야 하므로 `PUBLISH_TOKEN` 시크릿(저 여덟
 저장소에 대한 Contents 쓰기 권한만 가진 fine-grained PAT)이 필요하다.
 
-`PUBLISH_TOKEN` 에는 발행 저장소 열 곳(jjam-draw·jjam-picturebook·jjam-photo·jjam-dictation 포함)이 모두 들어 있어야 한다.
+`PUBLISH_TOKEN` 에는 발행 저장소 열한 곳(jjam-draw·jjam-picturebook·jjam-photo·jjam-dictation·jjam-fold 포함)이 모두 들어 있어야 한다.
 
 **토큰이 만료돼도 사이트는 죽지 않는다.** `publish-dispatch.yml` 만 빨간불이 되고,
 각 저장소의 하루 한 번 크론(KST 새벽 4시대)이 안전망으로 남아 반영이 최대 하루
@@ -193,6 +194,7 @@ cd 1min  && node scripts/check-sources.mjs   # 출처 검증 — 인터넷 필�
 cd draw  && npm test && node scripts/check-font-coverage.mjs
 cd photo && npm test
 cd dictation && npm test && node scripts/validate-data.mjs --publish
+cd fold && npm test
 ```
 
 ### 서비스 워커는 자기 캐시만 지운다 (2026-12-02)
@@ -210,7 +212,7 @@ cd dictation && npm test && node scripts/validate-data.mjs --publish
 - 각 사이트의 `scripts/sw-cache.test.mjs`(사진·그림책·그리기는 `sw.test.mjs`)가 `node:vm` 으로 activate 를 돌려 막아 준다.
 - 같은 주소의 이 저장소 밖 사이트(`jjam-rest`·`jjam-stretch`·`jjamjjami-gyosil`)는 아직 남의 캐시를 지운다.
 
-CI 는 `.github/workflows/{game,quiz,video,story,word,1min,draw,picturebook,photo,dictation}.yml` 열 벌이고 각각
+CI 는 `.github/workflows/{game,quiz,video,story,word,1min,draw,picturebook,photo,dictation,fold}.yml` 열한 벌이고 각각
 **경로 필터**가 걸려 있다. 필터를 지우지 마라 — 지우면 낱말 문항 하나를 고쳐도
 게임 105종 검증이 따라 돌아 커밋 하나에 수십 분이 걸린다.
 

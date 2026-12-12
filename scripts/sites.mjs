@@ -41,6 +41,8 @@ export const SITES = [
   { folder: 'photo',       repo: 'jjam-photo',       name: '사진',     cache: 'jjam-photo-',        listed: true },
   // 2026-12-03 발행 1단계 — 발행 신호·발행 확인·깨워 두기까지. 2026-12-07 모아보기 카드·헤더 바로가기·공유 카드.
   { folder: 'dictation',   repo: 'jjam-dictation',   name: '받아쓰기', cache: 'jjam-dictation-',    listed: true },
+  // 2026-12-12 발행 1단계 — 발행 신호·발행 확인까지. 깨워 두기·모아보기 카드·바로가기·공유 카드는 2단계에서(그때 listed: true).
+  { folder: 'fold',        repo: 'jjam-fold',        name: '종이접기', cache: 'jjam-fold-',         listed: false, keepalive: false, og: false },
 ];
 
 // 모아보기는 사이트 폴더와 따로 간다 — 이 저장소가 짬짬이.com 으로 직접 발행한다(home.yml).
@@ -57,7 +59,6 @@ export const OUTSIDE_CACHES = ['jjam-rest-', 'jjam-stretch-', 'jjamjjami-gyosil-
 // (깜짝사진은 2026-12-07 하루 여기 있다가 사이트가 아니라 사진 안의 한 쪽 photo/surprise/ 가 되어 빠졌다.)
 export const UPCOMING = [
   { folder: 'listen', repo: 'jjam-listen', name: '듣기', cache: 'jjam-listen-', listed: true },
-  { folder: 'fold', repo: 'jjam-fold', name: '종이접기', cache: 'jjam-fold-', listed: true },
 ];
 
 // 사이트처럼 생겼지만(폴더 바로 아래 index.html 이나 sw.js) 사이트가 아닌 폴더.
