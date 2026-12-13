@@ -3,7 +3,9 @@
 문장을 한 번 들려주고 아이들이 기억해서 받아 적는 전자칠판용 기억력 게임. 정적 SPA. 받아쓰기(`dictation/`)의 구조를 본떴다.
 설계는 `docs/superpowers/specs/2026-12-10-jjam-memory-design.md`, 구현 계획은 `docs/superpowers/plans/2026-12-10-jjam-memory.md`.
 
-**아직 발행하지 않는다.** `scripts/sites.mjs` 의 `UPCOMING` 에 있다. 발행 신호·발행 확인·깨워 두기·바로가기·모아보기·공유 카드는 계획서 E 부분에서 건다.
+**2026-12-13 발행** — 발행 저장소 `shway81-droid/jjam-memory`(Pages = GitHub Actions, 크론 KST 05:45), 주소 https://shway81-droid.github.io/jjam-memory/ .
+옛 이름은 '짬짬이 듣기'(`listen/`)였다 — 듣기보다 기억력 게임에 가깝고 받아쓰기와 헷갈려 발행 직전에 바꿨다(사용자 결정).
+같은 날 발행 신호·발행 확인·모아보기 카드·공유 카드까지 걸었다. **이 폴더를 고쳐 머지하면 그대로 발행된다.**
 
 ## 규칙
 
@@ -11,8 +13,9 @@
 - `npm test` = `node --test` + `validate-data`(문장 데이터 검증) + `check-font-coverage`.
 - `shared/jjam-switcher.js`, `scripts/check-font-coverage.mjs`, `assets/fonts/*` 다섯 파일은 **생성물이다. 손으로 고치지 마라.**
   루트에서 `node scripts/sync-shared.mjs` 로만 맞춘다. `game/` 의 공통 파일·폰트 서브셋도 고치지 않는다.
-- 다른 사이트 폴더(특히 `dictation/`)·`home/`·`scripts/gen-og.mjs`·발행 워크플로는 발행 등록(E) 전까지 고치지 않는다.
-  받아쓰기 코드는 **복사해서** 고친다.
+- 다른 사이트 폴더(특히 `dictation/`)는 고치지 않는다 — 받아쓰기 코드는 **복사해서** 고친다.
+- 듣기 점검: 1단계 20개는 사람이 듣고 통과, 2~15단계 280개는 기계 거르기(`judge.py`)를 믿고 통과로 적었다(2026-12-13 사용자 결정).
+  이상한 소리가 나오면 `build.py --more --only <id>` 로 다시 굽고 듣기 점검에서 고른다.
 - localStorage 접두사 `jjam-memory:`. 틀 캐시 `var CACHE = 'jjam-memory-v1';`, 소리 캐시 `var SOUNDS = 'jjam-memory-sounds';`,
   `var PREFIX = 'jjam-memory-';`. activate 는 `k.startsWith(PREFIX) && k !== CACHE && k !== SOUNDS` 만 지운다.
 - 게임 상수(`js/stages.js`): 15단계, 목숨 2, 다시 듣기 문장마다 1번, 순위판 10, 이름 6자, 정답 보임 2000ms, 선생님 단추 3000ms,
