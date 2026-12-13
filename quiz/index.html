@@ -1477,5 +1477,86 @@
       });
     }
   </script>
+  <script>
+  /* 익명 사용 통계(2026-12-13) — 모아보기(home/index.html)와 같은 곳에 같은 모양으로 보낸다.
+     일일 방문 수·재방문 비율·머문 시간만 센다. 이름·계정·IP 는 저장하지 않는다.
+     받는 곳은 통계 전용 Supabase(jjam-analytics)의 events 표이고, 이 열쇠로는 **쓰기만** 된다.
+     실제 주소(shway81-droid.github.io/jjam-quiz/)에서만 보낸다 — 로컬·PR 검사·자동 브라우저는 세지 않는다.
+
+     게임과 같은 모양 — 퀴즈는 이 첫 화면과 퀴즈 페이지들이 서로 다른 페이지라 **탭 하나를 방문 하나**로 센다:
+     방문 번호를 그 탭에만 남는 sessionStorage 에 두고, 퀴즈에서 돌아와도 같은 방문으로 친다(30분 넘게 비면 새 방문).
+     머문 시간은 처음 연 때부터 마지막으로 첫 화면을 떠난 때까지라 그 사이 퀴즈 시간이 들어간다.
+     퀴즈에서 바로 탭을 닫으면 마지막 퀴즈 시간은 빠진다(퀴즈 페이지에는 넣지 않았다).
+     무엇이 실패해도 조용히 넘어간다. 화면에는 영향이 없다. */
+  (function () {
+    try {
+      if (location.hostname !== 'shway81-droid.github.io' || location.pathname.indexOf('/jjam-quiz/') !== 0 || navigator.webdriver) return;
+      var ENDPOINT = 'https://whynmjgkdvdwqhztyojm.supabase.co/rest/v1/events';
+      var KEY = 'sb_publishable_uqDEP8KLALiIPfjYiiX9Eg_e1mcQD3s';
+      var APP = 'quiz';
+      var VISIT_KEY = 'jjam-quiz-visit';   // 같은 주소의 다른 사이트와 겹치지 않는 이름
+      var IDLE_MS = 30 * 60 * 1000;
+      var uuid = function () {
+        if (crypto.randomUUID) return crypto.randomUUID();
+        var b = crypto.getRandomValues(new Uint8Array(16));
+        b[6] = (b[6] & 15) | 64; b[8] = (b[8] & 63) | 128;
+        var h = Array.prototype.map.call(b, function (x) { return (x + 256).toString(16).slice(1); }).join('');
+        return h.slice(0, 8) + '-' + h.slice(8, 12) + '-' + h.slice(12, 16) + '-' + h.slice(16, 20) + '-' + h.slice(20);
+      };
+      var device;
+      try {
+        device = localStorage.getItem('jjam-device-id');
+        if (!device) { device = uuid(); localStorage.setItem('jjam-device-id', device); }
+      } catch (e) { device = uuid(); }
+      var send = function (event, sec) {
+        try {
+          fetch(ENDPOINT, {
+            method: 'POST',
+            keepalive: true,
+            headers: { apikey: KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+            body: JSON.stringify({ app: APP, event: event, device_id: device, session_id: visit.id, duration_sec: sec }),
+          }).catch(function () {});
+        } catch (e) {}
+      };
+      var save = function () {
+        try { sessionStorage.setItem(VISIT_KEY, JSON.stringify(visit)); } catch (e) {}
+      };
+      var visit = null;
+      /* 이어 가는 방문이 있으면 그대로, 없거나 30분 넘게 비었으면 새 방문을 연다 */
+      var touch = function () {
+        var now = Date.now();
+        if (!visit) {
+          try { visit = JSON.parse(sessionStorage.getItem(VISIT_KEY) || 'null'); } catch (e) { visit = null; }
+          if (!visit || typeof visit.id !== 'string' || !(now - visit.last < IDLE_MS)) visit = null;
+        } else if (!(now - visit.last < IDLE_MS)) {
+          visit = null;
+        }
+        if (!visit) {
+          visit = { id: uuid(), start: now, last: now };
+          save();
+          send('visit', null);
+        } else {
+          visit.last = now;
+          save();
+        }
+      };
+      /* 첫 화면이 가려지거나 떠날 때마다 지금까지의 길이를 보낸다. 집계는 방문마다 가장 큰 값을 쓴다 */
+      var leave = function () {
+        if (!visit) return;
+        var now = Date.now();
+        visit.last = now;
+        save();
+        send('leave', Math.min(43200, Math.max(0, Math.round((now - visit.start) / 1000))));
+      };
+      touch();
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'hidden') leave();
+        else touch();
+      });
+      addEventListener('pagehide', leave);
+      addEventListener('pageshow', function (e) { if (e.persisted) touch(); });
+    } catch (e) {}
+  })();
+  </script>
 </body>
 </html>

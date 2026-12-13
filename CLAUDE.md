@@ -398,5 +398,11 @@ PNG 를 굽는 데는 크로미움이 필요하다(`cd game && npm ci`). `--chec
   게임에서 돌아와도 같은 방문으로 친다(30분 넘게 비면 새 방문). 머문 시간 = 처음 연 때부터 마지막으로 첫 화면을 떠난 때까지(게임 시간 포함,
   게임에서 바로 탭을 닫으면 마지막 게임 시간은 빠진다). 사용자 결정. 첫 화면이 따로 있는 사이트로 넓힐 때 이 모양을 쓴다
   — sessionStorage 이름은 사이트마다 달리 한다(github.io 아래 사이트끼리 같은 탭에서 공유된다).
-- **한국사(`history/`, 2026-12-13 셋째)** 는 한 페이지라 모아보기와 같은 모양(페이지 한 번 = 방문 하나)이다. `history/index.html` 맨 아래, `/jjam-history/` 에서만.
-- 넓히는 순서(사용자 결정 2026-12-13): 한국사 → 합주디딤돌(바깥, `ensemble-probe.onrender.com`) → 딸깍 보결(바깥) → 퀴즈 → 사진 → 나머지 한 페이지 사이트. **수업영상(`1min/`)은 넣지 않는다.**
+- **나머지 짬짬이 사이트(2026-12-13 셋째, 한 PR)** — 모아보기·게임에서 두 모양을 확인한 뒤 사용자 결정으로 한꺼번에 넣었다
+  (화면·기능을 바꾸지 않고 기록 스크립트만 붙이는 일이라). 각 사이트 `index.html` 맨 아래, 그 사이트 경로(`/<발행 저장소>/`)에서만 보낸다.
+  - 탭 하나 = 방문 하나(게임 모양): **퀴즈**(`quiz`, sessionStorage `jjam-quiz-visit`), **사진**(`photo`, `jjam-photo-visit`, 칠판 `index.html` 과 열려라 사진 `surprise/index.html` 두 쪽에 같은 것).
+  - 페이지 한 번 = 방문 하나(모아보기 모양): 한국사 `history` · 낱말 `word` · 이야기 `story` · 영상 `video` · 그리기 `draw` · 그림책 `picturebook` · 받아쓰기 `dictation` · 종이접기 `fold`.
+  - 선생님 정답 창(사진 `answer.html`·`surprise/answer.html`, 낱말 `people.html`)에는 넣지 않는다 — 같은 선생님이 새 창으로 열어 방문이 두 번 세어진다.
+  - **수업영상(`1min/`)은 넣지 않는다**(사용자 결정).
+- 바깥 사이트: 합주디딤돌(`ensemble-classroom` 저장소, `ensemble-probe.onrender.com`, 선생님 쪽 `ensemble`·학생 태블릿 `ensemble-student` 나눠 셈 — 그 저장소 PR #3),
+  딸깍 보결(`ttalkkak-bogyul`)은 저장소마다 따로 한다. 새 사이트를 만들면 처음부터 같은 스크립트를 넣는다(`APP` = 폴더 이름).
