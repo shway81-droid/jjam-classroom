@@ -62,7 +62,7 @@ export const OUTSIDE_CACHES = ['jjam-rest-', 'jjam-stretch-', 'jjamjjami-gyosil-
 // check-sites 가 가리키는 자리를 채운다(받아쓰기 계획서 부분 E·스펙 10절 등록 점검표).
 // (깜짝사진은 2026-12-07 하루 여기 있다가 사이트가 아니라 사진 안의 한 쪽 photo/surprise/ 가 되어 빠졌다.)
 export const UPCOMING = [
-  { folder: 'listen', repo: 'jjam-listen', name: '듣기', cache: 'jjam-listen-', listed: true },
+  { folder: 'memory', repo: 'jjam-memory', name: '기억력', cache: 'jjam-memory-', listed: true },
 ];
 
 // 사이트처럼 생겼지만(폴더 바로 아래 index.html 이나 sw.js) 사이트가 아닌 폴더.
