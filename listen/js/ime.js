@@ -1,7 +1,9 @@
 /* —— 두벌식 한글 조합기 [순수] ——
    전자칠판의 화면 자판(과 물리 자판)이 누른 자모를 한 글자씩 조합한다.
    표준 두벌식 오토마타: 받침 자리 겹받침, 겹모음, 모음이 오면 받침(겹받침이면 뒤 자음)이 다음 글자 첫소리로.
-   ㄱ+ㄱ 은 ㄲ 이 되지 않는다(ㄲ 은 Shift+ㄱ). ㄸ·ㅃ·ㅉ 은 받침이 못 된다. */
+   ㄱ+ㄱ 은 ㄲ 이 되지 않는다(ㄲ 은 Shift+ㄱ). ㄸ·ㅃ·ㅉ 은 받침이 못 된다.
+   커서: 커서 뒤의 글은 after 에 따로 둔다. 커서를 옮기면 조합 중인 글자를 먼저 끝낸다 — 그래서 중간에 쓴 글자가
+   뒤 글자와 섞여 조합되는 일이 없다. 지우기는 커서 앞 글자만 지운다. */
 
 import { compose } from './hangul.js';
 
@@ -20,7 +22,8 @@ const split = (table, v) => {
 };
 
 export function createComposer() {
-  let done = ''; // 조합이 끝난 글자
+  let done = ''; // 조합이 끝난 글자(커서 앞)
+  let after = ''; // 커서 뒤의 글
   let cho = '';
   let jung = '';
   let jong = '';
@@ -72,10 +75,22 @@ export function createComposer() {
   function space() { commit(); done += ' '; }
   /** 숫자처럼 조합하지 않는 글자 — 조합 중인 글자를 끝내고 그대로 붙인다(지우기는 한 글자씩). */
   function literal(ch) { commit(); done += ch; }
-  function text() { return done + render(); }
-  function clear() { done = ''; cho = jung = jong = ''; }
+  function text() { return done + render() + after; }
+  /** 커서 자리 — 앞에서부터 몇 글자 뒤인가(조합 중인 글자는 커서 앞에 있다). */
+  function caret() { return [...done].length + [...render()].length; }
+  /** 커서를 n 번째 글자 앞으로(0 = 맨 앞, 글자 수 = 맨 뒤). 넘치면 끝에 붙인다. */
+  function moveTo(n) {
+    commit();
+    const all = [...done + after];
+    const at = Math.max(0, Math.min(all.length, Math.trunc(n) || 0));
+    done = all.slice(0, at).join('');
+    after = all.slice(at).join('');
+  }
+  function left() { moveTo(caret() - 1); } // 조합 중이면 그 글자를 끝내고 그 앞에 선다
+  function right() { moveTo(caret() + 1); }
+  function clear() { done = ''; after = ''; cho = jung = jong = ''; }
 
-  return { press, backspace, space, literal, text, clear };
+  return { press, backspace, space, literal, text, caret, moveTo, left, right, clear };
 }
 
 // 물리 자판(KeyboardEvent.code) → 자모. 두벌식 표준.

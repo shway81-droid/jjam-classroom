@@ -90,3 +90,57 @@ test('숫자는 조합을 끝내고 한 글자로 붙는다', () => {
   assert.equal(type('ㅍㅔㅇㄱㅟㄴ_3ㅁㅏㄹㅣ'), '펭귄 3마리');
   assert.equal(type('ㄱㅏ12⌫'), '가1');
 });
+
+// 커서 — 중간을 고칠 때 뒤를 다 지우지 않아도 되게. '<' '>' 는 커서 옮기기, '|' 는 결과에서 커서 자리.
+function typeWithCaret(keys) {
+  const c = createComposer();
+  for (const k of keys) {
+    if (k === '<') c.left();
+    else if (k === '>') c.right();
+    else if (k === '⌫') c.backspace();
+    else if (k === '_') c.space();
+    else c.press(k);
+  }
+  const t = [...c.text()];
+  return t.slice(0, c.caret()).join('') + '|' + t.slice(c.caret()).join('');
+}
+
+const CARET_CASES = [
+  ['ㄱㅏㄴㅏ', '가나|'],
+  ['ㄱㅏㄴㅏ<', '가|나'], // 조합 중인 '나'를 끝내고 그 앞으로
+  ['ㄱㅏㄴㅏ<<', '|가나'],
+  ['ㄱㅏㄴㅏ<<<', '|가나'], // 맨 앞에서 더 가지 않는다
+  ['ㄱㅏㄴㅏ<<>>>', '가나|'], // 맨 뒤에서 더 가지 않는다
+  ['ㄱㅏㄴㅏ<⌫', '|나'], // 커서 앞 글자만 지운다
+  ['ㄱㅏㄴㅏ<ㄷㅏ', '가다|나'], // 중간에 넣는다
+  ['ㄱㅏㄴㅏ<ㄷ', '가ㄷ|나'], // 넣은 자음이 뒤 글자 '나'와 섞이지 않는다
+  ['ㄱㅏㄴㅏ<ㄴ', '가ㄴ|나'],
+  ['ㄱㅏㄴㅏ<ㄷㅏㄹ⌫⌫', '가ㄷ|나'],
+  ['ㄱㅏㄴㅏ<_', '가 |나'],
+  ['ㄱㅏ<ㄷ>ㅏ', 'ㄷ가ㅏ|'], // 옮기면 조합이 끝난다
+];
+for (const [keys, want] of CARET_CASES) {
+  test(`커서 ${keys} → ${want}`, () => assert.equal(typeWithCaret(keys), want));
+}
+
+test('커서 — 양파가 울어요 → 양파가 웃어요 (뒤를 지우지 않고 가운데만)', () => {
+  const c = createComposer();
+  for (const k of 'ㅇㅑㅇㅍㅏㄱㅏ_ㅇㅜㄹㅇㅓㅇㅛ') k === '_' ? c.space() : c.press(k);
+  c.moveTo(5); // '울' 뒤
+  c.backspace();
+  for (const k of 'ㅇㅜㅅ') c.press(k);
+  assert.equal(c.text(), '양파가 웃어요');
+  assert.equal(c.caret(), 5);
+  c.moveTo(99);
+  assert.equal(c.caret(), 7);
+  c.moveTo(-3);
+  assert.equal(c.caret(), 0);
+});
+
+test('clear 는 커서 뒤 글도 지운다', () => {
+  const c = createComposer();
+  c.press('ㄱ'); c.press('ㅏ'); c.left();
+  c.clear();
+  assert.equal(c.text(), '');
+  assert.equal(c.caret(), 0);
+});

@@ -412,6 +412,9 @@ button[disabled] { cursor: default; }
   animation: caret 1s steps(1) infinite;
 }
 @keyframes caret { 50% { opacity: 0; } }
+/* 쓰는 칸을 눌러 커서를 옮긴다 */
+#answer-box.is-typing, .name-box { cursor: text; }
+.ch { white-space: pre-wrap; }
 .typed-hint { margin-left: 0.4rem; font-size: 0.7em; font-weight: 700; color: var(--outline-variant); }
 .dev-answer { font-size: 0.85rem; font-weight: 600; color: var(--ink-soft); text-align: center; }
 
@@ -447,6 +450,9 @@ body > .kb { display: none; } /* 쓸 자리에 옮겨 붙기 전 */
 .kb-back, .kb-space, .kb-shift { background: var(--surface-high); color: var(--accent-deep); font-size: 1.25rem; }
 .kb-back svg path { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 .kb-shift svg path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.kb-nums .kb-left, .kb-nums .kb-right { color: var(--accent-deep); background: var(--surface-high); }
+.kb-left svg path, .kb-right svg path { fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.kb-nums .kb-key svg { width: 28px; height: 28px; }
 .kb-submit { background: var(--accent); color: var(--on-accent); font-size: 1.6rem; box-shadow: 0 4px 0 var(--accent-deep); }
 .kb-submit.is-down, .kb-submit:active { background: var(--accent-deep); box-shadow: 0 1px 0 var(--accent-deep); }
 .kb.is-shift .kb-shift { background: var(--accent); color: var(--on-accent); }

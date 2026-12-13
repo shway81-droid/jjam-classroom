@@ -4,6 +4,7 @@
    키 자리(KeyboardEvent.code)를 두벌식으로 읽는다.
 
    맨 위 숫자 줄(1~0)은 낮게 — 숫자는 조합하지 않고 한 글자로 붙는다(설계 5절 규칙 4, 숫자로 쓴 답은 alt 로 맞힌다).
+   숫자 줄 끝의 ◀ ▶ 는 커서 옮기기(실제 키보드는 ← →). 쓰는 칸을 눌러도 커서가 옮겨 간다(app.js).
    [윗글쇠]는 한 글자만 — 쌍자음·ㅒ·ㅖ 하나를 누르면 풀리고, 다시 누르면 그냥 풀린다.
    잠겨 있으면(소리가 나는 동안·대화상자) 화면 단추도 실제 키보드도 받지 않는다 —
    실제 키보드는 기본 동작도 막지 않아 대화상자의 Enter·Esc·Tab 이 그대로 돈다. */
@@ -12,13 +13,15 @@ import { KEYMAP, SHIFT_KEYMAP } from './ime.js';
 
 // 화면 줄 — 실제 두벌식 자판의 키 자리 순서. w 는 너비(자모 단추 = 1).
 const ROWS = [
-  [...'1234567890'].map((d) => ({ digit: d })),
+  [...'1234567890'].map((d) => ({ digit: d })).concat([{ gap: 0.3 }, { act: 'left', w: 0.8 }, { act: 'right', w: 0.8 }]),
   [...'QWERTYUIOP'].map((k) => ({ code: `Key${k}` })).concat([{ act: 'back', w: 1.6 }]),
   [{ gap: 0.35 }, ...[...'ASDFGHJKL'].map((k) => ({ code: `Key${k}` })), { gap: 0.45 }, { act: 'submit', w: 1.8 }],
   [{ act: 'shift', w: 1.6 }, ...[...'ZXCVBNM'].map((k) => ({ code: `Key${k}` })), { act: 'space', w: 3 }],
 ];
 
 const SVG_SHIFT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 3.5 13H8v6.5h8V13h4.5z"/></svg>';
+const SVG_LEFT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>';
+const SVG_RIGHT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>';
 const SVG_BACK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h11v14H9l-6-7z"/><path d="m12 9.5 5 5M17 9.5l-5 5"/></svg>';
 
 const LABEL = {
@@ -26,13 +29,16 @@ const LABEL = {
   submit: { html: '<span>제출</span>', aria: '제출' },
   shift: { html: SVG_SHIFT, aria: '윗글쇠 — 쌍자음' },
   space: { html: '<span>띄어쓰기</span>', aria: '띄어쓰기' },
+  left: { html: SVG_LEFT, aria: '커서를 왼쪽으로' },
+  right: { html: SVG_RIGHT, aria: '커서를 오른쪽으로' },
 };
 
 /**
  * @param {HTMLElement} el 자판을 그릴 자리
- * @param {{onJamo:(j:string)=>void, onDigit?:(d:string)=>void, onBackspace:()=>void, onSpace:()=>void, onSubmit:()=>void}} h
+ * @param {{onJamo:(j:string)=>void, onDigit?:(d:string)=>void, onBackspace:()=>void, onSpace:()=>void, onSubmit:()=>void,
+ *   onMove?:(dir:'left'|'right')=>void}} h
  */
-export function mountKeyboard(el, { onJamo, onDigit = () => {}, onBackspace, onSpace, onSubmit }) {
+export function mountKeyboard(el, { onJamo, onDigit = () => {}, onBackspace, onSpace, onSubmit, onMove = () => {} }) {
   let locked = false;
   let shift = false;
   const jamoKeys = []; // [code, button]
@@ -101,6 +107,7 @@ export function mountKeyboard(el, { onJamo, onDigit = () => {}, onBackspace, onS
     if (name === 'back') onBackspace();
     else if (name === 'space') onSpace();
     else if (name === 'submit') onSubmit();
+    else if (name === 'left' || name === 'right') onMove(name);
   }
 
   // 화면 단추 — 누르는 순간(pointerdown) 받는다. 빠르게 치는 손가락을 놓치지 않고, 포커스도 옮기지 않는다.
@@ -133,6 +140,9 @@ export function mountKeyboard(el, { onJamo, onDigit = () => {}, onBackspace, onS
     } else if (e.code === 'Space') {
       e.preventDefault();
       if (!e.repeat) onSpace();
+    } else if (e.code === 'ArrowLeft' || e.code === 'ArrowRight') {
+      e.preventDefault();
+      onMove(e.code === 'ArrowLeft' ? 'left' : 'right');
     } else if (e.code === 'Enter' || e.code === 'NumpadEnter') {
       e.preventDefault();
       if (!e.repeat) onSubmit(); // 누르고 있어도 한 번만 낸다
@@ -146,6 +156,7 @@ export function mountKeyboard(el, { onJamo, onDigit = () => {}, onBackspace, onS
   paint();
 
   return {
+    isLocked: () => locked,
     setLocked(b) {
       locked = !!b;
       if (locked) shift = false;
