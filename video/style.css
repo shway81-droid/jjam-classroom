@@ -110,7 +110,8 @@ body {
 .topbar .jjam-switch-btn:not(.is-home) span { display: none; }
 .topbar .jjam-switch-btn:not(.is-home) { padding: 6px; }
 /* 2026-12-12 한국사를 더해 아이콘이 열하나가 되자 1141~1150px 에서 2~11px 넘쳐 1140 → 1170 으로 올렸다(1171px 에서 여유 약 20px). */
-@media (max-width: 1170px) {
+/* 2026-12-13 기억력을 더해 아이콘이 열둘이 되자 1171~1180px 에서 막대 밖으로 넘쳐 1170 → 1190 으로 올렸다. */
+@media (max-width: 1190px) {
   .topbar .jjam-switch-btn:not(.is-home), .topbar .jjam-switch-sep { display: none; }
 }
 

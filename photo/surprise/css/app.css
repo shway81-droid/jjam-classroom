@@ -78,7 +78,8 @@ kbd {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  /* 2026-12-13 바로가기 아이콘이 열둘이 되자 1141px·1281~1599px 에서 '전체 보기'가 띠 밖으로 1~2px 나가 1rem → 0.5rem */
+  gap: 0.5rem;
   width: calc(100% - 2 * var(--gutter));
   max-width: calc(var(--maxw) - 2 * var(--gutter));
   margin: 0 auto;
