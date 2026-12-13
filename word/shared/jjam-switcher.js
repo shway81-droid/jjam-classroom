@@ -14,7 +14,7 @@
      <div class="jjam-switch" data-site="game"></div>
      <script src="shared/jjam-switcher.js" defer></script>
 
-   data-site 는 "지금 있는 곳"이다(game | quiz | video | story | word | 1min | draw | picturebook | photo | dictation | fold | history).
+   data-site 는 "지금 있는 곳"이다(game | quiz | video | story | word | 1min | draw | picturebook | photo | dictation | fold | history | memory).
    그 항목은 빠지고 SITES 의 나머지가 그려진 뒤, 맨 끝에 '전체 보기'(모아보기)가 붙는다.
 
    이 파일은 여섯 저장소에서 글자 하나까지 같아야 한다.
@@ -30,13 +30,13 @@
   // label — 화면에 보이는 이름. 폭을 맞추려고 띄어쓰기를 넣지 않았다.
   // go    — 화면 낭독기가 읽는 문장. 조사(으로/로)가 이름마다 달라 통째로 적는다.
   //
-  // 헤더에 거는 것은 **열하나**다 — 게임·퀴즈·영상·이야기·낱말·사진·그리기·그림책·받아쓰기·종이접기·한국사.
+  // 헤더에 거는 것은 **열둘**이다 — 게임·퀴즈·영상·이야기·낱말·사진·그리기·그림책·받아쓰기·종이접기·한국사·기억력.
   // 수업영상(1min, 옛 1분사회)은 발행은 계속하지만 2026-11-24 바로가기·모아보기 카드에서 뺐다(사용자 요청).
   // 수업영상 사이트 안에서는 여전히 나머지 아홉 + '전체 보기'가 보인다. 되살릴 때는 아래 한 벌을 SITES 에 다시 넣는다
   // (아이콘은 ART['1min'] 에 그대로 있다).
   //   { key: '1min',  label: '짬짬이수업영상', go: '짬짬이 수업영상으로 가기',
   //     url: 'https://shway81-droid.github.io/jjam-1min/' },
-  // (그리기는 2026-10-01, 그림책은 2026-11-14, 사진은 2026-12-01, 받아쓰기는 2026-12-07, 종이접기·한국사는 2026-12-12 에 더했다.) 쉼·스트레칭은 저장소는 있지만 아직 작업 중이라 넣지 않는다.
+  // (그리기는 2026-10-01, 그림책은 2026-11-14, 사진은 2026-12-01, 받아쓰기는 2026-12-07, 종이접기·한국사는 2026-12-12, 기억력은 2026-12-13 에 더했다.) 쉼·스트레칭은 저장소는 있지만 아직 작업 중이라 넣지 않는다.
   // (완성되면 여기에 한 벌씩 더하면 된다.)
   //
   // 나중에 쉼을 걸 때는 아래 한 벌만 되살리면 된다(아이콘은 ART.rest 에 그대로 있다).
@@ -64,7 +64,9 @@
     { key: 'fold', label: '짬짬이종이접기', go: '짬짬이 종이접기로 가기',
       url: 'https://shway81-droid.github.io/jjam-fold/' },
     { key: 'history', label: '짬짬이한국사', go: '짬짬이 한국사로 가기',
-      url: 'https://shway81-droid.github.io/jjam-history/' }
+      url: 'https://shway81-droid.github.io/jjam-history/' },
+    { key: 'memory', label: '짬짬이기억력', go: '짬짬이 기억력으로 가기',
+      url: 'https://shway81-droid.github.io/jjam-memory/' }
   ];
 
   // 맨 끝의 '전체 보기' — 짬짬이 사이트를 모두 모은 모아보기(짬짬이 교실, 2026-10-01).
@@ -161,6 +163,13 @@
       '<rect x="62" y="65" width="6" height="21" fill="#FFFFFF"/>' +
       '<rect x="34" y="68" width="22" height="18" rx="2" fill="#FFFFFF" opacity=".55"/>' +
       '<rect x="14" y="86" width="62" height="5" rx="2" fill="#FFFFFF"/>' + BADGE,
+    // jjam-memory 의 favicon.svg 와 같은 귀와 소리 물결(2026-12-13). 배지 자리를 비우려고 왼쪽 아래에 둔다.
+    memory:
+      '<rect width="100" height="100" rx="24" fill="#B5179E"/>' +
+      '<path d="M30 50c0-12 8.5-20 19-20s19 8 19 19c0 8-4.5 12-8.5 15.5S54 71 54 76c0 6-5 10-10.5 10S34 82 33 77" ' +
+      'fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>' +
+      '<path d="M41 51c0-5 3.5-8.5 8-8.5s8 3.5 8 8c0 4-3 6-6 8" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>' +
+      '<path d="M19 44c-3 6-3 13 0 19M10 38c-5 10-5 21 0 31" fill="none" stroke="#FFD34D" stroke-width="5" stroke-linecap="round"/>' + BADGE,
     // 모아보기(짬짬이 교실) 로고 — home/favicon.svg 와 같은 그림. 흰 타일이라 네이비 헤더 위에서 구분된다.
     home:
       '<rect width="100" height="100" rx="24" fill="#FFFFFF"/>' +
@@ -207,11 +216,14 @@
     /* 좁은 화면(태블릿·휴대폰) — 자매 사이트 아이콘은 접고 '전체 보기' 하나만 남긴다.
        예전에는 이름만 숨기고 아이콘 줄을 남겼는데(720 → 820px), 그 줄이 헤더를 밀어
        영상(768~1024px)·1분사회(390px)의 제목과 버튼 글자가 세로로 눌려 있었다.
-       모아보기에서 한 번 더 누르면 어디든 갈 수 있으니 여기서는 한 칸으로 줄인다(2026-10-01). */
-    '@media (max-width:1100px){.jjam-switch-btn:not(.is-home),.jjam-switch-sep{display:none}}',
+       모아보기에서 한 번 더 누르면 어디든 갈 수 있으니 여기서는 한 칸으로 줄인다(2026-10-01).
+       2026-12-13 아이콘이 열둘이 되자 1101~1140px 에서 게임 부제가 두 줄로 눌리고 열려라 사진이 가로로 넘쳐 1100 → 1140 으로 올렸다. */
+    '@media (max-width:1140px){.jjam-switch-btn:not(.is-home),.jjam-switch-sep{display:none}}',
     /* 중간 폭 — 아이콘은 두고 이름만 숨긴다(영상 960~1280px 에서 이름까지 두면 헤더가 눌렸다).
-       '전체 보기'는 어느 폭에서나 이름을 단다 — 그림만으로는 무엇인지 모른다. */
-    '@media (max-width:1280px){.jjam-switch-btn:not(.is-home) span{display:none}',
+       '전체 보기'는 어느 폭에서나 이름을 단다 — 그림만으로는 무엇인지 모른다.
+       2026-12-13 기억력을 더해 아이콘이 열둘이 되자, 이름까지 두면 1281px 에서 게임 부제가, 1599px 까지
+       이야기·그리기 부제가(헤더 폭이 묶여 있다) 두 줄로 눌려 1280 → 1599 로 올렸다. 마우스를 올리면 이름 풍선이 뜬다. */
+    '@media (max-width:1599px){.jjam-switch-btn:not(.is-home) span{display:none}',
     '.jjam-switch-btn:not(.is-home){padding:6px}}'
   ].join('');
 
