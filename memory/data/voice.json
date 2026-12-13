@@ -1,0 +1,2424 @@
+{
+ "version": 1,
+ "credit": "AI 음성 — VoxCPM2(OpenBMB, Apache-2.0) · VoiceStudio",
+ "clips": {
+  "s01-01": {
+   "file": "audio/s01-01-0e5eebabd9.mp3",
+   "dur": 1.62,
+   "take": 0,
+   "heard": "양파가 울어요.",
+   "build_hash": "a14e8798f1",
+   "text_hash": "e1a05c571f"
+  },
+  "s01-02": {
+   "file": "audio/s01-02-545044641e.mp3",
+   "dur": 1.92,
+   "take": 0,
+   "heard": "소가 스키 탄다.",
+   "build_hash": "31dd6ba185",
+   "text_hash": "23b2bf07ca"
+  },
+  "s01-03": {
+   "file": "audio/s01-03-183daf89cd.mp3",
+   "dur": 1.6,
+   "take": 0,
+   "heard": "쥐가 체조예요.",
+   "build_hash": "e707ec2057",
+   "text_hash": "85d3b8eecb"
+  },
+  "s01-04": {
+   "file": "audio/s01-04-a730813bba.mp3",
+   "dur": 1.62,
+   "take": 1,
+   "heard": "책이 하품해요.",
+   "build_hash": "11f3fe8b19",
+   "text_hash": "8e83de8e4e"
+  },
+  "s01-05": {
+   "file": "audio/s01-05-ac425d5322.mp3",
+   "dur": 1.6,
+   "take": 0,
+   "heard": "공이 도망간다.",
+   "build_hash": "6e4d3c1fa1",
+   "text_hash": "68e230e616"
+  },
+  "s01-06": {
+   "file": "audio/s01-06-4b77271725.mp3",
+   "dur": 1.78,
+   "take": 0,
+   "heard": "해가 늦잠 잤다.",
+   "build_hash": "3fd7efcc10",
+   "text_hash": "2f507a84e6"
+  },
+  "s01-07": {
+   "file": "audio/s01-07-10b693047c.mp3",
+   "dur": 1.66,
+   "take": 0,
+   "heard": "당근이 화났다.",
+   "build_hash": "669c216f54",
+   "text_hash": "f5d66d6cb2"
+  },
+  "s01-08": {
+   "file": "audio/s01-08-9024e4b162.mp3",
+   "dur": 1.74,
+   "take": 0,
+   "heard": "양말이 노래해요.",
+   "build_hash": "0c686a61bc",
+   "text_hash": "2cbba43abc"
+  },
+  "s01-09": {
+   "file": "audio/s01-09-ce6632635b.mp3",
+   "dur": 1.8,
+   "take": 0,
+   "heard": "물개가 트림했다.",
+   "build_hash": "29507aa4ef",
+   "text_hash": "6f99645dd2"
+  },
+  "s01-10": {
+   "file": "audio/s01-10-7031bd2981.mp3",
+   "dur": 1.74,
+   "take": 0,
+   "heard": "김밥이 수영해요.",
+   "build_hash": "4411207ca5",
+   "text_hash": "73a914ab5b"
+  },
+  "s01-11": {
+   "file": "audio/s01-11-ca0cd75010.mp3",
+   "dur": 1.74,
+   "take": 0,
+   "heard": "오징어가 춤춘다.",
+   "build_hash": "266d021ece",
+   "text_hash": "4b5a7bac83"
+  },
+  "s01-12": {
+   "file": "audio/s01-12-9cbfc8098a.mp3",
+   "dur": 1.84,
+   "take": 0,
+   "heard": "상어가 양치예요.",
+   "build_hash": "6535064cb4",
+   "text_hash": "7647b79fe7"
+  },
+  "s01-13": {
+   "file": "audio/s01-13-540fafa540.mp3",
+   "dur": 1.76,
+   "take": 0,
+   "heard": "달팽이가 달려요.",
+   "build_hash": "76bc45f6ca",
+   "text_hash": "088f1e9102"
+  },
+  "s01-14": {
+   "file": "audio/s01-14-47ce962803.mp3",
+   "dur": 1.78,
+   "take": 0,
+   "heard": "개가 똑바로 간다.",
+   "build_hash": "a58822c720",
+   "text_hash": "fc65334951"
+  },
+  "s01-15": {
+   "file": "audio/s01-15-9fa812300a.mp3",
+   "dur": 2.18,
+   "take": 0,
+   "heard": "감자가 줄넘기예요.",
+   "build_hash": "d5dada7024",
+   "text_hash": "af14da5c29"
+  },
+  "s01-16": {
+   "file": "audio/s01-16-9591e85b13.mp3",
+   "dur": 2.0,
+   "take": 0,
+   "heard": "우산이 재채기했다.",
+   "build_hash": "b6f3cfc628",
+   "text_hash": "39c6454a2a"
+  },
+  "s01-17": {
+   "file": "audio/s01-17-c17e97e4a8.mp3",
+   "dur": 1.84,
+   "take": 0,
+   "heard": "지렁이가 윙크한다.",
+   "build_hash": "bb27765fa9",
+   "text_hash": "334acbd817"
+  },
+  "s01-18": {
+   "file": "audio/s01-18-3ce5afbec9.mp3",
+   "dur": 2.02,
+   "take": 0,
+   "heard": "자동차가 코를 곤다.",
+   "build_hash": "6d8a66ff64",
+   "text_hash": "bce6abc625"
+  },
+  "s01-19": {
+   "file": "audio/s01-19-1041f73061.mp3",
+   "dur": 2.22,
+   "take": 0,
+   "heard": "칠판이 깔깔 웃는다.",
+   "build_hash": "297ef3f853",
+   "text_hash": "27f77af3e6"
+  },
+  "s01-20": {
+   "file": "audio/s01-20-7c58f65da3.mp3",
+   "dur": 2.14,
+   "take": 0,
+   "heard": "주전자가 헤엄친다.",
+   "build_hash": "ceb0d70497",
+   "text_hash": "6d36d1e73a"
+  },
+  "s02-01": {
+   "file": "audio/s02-01-b91728013a.mp3",
+   "dur": 1.94,
+   "take": 0,
+   "heard": "만두가 박수를 친다.",
+   "build_hash": "8f4bdcaa5c",
+   "text_hash": "4dcf99dd28"
+  },
+  "s02-02": {
+   "file": "audio/s02-02-51d9b36436.mp3",
+   "dur": 2.02,
+   "take": 0,
+   "heard": "개미가 역끼를 든다.",
+   "build_hash": "b4f786c5ef",
+   "text_hash": "f8e5c91fab"
+  },
+  "s02-03": {
+   "file": "audio/s02-03-4830949a52.mp3",
+   "dur": 2.02,
+   "take": 0,
+   "heard": "라면이 목욕을 한다.",
+   "build_hash": "c74fdb83b3",
+   "text_hash": "019335e891"
+  },
+  "s02-04": {
+   "file": "audio/s02-04-ade914beb4.mp3",
+   "dur": 2.02,
+   "take": 0,
+   "heard": "모기가 노래방 간다.",
+   "build_hash": "c4be926546",
+   "text_hash": "472bd2b2fb"
+  },
+  "s02-05": {
+   "file": "audio/s02-05-d1f29d79d1.mp3",
+   "dur": 2.14,
+   "take": 0,
+   "heard": "곰이 물구나무 선다.",
+   "build_hash": "10d6ac907a",
+   "text_hash": "05c63e596c"
+  },
+  "s02-06": {
+   "file": "audio/s02-06-4718fffe8d.mp3",
+   "dur": 2.1,
+   "take": 0,
+   "heard": "판다가 부채질한다.",
+   "build_hash": "daebc97b71",
+   "text_hash": "8bc3a8298d"
+  },
+  "s02-07": {
+   "file": "audio/s02-07-68947d753e.mp3",
+   "dur": 1.9,
+   "take": 0,
+   "heard": "거북이가 썰매 탄다.",
+   "build_hash": "4df88a6e76",
+   "text_hash": "1b1bd62147"
+  },
+  "s02-08": {
+   "file": "audio/s02-08-26aff2b3c8.mp3",
+   "dur": 2.2,
+   "take": 0,
+   "heard": "기린이 숨바꼭질한다.",
+   "build_hash": "8c39bb7fcb",
+   "text_hash": "a72c5f52e3"
+  },
+  "s02-09": {
+   "file": "audio/s02-09-88ffff5085.mp3",
+   "dur": 2.18,
+   "take": 0,
+   "heard": "냄비가 휘파람을 분다.",
+   "build_hash": "6d106afb92",
+   "text_hash": "e268f09535"
+  },
+  "s02-10": {
+   "file": "audio/s02-10-06bfc0fa17.mp3",
+   "dur": 2.06,
+   "take": 0,
+   "heard": "바나나가 미끄러졌다.",
+   "build_hash": "7328c2ee00",
+   "text_hash": "33fc615d56"
+  },
+  "s02-11": {
+   "file": "audio/s02-11-dbbdb6803c.mp3",
+   "dur": 2.22,
+   "take": 0,
+   "heard": "코끼리가 코를 풀었다.",
+   "build_hash": "44603b42ea",
+   "text_hash": "22bd634047"
+  },
+  "s02-12": {
+   "file": "audio/s02-12-ecc66db5e1.mp3",
+   "dur": 2.46,
+   "take": 0,
+   "heard": "식빵이 일광욕을 한다.",
+   "build_hash": "241f1a29a8",
+   "text_hash": "600796130d"
+  },
+  "s02-13": {
+   "file": "audio/s02-13-155d4743d5.mp3",
+   "dur": 2.08,
+   "take": 0,
+   "heard": "눈사람이 땀을 흘린다.",
+   "build_hash": "c8bdff5245",
+   "text_hash": "7e0ac69761"
+  },
+  "s02-14": {
+   "file": "audio/s02-14-e0d96aa3d8.mp3",
+   "dur": 2.04,
+   "take": 0,
+   "heard": "햄스터가 요가를 한다.",
+   "build_hash": "26a1c5fa68",
+   "text_hash": "fb1c47ee1f"
+  },
+  "s02-15": {
+   "file": "audio/s02-15-fda9f35cc2.mp3",
+   "dur": 2.3,
+   "take": 0,
+   "heard": "다람쥐가 코딱지를 판다.",
+   "build_hash": "659a9a5975",
+   "text_hash": "a46e5b45fa"
+  },
+  "s02-16": {
+   "file": "audio/s02-16-ea099b82ab.mp3",
+   "dur": 2.46,
+   "take": 0,
+   "heard": "돌멩이가 기지개를 켠다.",
+   "build_hash": "e7519056fb",
+   "text_hash": "4406856828"
+  },
+  "s02-17": {
+   "file": "audio/s02-17-98631bb1f7.mp3",
+   "dur": 2.5,
+   "take": 0,
+   "heard": "선풍기가 감기에 걸렸다.",
+   "build_hash": "437c5b441e",
+   "text_hash": "ee004e8f62"
+  },
+  "s02-18": {
+   "file": "audio/s02-18-ce919fb938.mp3",
+   "dur": 2.46,
+   "take": 0,
+   "heard": "고슴도치가 풍선을 분다.",
+   "build_hash": "6b504a2405",
+   "text_hash": "eb2adacc4b"
+  },
+  "s02-19": {
+   "file": "audio/s02-19-0806940049.mp3",
+   "dur": 2.32,
+   "take": 0,
+   "heard": "생쥐가 고양이를 쫓는다.",
+   "build_hash": "9cc7c8ed2c",
+   "text_hash": "1f1bc2a7dd"
+  },
+  "s02-20": {
+   "file": "audio/s02-20-a320320641.mp3",
+   "dur": 2.24,
+   "take": 0,
+   "heard": "개구리가 우산을 팔아요.",
+   "build_hash": "9d479e21b7",
+   "text_hash": "fd5864ed29"
+  },
+  "s03-01": {
+   "file": "audio/s03-01-42bb46be59.mp3",
+   "dur": 2.5,
+   "take": 0,
+   "heard": "옆집 할머니가 공을 찬다.",
+   "build_hash": "575992bea8",
+   "text_hash": "d1972053d1"
+  },
+  "s03-02": {
+   "file": "audio/s03-02-ca4cde1fec.mp3",
+   "dur": 2.42,
+   "take": 0,
+   "heard": "수박이 미끄럼틀을 탄다.",
+   "build_hash": "55eefff165",
+   "text_hash": "6b8fcc253f"
+  },
+  "s03-03": {
+   "file": "audio/s03-03-24edc208a3.mp3",
+   "dur": 2.24,
+   "take": 0,
+   "heard": "구름이 솜사탕을 먹었다.",
+   "build_hash": "acd34040aa",
+   "text_hash": "9c3dde5070"
+  },
+  "s03-04": {
+   "file": "audio/s03-04-1ab25d4821.mp3",
+   "dur": 2.18,
+   "take": 0,
+   "heard": "딸기가 수영복을 입었다.",
+   "build_hash": "e7608941bc",
+   "text_hash": "b96b0b7272"
+  },
+  "s03-05": {
+   "file": "audio/s03-05-31c596e6f9.mp3",
+   "dur": 2.18,
+   "take": 0,
+   "heard": "국자가 운동장을 달린다.",
+   "build_hash": "c0da881dc4",
+   "text_hash": "356bb0e2ce"
+  },
+  "s03-06": {
+   "file": "audio/s03-06-5279c02984.mp3",
+   "dur": 2.32,
+   "take": 0,
+   "heard": "신발이 혼자 산책을 간다.",
+   "build_hash": "774e996d64",
+   "text_hash": "ffa04b3ca7"
+  },
+  "s03-07": {
+   "file": "audio/s03-07-b8eb656e44.mp3",
+   "dur": 2.66,
+   "take": 0,
+   "heard": "기차가 하품을 길게 했다.",
+   "build_hash": "1ea6cc0b0b",
+   "text_hash": "402a976ee6"
+  },
+  "s03-08": {
+   "file": "audio/s03-08-08a79d9107.mp3",
+   "dur": 2.36,
+   "take": 0,
+   "heard": "하늘에서 떡볶이가 내린다.",
+   "build_hash": "453e78165e",
+   "text_hash": "eb867c0856"
+  },
+  "s03-09": {
+   "file": "audio/s03-09-144f2b1991.mp3",
+   "dur": 2.52,
+   "take": 0,
+   "heard": "가방에서 방귀 소리가 났다.",
+   "build_hash": "aa6f3ca22f",
+   "text_hash": "0b7dfee2d2"
+  },
+  "s03-10": {
+   "file": "audio/s03-10-628c2919af.mp3",
+   "dur": 2.46,
+   "take": 0,
+   "heard": "물고기가 피아노를 배운다.",
+   "build_hash": "9a7d15ff46",
+   "text_hash": "cbc408d869"
+  },
+  "s03-11": {
+   "file": "audio/s03-11-0bf0380ce3.mp3",
+   "dur": 2.52,
+   "take": 0,
+   "heard": "바닷가재가 손톱을 깎는다.",
+   "build_hash": "104af26caf",
+   "text_hash": "73a5e461dd"
+  },
+  "s03-12": {
+   "file": "audio/s03-12-1a0280a48f.mp3",
+   "dur": 2.58,
+   "take": 0,
+   "heard": "배추가 김치가 되기 싫대요.",
+   "build_hash": "a109608525",
+   "text_hash": "178b23769d"
+  },
+  "s03-13": {
+   "file": "audio/s03-13-6b780eaf48.mp3",
+   "dur": 2.58,
+   "take": 0,
+   "heard": "밥솥이 밥 대신 노래를 한다.",
+   "build_hash": "6790ee77ec",
+   "text_hash": "8929d5d15e"
+  },
+  "s03-14": {
+   "file": "audio/s03-14-6359beb303.mp3",
+   "dur": 2.28,
+   "take": 0,
+   "heard": "바람이 내 모자를 쓰고 갔다.",
+   "build_hash": "9fd21ce961",
+   "text_hash": "c85a15ee0d"
+  },
+  "s03-15": {
+   "file": "audio/s03-15-7ec4a52680.mp3",
+   "dur": 2.5,
+   "take": 0,
+   "heard": "비둘기가 지하철에서 졸았다.",
+   "build_hash": "76c6f549d0",
+   "text_hash": "598ba5816a"
+  },
+  "s03-16": {
+   "file": "audio/s03-16-93c6a51651.mp3",
+   "dur": 2.88,
+   "take": 0,
+   "heard": "화분이 밤마다 몰래 춤을 춘다.",
+   "build_hash": "bf5405c860",
+   "text_hash": "186c551fbf"
+  },
+  "s03-17": {
+   "file": "audio/s03-17-6fa6ad8e48.mp3",
+   "dur": 2.74,
+   "take": 0,
+   "heard": "여우가 당근 주스를 팔고 있다.",
+   "build_hash": "41178ed874",
+   "text_hash": "6ecf6a04f2"
+  },
+  "s03-18": {
+   "file": "audio/s03-18-445b910aa8.mp3",
+   "dur": 2.68,
+   "take": 0,
+   "heard": "지우개가 연필한테 화를 냈다.",
+   "build_hash": "21ba3ecf82",
+   "text_hash": "e0f8fe4b00"
+  },
+  "s03-19": {
+   "file": "audio/s03-19-2b847ef29a.mp3",
+   "dur": 2.82,
+   "take": 0,
+   "heard": "코알라가 나무에서 코를 곤다.",
+   "build_hash": "83c258c4f4",
+   "text_hash": "774790928e"
+  },
+  "s03-20": {
+   "file": "audio/s03-20-0210fd1923.mp3",
+   "dur": 2.6,
+   "take": 0,
+   "heard": "젓가락이 숟가락을 업고 간다.",
+   "build_hash": "d5642c5371",
+   "text_hash": "00d0aae57e"
+  },
+  "s04-01": {
+   "file": "audio/s04-01-7d4d873a18.mp3",
+   "dur": 2.74,
+   "take": 0,
+   "heard": "칠판 지우개가 재채기를 했다.",
+   "build_hash": "5e405fa861",
+   "text_hash": "9b0de56a2e"
+  },
+  "s04-02": {
+   "file": "audio/s04-02-bdeb255166.mp3",
+   "dur": 2.76,
+   "take": 0,
+   "heard": "오늘 급식에 공룡 알이 나왔다.",
+   "build_hash": "9d98e628a1",
+   "text_hash": "29dc2135b4"
+  },
+  "s04-03": {
+   "file": "audio/s04-03-97e6fca0f1.mp3",
+   "dur": 2.58,
+   "take": 0,
+   "heard": "코끼리가 코로 리코더를 분다.",
+   "build_hash": "e1b9fc7484",
+   "text_hash": "69f141f0a7"
+  },
+  "s04-04": {
+   "file": "audio/s04-04-fc49a8a3fe.mp3",
+   "dur": 3.0,
+   "take": 0,
+   "heard": "사자가 미용실에서 파마를 해요.",
+   "build_hash": "af78b3fba9",
+   "text_hash": "c9c1636cf8"
+  },
+  "s04-05": {
+   "file": "audio/s04-05-3106b40d7c.mp3",
+   "dur": 2.54,
+   "take": 0,
+   "heard": "내 양말이 세탁기를 탈출했다.",
+   "build_hash": "89359b9811",
+   "text_hash": "87c1698ba0"
+  },
+  "s04-06": {
+   "file": "audio/s04-06-ccd78ca2a3.mp3",
+   "dur": 2.54,
+   "take": 0,
+   "heard": "미역이 바다에서 머리를 감는다.",
+   "build_hash": "d76ce49095",
+   "text_hash": "52d409df60"
+  },
+  "s04-07": {
+   "file": "audio/s04-07-90ec2bf974.mp3",
+   "dur": 2.76,
+   "take": 0,
+   "heard": "얼룩말이 줄무늬를 지우고 있다.",
+   "build_hash": "663f25a451",
+   "text_hash": "650e04042f"
+  },
+  "s04-08": {
+   "file": "audio/s04-08-98129741d6.mp3",
+   "dur": 2.88,
+   "take": 0,
+   "heard": "옆집 강아지가 내 숙제를 먹었다.",
+   "build_hash": "f71a393549",
+   "text_hash": "c1bef33479"
+  },
+  "s04-09": {
+   "file": "audio/s04-09-6e05702b16.mp3",
+   "dur": 2.76,
+   "take": 0,
+   "heard": "낙타가 사막에서 빙수를 판다.",
+   "build_hash": "32424639d2",
+   "text_hash": "2c9aa16e35"
+  },
+  "s04-10": {
+   "file": "audio/s04-10-aa4ac9f2fc.mp3",
+   "dur": 3.02,
+   "take": 0,
+   "heard": "비오는 날 지렁이가 우산을 샀다.",
+   "build_hash": "2229d0332b",
+   "text_hash": "dc3ac5bc9f"
+  },
+  "s04-11": {
+   "file": "audio/s04-11-d6055706cd.mp3",
+   "dur": 3.04,
+   "take": 0,
+   "heard": "교장선생님이 훌라후프를 돌린다.",
+   "build_hash": "cf1505dda5",
+   "text_hash": "e20471f56e"
+  },
+  "s04-12": {
+   "file": "audio/s04-12-5805de40a4.mp3",
+   "dur": 2.92,
+   "take": 0,
+   "heard": "다람쥐가 도토리를 은행에 맡겼다.",
+   "build_hash": "523d3fadb2",
+   "text_hash": "924af929cf"
+  },
+  "s04-13": {
+   "file": "audio/s04-13-bd19fe51ea.mp3",
+   "dur": 3.06,
+   "take": 0,
+   "heard": "고구마가 소파에 누워 만화를 본다.",
+   "build_hash": "036d5a5f7d",
+   "text_hash": "3b74bdaf65"
+  },
+  "s04-14": {
+   "file": "audio/s04-14-c9d9ee4658.mp3",
+   "dur": 3.16,
+   "take": 0,
+   "heard": "모기가 내 귀에 대고 노래를 불렀다.",
+   "build_hash": "2f6e63747e",
+   "text_hash": "cc59f872cf"
+  },
+  "s04-15": {
+   "file": "audio/s04-15-f21c0821fb.mp3",
+   "dur": 3.18,
+   "take": 0,
+   "heard": "버스 정류장에 북극곰이 줄을 섰다.",
+   "build_hash": "da75207270",
+   "text_hash": "f5c5f266ab"
+  },
+  "s04-16": {
+   "file": "audio/s04-16-80394aae3d.mp3",
+   "dur": 2.68,
+   "take": 0,
+   "heard": "토끼가 거북이에게 달리기를 배운다.",
+   "build_hash": "751575a5f4",
+   "text_hash": "cd2f5fa101"
+  },
+  "s04-17": {
+   "file": "audio/s04-17-9ef8e9af6c.mp3",
+   "dur": 3.16,
+   "take": 0,
+   "heard": "우리 반 어항 속 금붕어가 트림을 했다.",
+   "build_hash": "6232d004fa",
+   "text_hash": "aabf62bb87"
+  },
+  "s04-18": {
+   "file": "audio/s04-18-516bdfa38d.mp3",
+   "dur": 2.9,
+   "take": 0,
+   "heard": "구름 위에서 양들이 술래잡기를 한다.",
+   "build_hash": "c73bbef981",
+   "text_hash": "529a753147"
+  },
+  "s04-19": {
+   "file": "audio/s04-19-070e01414c.mp3",
+   "dur": 3.04,
+   "take": 0,
+   "heard": "냉장고를 열었더니 펭귄이 인사했다.",
+   "build_hash": "d4d7cf47d4",
+   "text_hash": "896b17e10a"
+  },
+  "s04-20": {
+   "file": "audio/s04-20-ebbe0fd732.mp3",
+   "dur": 3.22,
+   "take": 0,
+   "heard": "밤이 되면 인형들이 몰래 파티를 연다.",
+   "build_hash": "b66dc94725",
+   "text_hash": "7cfbd75da0"
+  },
+  "s05-01": {
+   "file": "audio/s05-01-8f658eaf3d.mp3",
+   "dur": 3.12,
+   "take": 0,
+   "heard": "오징어가 먹물로 칠판에 낙서를 했다.",
+   "build_hash": "b59bd6fb2a",
+   "text_hash": "2b9a238619"
+  },
+  "s05-02": {
+   "file": "audio/s05-02-c17edff4ec.mp3",
+   "dur": 3.2,
+   "take": 0,
+   "heard": "문어가 장갑을 끼느라 학교에 늦었다.",
+   "build_hash": "060798fa89",
+   "text_hash": "cc67772674"
+  },
+  "s05-03": {
+   "file": "audio/s05-03-fba5df425e.mp3",
+   "dur": 3.24,
+   "take": 0,
+   "heard": "붕어빵 속에 진짜 붕어가 들어 있었다.",
+   "build_hash": "0a6d9698cd",
+   "text_hash": "2af75f2e3d"
+  },
+  "s05-04": {
+   "file": "audio/s05-04-e5e60d5eac.mp3",
+   "dur": 3.24,
+   "take": 0,
+   "heard": "아기 공룡이 치과에서 울음을 참았다.",
+   "build_hash": "72c447995d",
+   "text_hash": "1bb42f69fe"
+  },
+  "s05-05": {
+   "file": "audio/s05-05-720c06646c.mp3",
+   "dur": 3.06,
+   "take": 0,
+   "heard": "고래가 방귀를 띄워서 무지개가 떴다.",
+   "build_hash": "58fdba1275",
+   "text_hash": "43e1b47e9c"
+  },
+  "s05-06": {
+   "file": "audio/s05-06-73e7114854.mp3",
+   "dur": 3.42,
+   "take": 0,
+   "heard": "개구리들이 연못에서 합창 연습을 한다.",
+   "build_hash": "d66bf41ee9",
+   "text_hash": "504cc36372"
+  },
+  "s05-07": {
+   "file": "audio/s05-07-b383e4b955.mp3",
+   "dur": 3.16,
+   "take": 0,
+   "heard": "우리 집 냉장고가 밤마다 노래를 부른다.",
+   "build_hash": "ba62a62bb8",
+   "text_hash": "b8c496a62b"
+  },
+  "s05-08": {
+   "file": "audio/s05-08-867dab4015.mp3",
+   "dur": 3.48,
+   "take": 0,
+   "heard": "강아지가 산책 가자고 목줄을 물고 왔다.",
+   "build_hash": "297d7c648c",
+   "text_hash": "0cb307043e"
+  },
+  "s05-09": {
+   "file": "audio/s05-09-e4dc6bfa46.mp3",
+   "dur": 3.46,
+   "take": 0,
+   "heard": "청소기가 먼지를 많이 먹고 배탈이 났다.",
+   "build_hash": "c5b17cd67f",
+   "text_hash": "26354df6ca"
+  },
+  "s05-10": {
+   "file": "audio/s05-10-145316a9c2.mp3",
+   "dur": 3.54,
+   "take": 0,
+   "heard": "마술사 모자 속에서 토끼가 낮잠을 잔다.",
+   "build_hash": "73f80c4672",
+   "text_hash": "e55a1518f9"
+  },
+  "s05-11": {
+   "file": "audio/s05-11-06e178cb2e.mp3",
+   "dur": 3.68,
+   "take": 0,
+   "heard": "신호등이 잠깐 졸아서 빨간불만 켜져있다.",
+   "build_hash": "1e72e74255",
+   "text_hash": "37f94d0e34"
+  },
+  "s05-12": {
+   "file": "audio/s05-12-72fe35ee14.mp3",
+   "dur": 3.52,
+   "take": 0,
+   "heard": "피아노가 밤새 혼자 연주하다가 잠들었다.",
+   "build_hash": "e2793aa52c",
+   "text_hash": "84de4a19a3"
+  },
+  "s05-13": {
+   "file": "audio/s05-13-6f51ccd2ac.mp3",
+   "dur": 3.94,
+   "take": 0,
+   "heard": "사과가 떨어지기 싫어서 가지를 꼭 잡았다.",
+   "build_hash": "a2caed9c42",
+   "text_hash": "27161e213d"
+  },
+  "s05-14": {
+   "file": "audio/s05-14-460ae84a84.mp3",
+   "dur": 3.54,
+   "take": 0,
+   "heard": "거미가 거미줄로 그네를 만들어 타고 논다.",
+   "build_hash": "f01b7f1f36",
+   "text_hash": "667549093f"
+  },
+  "s05-15": {
+   "file": "audio/s05-15-8775c95ef6.mp3",
+   "dur": 3.38,
+   "take": 0,
+   "heard": "눈사람이 여름에는 북극으로 여행을 간다.",
+   "build_hash": "fbfd1abeee",
+   "text_hash": "2ad468b61a"
+  },
+  "s05-16": {
+   "file": "audio/s05-16-dc98737316.mp3",
+   "dur": 3.62,
+   "take": 0,
+   "heard": "우체부 아저씨가 비둘기에게 편지를 맡겼다.",
+   "build_hash": "d5040944ff",
+   "text_hash": "295dfca40f"
+  },
+  "s05-17": {
+   "file": "audio/s05-17-6c1564bab7.mp3",
+   "dur": 3.72,
+   "take": 0,
+   "heard": "펭귄이 남극에서 에어컨을 틀어 달라고 한다.",
+   "build_hash": "c7c55a5576",
+   "text_hash": "996509baea"
+  },
+  "s05-18": {
+   "file": "audio/s05-18-06c49f2d9c.mp3",
+   "dur": 3.58,
+   "take": 0,
+   "heard": "지구보니 빙글빙글 돌다가 어지럽다고 한다.",
+   "build_hash": "932cd337d9",
+   "text_hash": "64f9326e43"
+  },
+  "s05-19": {
+   "file": "audio/s05-19-f4ba87c3a0.mp3",
+   "dur": 3.66,
+   "take": 0,
+   "heard": "고양이가 숙제 위에 누워서 비켜주지 않는다.",
+   "build_hash": "1660d939e8",
+   "text_hash": "999106dedb"
+  },
+  "s05-20": {
+   "file": "audio/s05-20-8d3a3571cb.mp3",
+   "dur": 3.7,
+   "take": 0,
+   "heard": "개미가 각설탕을 영차영차 집으로 끌고 간다.",
+   "build_hash": "11d20d6fb5",
+   "text_hash": "51fb546172"
+  },
+  "s06-01": {
+   "file": "audio/s06-01-85c184bd11.mp3",
+   "dur": 3.84,
+   "take": 0,
+   "heard": "하마가 동네 목욕탕에 물을 몽땅 마셔버렸다.",
+   "build_hash": "91ec8e1e16",
+   "text_hash": "fb0e805189"
+  },
+  "s06-02": {
+   "file": "audio/s06-02-fc3f74cb26.mp3",
+   "dur": 3.8,
+   "take": 0,
+   "heard": "부엉이가 아침 조회 시간에 눈을 감고 서 있다.",
+   "build_hash": "464c94f602",
+   "text_hash": "94d84e1253"
+  },
+  "s06-03": {
+   "file": "audio/s06-03-4e04e90935.mp3",
+   "dur": 3.82,
+   "take": 0,
+   "heard": "악어가 치과에 가기 싫어서 입을 꼭 다물었다.",
+   "build_hash": "fa4a6dd52f",
+   "text_hash": "bb4eecba2c"
+  },
+  "s06-04": {
+   "file": "audio/s06-04-d4ab484490.mp3",
+   "dur": 3.82,
+   "take": 0,
+   "heard": "꿀벌이 꿀을 팔려고 동네 시장에 가게를 냈다.",
+   "build_hash": "168a9eda98",
+   "text_hash": "36201d77dc"
+  },
+  "s06-05": {
+   "file": "audio/s06-05-fb047c9df6.mp3",
+   "dur": 3.7,
+   "take": 0,
+   "heard": "홍학이 외발 자전거를 타고 학교 앞을 달린다.",
+   "build_hash": "c1604c5d92",
+   "text_hash": "895cdaeebc"
+  },
+  "s06-06": {
+   "file": "audio/s06-06-1fe3e89e11.mp3",
+   "dur": 3.58,
+   "take": 0,
+   "heard": "너구리가 동네 빨래방에서 꼬리를 말리고 있다.",
+   "build_hash": "bf21d3f1b0",
+   "text_hash": "ca64ea1b17"
+  },
+  "s06-07": {
+   "file": "audio/s06-07-f7157a50fe.mp3",
+   "dur": 3.78,
+   "take": 0,
+   "heard": "수다리 배 위에 누워서 조개로 장구를 두드린다.",
+   "build_hash": "2c35a60643",
+   "text_hash": "0b25e21467"
+  },
+  "s06-08": {
+   "file": "audio/s06-08-a815776570.mp3",
+   "dur": 3.9,
+   "take": 0,
+   "heard": "캥거루가 주머니에 실내화를 잔뜩 넣고 다닌다.",
+   "build_hash": "ed4b26f39a",
+   "text_hash": "3660f48fb8"
+  },
+  "s06-09": {
+   "file": "audio/s06-09-b186036f22.mp3",
+   "dur": 3.98,
+   "take": 0,
+   "heard": "윗집 할아버지가 밤마다 거실에서 볼링을 친다.",
+   "build_hash": "e10ea435af",
+   "text_hash": "17a05babfb"
+  },
+  "s06-10": {
+   "file": "audio/s06-10-d6a6fb47bf.mp3",
+   "dur": 4.0,
+   "take": 0,
+   "heard": "메뚜기가 뜸틀을 넘다가 지붕까지 날아올랐다.",
+   "build_hash": "9912f45dc1",
+   "text_hash": "f158ffce84"
+  },
+  "s06-11": {
+   "file": "audio/s06-11-45270d6d85.mp3",
+   "dur": 4.06,
+   "take": 0,
+   "heard": "경비 아저씨가 연을 날리다가 하늘 높이 날아갔다.",
+   "build_hash": "3865a61f73",
+   "text_hash": "f5b0e1cff0"
+  },
+  "s06-12": {
+   "file": "audio/s06-12-97453b40cd.mp3",
+   "dur": 4.04,
+   "take": 0,
+   "heard": "앵무새가 우리 반 선생님 목소리로 출석을 불렀다.",
+   "build_hash": "f8be1d1ba4",
+   "text_hash": "9efcbaed9d"
+  },
+  "s06-13": {
+   "file": "audio/s06-13-65f4a7bdfc.mp3",
+   "dur": 4.42,
+   "take": 0,
+   "heard": "점심에 시킨 국수가 너무 길어서 아직도 먹고 있다.",
+   "build_hash": "daae6e693a",
+   "text_hash": "0f1721a568"
+  },
+  "s06-14": {
+   "file": "audio/s06-14-18c432ab5d.mp3",
+   "dur": 4.0,
+   "take": 0,
+   "heard": "도깨비가 방망이를 두드렸더니 호떡이 쏟아졌다.",
+   "build_hash": "2cb6684cb7",
+   "text_hash": "d23fadf2b1"
+  },
+  "s06-15": {
+   "file": "audio/s06-15-dfb0f7732c.mp3",
+   "dur": 4.18,
+   "take": 0,
+   "heard": "버스기사님이 오늘은 손님 대신 참새 떼를 태웠다.",
+   "build_hash": "dc33dbdeac",
+   "text_hash": "5b23b09ac7"
+  },
+  "s06-16": {
+   "file": "audio/s06-16-902ebd50e8.mp3",
+   "dur": 4.6,
+   "take": 0,
+   "heard": "두더지가 땅을 파다가 우리 교실 바닥으로 쑥 나왔다.",
+   "build_hash": "5570640a5d",
+   "text_hash": "2ad26a1ae0"
+  },
+  "s06-17": {
+   "file": "audio/s06-17-05f8ead8e6.mp3",
+   "dur": 4.32,
+   "take": 0,
+   "heard": "소방관 아저씨가 꽃에 물을 줄어 소방차를 타고 왔다.",
+   "build_hash": "a9ca686207",
+   "text_hash": "c621e475d3"
+  },
+  "s06-18": {
+   "file": "audio/s06-18-4947ace970.mp3",
+   "dur": 4.16,
+   "take": 0,
+   "heard": "고릴라가 도서관에서 조용히 하라고 소리를 질렀다.",
+   "build_hash": "0fa87f6da7",
+   "text_hash": "f7f06cd409"
+  },
+  "s06-19": {
+   "file": "audio/s06-19-ebba48bdfe.mp3",
+   "dur": 3.82,
+   "take": 0,
+   "heard": "병아리들이 운동의 날 줄다리기를 하다가 넘어졌다.",
+   "build_hash": "ef413d1e3d",
+   "text_hash": "1f53f0bc6d"
+  },
+  "s06-20": {
+   "file": "audio/s06-20-6195d720e4.mp3",
+   "dur": 4.3,
+   "take": 0,
+   "heard": "화장실 휴지가 대굴대굴 굴러서 복도 끝까지 나갔다.",
+   "build_hash": "788d93f64b",
+   "text_hash": "ecb469e645"
+  },
+  "s07-01": {
+   "file": "audio/s07-01-1a677eb756.mp3",
+   "dur": 4.16,
+   "take": 0,
+   "heard": "나무늘보가 횡단보도를 건너는데 2시간이 걸렸다.",
+   "build_hash": "ad54349411",
+   "text_hash": "9f9c8bd4a8"
+  },
+  "s07-02": {
+   "file": "audio/s07-02-8c7a2741b9.mp3",
+   "dur": 4.66,
+   "take": 0,
+   "heard": "자판기 단추를 눌렀더니 음료수 대신 군밤이 나왔다.",
+   "build_hash": "47b00802c3",
+   "text_hash": "5171743b99"
+  },
+  "s07-03": {
+   "file": "audio/s07-03-b4a93eb14d.mp3",
+   "dur": 4.3,
+   "take": 0,
+   "heard": "수택이 늦잠을 자는 바람에 온 동네가 다 지각을 했다.",
+   "build_hash": "6b28fdd707",
+   "text_hash": "9779b32c3d"
+  },
+  "s07-04": {
+   "file": "audio/s07-04-22e397ef09.mp3",
+   "dur": 4.42,
+   "take": 0,
+   "heard": "두꺼비가 헌집을 주고 새집을 받으러 부동산에 갔다.",
+   "build_hash": "c7555c4abe",
+   "text_hash": "24f1a448e6"
+  },
+  "s07-05": {
+   "file": "audio/s07-05-966515a4fe.mp3",
+   "dur": 4.22,
+   "take": 0,
+   "heard": "잠자리가 낮잠 자는 할아버지 코끝에 앉아 쉬고 있다.",
+   "build_hash": "fb60e560bf",
+   "text_hash": "593643c5c9"
+  },
+  "s07-06": {
+   "file": "audio/s07-06-a67e086f7d.mp3",
+   "dur": 4.5,
+   "take": 0,
+   "heard": "염소 5마리가 교실에 들어와 출석부를 먹어 치웠다.",
+   "build_hash": "608f49c985",
+   "text_hash": "e1a0b2ff0a"
+  },
+  "s07-07": {
+   "file": "audio/s07-07-dcf8894f21.mp3",
+   "dur": 4.32,
+   "take": 0,
+   "heard": "오리 세 마리가 학교 수영장에서 수영 강습을 받고 있다.",
+   "build_hash": "2041457583",
+   "text_hash": "be27334867"
+  },
+  "s07-08": {
+   "file": "audio/s07-08-e909b696e2.mp3",
+   "dur": 4.32,
+   "take": 0,
+   "heard": "보건 선생님이 아픈 곰 인형에게 반창고를 붙여주었다.",
+   "build_hash": "6c71e549fa",
+   "text_hash": "8529bb3c28"
+  },
+  "s07-09": {
+   "file": "audio/s07-09-85709a8a56.mp3",
+   "dur": 4.54,
+   "take": 0,
+   "heard": "도서관 책들이 사서 선생님 몰래 밤마다 자리를 바꾼다.",
+   "build_hash": "07b1bb650f",
+   "text_hash": "d1c55cd442"
+  },
+  "s07-10": {
+   "file": "audio/s07-10-7be653e69d.mp3",
+   "dur": 4.58,
+   "take": 0,
+   "heard": "생선 가게에 온 고양이가 생선은 무섭다며 채소만 샀다.",
+   "build_hash": "b20b7f58f1",
+   "text_hash": "e269f69236"
+  },
+  "s07-11": {
+   "file": "audio/s07-11-f5551ab19b.mp3",
+   "dur": 4.78,
+   "take": 0,
+   "heard": "도시락 뚜껑을 열었더니 메추리알 7개가 인사를 했다.",
+   "build_hash": "2c501a3ac3",
+   "text_hash": "df6e08e749"
+  },
+  "s07-12": {
+   "file": "audio/s07-12-86a565ba93.mp3",
+   "dur": 4.66,
+   "take": 0,
+   "heard": "공작새가 영화관에서 꼬리를 펼쳐서 뒷사람이 화를 냈다.",
+   "build_hash": "a72fe1962d",
+   "text_hash": "cbf1e30f5f"
+  },
+  "s07-13": {
+   "file": "audio/s07-13-1bf2a66090.mp3",
+   "dur": 4.66,
+   "take": 0,
+   "heard": "경찰 아저씨가 길을 잃은 소라개에게 새 집을 찾아주었다.",
+   "build_hash": "cc213248e3",
+   "text_hash": "419f237435"
+  },
+  "s07-14": {
+   "file": "audio/s07-14-118ad746da.mp3",
+   "dur": 4.82,
+   "take": 0,
+   "heard": "빙수 위에 팥들이 미끄럼을 타다가 그릇 밖으로 떨어졌다.",
+   "build_hash": "0cb1cfda4e",
+   "text_hash": "def539cb7a"
+  },
+  "s07-15": {
+   "file": "audio/s07-15-be5fbc489e.mp3",
+   "dur": 4.7,
+   "take": 0,
+   "heard": "우리 교실식에는 쉬는 시간만 되면 유난히 빨리 돌아간다.",
+   "build_hash": "f5db73dade",
+   "text_hash": "c6008d55c4"
+  },
+  "s07-16": {
+   "file": "audio/s07-16-4286d02de9.mp3",
+   "dur": 4.72,
+   "take": 0,
+   "heard": "체육 선생님의 호루라기 소리에 운동장 참새들이 줄을 섰다.",
+   "build_hash": "8c3e6de3ae",
+   "text_hash": "7041309955"
+  },
+  "s07-17": {
+   "file": "audio/s07-17-e4b366c7b8.mp3",
+   "dur": 5.04,
+   "take": 0,
+   "heard": "거위들이 교문 앞에서 망을 보다가 다같이 꾸벅꾸벅 졸았다.",
+   "build_hash": "7e1b65c7ac",
+   "text_hash": "2ce353b09e"
+  },
+  "s07-18": {
+   "file": "audio/s07-18-2550b65edd.mp3",
+   "dur": 4.36,
+   "take": 0,
+   "heard": "우주비행사가 달에서 주운 돌멩이로 공기놀이를 하고 있다.",
+   "build_hash": "2439c6abc6",
+   "text_hash": "07f20cd0d1"
+  },
+  "s07-19": {
+   "file": "audio/s07-19-cc746427b4.mp3",
+   "dur": 4.9,
+   "take": 0,
+   "heard": "마법사가 주문을 거꾸로 외웠더니 빗자루가 마법사를 탔다.",
+   "build_hash": "601ae479bd",
+   "text_hash": "0d112f9548"
+  },
+  "s07-20": {
+   "file": "audio/s07-20-87c7a977e7.mp3",
+   "dur": 4.7,
+   "take": 0,
+   "heard": "젖소가 딸기밭에서 하루종일 뛰놀더니 딸기우유가 나왔다.",
+   "build_hash": "cb90bcef10",
+   "text_hash": "a4bc0b8d13"
+  },
+  "s08-01": {
+   "file": "audio/s08-01-35f3b74ed9.mp3",
+   "dur": 4.24,
+   "take": 0,
+   "heard": "카멜레온이 알록달록한 이불 위에 누웠다가 사라져버렸다.",
+   "build_hash": "4afc0ede0c",
+   "text_hash": "08a44e3712"
+  },
+  "s08-02": {
+   "file": "audio/s08-02-2cf655c80e.mp3",
+   "dur": 5.16,
+   "take": 0,
+   "heard": "택배 상자를 열었더니 그 안에 더 작은 상자가 또 들어 있었다.",
+   "build_hash": "533ce960c8",
+   "text_hash": "b68edb5e76"
+  },
+  "s08-03": {
+   "file": "audio/s08-03-b657801f5b.mp3",
+   "dur": 4.42,
+   "take": 0,
+   "heard": "옥수수 알갱이들이 뜨거운 솥뚜껑 위에서 펑펑 튀어 오른다.",
+   "build_hash": "5b7ff223a5",
+   "text_hash": "8bebc50ff8"
+  },
+  "s08-04": {
+   "file": "audio/s08-04-a363b9550a.mp3",
+   "dur": 5.02,
+   "take": 0,
+   "heard": "새로 산 로봇이 설거지를 하다가 접시를 모두 공중에 던졌다.",
+   "build_hash": "1289ec25b9",
+   "text_hash": "913b6fa248"
+  },
+  "s08-05": {
+   "file": "audio/s08-05-c142b9a0af.mp3",
+   "dur": 4.82,
+   "take": 0,
+   "heard": "기행기 조종사가 구름이 폭신해 보여서 잠깐 내려가 누웠다.",
+   "build_hash": "4c1571225c",
+   "text_hash": "5fd993993c"
+  },
+  "s08-06": {
+   "file": "audio/s08-06-a28c909350.mp3",
+   "dur": 4.92,
+   "take": 0,
+   "heard": "까마귀가 반짝이는 숟가락 다섯 개를 물어다가 둥지에 숨겼다.",
+   "build_hash": "06c64ee9cb",
+   "text_hash": "fb86975348"
+  },
+  "s08-07": {
+   "file": "audio/s08-07-11885c096d.mp3",
+   "dur": 4.9,
+   "take": 0,
+   "heard": "음악 선생님이 북을 치다가 신이 나서 복도까지 행진해 나갔다.",
+   "build_hash": "f739bf11db",
+   "text_hash": "0f411f586b"
+  },
+  "s08-08": {
+   "file": "audio/s08-08-28ea7bf246.mp3",
+   "dur": 4.74,
+   "take": 0,
+   "heard": "애벌레가 번데기 속에서 졸다가 그만 나비가 되는 나를 놓쳤다.",
+   "build_hash": "5476b4fb98",
+   "text_hash": "3b9e9d1f9c"
+  },
+  "s08-09": {
+   "file": "audio/s08-09-246b33012a.mp3",
+   "dur": 4.82,
+   "take": 0,
+   "heard": "도마뱀이 꼬리를 두고 도망갔는데 꼬리가 혼자 집에 돌아왔다.",
+   "build_hash": "d955a171b7",
+   "text_hash": "5d27c6dfaf"
+  },
+  "s08-10": {
+   "file": "audio/s08-10-9029b45dc6.mp3",
+   "dur": 4.76,
+   "take": 0,
+   "heard": "아파트 안내방송에서 오늘은 모두 잠옷을 입고 나오라고 한다",
+   "build_hash": "d917623822",
+   "text_hash": "8396eba6bc"
+  },
+  "s08-11": {
+   "file": "audio/s08-11-ecfae28fc3.mp3",
+   "dur": 5.74,
+   "take": 0,
+   "heard": "교실 문을 열었더니 아기돼지 네 마리가 교탁 위에서 자고 있었다.",
+   "build_hash": "82637074a2",
+   "text_hash": "47ef25d503"
+  },
+  "s08-12": {
+   "file": "audio/s08-12-5003b534c8.mp3",
+   "dur": 5.32,
+   "take": 0,
+   "heard": "급식실 조리사님이 문어처럼 주걱 9개로 동시에 밥을 푸신다.",
+   "build_hash": "7c3380fb75",
+   "text_hash": "9da715d1ee"
+  },
+  "s08-13": {
+   "file": "audio/s08-13-a90793918e.mp3",
+   "dur": 5.18,
+   "take": 0,
+   "heard": "해파리가 바닷속 놀이공원에서 회전목마를 타다가 멀미를 했다.",
+   "build_hash": "ab05c6dcf5",
+   "text_hash": "fa570c18d6"
+  },
+  "s08-14": {
+   "file": "audio/s08-14-7905ea025e.mp3",
+   "dur": 5.1,
+   "take": 0,
+   "heard": "침팬지가 철봉에 매달려서 아이들에게 턱걸이 시범을 보여준다.",
+   "build_hash": "d70a88f8c8",
+   "text_hash": "80c0c119f5"
+  },
+  "s08-15": {
+   "file": "audio/s08-15-f12398d486.mp3",
+   "dur": 5.1,
+   "take": 0,
+   "heard": "독수리가 우리 학교 운동장에 내려와서 축구공을 물고 날아갔다.",
+   "build_hash": "6f3c61ddc9",
+   "text_hash": "511b0d067a"
+  },
+  "s08-16": {
+   "file": "audio/s08-16-487eb1e2d2.mp3",
+   "dur": 5.3,
+   "take": 0,
+   "heard": "바다사자 세 마리가 수영장 물이 너무 차갑다며 담요를 두르고 있다.",
+   "build_hash": "d279e4c7da",
+   "text_hash": "7872423281"
+  },
+  "s08-17": {
+   "file": "audio/s08-17-16f9542a54.mp3",
+   "dur": 5.34,
+   "take": 0,
+   "heard": "감나무에 매달린 홍시들이 누가 먼저 떨어질지 순서를 정하고 있다.",
+   "build_hash": "a052a009aa",
+   "text_hash": "2c1039d734"
+  },
+  "s08-18": {
+   "file": "audio/s08-18-9f43716fee.mp3",
+   "dur": 5.02,
+   "take": 0,
+   "heard": "시골 마당의 닭들이 해가 뜨기 전에 모여서 꽃뒤오 발성 연습을 한다.",
+   "build_hash": "8b2a06c882",
+   "text_hash": "73e5e4f36c"
+  },
+  "s08-19": {
+   "file": "audio/s08-19-d896cfde4b.mp3",
+   "dur": 5.24,
+   "take": 0,
+   "heard": "불가사리가 바닷가 모래 위에 누워서 밤하늘에 별 흉내를 내고 있다.",
+   "build_hash": "f07e2a9421",
+   "text_hash": "db0416c9c1"
+  },
+  "s08-20": {
+   "file": "audio/s08-20-747c104393.mp3",
+   "dur": 5.68,
+   "take": 0,
+   "heard": "저금통 속의 동전들이 밤마다 몰래 굴러 나와서 탑 쌓기 놀이를 한다.",
+   "build_hash": "a1d1351cc8",
+   "text_hash": "c73c687493"
+  },
+  "s09-01": {
+   "file": "audio/s09-01-ce58b504d4.mp3",
+   "dur": 5.4,
+   "take": 0,
+   "heard": "운동의 날 박이 펑 터지자 그 안에서 자고 있던 박쥐들이 날아올랐다.",
+   "build_hash": "cff757b7d7",
+   "text_hash": "5bb8f97401"
+  },
+  "s09-02": {
+   "file": "audio/s09-02-e95c567adf.mp3",
+   "dur": 5.26,
+   "take": 0,
+   "heard": "세탁소 아저씨가 바지를 너무 열심히 다려서 종이처럼 납작해졌다.",
+   "build_hash": "d1996525dd",
+   "text_hash": "444cdb6396"
+  },
+  "s09-03": {
+   "file": "audio/s09-03-df3dbf5dae.mp3",
+   "dur": 5.52,
+   "take": 0,
+   "heard": "호랑이가 잠꼬대로 야옹하고 울어서 동물원이 웃음바다가 되었다.",
+   "build_hash": "08ac9b0ecc",
+   "text_hash": "6a10475d28"
+  },
+  "s09-04": {
+   "file": "audio/s09-04-3743701086.mp3",
+   "dur": 5.1,
+   "take": 0,
+   "heard": "코뿔소가 꽃집에 들어갔다가 뿔에 꽃다발이 걸려서 그대로 나왔다.",
+   "build_hash": "32ba63a4e4",
+   "text_hash": "384383c833"
+  },
+  "s09-05": {
+   "file": "audio/s09-05-ddfdd1e0d0.mp3",
+   "dur": 5.46,
+   "take": 0,
+   "heard": "빵집 아저씨가 크림빵을 너무 크게 만들어서 가게 문으로 못 꺼냈다.",
+   "build_hash": "e303a9e042",
+   "text_hash": "46273922de"
+  },
+  "s09-06": {
+   "file": "audio/s09-06-8cf6e27ea3.mp3",
+   "dur": 5.44,
+   "take": 0,
+   "heard": "원숭이 6마리가 우리 학교 급식실에 몰래 들어와 반찬을 다 먹었다.",
+   "build_hash": "07a3def0c8",
+   "text_hash": "4ff8d3507f"
+  },
+  "s09-07": {
+   "file": "audio/s09-07-6cb9a487b1.mp3",
+   "dur": 5.44,
+   "take": 0,
+   "heard": "추석에 빚은 송편 20개가 접시에서 굴러 내려와 서로 키를 재고 있다.",
+   "build_hash": "0acfa04cd5",
+   "text_hash": "fb5f79140e"
+  },
+  "s09-08": {
+   "file": "audio/s09-08-034bb84794.mp3",
+   "dur": 5.68,
+   "take": 0,
+   "heard": "미술관 그림 속 말이 관람객이 없을 때 액자 밖으로 나와서 풀을 먹는다.",
+   "build_hash": "0c1df3a02c",
+   "text_hash": "11548fb6df"
+  },
+  "s09-09": {
+   "file": "audio/s09-09-7835272f8a.mp3",
+   "dur": 5.16,
+   "take": 0,
+   "heard": "우체통이 연말에 편지를 너무 많이 먹어서 배가 불러 입을 못 다물었다.",
+   "build_hash": "11c3699bce",
+   "text_hash": "8e7fee161d"
+  },
+  "s09-10": {
+   "file": "audio/s09-10-6b95fb6000.mp3",
+   "dur": 5.22,
+   "take": 0,
+   "heard": "해바라기가 하루종일 해를 따라 고개를 돌리다가 목에 쥐가 나버렸다.",
+   "build_hash": "b9387f2e01",
+   "text_hash": "626a406435"
+  },
+  "s09-11": {
+   "file": "audio/s09-11-b246977e8b.mp3",
+   "dur": 5.78,
+   "take": 0,
+   "heard": "생일 촛불을 10번이나 불었는데도 자꾸만 다시 켜져서 수미터까지 찼다",
+   "build_hash": "40a37351b3",
+   "text_hash": "7b141c23d6"
+  },
+  "s09-12": {
+   "file": "audio/s09-12-e27ad07fdc.mp3",
+   "dur": 5.56,
+   "take": 0,
+   "heard": "자명종 시계가 아침 7시에 울리다가 너무 졸려서 다시 잠들어 버렸다.",
+   "build_hash": "a69b6e769c",
+   "text_hash": "6a797a0715"
+  },
+  "s09-13": {
+   "file": "audio/s09-13-cae243b734.mp3",
+   "dur": 5.44,
+   "take": 0,
+   "heard": "돌고래들이 수족관 유리창에 얼굴을 대고 구경하는 사람들을 구경한다.",
+   "build_hash": "b0d90cf07a",
+   "text_hash": "bddc3ef3de"
+  },
+  "s09-14": {
+   "file": "audio/s09-14-3e4f45827a.mp3",
+   "dur": 5.3,
+   "take": 0,
+   "heard": "낚시하던 할아버지가 장화를 건져 올렸는데 그 속에 가재가 살고 있었다.",
+   "build_hash": "b0576c5caf",
+   "text_hash": "1702e3956e"
+  },
+  "s09-15": {
+   "file": "audio/s09-15-9b0002e7f3.mp3",
+   "dur": 5.56,
+   "take": 0,
+   "heard": "바닷가에서 만든 모래성에 갈매기 가족이 들어와 살면서 문패를 달았다.",
+   "build_hash": "2d0fed0387",
+   "text_hash": "1d49ece229"
+  },
+  "s09-16": {
+   "file": "audio/s09-16-7855c6888d.mp3",
+   "dur": 6.64,
+   "take": 0,
+   "heard": "들판에 허수아비가 참새들이 너무 무서워서 짐을 싸서 도시로 이사를 갔다.",
+   "build_hash": "212d857a01",
+   "text_hash": "c7a6d9300a"
+  },
+  "s09-17": {
+   "file": "audio/s09-17-41ea2274d9.mp3",
+   "dur": 5.9,
+   "take": 0,
+   "heard": "과학 선생님이 화산 실험을 했더니 거품이 넘쳐서 교실 창문까지 차올랐다.",
+   "build_hash": "335d4fbacd",
+   "text_hash": "ab3407d547"
+  },
+  "s09-18": {
+   "file": "audio/s09-18-a01fd5a57f.mp3",
+   "dur": 5.88,
+   "take": 0,
+   "heard": "외계인이 지구에 와서 처음 먹은 김치가 너무 매워서 우주선으로 도망쳤다.",
+   "build_hash": "b652b1d3e7",
+   "text_hash": "bf7eba7332"
+  },
+  "s09-19": {
+   "file": "audio/s09-19-8c4139a21d.mp3",
+   "dur": 5.96,
+   "take": 0,
+   "heard": "청소 시간마다 사라지는 대걸레가 알고 보니 체육관에서 춤을 추고 있었다.",
+   "build_hash": "8a79d319ad",
+   "text_hash": "f3b9abf9c1"
+  },
+  "s09-20": {
+   "file": "audio/s09-20-6d7a5a603f.mp3",
+   "dur": 5.46,
+   "take": 0,
+   "heard": "종이비행기를 날렸더니 창문 밖으로 나가서 옆반 선생님 모자 위에 앉았다.",
+   "build_hash": "1458624033",
+   "text_hash": "9daa428d31"
+  },
+  "s10-01": {
+   "file": "audio/s10-01-006934e133.mp3",
+   "dur": 5.78,
+   "take": 0,
+   "heard": "생연필 12자루가 필통 안에서 서로 자기가 제일 멋진 색깔이라고 다툰다.",
+   "build_hash": "7c7d34b541",
+   "text_hash": "65910e7c3a"
+  },
+  "s10-02": {
+   "file": "audio/s10-02-f1e49c0176.mp3",
+   "dur": 6.14,
+   "take": 0,
+   "heard": "체육 시간에 던진 피구공이 너무 높이 날아가서 구름에 걸려 아직도 안 내려온다.",
+   "build_hash": "6d23cef84a",
+   "text_hash": "9604eb1a34"
+  },
+  "s10-03": {
+   "file": "audio/s10-03-07a66e01d1.mp3",
+   "dur": 5.96,
+   "take": 0,
+   "heard": "가위바위보 대회에 나간 꽃게가 가위밖에 못 내서 결승전에서 아쉽게 졌다.",
+   "build_hash": "c55f4c7cee",
+   "text_hash": "00195b6f38"
+  },
+  "s10-04": {
+   "file": "audio/s10-04-5c705d9fef.mp3",
+   "dur": 5.46,
+   "take": 0,
+   "heard": "선생님 책상 서랍 속에서 압수당한 팽이들이 밤마다 몰래 돌기 시합을 한다.",
+   "build_hash": "6ba72341c6",
+   "text_hash": "3dd740d614"
+  },
+  "s10-05": {
+   "file": "audio/s10-05-afb8de1375.mp3",
+   "dur": 5.5,
+   "take": 0,
+   "heard": "장마가 너무 길어지자 빨래들이 해를 찾아서 산 꼭대기까지 걸어 올라갔다.",
+   "build_hash": "60ddcd5749",
+   "text_hash": "34fac3a7f3"
+  },
+  "s10-06": {
+   "file": "audio/s10-06-9398fc9257.mp3",
+   "dur": 5.76,
+   "take": 0,
+   "heard": "교장선생님 말씀이 너무 길어서 운동장에 민들레가 세 번이나 씨를 날렸다.",
+   "build_hash": "9beb122023",
+   "text_hash": "81e30daa05"
+  },
+  "s10-07": {
+   "file": "audio/s10-07-3323dd08a2.mp3",
+   "dur": 6.06,
+   "take": 0,
+   "heard": "달림이 구름 이불을 덮고 자다가 그만 출근을 잊어버려서 밤하늘이 텅 비었다.",
+   "build_hash": "dacaab8475",
+   "text_hash": "5e87dd47f9"
+  },
+  "s10-08": {
+   "file": "audio/s10-08-71c5822344.mp3",
+   "dur": 5.96,
+   "take": 0,
+   "heard": "바닷속 학교의 해마 선생님이 수업을 시작하자 물고기들이 떼지어 도망갔다.",
+   "build_hash": "16896e10a0",
+   "text_hash": "71af9aff1d"
+  },
+  "s10-09": {
+   "file": "audio/s10-09-a4b7264bba.mp3",
+   "dur": 5.7,
+   "take": 0,
+   "heard": "할머니가 떠준 목도리가 너무 길어서 우리 반 친구들이 다 같이 두르고 다닌다.",
+   "build_hash": "f113c82ec9",
+   "text_hash": "ad9efce737"
+  },
+  "s10-10": {
+   "file": "audio/s10-10-107df012c6.mp3",
+   "dur": 6.1,
+   "take": 0,
+   "heard": "학교 텃밭에 방울토마토들이 빨간 모자를 쓰고 나란히 줄을 서서 소풍을 간다.",
+   "build_hash": "29d1daaf4a",
+   "text_hash": "4e8e0af831"
+  },
+  "s10-11": {
+   "file": "audio/s10-11-5752ac2fc1.mp3",
+   "dur": 6.02,
+   "take": 0,
+   "heard": "놀이터 시소 한쪽에 물속어 앉았더니 반대쪽에 앉은 친구가 하늘로 날아갔다.",
+   "build_hash": "984441b378",
+   "text_hash": "73dc34f459"
+  },
+  "s10-12": {
+   "file": "audio/s10-12-6ac5ac126f.mp3",
+   "dur": 6.02,
+   "take": 0,
+   "heard": "방학 숙제로 키우던 강낭콩이 너무 자라서 교실 지붕을 뚫고 하늘까지 올라갔다.",
+   "build_hash": "b2a24ee937",
+   "text_hash": "97fed302d8"
+  },
+  "s10-13": {
+   "file": "audio/s10-13-3072b3463c.mp3",
+   "dur": 5.72,
+   "take": 0,
+   "heard": "학예회에서 나무 역할을 맡았는데 너무 오래 서 있었더니 발에서 뿌리가 자랐다.",
+   "build_hash": "927fd8221b",
+   "text_hash": "4a23be1300"
+  },
+  "s10-14": {
+   "file": "audio/s10-14-09e1e1d84f.mp3",
+   "dur": 5.72,
+   "take": 0,
+   "heard": "아침에 일어나 보니 베개가 먼저 일어나서 이불을 정리하고 창문을 열어두었다.",
+   "build_hash": "34cdcd56fb",
+   "text_hash": "1d9da7d9ab"
+  },
+  "s10-15": {
+   "file": "audio/s10-15-6d1d7403cb.mp3",
+   "dur": 6.54,
+   "take": 0,
+   "heard": "숲속 사슴이 뿔 위에 새 둥지를 이고 다니는 덕분에 아기 새들이 매일 산책을 한다.",
+   "build_hash": "df811dea78",
+   "text_hash": "9dd9398f4f"
+  },
+  "s10-16": {
+   "file": "audio/s10-16-cf2b6239c9.mp3",
+   "dur": 5.92,
+   "take": 0,
+   "heard": "생일파티에 손님으로 온 선인장 9그루 가 들어오자마자 풍선이 모조리 터졌다",
+   "build_hash": "6d4b89c447",
+   "text_hash": "4d6699417d"
+  },
+  "s10-17": {
+   "file": "audio/s10-17-0d4861c858.mp3",
+   "dur": 6.3,
+   "take": 0,
+   "heard": "가로등이 밤새기를 비추느라 졸려서 아침이 되자마자 고개를 푹 숙이고 잠들었다.",
+   "build_hash": "1ed1d99438",
+   "text_hash": "2714c7d190"
+  },
+  "s10-18": {
+   "file": "audio/s10-18-a6c49d35c4.mp3",
+   "dur": 6.86,
+   "take": 0,
+   "heard": "눈싸움하다가 던진 눈덩이가 굴러가면서 점점 커지더니 학교만 한 크기가 되었다.",
+   "build_hash": "5380040f1d",
+   "text_hash": "caf1d39669"
+  },
+  "s10-19": {
+   "file": "audio/s10-19-352731d0e9.mp3",
+   "dur": 6.64,
+   "take": 0,
+   "heard": "타조가 달리기 대회에 나갔다가 너무 빨리 달려서 결승선을 지나 옆 동네까지 갔다.",
+   "build_hash": "4c4ca1ddef",
+   "text_hash": "7b40d10c5a"
+  },
+  "s10-20": {
+   "file": "audio/s10-20-fdf9a3cff2.mp3",
+   "dur": 6.2,
+   "take": 0,
+   "heard": "뻐꾸기 시계 속 뻐꾸기가 정각마다 나오기 귀찮다며 문을 잠그고 낮잠을 자고 있다.",
+   "build_hash": "deee7e5a9d",
+   "text_hash": "fc9910f361"
+  },
+  "s11-01": {
+   "file": "audio/s11-01-32e0e1b116.mp3",
+   "dur": 6.36,
+   "take": 0,
+   "heard": "바람에 뒤집힌 우산을 꼭 붙잡고 있었더니 몸이 둥실 떠올라 학교까지 날아서 갔다.",
+   "build_hash": "ccdfc5ecfd",
+   "text_hash": "caa35351e7"
+  },
+  "s11-02": {
+   "file": "audio/s11-02-29f1858f5d.mp3",
+   "dur": 6.44,
+   "take": 0,
+   "heard": "청소 당번이 빗자루를 들고 나서자 교실 먼지들이 사물함 뒤로 줄줄이 숨어버렸다.",
+   "build_hash": "5e4ae941e9",
+   "text_hash": "c8b2a9caa7"
+  },
+  "s11-03": {
+   "file": "audio/s11-03-f752396192.mp3",
+   "dur": 6.76,
+   "take": 0,
+   "heard": "천문대 망원경으로 달을 보았더니 토끼 4마리가 절구로 떡을 만들 다가 손을 흔들었다.",
+   "build_hash": "073f31d688",
+   "text_hash": "30a706acca"
+  },
+  "s11-04": {
+   "file": "audio/s11-04-ca62ee68e8.mp3",
+   "dur": 6.28,
+   "take": 0,
+   "heard": "비버가 동네 개울에 커다란 둑을 쌓았더니 붕어들이 수영장이 생겼다 며 몰려왔다.",
+   "build_hash": "2222dc4f51",
+   "text_hash": "02e552b471"
+  },
+  "s11-05": {
+   "file": "audio/s11-05-2e530c73fb.mp3",
+   "dur": 6.42,
+   "take": 0,
+   "heard": "첫눈 위에 찍힌 작은 발자국을 따라가 보니 참새들이 모여 눈사람을 만들고 있었다.",
+   "build_hash": "6121dc1aca",
+   "text_hash": "291c442257"
+  },
+  "s11-06": {
+   "file": "audio/s11-06-c7fd339b93.mp3",
+   "dur": 7.12,
+   "take": 0,
+   "heard": "우리 반 선생님이 출석을 부르자 창가의 화분들까지 잎을 번쩍 들고 네 하고 대답했다.",
+   "build_hash": "1b65016f2d",
+   "text_hash": "8f1faa57ab"
+  },
+  "s11-07": {
+   "file": "audio/s11-07-4d94ebbbf9.mp3",
+   "dur": 6.66,
+   "take": 0,
+   "heard": "복어가 깜짝 놀라서 몸을 동그랗게 부풀리자 문어들이 공인 줄 알고 축구를 시작했다.",
+   "build_hash": "19546f3649",
+   "text_hash": "b2b290f345"
+  },
+  "s11-08": {
+   "file": "audio/s11-08-55f8db6982.mp3",
+   "dur": 7.16,
+   "take": 0,
+   "heard": "점심시간 종이 울리자 교실 의자 스물다섯 개가 먼저 급식실로 달려가 자리를 잡았다.",
+   "build_hash": "b51c76c6f7",
+   "text_hash": "7d3bfc4f03"
+  },
+  "s11-09": {
+   "file": "audio/s11-09-981d43ee36.mp3",
+   "dur": 6.44,
+   "take": 0,
+   "heard": "종이로 접은 개구리를 눌렀더니 너무 높이 뛰어서 선생님 물컵 속으로 퐁당 들어갔다.",
+   "build_hash": "e3396b4aae",
+   "text_hash": "cfa3d0c281"
+  },
+  "s11-10": {
+   "file": "audio/s11-10-978a977c00.mp3",
+   "dur": 6.8,
+   "take": 0,
+   "heard": "소라 껍데기를 귀에 대 보았더니 파도 소리 대신 누군가 쿨쿨코를 고는 소리가 들렸다.",
+   "build_hash": "d2afc9d8b3",
+   "text_hash": "282dbe3b52"
+  },
+  "s11-11": {
+   "file": "audio/s11-11-88054eee9c.mp3",
+   "dur": 6.68,
+   "take": 0,
+   "heard": "강가에서 힘껏 던진 조약돌이 물 위를 통통 튀어가다가 낮잠 자던 자라 등에 올라탔다.",
+   "build_hash": "95209934e5",
+   "text_hash": "8d17d1914a"
+  },
+  "s11-12": {
+   "file": "audio/s11-12-1d3eef16be.mp3",
+   "dur": 6.8,
+   "take": 0,
+   "heard": "미술 시간에 차륙으로 만든 강아지가 수업이 끝나자 꼬리를 흔들며 나를 졸졸 따라왔다.",
+   "build_hash": "4c7a55ef87",
+   "text_hash": "b664d65bcb"
+  },
+  "s11-13": {
+   "file": "audio/s11-13-f68f3f2c89.mp3",
+   "dur": 6.6,
+   "take": 0,
+   "heard": "바다에 살던 인어가 처음으로 강에 놀러 왔다가 물이 너무 싱겁다며 소금을 잔뜩 뿌렸다.",
+   "build_hash": "d6c08019d3",
+   "text_hash": "a031fb1974"
+  },
+  "s11-14": {
+   "file": "audio/s11-14-ef8d95e99d.mp3",
+   "dur": 6.98,
+   "take": 0,
+   "heard": "명절에 만든 식혜에 밥알들이 동동 떠올랐다. 그러고는 누운 채로 배영 연습을 시작했다.",
+   "build_hash": "98f2527020",
+   "text_hash": "6caeaee8c6"
+  },
+  "s11-15": {
+   "file": "audio/s11-15-cf169d59c4.mp3",
+   "dur": 6.52,
+   "take": 0,
+   "heard": "자석을 주머니에 넣고 운동장을 돌았더니 5핀 6개와 옆반 선생님 열쇠가 따라왔다.",
+   "build_hash": "150320ea39",
+   "text_hash": "5c45aca58d"
+  },
+  "s11-16": {
+   "file": "audio/s11-16-fc2d3297fd.mp3",
+   "dur": 6.48,
+   "take": 0,
+   "heard": "그림일기의 해를 너무 크게 그렸더니 공책이 뜨거워져서 선생님이 장갑을 끼고 보셨다.",
+   "build_hash": "a38f3eeb47",
+   "text_hash": "ecb5d9301d"
+  },
+  "s11-17": {
+   "file": "audio/s11-17-c7c0885ce3.mp3",
+   "dur": 5.98,
+   "take": 0,
+   "heard": "경비 아저씨가 쓸어모은 낙엽 더미에 아기 너구리 세 마리가 들어가서 낮잠을 자고 있었다.",
+   "build_hash": "7548b5da73",
+   "text_hash": "9237147a44"
+  },
+  "s11-18": {
+   "file": "audio/s11-18-0a5a7ec221.mp3",
+   "dur": 6.84,
+   "take": 0,
+   "heard": "종이컵 전화기로 옆반 친구를 불렀다 실 중간에 매달려 있던 거미가 대신 대답을 해 주었다",
+   "build_hash": "a3023c5793",
+   "text_hash": "8a11dbe2cd"
+  },
+  "s11-19": {
+   "file": "audio/s11-19-85aadcf429.mp3",
+   "dur": 7.42,
+   "take": 0,
+   "heard": "영양 선생님이 오늘은 거꾸로 먹는 날이라며 후식부터 나눠주셨다. 밥은 맨 나중에 나왔다.",
+   "build_hash": "4e31e489c8",
+   "text_hash": "3553e4a92d"
+  },
+  "s11-20": {
+   "file": "audio/s11-20-e70cbf6ade.mp3",
+   "dur": 7.04,
+   "take": 0,
+   "heard": "시금치를 잔뜩 먹은 참새가 갑자기 힘이 세졌다. 그러더니 허수아비에게 팔씨름을 걸어",
+   "build_hash": "eb32d53b80",
+   "text_hash": "bd5a2cc3e6"
+  },
+  "s12-01": {
+   "file": "audio/s12-01-6cbcc051bb.mp3",
+   "dur": 7.6,
+   "take": 0,
+   "heard": "무당벌레가 등에 있던 점을 잃어버리고 엉엉 울었다. 알고 보니 점이 친구 등에 붙어 있었다.",
+   "build_hash": "edd221c92b",
+   "text_hash": "e71738612c"
+  },
+  "s12-02": {
+   "file": "audio/s12-02-5506672502.mp3",
+   "dur": 6.32,
+   "take": 0,
+   "heard": "멸치대가 단체 사진을 찍으려고 모였는데 너무 많아서 사진기 화면에 다 들어오지 않았다.",
+   "build_hash": "cb2011aa83",
+   "text_hash": "2a0c6180bb"
+  },
+  "s12-03": {
+   "file": "audio/s12-03-60347cc862.mp3",
+   "dur": 7.16,
+   "take": 1,
+   "heard": "수박씨를 삼킨 동생이 배꼽 에서 수박이 자랄까봐 걱정했다 자기 전에는 배에 물도 뿌렸다",
+   "build_hash": "7a2efc7761",
+   "text_hash": "144a0c0a2f"
+  },
+  "s12-04": {
+   "file": "audio/s12-04-5468982e77.mp3",
+   "dur": 7.14,
+   "take": 0,
+   "heard": "꽁꽁 언강에서 얼음낚시를 했다. 물고기들이 구멍으로 고개를 내밀더니 미끼만 쏙 빼갔다.",
+   "build_hash": "dd413823db",
+   "text_hash": "e8420079a8"
+  },
+  "s12-05": {
+   "file": "audio/s12-05-72db581f34.mp3",
+   "dur": 7.28,
+   "take": 0,
+   "heard": "매미가 여름 내내 노래만 부르더니 가을에 첫 음반을 냈다. 개미들이 줄을 서서 그 음반을 샀다.",
+   "build_hash": "000bd4c519",
+   "text_hash": "09e28b03f8"
+  },
+  "s12-06": {
+   "file": "audio/s12-06-099d2213a7.mp3",
+   "dur": 7.32,
+   "take": 0,
+   "heard": "사물함을 정리하다가 지난 봄에 넣어둔 귤을 찾았다. 귤은 그 사이 초록색 털옷을 입고 있었다.",
+   "build_hash": "aa41a30ad5",
+   "text_hash": "cd1abb7127"
+  },
+  "s12-07": {
+   "file": "audio/s12-07-3347cf7f8c.mp3",
+   "dur": 6.92,
+   "take": 0,
+   "heard": "할아버지가 던진 윗가락이 지붕 위로 올라갔다. 사다리를 놓고 올라가 보니 뭐가 나와 있었다.",
+   "build_hash": "18978c3e8a",
+   "text_hash": "7293602986"
+  },
+  "s12-08": {
+   "file": "audio/s12-08-2eabea5337.mp3",
+   "dur": 6.96,
+   "take": 0,
+   "heard": "국자 모양으로 늘어선 별 7개를 찾았다 그런데 누군가 그 국자로 은하수를 퍼먹고 있었다",
+   "build_hash": "4195d8e5be",
+   "text_hash": "7f3cea0d64"
+  },
+  "s12-09": {
+   "file": "audio/s12-09-dd0c8615f5.mp3",
+   "dur": 7.34,
+   "take": 0,
+   "heard": "커다란 상자에 든 장난감을 사 왔다. 고양이는 장난감 대신 빈 상자에 쏙 들어가 나오지 않았다.",
+   "build_hash": "37d8c8ec6c",
+   "text_hash": "91039684ff"
+  },
+  "s12-10": {
+   "file": "audio/s12-10-690a3c714a.mp3",
+   "dur": 6.92,
+   "take": 0,
+   "heard": "새우가 굽은 허리를 펴려고 아침마다 체조를 했다. 하지만 끝나기만 하면 다시 동그랗게 굽었다.",
+   "build_hash": "fc9f1c1cb4",
+   "text_hash": "8fab0d2566"
+  },
+  "s12-11": {
+   "file": "audio/s12-11-93f8455f45.mp3",
+   "dur": 7.28,
+   "take": 0,
+   "heard": "제비가 박씨 대신 호박씨를 물어다 주었다. 그해 여름 우리 집 지붕 위에 호박이 주렁주렁 달렸다.",
+   "build_hash": "c3a12417c1",
+   "text_hash": "9251e2bf98"
+  },
+  "s12-12": {
+   "file": "audio/s12-12-af1b11fca3.mp3",
+   "dur": 7.9,
+   "take": 0,
+   "heard": "화성 탐사 로봇이 지구로 엽서를 보냈다. 엽서에는 여기는 모래뿐이라 심심하다고 적혀 있었다.",
+   "build_hash": "7dbaaf4bf9",
+   "text_hash": "2ccfddae1b"
+  },
+  "s12-13": {
+   "file": "audio/s12-13-cf793903cc.mp3",
+   "dur": 7.14,
+   "take": 0,
+   "heard": "단추를 잘못 끼운 줄도 모르고 학교에 갔다. 교실에 들어서니 친구들도 모두 그렇게 입고 있었다.",
+   "build_hash": "3ea26f45a4",
+   "text_hash": "9d4756efa2"
+  },
+  "s12-14": {
+   "file": "audio/s12-14-9933d21344.mp3",
+   "dur": 6.36,
+   "take": 0,
+   "heard": "노란 후비를 입은 아이들이 줄지어 걸어가자 엄마 오리가 자기 새끼들인 줄 알고 뒤를 따라왔다.",
+   "build_hash": "847aba6ba4",
+   "text_hash": "4fe6317f2e"
+  },
+  "s12-15": {
+   "file": "audio/s12-15-851ce178a9.mp3",
+   "dur": 7.62,
+   "take": 0,
+   "heard": "여름 내내 옷장 속에 걸려있던 겨울 외투가 첫눈이 오자 옷거리에서 뛰어내려 현관으로 달려갔다.",
+   "build_hash": "93dd53f34b",
+   "text_hash": "1bbf72d514"
+  },
+  "s12-16": {
+   "file": "audio/s12-16-02b011419d.mp3",
+   "dur": 7.62,
+   "take": 0,
+   "heard": "개울에 띄운 종이배에 개미 다섯 마리가 올라탔다. 개미들은 바다를 보고 오겠다며 손을 흔들었다.",
+   "build_hash": "f42f3d0dba",
+   "text_hash": "ce5618300d"
+  },
+  "s12-17": {
+   "file": "audio/s12-17-f726faed43.mp3",
+   "dur": 7.88,
+   "take": 0,
+   "heard": "청설모가 도토리 서른 개를 묻어 두고 자리를 잊어버렸다. 몇 해 뒤 동네 언덕이 참나무 숲이 되었다.",
+   "build_hash": "954dec2aa1",
+   "text_hash": "8ed12520dd"
+  },
+  "s12-18": {
+   "file": "audio/s12-18-4ba1bddeef.mp3",
+   "dur": 7.44,
+   "take": 0,
+   "heard": "내 그림자가 오늘은 따라오기 싫다며 집에 남았다. 그날은 하루 종일 그림자 없이 학교에 다녀왔다.",
+   "build_hash": "3a67020ce8",
+   "text_hash": "636c14b203"
+  },
+  "s12-19": {
+   "file": "audio/s12-19-e605efd322.mp3",
+   "dur": 6.62,
+   "take": 0,
+   "heard": "갑자기 소나기가 쏟아지자 연못에 아기 거북들이 연잎을 우산처럼 머리에 쓰고 줄지어 걸어갔다.",
+   "build_hash": "2827b72829",
+   "text_hash": "01d8f75e8f"
+  },
+  "s12-20": {
+   "file": "audio/s12-20-8d63dcc137.mp3",
+   "dur": 7.66,
+   "take": 0,
+   "heard": "새 장화를 신고 무릉덩이에서 신나게 뛰었다. 그 바람에 옆에 있던 비둘기들이 공짜로 목욕을 했다.",
+   "build_hash": "eaca756d9e",
+   "text_hash": "154ce31ad2"
+  },
+  "s13-01": {
+   "file": "audio/s13-01-5bda2b327c.mp3",
+   "dur": 7.34,
+   "take": 0,
+   "heard": "우리 반 화분에 콩을 심었는데 팥이 났다. 알고 보니 장난꾸러기 짝꿍이 몰래 바꿔 심어둔 것이었다.",
+   "build_hash": "bf706ab345",
+   "text_hash": "9f8f015aa8"
+  },
+  "s13-02": {
+   "file": "audio/s13-02-ce56e4d5f5.mp3",
+   "dur": 7.26,
+   "take": 0,
+   "heard": "운동장에서 아이스크림을 먹는데 날이 너무 더웠다. 그러자 아이스크림이 먼저 그늘로 도망갔다.",
+   "build_hash": "742868621c",
+   "text_hash": "9635a27624"
+  },
+  "s13-03": {
+   "file": "audio/s13-03-840704e042.mp3",
+   "dur": 7.34,
+   "take": 0,
+   "heard": "얼음땡 놀이를 하던 친구가 얼음이라고 너무 크게 외쳤다. 그러자 학교 연못까지 꽁꽁 얼어버렸다.",
+   "build_hash": "650e29c7af",
+   "text_hash": "8d0d0b3ede"
+  },
+  "s13-04": {
+   "file": "audio/s13-04-869f4c643b.mp3",
+   "dur": 7.92,
+   "take": 0,
+   "heard": "할머니 댁에서 받아온 보따리를 풀었다. 반찬통 12개가 줄줄이 나와서 우리 집 냉장고가 꽉 찼다.",
+   "build_hash": "14cf6c9a5b",
+   "text_hash": "c91ac22588"
+  },
+  "s13-05": {
+   "file": "audio/s13-05-a4f2ca62f3.mp3",
+   "dur": 7.44,
+   "take": 0,
+   "heard": "동굴에 사는 용이 입김으로 꽁꽁 언손을 녹여주는 가게를 열었다. 겨울이면 동굴 앞에 손님이 몰렸다.",
+   "build_hash": "5ae6ae3e5b",
+   "text_hash": "ca242c02f2"
+  },
+  "s13-06": {
+   "file": "audio/s13-06-eb18981df0.mp3",
+   "dur": 7.86,
+   "take": 0,
+   "heard": "별똥별에게 숙제를 끝내달라고 빌었는데 말을 다하기 전에 별이 사라졌다. 숙제는 딱 반만 되어 있었다.",
+   "build_hash": "8e4378a2ea",
+   "text_hash": "49a83e2222"
+  },
+  "s13-07": {
+   "file": "audio/s13-07-cd499e4daf.mp3",
+   "dur": 7.94,
+   "take": 0,
+   "heard": "할머니와 끝말잇기를 했는데 할머니 가 아는 말이 너무 많았다. 결국 해가 질 때까지 끝나지 않았다.",
+   "build_hash": "bf65dcc4d2",
+   "text_hash": "d855bc6d18"
+  },
+  "s13-08": {
+   "file": "audio/s13-08-d100ba35e8.mp3",
+   "dur": 7.98,
+   "take": 0,
+   "heard": "해적 선장이 보물 지도를 따라 섬 한가운데를 팠다. 나온 상자에는 보물 지도가 두 장 더 들어 있었다.",
+   "build_hash": "86ec523376",
+   "text_hash": "aa661c00e6"
+  },
+  "s13-09": {
+   "file": "audio/s13-09-762596679b.mp3",
+   "dur": 8.26,
+   "take": 0,
+   "heard": "신발장 속 운동화들이 쉬는 시간마다 서로 짝을 바꾼다. 그래서 집에 갈 때 짝짝이로 신는 친구가 많다.",
+   "build_hash": "61929e89f2",
+   "text_hash": "2d47bd974e"
+  },
+  "s13-10": {
+   "file": "audio/s13-10-ac64dc9d7d.mp3",
+   "dur": 8.3,
+   "take": 0,
+   "heard": "꿈속 시간표에는 하루종일 체육만 있었다. 그런데 잠에서 깨어보니 오늘은 비가 와서 체육이 없었다.",
+   "build_hash": "c5ed135f93",
+   "text_hash": "c9477ac9d3"
+  },
+  "s13-11": {
+   "file": "audio/s13-11-2327b767a0.mp3",
+   "dur": 8.04,
+   "take": 0,
+   "heard": "산 꼭대기에서 야호하고 외쳤더니 메아리가 배고프다고 대답했다. 떡을 조금 떼어 바위에 놓고 왔다.",
+   "build_hash": "14526d13e8",
+   "text_hash": "4d7c6890e9"
+  },
+  "s13-12": {
+   "file": "audio/s13-12-77e3283150.mp3",
+   "dur": 8.02,
+   "take": 0,
+   "heard": "우유를 흔들어 마시라는 말을 듣고 너무 오래 흔들었다. 뚜껑을 열어보니 우유가 버터로 변해 있었다.",
+   "build_hash": "4ebdafc6bb",
+   "text_hash": "91ec894fbc"
+  },
+  "s13-13": {
+   "file": "audio/s13-13-0b96d4965a.mp3",
+   "dur": 7.9,
+   "take": 0,
+   "heard": "잠이 안 와서 양을 세기 시작했다. 그런데 스무 마리째 양이 침대에 올라오더니 나보다 먼저 잠들었다.",
+   "build_hash": "ec52796ca6",
+   "text_hash": "3bf19a9fe3"
+  },
+  "s13-14": {
+   "file": "audio/s13-14-bbcecef808.mp3",
+   "dur": 8.2,
+   "take": 0,
+   "heard": "세차장에 들어간 우리 차가 하얀 거품을 잔뜩 뒤집어 썼다 나오는 모습이 꼭 털을 깎기 전에 양 같았다",
+   "build_hash": "abbb791445",
+   "text_hash": "4be34b9aa9"
+  },
+  "s13-15": {
+   "file": "audio/s13-15-e9a52f5829.mp3",
+   "dur": 7.8,
+   "take": 0,
+   "heard": "수의사 선생님이 감기 걸린 고래를 진찰하려고 잠수복을 입었다. 고래가 기침을 하자 큰 파도가 일었다.",
+   "build_hash": "b8e56194c8",
+   "text_hash": "3b47209223"
+  },
+  "s13-16": {
+   "file": "audio/s13-16-db3b909729.mp3",
+   "dur": 7.74,
+   "take": 0,
+   "heard": "강아지와 고양이가 하루만 이름표를 바꿔 달았다. 강아지는 야옹하고 울었고 고양이는 공을 물어왔다.",
+   "build_hash": "3dff4486c7",
+   "text_hash": "6e2e6f1d12"
+  },
+  "s13-17": {
+   "file": "audio/s13-17-d401eaf388.mp3",
+   "dur": 7.48,
+   "take": 0,
+   "heard": "시간여행 기계를 타고 어제로 가서 숙제를 하려고 했다. 그런데 어제에 나도 숙제를 미루고 놀고 있었다.",
+   "build_hash": "f08e88ebdd",
+   "text_hash": "eae75f738e"
+  },
+  "s13-18": {
+   "file": "audio/s13-18-741e15d12d.mp3",
+   "dur": 7.74,
+   "take": 0,
+   "heard": "나팔꽃이 아침마다 진짜 나팔을 불어서 온 동네를 깨웠다. 덕분에 우리 반에 지각하는 친구가 사라졌다.",
+   "build_hash": "a07342d2ef",
+   "text_hash": "dc351d44ec"
+  },
+  "s13-19": {
+   "file": "audio/s13-19-3f72cb551c.mp3",
+   "dur": 7.86,
+   "take": 0,
+   "heard": "가을이 되자 단풍나무가 빨갛게 물들었다. 혼자 초록색이던 소나무는 솔잎마다 빨간 물감을 칠했다.",
+   "build_hash": "3a9a6886cd",
+   "text_hash": "59ea4bed81"
+  },
+  "s13-20": {
+   "file": "audio/s13-20-4cdfca0e2f.mp3",
+   "dur": 7.92,
+   "take": 0,
+   "heard": "거실에 둔 털실 뭉치를 고양이가 굴리며 놀았다. 저녁이 되자 온 집 안에 털실이 거미줄처럼 얽혀 있었다.",
+   "build_hash": "3f71ce876d",
+   "text_hash": "50d286c74d"
+  },
+  "s14-01": {
+   "file": "audio/s14-01-226995f5cd.mp3",
+   "dur": 8.28,
+   "take": 0,
+   "heard": "강아지가 반가워서 꼬리를 너무 세게 흔들었다. 그 바람에 거실 바닥에 먼지가 다 날아가서 청소가 끝났다.",
+   "build_hash": "7e2c72afc4",
+   "text_hash": "d065c50d2f"
+  },
+  "s14-02": {
+   "file": "audio/s14-02-da05fb0b6a.mp3",
+   "dur": 7.96,
+   "take": 0,
+   "heard": "우리 집 강아지는 산책할 때마다 할머니 댁 쪽으로만 간다. 그래서 길을 잃으면 늘 할머니 댁에 도착한다.",
+   "build_hash": "3fb009e65a",
+   "text_hash": "801dd44ffb"
+  },
+  "s14-03": {
+   "file": "audio/s14-03-14552e7263.mp3",
+   "dur": 7.68,
+   "take": 0,
+   "heard": "곤충 채집을 하려고 잠자리채를 휘둘렀다. 그런데 잠자리 대신 지나가던 교감 선생님의 모자가 잡혔다.",
+   "build_hash": "370a7cd833",
+   "text_hash": "15f5722d07"
+  },
+  "s14-04": {
+   "file": "audio/s14-04-f0fd2d5480.mp3",
+   "dur": 8.18,
+   "take": 0,
+   "heard": "정원사 할아버지가 나무 일곱 그루를 동물 모양으로 다듬었다. 다음날 토끼나무는 옆집 마당에 있었다.",
+   "build_hash": "908acd5383",
+   "text_hash": "529f01209c"
+  },
+  "s14-05": {
+   "file": "audio/s14-05-1981759025.mp3",
+   "dur": 7.56,
+   "take": 0,
+   "heard": "딱따구리가 목수 아저씨에게 망치질을 배우러 왔다. 그런데 못질이 덧발라서 아저씨가 제자가 되었다.",
+   "build_hash": "4e1b3818df",
+   "text_hash": "14e29346b8"
+  },
+  "s14-06": {
+   "file": "audio/s14-06-63eb1b2111.mp3",
+   "dur": 7.78,
+   "take": 0,
+   "heard": "물을 싫어하는 선인장에게 물을 너무 많이 주었다. 다음날 선인장은 수영 모자를 쓰고 헤엄치고 있었다.",
+   "build_hash": "1a30832192",
+   "text_hash": "1a3b08c6a1"
+  },
+  "s14-07": {
+   "file": "audio/s14-07-7c9c632ba3.mp3",
+   "dur": 7.92,
+   "take": 0,
+   "heard": "운동장에 누워 구름의 이름을 붙였다. 내가 토끼라고 말하자 구름이 귀를 쫑긋 세우고 정말 토끼가 되었다.",
+   "build_hash": "95ba2c6882",
+   "text_hash": "ea8e0dcd1e"
+  },
+  "s14-08": {
+   "file": "audio/s14-08-a23e0034f8.mp3",
+   "dur": 8.04,
+   "take": 0,
+   "heard": "발명가 아저씨가 숙제를 대신 해주는 기계를 만들었다. 완성된 기계는 숙제가 싫다며 놀이터로 도망갔다.",
+   "build_hash": "3ecbf82880",
+   "text_hash": "edcbf1eda7"
+  },
+  "s14-09": {
+   "file": "audio/s14-09-3fca3a6a99.mp3",
+   "dur": 8.14,
+   "take": 0,
+   "heard": "일기예보에서 내일은 비대신 사탕이 온다고 했다. 그래서 아이들이 모두 우산을 거꾸로 들고 학교에 왔다.",
+   "build_hash": "3bb489bfe6",
+   "text_hash": "7c4f414dba"
+  },
+  "s14-10": {
+   "file": "audio/s14-10-4be340abb2.mp3",
+   "dur": 7.76,
+   "take": 0,
+   "heard": "장수풍뎅이 두 마리가 통나무 위에서 씨름을 했다. 심판을 보던 사슴벌레는 경기가 길어지자 졸고 말았다.",
+   "build_hash": "80886db614",
+   "text_hash": "a1e9c3ba69"
+  },
+  "s14-11": {
+   "file": "audio/s14-11-85c1d1c2dd.mp3",
+   "dur": 7.64,
+   "take": 0,
+   "heard": "청기백기놀이에서 선생님의 말이 점점 빨라졌다. 결국 우리 반아이들의 깃발이 서로 엉켜 매듭이 되었다.",
+   "build_hash": "8be7090ce6",
+   "text_hash": "076a76548b"
+  },
+  "s14-12": {
+   "file": "audio/s14-12-1c552a51e5.mp3",
+   "dur": 7.74,
+   "take": 0,
+   "heard": "알림장에 내일 준비물로 구름 두 조각이라고 적혀 있었다. 나는 아침 일찍 옥상에 올라가 구름을 기다렸다.",
+   "build_hash": "aa57fe2758",
+   "text_hash": "367f6a1505"
+  },
+  "s14-13": {
+   "file": "audio/s14-13-e8df69a440.mp3",
+   "dur": 7.94,
+   "take": 0,
+   "heard": "체육관의 농구공은 골대 앞에만 가면 부끄러워서 옆으로 빠진다 그래서 아직 아무도 골을 넣지 못했다",
+   "build_hash": "474c85646d",
+   "text_hash": "a558fd4b45"
+  },
+  "s14-14": {
+   "file": "audio/s14-14-e6785796be.mp3",
+   "dur": 8.34,
+   "take": 0,
+   "heard": "봄인 줄 알고 일찍 핀 개나리가 꽃샘 추위에 깜짝 놀랐다. 개나리는 노란 털목도리를 두르고 덜덜 떨었다.",
+   "build_hash": "d1a704ee68",
+   "text_hash": "128e2b0d41"
+  },
+  "s14-15": {
+   "file": "audio/s14-15-591ec3e731.mp3",
+   "dur": 8.42,
+   "take": 0,
+   "heard": "아침 운동장에 안개가 아주 짙게 깔렸다. 교장 선생님 모습은 안 보이고 목소리만 운동장 위에 떠 있었다.",
+   "build_hash": "0b6d8785b2",
+   "text_hash": "1d99ffeeec"
+  },
+  "s14-16": {
+   "file": "audio/s14-16-2770917b29.mp3",
+   "dur": 8.1,
+   "take": 0,
+   "heard": "이장 할아버지가 마을 방송으로 회관에서 찐빵을 나눠준다고 알렸다. 그러자 고라니까지 내려와 기다렸다.",
+   "build_hash": "abba4c1644",
+   "text_hash": "a4e608a893"
+  },
+  "s14-17": {
+   "file": "audio/s14-17-15bb2daf96.mp3",
+   "dur": 8.1,
+   "take": 0,
+   "heard": "장기 자랑 시간에 담임 선생님이 휘파람으로 새소리를 냈다. 그러자 창밖에 까치들이 교실로 날아들어왔다.",
+   "build_hash": "bf8de921f3",
+   "text_hash": "452a163e30"
+  },
+  "s14-18": {
+   "file": "audio/s14-18-010ad002d1.mp3",
+   "dur": 8.52,
+   "take": 0,
+   "heard": "학교 연못 잉어들은 점심시간마다 고개를 내밀어 급식 메뉴를 묻는다 생선이 나오는 날에는 바닥에 숨는다",
+   "build_hash": "b4e17bd85e",
+   "text_hash": "872bf25bb3"
+  },
+  "s14-19": {
+   "file": "audio/s14-19-7060bc92b1.mp3",
+   "dur": 8.54,
+   "take": 0,
+   "heard": "새로 산 운동화가 너무 가벼워서 달리자 발이 땅에 닿지 않았다. 덕분에 체육시간에는 바람과 나란히 달렸다.",
+   "build_hash": "07f8b76672",
+   "text_hash": "fdee084fb2"
+  },
+  "s14-20": {
+   "file": "audio/s14-20-541ee32c26.mp3",
+   "dur": 8.24,
+   "take": 0,
+   "heard": "방학 동안 비어있던 교실 문을 열자 책상들이 깜짝 놀라 제자리로 달려갔다. 둥글게 모여 놀고 있었던 것이다.",
+   "build_hash": "ede035dd70",
+   "text_hash": "615cf218b1"
+  },
+  "s15-01": {
+   "file": "audio/s15-01-484cae696d.mp3",
+   "dur": 8.64,
+   "take": 0,
+   "heard": "올챙이가 꼬리가 없어질까봐 꼬리에 이름표를 붙였다. 막상 개구리가 되자 이름표만 연못에 둥둥 떠있었다.",
+   "build_hash": "9eccef6e7c",
+   "text_hash": "e8d0decc48"
+  },
+  "s15-02": {
+   "file": "audio/s15-02-81a53557f5.mp3",
+   "dur": 8.46,
+   "take": 0,
+   "heard": "순록 9마리가 눈썰매를 끌고 가다가 그만 길을 잃었다. 결국 우리 학교 운동장에 내려앉아 지도를 펼쳤다.",
+   "build_hash": "c7d2b3ffe7",
+   "text_hash": "72ad19d30b"
+  },
+  "s15-03": {
+   "file": "audio/s15-03-e083f66219.mp3",
+   "dur": 8.48,
+   "take": 0,
+   "heard": "산신령이 연못에서 나타나 이 금지우개가 내 것이냐고 물었다. 아니라고 하자 연필깎이까지 덤으로 주었다.",
+   "build_hash": "bb31312355",
+   "text_hash": "7fd8d27725"
+  },
+  "s15-04": {
+   "file": "audio/s15-04-feea4851d2.mp3",
+   "dur": 8.32,
+   "take": 0,
+   "heard": "제 길을 높이 찾는데 한참이 지나도 내려오지 않았다. 올려다보니 까치가 제 길을 물고 지붕 위에 앉아있었다.",
+   "build_hash": "1fa13e1037",
+   "text_hash": "b66c0c6e9e"
+  },
+  "s15-05": {
+   "file": "audio/s15-05-1ed9c7533c.mp3",
+   "dur": 8.04,
+   "take": 0,
+   "heard": "과학자가 몸이 안 보이게 되는 망토를 만들었다. 그런데 그 망토를 어디에 벗어두었는지 아무도 찾지 못했다.",
+   "build_hash": "64154b90bf",
+   "text_hash": "32cc4b669c"
+  },
+  "s15-06": {
+   "file": "audio/s15-06-73eabea2b4.mp3",
+   "dur": 8.56,
+   "take": 0,
+   "heard": "풀을 너무 많이 발랐더니 도화지와 책상과 내 손이 한꺼번에 붙어버렸다. 선생님이 따뜻한 물을 들고 오셨다.",
+   "build_hash": "492ed7137e",
+   "text_hash": "d386c05dfc"
+  },
+  "s15-07": {
+   "file": "audio/s15-07-f75f4422f4.mp3",
+   "dur": 8.6,
+   "take": 0,
+   "heard": "우리 반 선생님이 분필 대신 가래떡으로 칠판에 글씨를 쓰셨다. 쉬는 시간이 끝나자 글씨가 몽땅 사라져 있었다.",
+   "build_hash": "ae54702289",
+   "text_hash": "b374a27cf8"
+  },
+  "s15-08": {
+   "file": "audio/s15-08-805cd37d29.mp3",
+   "dur": 8.52,
+   "take": 0,
+   "heard": "옆몸 맥이가 수염을 흔들면 다음날 꼭 비가 온다. 그래서 동네 사람들은 소풍 가기 전에 맥이에게 날씨를 묻는다.",
+   "build_hash": "40760f6223",
+   "text_hash": "51106af236"
+  },
+  "s15-09": {
+   "file": "audio/s15-09-5afe581609.mp3",
+   "dur": 8.04,
+   "take": 0,
+   "heard": "지우개 가루를 방학 내내 모아서 단단하게 뭉쳤다. 그랬더니 새 지우개가 생겨서 다시 지우개 가루를 만들었다.",
+   "build_hash": "72713ce468",
+   "text_hash": "8328e56622"
+  },
+  "s15-10": {
+   "file": "audio/s15-10-e6841b7ecf.mp3",
+   "dur": 9.02,
+   "take": 0,
+   "heard": "주먹밥 3개가 언덕 아래로 굴러가더니 두더지굴로 쏙 들어갔다. 잠시 뒤 굴 안에서 잘 먹겠다는 인사가 들렸다.",
+   "build_hash": "066e93e981",
+   "text_hash": "b20e65c1ea"
+  },
+  "s15-11": {
+   "file": "audio/s15-11-4222342b59.mp3",
+   "dur": 8.54,
+   "take": 0,
+   "heard": "우주정거장에서 끓인 라면의 면발이 둥둥 떠올랐다. 그래서 우주비행사가 젓가락을 들고 면발을 따라 헤엄쳤다.",
+   "build_hash": "f0a7209213",
+   "text_hash": "296fa53f36"
+  },
+  "s15-12": {
+   "file": "audio/s15-12-fcdb87f4b2.mp3",
+   "dur": 8.48,
+   "take": 0,
+   "heard": "생쥐 탐정이 돋보기를 들고 사라진 치즈를 찾아 나섰다. 범인은 바로 수염에 치즈 가루가 묻은 생쥐 자신이었다.",
+   "build_hash": "8700e6f98b",
+   "text_hash": "9548e80645"
+  },
+  "s15-13": {
+   "file": "audio/s15-13-1cb059e3c0.mp3",
+   "dur": 8.12,
+   "take": 0,
+   "heard": "지네가 운동회에 나가려고 신발 마흔 짝을 신기 시작했다. 신발끈을 다 묶고 나니 운동회는 벌써 끝나 있었다.",
+   "build_hash": "b72b3d40fe",
+   "text_hash": "e8eedfda98"
+  },
+  "s15-14": {
+   "file": "audio/s15-14-9f03e0c43d.mp3",
+   "dur": 8.1,
+   "take": 0,
+   "heard": "도토리묵이 너무 탱글탱글해서 젓가락으로 집을 때마다 미끄러져 도망갔다. 결국 나는 숟가락으로 떠먹었다.",
+   "build_hash": "215489b163",
+   "text_hash": "16db301ecc"
+  },
+  "s15-15": {
+   "file": "audio/s15-15-990796fc06.mp3",
+   "dur": 8.58,
+   "take": 0,
+   "heard": "땅콩을 캐는데 줄기를 당길 때마다 땅콩이 줄줄이 딸려 나왔다. 마지막에는 낮잠 자던 지렁이까지 따라 나왔다.",
+   "build_hash": "cca99b772a",
+   "text_hash": "ef45e1c884"
+  },
+  "s15-16": {
+   "file": "audio/s15-16-e9d8d0e990.mp3",
+   "dur": 8.54,
+   "take": 0,
+   "heard": "소방관 아저씨가 나무 위의 고양이를 구하러 사다리를 올라갔다. 그러자 고양이가 사다리를 타고 먼저 내려왔다.",
+   "build_hash": "a7c3e75bdd",
+   "text_hash": "4eafd745de"
+  },
+  "s15-17": {
+   "file": "audio/s15-17-d44359d94b.mp3",
+   "dur": 8.22,
+   "take": 0,
+   "heard": "곰이 연어를 잡으려고 폭포 아래에서 입을 벌리고 기다렸다. 하지만 입으로 들어온 것은 시원한 폭포 물뿐이었다.",
+   "build_hash": "6e9f38d39f",
+   "text_hash": "097b3d46c8"
+  },
+  "s15-18": {
+   "file": "audio/s15-18-0ced49b7d9.mp3",
+   "dur": 8.62,
+   "take": 0,
+   "heard": "오리너구리가 오리모임과 너구리모임에 동시에 초대를 받았다. 그래서 오전에는 헤엄치고 오후에는 굴을 팠다.",
+   "build_hash": "01c0e8006c",
+   "text_hash": "904fddd27b"
+  },
+  "s15-19": {
+   "file": "audio/s15-19-173070c7ec.mp3",
+   "dur": 8.58,
+   "take": 0,
+   "heard": "공원 비둘기 5마리가 분수대 옆에서 회의를 열었다. 주제는 빵을 나눠주시는 할아버지께 보낼 감사 편지였다.",
+   "build_hash": "f5ca0b0b44",
+   "text_hash": "a363868686"
+  },
+  "s15-20": {
+   "file": "audio/s15-20-50565da796.mp3",
+   "dur": 8.18,
+   "take": 0,
+   "heard": "초인종이 울려서 나가보니 거북이 택배기사님이 상자를 들고 서있었다. 작년 여름에 식힌 선풍기가 이제야 왔다.",
+   "build_hash": "ebd76c9c09",
+   "text_hash": "62a11ea14e"
+  }
+ },
+ "settings": {
+  "engine": "voxcpm2",
+  "seed": 7,
+  "twice": true,
+  "trim": {
+   "front": 0.25,
+   "back": 0.35
+  },
+  "loudness": -20.0,
+  "bitrate": "64k",
+  "ref": "f4bbb48eb5"
+ },
+ "app": {
+  "status": "ok",
+  "device": "mps (Apple Silicon (MPS))",
+  "engine": "omnivoice",
+  "version": "0.5.8"
+ }
+}
