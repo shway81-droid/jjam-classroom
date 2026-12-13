@@ -6,7 +6,7 @@ const TC=["#8a5a3b","#b8860b","#2f8f83","#2f5fa8","#c8452c","#4d5966","#2b7bb9"]
 const PC=["#d9462b","#1f6fd1","#d18e00","#7a3fc4"];
 const SUBC=["#bfe3dc","#fbe1a6","#f8c9bd","#c9dbf6","#dccaf2","#cfe9c2"];
 const GAMES=[
- {id:"board",name:"말판 놀이",sub:"지름길과 미끄럼길",desc:"주사위를 굴려 구불구불 길을 따라가요! 문제를 맞혀 지름길을 타고, 미끄럼길을 피해요."},
+ {id:"board",name:"말판 놀이",sub:"지름길과 미끄럼길",desc:"주사위를 굴려 구불구불 길을 따라가요! 문제를 맞히며 나아가고, 지름길 칸에 멈추면 올라가고 미끄럼 칸에 멈추면 미끄러져요."},
  {id:"escape",name:"방탈출",sub:"비밀 궤짝 · 글자 맞추기",desc:"돌아가며 문제를 맞혀 자물쇠 4개를 열면 열쇠 글자가 나와요. 글자를 바른 순서로 맞춰 궤짝을 열어요."},
  {id:"race",name:"기차 경주",sub:"화면 나눠 동시에",desc:"화면을 나눠 각자 자기 칸의 문제를 터치해 풀어요. 맞히면 기차가 한 역 앞으로, 먼저 10역 도착!"}
 ];
@@ -255,7 +255,7 @@ function boardGame(){
   <button class="dicebtn" id="dice" aria-label="주사위 굴리기">${pips(1)}</button><span class="muted">주사위를 눌러 굴려요</span>
   <p class="bmsg" id="bmsg"></p><div class="bplayers" id="bplayers"></div></div>
   <div class="card pane legend"><b>칸 색 = 소주제</b>${t.subs.map((s,i)=>`<div><span style="--sc:${SHADES[i][0]}"></span>${esc(s)}</div>`).join("")}
-  <p class="muted" style="margin:6px 0 0">멈춘 칸의 문제를 풀어요. 맞히면 한 칸 더! 틀리면 주사위 굴리기 전 자리로 돌아가요. <span class="lu">파란 테두리 칸</span>은 맞히면 지름길을 타고 올라가고, <span class="ld">분홍 테두리 칸</span>은 틀리면 미끄러져요.</p></div></aside></div>`;
+  <p class="muted" style="margin:6px 0 0">멈춘 칸의 문제를 풀어요. 맞히면 한 칸 더! 틀리면 주사위 굴리기 전 자리로 돌아가요. <span class="lu">파란 테두리 칸</span>에 멈추면 지름길을 타고 올라가고, <span class="ld">분홍 테두리 칸</span>에 멈추면 미끄러져요.</p></div></aside></div>`;
  $("#quit").onclick=()=>topicView(t);
  const board=$("#board"),alive=()=>document.body.contains(board);
  const sleep=ms=>wait(RM()?0:ms);
@@ -307,6 +307,12 @@ function boardGame(){
    tk.classList.add("ride");const an=tk.animate(fr,{duration:up?1500:1700,easing:"ease-in-out"});await new Promise(r=>{an.onfinish=r;an.oncancel=r});tk.classList.remove("ride")}
   p.pos=to;place(i);if(alive())landGlow(to);await sleep(300);
  }
+ async function jump(){
+  const p=S.players[cur],c=p.pos;
+  if(LAD[c]){turnUI(`${p.num}번 지름길! ${LAD[c]}칸으로 올라가요`);await ride(cur,LAD[c],true);return true}
+  if(SNK[c]){turnUI(`${p.num}번 미끄럼! ${SNK[c]}칸으로 미끄러져요`);await ride(cur,SNK[c],false);return true}
+  return false;
+ }
  S.ro=new ResizeObserver(placeAll);S.ro.observe(board);
  turnUI(`${S.players[0].num}번부터 시작해요. 주사위를 눌러 굴리세요!`);placeAll();
  const end=()=>{const p=S.players[cur];
@@ -319,10 +325,11 @@ function boardGame(){
   const from=p.pos,fromT=from?from+"칸":"출발점";
   await walk(cur,Math.min(GOAL,p.pos+v));if(!alive())return;
   if(p.pos>=GOAL)return end();
-  const c=p.pos,q=pool.from([subOf(c)]),tag=`${c}칸 · ${t.subs[subOf(c)]}`;let head,res;
-  if(LAD[c]){head=`지름길 칸! 맞히면 ${LAD[c]}칸으로 올라가고, 틀리면 ${fromT}으로 돌아가요`;res=async ok=>{if(ok){p.ok++;await ride(cur,LAD[c],true)}else await walk(cur,from);end()}}
-  else if(SNK[c]){head=`미끄럼 칸! 맞히면 버티고, 틀리면 ${SNK[c]}칸으로 미끄러져요`;res=async ok=>{if(ok)p.ok++;else await ride(cur,SNK[c],false);end()}}
-  else{head=`${p.num}번 문제! 맞히면 한 칸 더 앞으로, 틀리면 ${fromT}으로 돌아가요`;res=async ok=>{if(ok){p.ok++;await walk(cur,Math.min(GOAL,p.pos+1))}else{turnUI(`${p.num}번 땡! ${fromT}으로 돌아가요`);await walk(cur,from)}end()}}
+  /* 지름길·미끄럼 칸에 멈추면 어떻게 들어왔든(주사위·정답 한 칸 더) 문제 없이 바로 타고 이동한다 (2026-12-13) */
+  if(await jump()){if(alive())end();return}
+  const c=p.pos,q=pool.from([subOf(c)]),tag=`${c}칸 · ${t.subs[subOf(c)]}`;
+  const head=`${p.num}번 문제! 맞히면 한 칸 더 앞으로, 틀리면 ${fromT}으로 돌아가요`;
+  const res=async ok=>{if(ok){p.ok++;await walk(cur,Math.min(GOAL,p.pos+1));if(!alive())return;if(p.pos<GOAL)await jump()}else{turnUI(`${p.num}번 땡! ${fromT}으로 돌아가요`);await walk(cur,from)}if(alive())end()};
   turnUI(`${c}칸 문제예요!`);askModal({q,head,tag,p,onDone:res});
  };
 }
