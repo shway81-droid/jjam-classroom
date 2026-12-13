@@ -98,7 +98,7 @@ cd intro && npm run render
 모아보기 카드의 '1분 사용법' 단추에 걸었습니다.
 설계와 사이트별 순서: [`docs/사이트별_사용법_영상_설계.md`](docs/사이트별_사용법_영상_설계.md)
 
-완성본: `guides/jjam-<사이트>-guide.mp4` — game · quiz · word · story · video · 1min · draw · picturebook · photo(2026-12-01) · dictation(2026-12-07) · fold(2026-12-12) · history(2026-12-12)
+완성본: `guides/jjam-<사이트>-guide.mp4` — game · quiz · word · story · video · 1min · draw · picturebook · photo(2026-12-01) · dictation(2026-12-07) · fold(2026-12-12) · history(2026-12-12) · memory(2026-12-13)
 
 - 같은 틀(`src/guide/GuideVideo.tsx`)에 사이트마다 자막(`src/guide/guides.ts`)만 다릅니다.
   고민 한 줄 → 사이트 이름 → 사용 순서 ①②③ → 꿀팁 → 마무리, 약 40~45초.
