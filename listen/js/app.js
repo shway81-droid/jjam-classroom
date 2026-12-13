@@ -43,11 +43,15 @@ let homeAt = 0;
 const player = createPlayer();
 
 /* —— 쓰는 글 — 두벌식 조합기 + 글자 수 제한 ——
-   조합기에는 되돌리기가 없어서, 누른 것을 모두 적어 두고 넘치면 마지막 것을 빼고 다시 친다. */
+   조합기에는 되돌리기가 없어서, 누른 것을 모두 적어 두고 넘치면 마지막 것을 빼고 다시 친다.
+   커서 옮기기도 누른 것으로 적는다 — '←' '→', 또는 { to: n }(칸을 눌러 그 자리로). */
 function createTyper(max) {
   let ops = [];
   let comp = createComposer();
-  const run = (c, op) => (op === '\b' ? c.backspace() : op === ' ' ? c.space() : op >= '0' && op <= '9' ? c.literal(op) : c.press(op));
+  const run = (c, op) => (
+    typeof op === 'object' ? c.moveTo(op.to)
+      : op === '←' ? c.left() : op === '→' ? c.right()
+        : op === '\b' ? c.backspace() : op === ' ' ? c.space() : op >= '0' && op <= '9' ? c.literal(op) : c.press(op));
   return {
     apply(op) {
       ops.push(op);
@@ -62,6 +66,7 @@ function createTyper(max) {
       return true;
     },
     text: () => comp.text(),
+    caret: () => comp.caret(),
     clear() { ops = []; comp = createComposer(); },
   };
 }
@@ -224,11 +229,47 @@ function renderHead(breaking = false) {
   renderStageBar($('stage-bar'), game.cleared, game.state === 'over' ? null : game.stage);
 }
 
+/* 쓴 글을 커서 앞·뒤로 나눠 그린다. 글자마다 span(.ch) 이라 칸을 누른 자리의 글자를 찾을 수 있다. */
+function renderTypedInto(beforeEl, afterEl, t) {
+  const chars = [...t.text()];
+  const at = t.caret();
+  const spans = (list) => list.map((c) => {
+    const s = document.createElement('span');
+    s.className = 'ch';
+    s.textContent = c;
+    return s;
+  });
+  beforeEl.replaceChildren(...spans(chars.slice(0, at)));
+  afterEl.replaceChildren(...spans(chars.slice(at)));
+  return chars.length;
+}
+
+/* 칸을 누른 자리 → 커서를 둘 자리(몇 번째 글자 앞). 누른 줄의 글자 가운데 가장 가까운 틈을 고른다. */
+function caretFromPoint(box, x, y) {
+  const chars = [...box.querySelectorAll('.ch')];
+  if (!chars.length) return 0;
+  const rects = chars.map((c) => c.getBoundingClientRect());
+  // 누른 높이에 있는 줄 — 없으면 가장 가까운 줄
+  let lineTop = rects[0].top;
+  let best = Infinity;
+  for (const r of rects) {
+    const d = y < r.top ? r.top - y : y > r.bottom ? y - r.bottom : 0;
+    if (d < best) { best = d; lineTop = r.top; }
+  }
+  let pos = null;
+  let lastOnLine = -1;
+  rects.forEach((r, i) => {
+    if (Math.abs(r.top - lineTop) > 2) return;
+    lastOnLine = i;
+    if (pos === null && x < r.left + r.width / 2) pos = i;
+  });
+  return pos ?? lastOnLine + 1;
+}
+
 function renderTyped() {
-  const t = typer.text();
-  $('typed-text').textContent = t;
-  $('typed-hint').hidden = t.length > 0;
-  $('typed').classList.toggle('is-long', [...t].length > 30);
+  const n = renderTypedInto($('typed-text'), $('typed-after'), typer);
+  $('typed-hint').hidden = n > 0;
+  $('typed').classList.toggle('is-long', n > 30);
 }
 
 // 새 문장 — 소리를 받고(맞음·틀림 화면 동안 미리 받기 시작했다) 들려준다.
@@ -385,9 +426,8 @@ function missMessage(board, cleared) {
 }
 
 function renderName() {
-  const t = nameTyper.text();
-  $('name-text').textContent = t;
-  $('name-hint').hidden = t.length > 0;
+  const n = renderTypedInto($('name-text'), $('name-after'), nameTyper);
+  $('name-hint').hidden = n > 0;
 }
 
 function saveName() {
@@ -432,7 +472,26 @@ const kb = mountKeyboard($('kb'), {
     if (kbTarget === 'game') submit();
     else if (kbTarget === 'name') saveName();
   },
+  onMove(dir) { moveCaret(dir === 'left' ? '←' : '→'); },
 });
+
+// 커서 옮기기 — 화면 자판의 ◀ ▶, 실제 키보드의 ←→, 쓰는 칸을 누르기.
+function moveCaret(op) {
+  if (kb.isLocked()) return;
+  if (kbTarget === 'game' && game && game.state === 'typing') { typer.apply(op); renderTyped(); }
+  else if (kbTarget === 'name') { nameTyper.apply(op); renderName(); }
+}
+
+function bindCaretTap(boxId, target) {
+  const box = $(boxId);
+  box.addEventListener('pointerdown', (e) => {
+    if (kbTarget !== target || (e.button !== undefined && e.button > 0)) return;
+    e.preventDefault(); // 포커스·글자 고르기를 막는다
+    moveCaret({ to: caretFromPoint(box, e.clientX, e.clientY) });
+  });
+}
+bindCaretTap('answer-box', 'game');
+bindCaretTap('name-box', 'name');
 
 function wire() {
   bindFullscreen($('btn-fs'));
