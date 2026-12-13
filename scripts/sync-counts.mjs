@@ -93,6 +93,8 @@ const SITES = [
   { key: 'fold', label: '작품', count: () => FOLD_MODELS.length },
   // 한국사는 2026-12-12 모아보기에 들어왔다. 문제는 history/data/topic1~7.js 가 TOPICS 에 넣는 주제마다의 quiz 다(JSON 이 아닌 스크립트).
   { key: 'history', label: '문제', count: () => HISTORY_TOPICS.reduce((n, t) => n + t.quiz.length, 0) },
+  // 기억력은 2026-12-13 모아보기에 들어왔다. sentences.json 의 sentences 한 줄이 문장 하나다(숨긴 것은 빼고).
+  { key: 'memory', label: '문장', count: () => shown('memory/data/sentences.json', 'sentences') },
 ];
 
 // 종이접기 작품 목록 — 모양이 다르면(배열이 아니거나 비면) 0 을 돌려주지 않고 멈춘다(머리말 '키를 추측하지 않는 이유').

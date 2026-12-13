@@ -51,7 +51,7 @@ const SITES = [
       'game/games/**/game.json', 'quiz/games/**/game.json',
       'word/data/words.json', 'story/data/stories.json', 'video/data/videos.json',
       'draw/data/drawings.json', 'picturebook/data/books.json', 'photo/data/photos.json',
-      'dictation/data/items.json', 'fold/js/models.js', 'history/data',
+      'dictation/data/items.json', 'fold/js/models.js', 'history/data', 'memory/data/sentences.json',
     ],
   },
 ];

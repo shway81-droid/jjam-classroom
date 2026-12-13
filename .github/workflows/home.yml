@@ -36,6 +36,7 @@ on:
       - 'dictation/data/items.json'
       - 'fold/js/models.js'
       - 'history/data/**'
+      - 'memory/data/sentences.json'
   push:
     branches: [main]
     paths:
@@ -54,6 +55,7 @@ on:
       - 'dictation/data/items.json'
       - 'fold/js/models.js'
       - 'history/data/**'
+      - 'memory/data/sentences.json'
   workflow_dispatch:
 
 permissions:
