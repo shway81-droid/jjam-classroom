@@ -36,6 +36,8 @@ const LOOK: Record<string, Pick<Site, "color" | "on" | "shot"> & { deep?: string
   fold: { color: "#3F8F3A", on: "#FFFFFF", shot: "fold" },
   // 2026-12-12 모아보기 합류. 1분 사용법 영상에만 나온다.
   history: { color: "#0F5C63", on: "#FFFFFF", shot: "history" },
+  // 2026-12-13 모아보기 합류(옛 이름 짬짬이 듣기). 1분 사용법 영상에만 나온다.
+  memory: { color: "#B5179E", on: "#FFFFFF", shot: "memory" },
 };
 
 export const SITES: Site[] = (raw as Omit<Site, "color" | "on" | "shot" | "deep">[]).map((s) => {
@@ -44,6 +46,6 @@ export const SITES: Site[] = (raw as Omit<Site, "color" | "on" | "shot" | "deep"
   return { ...s, ...look };
 });
 
-if (SITES.length !== 12) {
-  throw new Error(`열두 사이트가 와야 하는데 ${SITES.length}개입니다. npm run prep 을 다시 돌리세요.`);
+if (SITES.length !== 13) {
+  throw new Error(`열세 사이트가 와야 하는데 ${SITES.length}개입니다. npm run prep 을 다시 돌리세요.`);
 }

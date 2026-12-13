@@ -29,6 +29,9 @@ const PUB = join(dirname(fileURLToPath(import.meta.url)), '..', 'public');
 const OUT = join(PUB, 'guides');
 const W = 1920;
 const H = 1080;
+// 1280×720 기준으로 짜여 1920 창에서 아래가 비는 사이트 — 그 크기 창을 3배 해상도로 찍는다(그림은 다른 사이트와 같은 3840×2160).
+// 누를 곳의 자리는 창에 대한 비율로 남으므로 영상 쪽은 바꿀 것이 없다.
+const VIEW = { memory: { width: 1280, height: 720, scale: 3 } };
 
 // ── 도우미 ─────────────────────────────────────────────────────────────
 
@@ -69,6 +72,7 @@ function kit(ctx, base, key, record, problems) {
      */
     async shot(page, name, { target, click = false, mark, wait = 900 } = {}) {
       const entry = { file: `${name}.png` };
+      const { width: W, height: H } = page.viewportSize(); // 사이트마다 창 크기가 다를 수 있다(VIEW)
       const measure = async (sel, what) => {
         const el = await g.must(page, sel, what);
         await el.scrollIntoViewIfNeeded().catch(() => {});
@@ -569,7 +573,106 @@ const FLOWS = {
     await g.shot(r, 'race', { mark: '.lanes' });
     await r.close();
   },
+
+  // 짬짬이 기억력: [시작] → 3·2·1 → 딱 한 번 듣기 → 화면 자판으로 쓰기·[제출] → 맞음 → (2단계에서 일부러 틀림) → 결과·순위표 이름
+  // 꿀팁: 다시 듣기 한 번 · ◀ ▶ 커서. 정답은 화면에 없으므로 받은 소리 파일 이름(audio/<id>-….mp3)으로 문장을 찾아
+  // 두벌식 키 자리(KeyboardEvent.code)로 바꿔 누른다 — 실제 키보드를 꽂은 것과 같다(js/keyboard.js).
+  async memory(g) {
+    const p = await g.open('memory/', { wait: 1500 });
+    const { sentences } = await p.evaluate(() => fetch('data/sentences.json').then((r) => r.json()));
+    const heard = []; // 받은 소리 순서 — 쓸 차례의 문장은 늘 마지막에 받은 것이다(다음 문장은 제출한 뒤에 받는다)
+    p.on('request', (r) => {
+      const m = r.url().match(/\/audio\/(.+)-[0-9a-f]{10}\.mp3$/);
+      if (m) heard.push(m[1]);
+    });
+    const now = () => {
+      const s = sentences.find((x) => x.id === heard.at(-1));
+      if (!s) throw new Error(`[memory] 지금 문장을 찾지 못했습니다 (${heard.at(-1)})`);
+      return s.text;
+    };
+    const typing = () => g.must(p, '#panel-type:not([hidden]) #answer-box.is-typing', '쓰기 차례', 30000);
+    const type = async (text) => {
+      for (const k of keysFor(text)) {
+        await p.keyboard.press(k);
+        await p.waitForTimeout(25);
+      }
+    };
+
+    await g.must(p, '#btn-start:not([disabled])', '[시작] 단추');
+    await g.shot(p, 'home', { target: '#btn-start', click: true, wait: 300 });
+    // 카운트다운(3초) 뒤 소리 — 스피커가 움직이는 모습
+    await g.must(p, '#answer-box.is-listening', '듣는 중', 15000);
+    await p.waitForTimeout(700);
+    await g.shot(p, 'listen', { mark: '#answer-box' });
+    await typing();
+    // 반쯤 쓴 모습에서 [제출] 자리를 잰다
+    const first = now();
+    const words = first.split(' ');
+    await type(words.slice(0, Math.ceil(words.length / 2)).join(' ') + ' ');
+    await p.waitForTimeout(300);
+    await g.shot(p, 'type', { target: '#kb [data-act="submit"]' });
+    await type(words.slice(Math.ceil(words.length / 2)).join(' '));
+    await p.keyboard.press('Enter');
+    await g.must(p, '#panel-correct:not([hidden])', '맞음 화면');
+    await p.waitForTimeout(500);
+    await g.shot(p, 'correct', { mark: '#correct-text' });
+
+    // 2단계: 꿀팁 둘을 찍고 일부러 틀린다(마지막 낱말을 빼고 낸다)
+    await typing();
+    await p.waitForTimeout(300);
+    await g.shot(p, 'replay', { mark: '#btn-replay' });
+    const second = now().split(' ');
+    await type(second.slice(0, -1).join(' '));
+    for (let i = 0; i < 3; i++) await p.keyboard.press('ArrowLeft');
+    await p.waitForTimeout(300);
+    await g.shot(p, 'caret', { mark: '#answer-box' });
+    await p.keyboard.press('Enter');
+    await g.must(p, '#panel-wrong:not([hidden])', '틀림 화면');
+    await p.waitForTimeout(600);
+    await g.shot(p, 'wrong', { target: '#btn-continue', click: true, wait: 300 });
+    // 목숨 하나 남음 — 한 번 더 틀려 판을 끝낸다(찍지 않음)
+    await typing();
+    await type(now().split(' ')[0]);
+    await p.keyboard.press('Enter');
+    await g.must(p, '#btn-continue:text-is("결과 보기")', '[결과 보기] 단추');
+    await p.locator('#btn-continue').click();
+    await g.must(p, '#name-entry:not([hidden])', '순위표 이름 쓰기', 8000);
+    await type('하늘반');
+    await p.waitForTimeout(4500); // 꽃가루가 다 내려앉게
+    await g.shot(p, 'name', { target: '#kb [data-act="submit"]', click: true, wait: 900 });
+    await g.must(p, '#screen-home:not([hidden]) #board li', '순위표 첫 줄');
+    await p.close();
+  },
 };
+
+// 한글 글 → 두벌식 키 자리(Shift+… 포함). 겹모음·겹받침은 두 번 누른다. 문장부호는 판정에서 빠지므로 건너뛴다.
+function keysFor(text) {
+  const CODE = {
+    ㅂ: 'KeyQ', ㅈ: 'KeyW', ㄷ: 'KeyE', ㄱ: 'KeyR', ㅅ: 'KeyT', ㅛ: 'KeyY', ㅕ: 'KeyU', ㅑ: 'KeyI', ㅐ: 'KeyO', ㅔ: 'KeyP',
+    ㅁ: 'KeyA', ㄴ: 'KeyS', ㅇ: 'KeyD', ㄹ: 'KeyF', ㅎ: 'KeyG', ㅗ: 'KeyH', ㅓ: 'KeyJ', ㅏ: 'KeyK', ㅣ: 'KeyL',
+    ㅋ: 'KeyZ', ㅌ: 'KeyX', ㅊ: 'KeyC', ㅍ: 'KeyV', ㅠ: 'KeyB', ㅜ: 'KeyN', ㅡ: 'KeyM',
+    ㅃ: 'Shift+KeyQ', ㅉ: 'Shift+KeyW', ㄸ: 'Shift+KeyE', ㄲ: 'Shift+KeyR', ㅆ: 'Shift+KeyT', ㅒ: 'Shift+KeyO', ㅖ: 'Shift+KeyP',
+  };
+  const SPLIT = {
+    ㅘ: 'ㅗㅏ', ㅙ: 'ㅗㅐ', ㅚ: 'ㅗㅣ', ㅝ: 'ㅜㅓ', ㅞ: 'ㅜㅔ', ㅟ: 'ㅜㅣ', ㅢ: 'ㅡㅣ',
+    ㄳ: 'ㄱㅅ', ㄵ: 'ㄴㅈ', ㄶ: 'ㄴㅎ', ㄺ: 'ㄹㄱ', ㄻ: 'ㄹㅁ', ㄼ: 'ㄹㅂ', ㄽ: 'ㄹㅅ', ㄾ: 'ㄹㅌ', ㄿ: 'ㄹㅍ', ㅀ: 'ㄹㅎ', ㅄ: 'ㅂㅅ',
+  };
+  const CHO = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+  const JUNG = 'ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ';
+  const JONG = ['', ...'ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ'];
+  const out = [];
+  for (const ch of text) {
+    const c = ch.codePointAt(0) - 0xac00;
+    if (ch === ' ') { out.push('Space'); continue; }
+    if (c < 0 || c > 11171) continue;
+    const jamo = CHO[Math.floor(c / 588)] + JUNG[Math.floor((c % 588) / 28)] + JONG[c % 28];
+    for (const j of jamo) for (const k of SPLIT[j] ?? j) {
+      if (!CODE[k]) throw new Error(`[memory] '${k}' 의 키 자리가 없습니다`);
+      out.push(CODE[k]);
+    }
+  }
+  return out;
+}
 
 // ── 실행 ───────────────────────────────────────────────────────────────
 
@@ -594,9 +697,10 @@ try {
     console.log(`${key}:`);
     // 사이트마다 깨끗한 창 — 즐겨찾기·최근·이어서 하기 같은 기억이 섞이지 않게.
     // 서비스 워커는 막는다(옛 캐시가 찍히거나 수백 개 파일을 미리 받느라 느려진다).
+    const view = VIEW[key];
     const ctx = await browser.newContext({
-      viewport: { width: W, height: H },
-      deviceScaleFactor: 2,
+      viewport: view ? { width: view.width, height: view.height } : { width: W, height: H },
+      deviceScaleFactor: view ? view.scale : 2,
       reducedMotion: 'no-preference',
       serviceWorkers: 'block',
       locale: 'ko-KR',
