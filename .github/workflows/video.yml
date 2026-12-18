@@ -45,6 +45,8 @@ jobs:
         run: node scripts/check-font-coverage.mjs
       - name: 서비스 워커가 다른 사이트 캐시를 지우지 않는지
         run: node --test scripts/sw-cache.test.mjs
+      - name: 한국 재생 가능 판정 시험
+        run: node --test scripts/playable.test.mjs
 
       # ── 출처 검증 (유튜브 조회) ────────────────────────────────
       # 승인 채널 목록(validate-data.mjs)만으로는 승인된 채널명을 적어 두고
@@ -52,10 +54,16 @@ jobs:
       # actions/checkout 은 PR 에서 origin/<브랜치> 원격 추적 이름을 만들어 주지 않는다
       # (실제로 'invalid object name origin/main' 으로 한 번 넘어졌다).
       # GitHub 이 알려 주는 base 커밋 SHA 를 쓴다 — fetch-depth: 0 이라 이력에 들어 있다.
+      # YOUTUBE_API_KEY(저장소 시크릿)가 있으면 나라·연령 제한·퍼가기 막힘까지 본다(2026-12-18).
+      # oEmbed 는 이것들을 못 잡는다. 시크릿이 없으면 경고만 남기고 지나간다 — check-sources.mjs 머리말.
       - name: 출처 검증 (바뀐 영상만)
         if: github.event_name == 'pull_request'
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: node scripts/check-sources.mjs --since ${{ github.event.pull_request.base.sha }}
 
       - name: 출처 전수 점검
         if: github.event_name != 'pull_request'
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: node scripts/check-sources.mjs

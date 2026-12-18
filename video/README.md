@@ -91,6 +91,12 @@ node scripts/check-font-coverage.mjs # 자가 호스팅 폰트에 없는 글자�
 node scripts/check-sources.mjs       # 출처가 진짜인지 (유튜브 조회 — 인터넷 필요)
 ```
 
+`check-sources.mjs` 는 환경 변수 `YOUTUBE_API_KEY`(YouTube Data API v3 키)가 있으면 **한국 교실에서
+재생되는지**도 봅니다 — 나라 제한·연령 제한·퍼가기 막힘. 이것들은 유튜브 공개 조회(oEmbed)로는 안 잡혀서,
+목록에는 멀쩡한데 교실에서 "볼 수 없는 영상"이 뜹니다. 점검 컴퓨터가 국외에 있어도 판정은 한국 기준입니다
+(한국 전용 공개 영상을 고장으로 보지 않습니다). 판정 규칙은 `scripts/playable.mjs`, 시험은 `scripts/playable.test.mjs`.
+CI 는 저장소 시크릿 `YOUTUBE_API_KEY` 를 쓰고, 없으면 경고만 남기고 이 부분을 건너뜁니다.
+
 필수 필드·`id`/`youtubeId` 중복·학년 이름·`ideas` 3개 규칙을 확인하고, **런처가 실제로 찾을 수
 있는 데이터인지**까지 봅니다 — 시간 필터에 없는 `minutes`, 달력에 없는 `occasions` 처럼
 데이터에는 있어도 화면에서 도달할 수 없는 항목을 걸러냅니다. 판정 기준은 `app.js`의 상수에서
