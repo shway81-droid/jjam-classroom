@@ -146,6 +146,11 @@ videos.forEach((v, i) => {
       if (!GRADES.includes(g)) err(`${where}: 알 수 없는 학년 '${g}' (가능: ${GRADES.join('·')})`);
     }
     if (new Set(v.grade).size !== v.grade.length) err(`${where}: grade 에 중복 값이 있습니다.`);
+    // 카드에 그대로 이어 붙여 보이므로('고학년·중학년') 순서도 app.js 의 GRADES 를 따른다(2026-12-18)
+    const sorted = [...v.grade].sort((a, b) => GRADES.indexOf(a) - GRADES.indexOf(b));
+    if (sorted.join() !== v.grade.join()) {
+      err(`${where}: grade 순서는 ${sorted.map((g) => `"${g}"`).join(', ')} 처럼 ${GRADES.join('→')} 차례로 적어 주세요.`);
+    }
   }
 
   if (!nonEmptyStr(v.topic)) {
