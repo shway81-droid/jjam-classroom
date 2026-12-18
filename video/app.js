@@ -162,8 +162,47 @@ function gradeLabel(v) {
   return v.grade.join('·');
 }
 function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
-// 검색 비교용 정규화 — 소문자화 + 공백 제거('지식 채널'로 '지식채널e'도 찾도록)
-function norm(s) { return String(s).toLowerCase().replace(/\s+/g, ''); }
+// 검색 비교용 정규화 — 소문자화 + 공백·가운뎃점·마침표·붙임표 제거
+// ('지식 채널'로 '지식채널e'를, '건강보건'으로 '건강·보건'을, '6.25'로 '6·25'를 찾도록)
+function norm(s) { return String(s).toLowerCase().replace(/[\s·ㆍ.\-]+/g, ''); }
+
+// 줄임말·다른 이름 — 한 줄이 서로 같은 뜻의 말 묶음이다(2026-12-18).
+// '학폭'으로 0건이 나왔다: 주제 '학교폭력예방' 안에 '학폭'이라는 글자가 없어서다.
+// 검색어에 묶음의 한 말이 들어 있으면 그 자리를 다른 말로 바꾼 검색어도 함께 찾는다
+// ('학폭예방' → '학교폭력예방'). 값은 norm() 을 거친 모양으로 적는다(공백·가운뎃점 없이, 영문은 소문자).
+// 너무 넓은 말(예: '미술'→'예술')은 넣지 않는다 — 엉뚱한 영상이 섞여 나오면 검색을 못 믿게 된다.
+const SEARCH_SYNONYMS = [
+  ['학폭', '학교폭력'],
+  ['성탄', '크리스마스'],
+  ['사이버불링', '사이버폭력', '악플'],
+  ['인공지능', 'ai'],
+  ['한국전쟁', '625', '육이오'],
+  ['삼일절', '31절', '31운동'],
+  ['광복절', '815'],
+  ['한가위', '추석'],
+  ['설날', '새해'],
+  ['양성평등', '성평등'],
+  ['장애이해', '장애인식'],
+  ['기후위기', '기후변화', '지구온난화'],
+  ['자살예방', '생명존중'],
+  ['북한', '통일'],
+  ['체육', '스포츠'],
+  ['편식', '식생활'],
+  ['인구', '저출산'],
+  ['직업', '진로'],
+];
+// 검색어 하나 → 같이 찾을 검색어들(자기 자신 포함)
+function searchVariants(q) {
+  const out = new Set([q]);
+  for (const group of SEARCH_SYNONYMS) {
+    for (const t of group) {
+      if (!q.includes(t)) continue;
+      for (const u of group) out.add(q.replace(t, u));
+    }
+  }
+  return [...out];
+}
+let qVariants = [];    // normQ 의 줄임말 변형들 — applySearch 에서 갱신
 // 소프트 3D 아이콘(index.html 스프라이트) 마크업
 function s3d(name, size = 16) {
   return `<svg class="s3d s3d-${size}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
@@ -315,8 +354,12 @@ function matches(v) {
   if (state.time !== 'all' && v.minutes !== state.time) return false;
   if (state.grade !== 'all' && !(v.grade || []).includes(state.grade)) return false;
   if (state.topic !== 'all' && v.topic !== state.topic) return false;
-  // 검색어: 제목·소개·주제에서 찾음 (다른 필터·저장함·계기교육 위에 겹쳐 적용)
-  if (normQ && !norm(`${v.title} ${v.description || ''} ${v.topic}`).includes(normQ)) return false;
+  // 검색어: 제목·소개·주제·계기교육 이름에서 찾음 (다른 필터·저장함·계기교육 위에 겹쳐 적용)
+  // 줄임말('학폭')은 searchVariants 가 펼친 말('학교폭력') 중 하나만 들어 있어도 찾는다.
+  if (normQ) {
+    const hay = norm(`${v.title} ${v.description || ''} ${v.topic} ${(v.occasions || []).join(' ')}`);
+    if (!qVariants.some((q) => hay.includes(q))) return false;
+  }
   return true;
 }
 
@@ -536,6 +579,7 @@ function bindEvents() {
   function applySearch(raw) {
     state.q = raw.trim();
     normQ = norm(state.q);
+    qVariants = normQ ? searchVariants(normQ) : [];
     searchClear.hidden = !state.q;
     renderGrid();
   }

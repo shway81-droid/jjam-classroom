@@ -13,8 +13,13 @@
      첫 화면에서 425편치를 전부 내려받고 있었다.
    - `description` 은 검색 대상이라(app.js: title+description+topic) 목록에 남긴다.
 
+   index.html 에 적힌 영상 수(공유 미리보기 og/twitter:description 과 안내 문구)도
+   여기서 맞춘다(2026-12-18). 화면의 숫자는 app.js 가 데이터 길이로 바꿔 주지만,
+   카카오톡·슬랙은 스크립트를 돌리지 않고 HTML 에 적힌 글자를 그대로 가져간다.
+   손으로 적어 둔 '504편'이 데이터가 561편이 된 뒤에도 공유 카드에 남아 있었다.
+
    실행:
-     node scripts/gen-data.mjs           파생 파일 생성
+     node scripts/gen-data.mjs           파생 파일 생성 + index.html 영상 수 맞춤
      node scripts/gen-data.mjs --check   생성물이 최신인지 확인 (CI 게이트)
    =================================================================== */
 
@@ -28,6 +33,14 @@ const CHECK = process.argv.includes('--check');
 const SOURCE = path.join(ROOT, 'data', 'videos.json');
 const INDEX = path.join(ROOT, 'data', 'videos.index.json');
 const DETAIL = path.join(ROOT, 'data', 'videos.detail.json');
+const HTML = path.join(ROOT, 'index.html');
+
+// index.html 에서 영상 수가 적힌 자리 — 모두 정확히 이만큼 있어야 한다.
+// 문구를 고쳐 자리가 사라지면 조용히 넘어가지 않고 멈춘다(빠진 자리를 "맞다"로 보지 않게).
+const COUNT_SPOTS = [
+  { name: '공유 미리보기 문구(og·twitter)', re: /(아카이브 )\d+(편)/g, expect: 2 },
+  { name: '안내 문구 기본값(#ctaCount)', re: /(<b id="ctaCount">)\d+(<\/b>)/g, expect: 1 },
+];
 
 // 목록에서 쓰지 않는 필드 — 모달 전용
 const DETAIL_FIELDS = ['ideas'];
@@ -54,22 +67,35 @@ for (const v of videos) {
   if (Object.keys(d).length) detail[v.id] = d;
 }
 
+// 영상 수 — 런처가 세는 것(app.js: VIDEOS.length)과 같은 기준, 목록 파일의 길이
+let html = fs.readFileSync(HTML, 'utf-8');
+for (const spot of COUNT_SPOTS) {
+  const found = (html.match(spot.re) || []).length;
+  if (found !== spot.expect) {
+    console.error(`❌ index.html 에서 ${spot.name} 자리를 ${spot.expect}곳 찾아야 하는데 ${found}곳입니다.\n` +
+      '   문구를 고쳤다면 scripts/gen-data.mjs 의 COUNT_SPOTS 도 함께 고쳐 주세요.');
+    process.exit(1);
+  }
+  html = html.replace(spot.re, `$1${index.length}$2`);
+}
+
 const outputs = [
-  { file: INDEX, name: 'videos.index.json', json: JSON.stringify(index) },
-  { file: DETAIL, name: 'videos.detail.json', json: JSON.stringify(detail) },
+  { file: INDEX, name: 'data/videos.index.json', json: JSON.stringify(index) },
+  { file: DETAIL, name: 'data/videos.detail.json', json: JSON.stringify(detail) },
+  { file: HTML, name: 'index.html 의 영상 수', json: html },
 ];
 
 let drift = false;
 for (const o of outputs) {
   const before = fs.existsSync(o.file) ? fs.readFileSync(o.file, 'utf-8') : null;
   if (before === o.json) {
-    console.log(`  = data/${o.name} 최신 상태`);
+    console.log(`  = ${o.name} 최신 상태`);
   } else if (CHECK) {
     drift = true;
-    console.log(`  ✗ data/${o.name} 가 videos.json 과 불일치 — \`node scripts/gen-data.mjs\` 실행 필요`);
+    console.log(`  ✗ ${o.name} 가 videos.json 과 불일치 — \`node scripts/gen-data.mjs\` 실행 필요`);
   } else {
     fs.writeFileSync(o.file, o.json);
-    console.log(`  ↻ data/${o.name} 생성 (${(o.json.length / 1024).toFixed(1)} KB)`);
+    console.log(`  ↻ ${o.name} 생성 (${(o.json.length / 1024).toFixed(1)} KB)`);
   }
 }
 
@@ -80,6 +106,7 @@ if (drift) {
 
 const srcKB = (fs.statSync(SOURCE).size / 1024).toFixed(1);
 const idxKB = (outputs[0].json.length / 1024).toFixed(1);
+console.log(`  · 영상 ${index.length}편 — index.html 의 공유 문구·안내 문구에 같은 수`);
 const detKB = (outputs[1].json.length / 1024).toFixed(1);
 console.log(`\n✅ 파생 데이터 ${CHECK ? '동기화 확인' : '생성 완료'} — ` +
   `원본 ${srcKB} KB → 첫 화면 ${idxKB} KB (+ 모달용 ${detKB} KB는 나중에 따로 받음)`);
