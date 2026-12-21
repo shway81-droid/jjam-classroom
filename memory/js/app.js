@@ -27,6 +27,10 @@ const $ = (id) => document.getElementById(id);
 const DEV = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname) && new URLSearchParams(location.search).get('dev') === '1';
 const TYPED_MAX = 100; // 입력 칸이 넘치지 않게 — 가장 긴 문장(45음절 + 띄어쓰기)보다 넉넉히
 const COUNT_MS = 800;
+// 다시 듣기는 아이가 한참 쓰고 난 뒤라 소리 출력 장치가 다시 잠들어 있다. 첫 소리는 바로 앞의
+// 카운트다운 삐 소리가 깨워 두지만, 다시 듣기에는 깨울 소리가 없어 문장 앞머리가 잘리거나 뭉개졌다(2026-12-21).
+// 그래서 문장을 틀 때마다 깨우는 무음(warmUp)을 먼저 틀고 이만큼 기다렸다가 튼다(받아쓰기는 깨운 뒤 1초에 1번이 울린다).
+const WAKE_MS = 600;
 const RESULT_HOME_MS = 9000; // 순위표에 못 든 결과는 잠깐 보여 주고 첫 화면으로
 const HOME_ENTER_MS = 800; // 첫 화면으로 돌아온 직후의 Enter 는 새 판을 열지 않는다(이름 [제출]의 Enter 가 이어 눌리는 일)
 
@@ -183,13 +187,20 @@ function setListening(text) {
   if (text) $('listening-text').textContent = text;
 }
 
+// 늘 장치를 먼저 깨우고 WAKE_MS 뒤에 튼다 — 다시 듣기만이 아니라 틀린 뒤 [계속]·[다시 시도]도 한참 조용하던 뒤다.
 function playNow() {
   const s = game.sentence;
   syncLock();
   setListening('잘 들어 보세요…');
   const t = ++playToken;
   const url = urlOf(s);
-  (url ? player.play(url, rate(game.stage)) : devPlay(s)).then(() => {
+  if (url) warmUp();
+  const ready = url ? new Promise((r) => setTimeout(r, WAKE_MS)) : Promise.resolve();
+  ready.then(() => {
+    if (t !== playToken || !game) return null; // 기다리는 동안 멈췄다(처음으로 등)
+    return (url ? player.play(url, rate(game.stage)) : devPlay(s)).then(() => true);
+  }).then((played) => {
+    if (!played) return;
     if (t !== playToken || !game) return; // 멈췄거나 다른 소리로 바뀌었다
     game.soundEnded(); // 재생 오류로 끝나도 쓰기로 넘어간다 — 다시 듣기가 남아 있다
     setListening('');
