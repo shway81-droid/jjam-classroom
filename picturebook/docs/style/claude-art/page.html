@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><title>…</title><body style="margin:0"><canvas id=c width=1600 height=900></canvas>
+<script src="brush.js"></script><script src="foxhead.js"></script><script src="world.js"></script><script src="cast.js"></script><script src="props.js"></script>
+<script>const Q=new URLSearchParams(location.search),BK=Q.get('b'),PG=Q.get('s');document.write('<script src="books/'+BK+'.js"><\/script>')</script>
+<script>
+seed=(BK+PG).split('').reduce((a,c)=>Math.imul(a,31)+c.charCodeAt(0)|0,7)>>>0;for(let i=0;i<9;i++)R();
+if(PG=='char'){g.fillStyle='#fff';g.fillRect(0,0,1600,900)}
+g.save();S[PG]();g.restore();
+if(PG!='char'){const im=g.getImageData(0,0,1600,900),d=im.data,N=new Float32Array(1441600);for(let i=0;i<N.length;i++)N[i]=R();for(let i=0;i<1440000;i++){const n=(N[i]+N[i+1]+N[i+1600]+N[i+1599])/4,k=(n-.5)*28,w=n>.76?(n-.76)*1.3:0;for(let j=0;j<3;j++){const v=d[i*4+j]+k;d[i*4+j]=v+(255-v)*w}}g.putImageData(im,0,0)}
+document.title='done';
+</script>
