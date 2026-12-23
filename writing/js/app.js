@@ -1,6 +1,6 @@
 /* 짬짬이 글쓰기 — 화면 전환과 이벤트 묶기 (DOM 은 여기와 claw.js 의 그리기 쪽에서만 만진다)
 
-   흐름: 처음 → 뽑기 → 주제 카드 → 다 같이 쓰기(칠판) 또는 쓰기(사라지는 글) → 지켜 낸 글
+   흐름: 처음 → 뽑기 또는 주제 고르기 → 주제 카드 → 다 같이 쓰기(칠판) 또는 쓰기(사라지는 글) → 지켜 낸 글
    판정은 모두 순수 모듈이 한다 — flow.js(멈춤·흐려짐·사라짐), cut.js(지울 범위), count.js(쓰는 중·글자 수),
    prompts.js(주제 고르기), claw.js(뽑기 장면). 여기서는 그 결과를 화면에 옮길 뿐이다.
 
@@ -27,9 +27,10 @@ let data = null;
 let settings = null;
 let screen = 'home';
 let current = null;        // 지금 주제
-let cameFromClaw = false;  // 주제 카드에 뽑기로 왔는가(번호로 왔으면 '다시 뽑기' 대신 처음으로)
+let cameFrom = 'claw';     // 주제 카드에 어디로 왔는가 — 'claw'(뽑기) · 'list'(주제 고르기)
+let listDrawer = null;     // 주제 고르기에서 펼친 서랍
 
-const SCREENS = ['home', 'claw', 'card', 'class', 'write', 'done', 'mine'];
+const SCREENS = ['home', 'claw', 'list', 'card', 'class', 'write', 'done', 'mine'];
 const GRADE_NAME = { low: '1·2학년', mid: '3·4학년', high: '5·6학년' };
 const CUT_SAY = {
   word: '멈추면 마지막 낱말이 흐려지다 사라져요.',
@@ -165,6 +166,7 @@ $('brand').addEventListener('click', (e) => { e.preventDefault(); exit(); });
 $('exit-btn').addEventListener('click', exit);
 $('sound-btn').addEventListener('click', () => { sound.unlock(); saveSettings({ sound: !settings.sound }); });
 $('go-claw').addEventListener('click', () => { sound.unlock(); enterClaw(); });
+$('go-list').addEventListener('click', () => { sound.unlock(); showList(); });
 $('open-mine').addEventListener('click', () => showMine());
 
 $('no-input').addEventListener('input', () => {
@@ -181,7 +183,6 @@ $('no-form').addEventListener('submit', (e) => {
   st.saveRecent(prompts.remember(st.recent(), p.no));
   $('no-input').value = '';
   current = p;
-  cameFromClaw = false;
   enterWrite(p);
 });
 
@@ -254,7 +255,7 @@ function draw() {
     fromX: clawX,
     reduced: reduced(),
   });
-  if (!pl) { showCard(p, true); return; }
+  if (!pl) { showCard(p, 'claw'); return; }
   st.saveRecent(prompts.remember(recent, p.no));
   drawing = true;
   setClawButtons(true);
@@ -273,7 +274,7 @@ function draw() {
       else if (last === 'open' || last === 'pop') sound.play.open();
     }
     if (pose.done) {
-      clawRaf = setTimeout(() => { if (drawing) { drawing = false; showCard(p, true); } }, 450);
+      clawRaf = setTimeout(() => { if (drawing) { drawing = false; showCard(p, 'claw'); } }, 450);
       return;
     }
     clawRaf = requestAnimationFrame(frame);
@@ -284,6 +285,41 @@ function draw() {
 $('draw-btn').addEventListener('click', draw);
 $('aim-left').addEventListener('click', () => aim(-1));
 $('aim-right').addEventListener('click', () => aim(1));
+
+/* ------------------------------------------------------------------ 주제 고르기 */
+
+/* 서랍 하나씩 펼친다 — 한 칸이 8개라 1280×720 에서 스크롤 없이 들어간다.
+   처음 화면에서 꺼 둔 서랍도 보여 준다(끄기는 뽑기에만 쓰는 설정이다). 학년은 처음 화면의 학년과 같은 값이다. */
+function showList() {
+  if (!listDrawer) listDrawer = data.drawers[0].id;
+  // 다시 그리면 누른 단추가 사라지므로 키보드로 고르던 자리를 되돌려 준다.
+  const redraw = (box, i) => { showList(); $(box).children[i].focus(); };
+  $('list-grades').replaceChildren(...Object.entries(GRADE_NAME).map(([g, name], i) => chip(esc(name), settings.grade === g, () => {
+    saveSettings({ grade: g });
+    redraw('list-grades', i);
+  })));
+  $('list-drawers').replaceChildren(...data.drawers.map((d, i) => {
+    const b = chip(`<span class="dot"></span>${esc(d.name)}`, d.id === listDrawer, () => { listDrawer = d.id; redraw('list-drawers', i); });
+    b.style.setProperty('--dot', d.color);
+    return b;
+  }));
+  $('topics').replaceChildren(...prompts.list(data, { grade: settings.grade, drawer: listDrawer }).map((p) => {
+    const li = document.createElement('li');
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'topic-btn';
+    b.style.setProperty('--dot', drawerOf(p.drawer).color);
+    b.innerHTML = `<b>${esc(p.no)}</b><span>${esc(p.text)}</span>`;
+    b.addEventListener('click', () => {
+      st.saveRecent(prompts.remember(st.recent(), p.no));
+      showCard(p, 'list');
+    });
+    li.appendChild(b);
+    return li;
+  }));
+  show('list');
+  $('topics').scrollTop = 0;
+}
 
 /* ------------------------------------------------------------------ 3. 주제 카드 */
 
@@ -296,11 +332,11 @@ function extraHtml(p) {
   return tip ? esc(tip) : '';
 }
 
-function showCard(p, fromClaw) {
+function showCard(p, from) {
   stopClaw();
   clearTimeout(clawRaf);
   current = p;
-  cameFromClaw = fromClaw;
+  cameFrom = from;
   setTag($('card-tag'), p);
   $('card-tag').textContent = drawerOf(p.drawer).name;
   $('card-no').textContent = p.no;
@@ -309,14 +345,22 @@ function showCard(p, fromClaw) {
   const extra = extraHtml(p);
   $('card-extra').innerHTML = extra;
   $('card-extra').hidden = !extra;
-  $('class-btn').innerHTML = `다 같이 쓰기 (${classMinutes()}분) <kbd>Enter</kbd>`;
+  // 뽑기로 왔으면 칠판(다 같이 쓰기), 골라서 왔으면 혼자 쓰기가 으뜸 단추다. Enter 도 으뜸 단추를 따른다.
+  const alone = from === 'list';
+  const enter = ' <kbd>Enter</kbd>';
+  $('class-btn').innerHTML = `다 같이 쓰기 (${classMinutes()}분)${alone ? '' : enter}`;
+  $('write-btn').innerHTML = `이 화면에서 쓰기${alone ? enter : ''}`;
+  $('class-btn').classList.toggle('ghost', alone);
+  $('write-btn').classList.toggle('ghost', !alone);
+  $('redraw-btn').innerHTML = `${alone ? '다른 주제 고르기' : '다시 뽑기'} <kbd>R</kbd>`;
   show('card');
-  $('class-btn').focus();
+  $(alone ? 'write-btn' : 'class-btn').focus();
 }
 
 $('class-btn').addEventListener('click', () => { sound.unlock(); enterClass(current); });
 $('write-btn').addEventListener('click', () => { sound.unlock(); enterWrite(current); });
-$('redraw-btn').addEventListener('click', enterClaw);
+const another = () => (cameFrom === 'list' ? showList() : enterClaw());
+$('redraw-btn').addEventListener('click', another);
 
 /* ------------------------------------------------------------------ 4. 다 같이 쓰기 */
 
@@ -415,7 +459,7 @@ function toggleClassPause() {
 
 $('class-pause').addEventListener('click', toggleClassPause);
 $('class-stop').addEventListener('click', async () => {
-  if (await ask('쓰기 시간을 끝낼까요?', '끝내기', '계속')) { stopClass(); showCard(current, cameFromClaw); }
+  if (await ask('쓰기 시간을 끝낼까요?', '끝내기', '계속')) { stopClass(); showCard(current, cameFrom); }
 });
 $('class-next').addEventListener('click', enterClaw);
 
@@ -780,8 +824,8 @@ addEventListener('keydown', (e) => {
     else if (k === 'ArrowLeft') { e.preventDefault(); aim(-1); }
     else if (k === 'ArrowRight') { e.preventDefault(); aim(1); }
   } else if (screen === 'card') {
-    if (k === 'r' || k === 'R' || k === 'ㄱ') { e.preventDefault(); enterClaw(); }
-    else if (k === 'Enter' && tag !== 'BUTTON') { e.preventDefault(); sound.unlock(); enterClass(current); }
+    if (k === 'r' || k === 'R' || k === 'ㄱ') { e.preventDefault(); another(); }
+    else if (k === 'Enter' && tag !== 'BUTTON') { e.preventDefault(); $(cameFrom === 'list' ? 'write-btn' : 'class-btn').click(); }
   } else if (screen === 'class') {
     if (k === 'p' || k === 'P' || k === 'ㅔ') { e.preventDefault(); toggleClassPause(); }
   }
