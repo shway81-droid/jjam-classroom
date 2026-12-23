@@ -93,6 +93,9 @@ body[data-screen="write"] .jjam-switch { display: none; }
 
 /* ---------- 1. 처음 */
 #home { padding: 18px 40px 10px; display: flex; flex-direction: column; gap: 14px; overflow: auto; }
+#home[inert] { pointer-events: none; }
+#home[inert] .doors, #home[inert] .home-note { opacity: 0.45; }
+.opts-wait { margin: 0; padding: 40px 0; text-align: center; font-size: clamp(1.2rem, 2.2vw, 1.7rem); font-weight: 900; color: var(--accent-deep); word-break: keep-all; }
 .doors { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; flex: none; }
 .door {
   background: var(--card); border: 3px solid var(--line); border-radius: 26px; padding: 10px 20px; margin: 0;

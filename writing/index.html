@@ -42,7 +42,7 @@
     </a>
     <div class="topbar-actions">
       <div class="topbar-right">
-        <button class="top-btn" id="sound-btn" type="button" aria-pressed="true">소리 켬</button>
+        <button class="top-btn" id="sound-btn" type="button" aria-pressed="true" disabled>소리 켬</button>
         <button class="top-btn" id="exit-btn" type="button" hidden>처음으로</button>
       </div>
       <!-- 자매 사이트 바로가기 — 내용·스타일은 shared/jjam-switcher.js 안에 있다(상류 game/).
@@ -52,7 +52,8 @@
   </header>
 
   <!-- 1. 처음 -->
-  <main id="home" class="screen">
+  <!-- 주제가 도착할 때까지 inert(누를 수 없음)로 둔다 — js/app.js 의 start() 가 푼다. 느린 인터넷에서 눌러도 반응 없는 단추로 보이지 않게. -->
+  <main id="home" class="screen" inert>
     <div class="doors">
       <button class="door" id="go-claw" type="button">
         <svg class="door-art" viewBox="0 0 100 100" aria-hidden="true">
@@ -87,7 +88,7 @@
         <span class="no-msg" id="no-msg" role="status"></span>
       </form>
     </div>
-    <section class="opts" id="opts" aria-label="설정"></section>
+    <section class="opts" id="opts" aria-label="설정" aria-live="polite"><p class="opts-wait">주제를 불러오는 중…</p></section>
     <p class="home-note">쓴 글은 이 기기 안에만 남아요(지켜 낸 글 10편까지). <button class="link" id="open-mine" type="button">내 글 서랍</button></p>
   </main>
 
