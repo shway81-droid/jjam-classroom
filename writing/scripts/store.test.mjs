@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { open, clean, defaults, DRAWER_MAX, KEY } from '../js/store.js';
+import { open, clean, defaults, KEY } from '../js/store.js';
 
 const IDS = ['day', 'imagine', 'mix'];
 const fake = () => { const m = new Map(); return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, v), m }; };
@@ -30,14 +30,24 @@ test('낡거나 망가진 값은 바로잡는다 — 서랍은 하나 이상', (
   assert.deepEqual(open(st).settings(IDS), defaults(IDS));
 });
 
-test('내 글 서랍은 최근 10편, 지우기·모두 지우기', () => {
+test('내 글 서랍은 수 제한 없이 새 글이 앞, 지우기·모두 지우기', () => {
   const s = open(fake());
-  for (let i = 1; i <= 12; i += 1) s.keep({ no: i, body: `글 ${i}`, at: i });
-  assert.equal(s.drawer().length, DRAWER_MAX);
-  assert.equal(s.drawer()[0].at, 12);
-  assert.equal(s.drop(12).length, DRAWER_MAX - 1);
+  for (let i = 1; i <= 300; i += 1) assert.equal(s.keep({ no: i, body: `글 ${i}`, at: i }), true);
+  assert.equal(s.drawer().length, 300);
+  assert.equal(s.drawer()[0].at, 300);
+  assert.equal(s.drawer()[299].at, 1);
+  assert.equal(s.drop(300).length, 299);
   assert.deepEqual(s.clearDrawer(), []);
   assert.deepEqual(s.drawer(), []);
+});
+
+test('저장 공간이 가득 차면 keep 이 false, 먼저 있던 글은 그대로', () => {
+  const st = fake();
+  const s = open(st);
+  assert.equal(s.keep({ no: 1, at: 1 }), true);
+  st.setItem = () => { throw new Error('가득 참'); };
+  assert.equal(s.keep({ no: 2, at: 2 }), false);
+  assert.deepEqual(s.drawer().map((p) => p.at), [1]);
 });
 
 test('localStorage 가 막혀도 멈추지 않고 메모리로 돈다', () => {
