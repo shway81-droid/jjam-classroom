@@ -118,11 +118,19 @@ const SITES = [
     footer: '15단계 · 우리 반 순위표 · 설치 없음 · 로그인 없음',
   },
   {
+    // 글쓰기는 2026-12-23 발행 2단계에서 이 목록에 넣었다.
+    dir: 'writing', accent: '#9A6A00',
+    title: '짬짬이 글쓰기',
+    subtitle: '주제를 뽑고, 멈추면 사라지는 글쓰기',
+    footer: '뽑기 기계 · 다 같이 쓰기 · 설치 없음 · 로그인 없음',
+  },
+  {
     // 아래띠는 모아보기에 걸린 사이트 이름이다. 사이트를 걸거나 빼면 check-sites.mjs 가 여기도 고치라고 알려 준다.
     dir: 'home', accent: '#FFB703',
     title: '짬짬이 교실',
     subtitle: '수업 전후 자투리 시간을 준비 없이 바로',
-    footer: '게임 · 퀴즈 · 낱말 · 사진 · 이야기 · 영상 · 그리기 · 그림책 · 받아쓰기 · 종이접기 · 한국사 · 기억력',
+    footer: '게임 · 퀴즈 · 낱말 · 사진 · 이야기 · 영상 · 그리기 · 그림책 · 받아쓰기 · 종이접기 · 한국사 · 기억력 · 글쓰기',
+    footerSize: 27, // 이름이 열셋이라 30 이면 1200px 폭의 양 끝에 닿는다(2026-12-23)
   },
 ];
 
@@ -160,7 +168,7 @@ ${inner}
   <rect x="420" y="190" width="660" height="250" rx="36" fill="#FFFFFF"/>
   <text x="750" y="300" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="84" font-weight="900" fill="#152447">${site.title}</text>
   <text x="750" y="378" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="27" font-weight="700" fill="#7A8499">${site.subtitle}</text>
-  <text x="600" y="560" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="30" font-weight="700" fill="#FFFFFF">${site.footer}</text>
+  <text x="600" y="560" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="${site.footerSize ?? 30}" font-weight="700" fill="#FFFFFF">${site.footer}</text>
 </svg>
 `;
 }
