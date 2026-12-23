@@ -27,7 +27,7 @@ const ORIGIN = 'https://check.invalid';
 // 틀(HTML·JS·CSS)을 인터넷에서 먼저 받는 사이트 — 설치 때 옛 파일이 들어가도 다음 방문에 새것으로 덮인다.
 // 이 곳들은 '새로 받기'를 요구하지 않는다(받으면 더 좋지만, 고치면 그 사이트가 다시 발행된다).
 // 캐시 우선으로 바꾸는 사이트가 생기면 여기서 빼야 한다.
-const NETWORK_FIRST = new Set(['story', 'word', 'photo', 'dictation', 'fold', 'history', 'memory', 'home']);
+const NETWORK_FIRST = new Set(['story', 'word', 'photo', 'dictation', 'fold', 'history', 'memory', 'writing', 'home']);
 
 const PENDING = new Set();   // 고치는 중이라 경고만 할 캐시 우선 사이트(지금은 없음)
 
