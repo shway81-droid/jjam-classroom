@@ -191,7 +191,7 @@ button.door:hover, button.door:focus-visible { transform: translateY(-4px); bord
 }
 .extra b { color: var(--accent-deep); margin-right: 12px; }
 .extra .word { display: inline-block; background: #fff; border: 3px solid var(--accent); border-radius: 999px; padding: 2px 18px; margin: 2px 5px; }
-.asks + .card-btns { margin-top: auto; }
+.extra[hidden] + .card-btns { margin-top: auto; }   /* 도움말이 없는 서랍에서도 주제가 가운데 오게 */
 .card-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; flex: none; padding-top: 12px; }
 
 /* ---------- 띠 (다 같이 쓰기·쓰기·지켜 낸 글 머리) */

@@ -351,12 +351,13 @@ function showCard(p, from) {
   const extra = extraHtml(p);
   $('card-extra').innerHTML = extra;
   $('card-extra').hidden = !extra;
-  // 뽑기로 왔으면 칠판(다 같이 쓰기), 골라서 왔으면 혼자 쓰기가 으뜸 단추다. Enter 도 으뜸 단추를 따른다.
+  // 뽑기로 왔으면 칠판(다 같이 쓰기)이 으뜸 단추다. 골라서 왔으면 혼자 쓰는 길이라 다 같이 쓰기를 아예 숨긴다(2026-12-23 사용자 결정).
+  // Enter 도 으뜸 단추를 따른다.
   const alone = from === 'list';
   const enter = ' <kbd>Enter</kbd>';
-  $('class-btn').innerHTML = `다 같이 쓰기 (${classMinutes()}분)${alone ? '' : enter}`;
+  $('class-btn').hidden = alone;
+  $('class-btn').innerHTML = `다 같이 쓰기 (${classMinutes()}분)${enter}`;
   $('write-btn').innerHTML = `이 화면에서 쓰기${alone ? enter : ''}`;
-  $('class-btn').classList.toggle('ghost', alone);
   $('write-btn').classList.toggle('ghost', !alone);
   $('redraw-btn').innerHTML = `${alone ? '다른 주제 고르기' : '다시 뽑기'} <kbd>R</kbd>`;
   show('card');
