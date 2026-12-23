@@ -149,7 +149,6 @@ function goHome() {
   stopClass();
   stopWrite();
   closeBig();
-  $('no-msg').textContent = '';
   renderHome();
   show('home');
 }
@@ -167,20 +166,26 @@ $('brand').addEventListener('click', (e) => { e.preventDefault(); exit(); });
 $('exit-btn').addEventListener('click', exit);
 $('sound-btn').addEventListener('click', () => { sound.unlock(); saveSettings({ sound: !settings.sound }); });
 $('go-claw').addEventListener('click', () => { sound.unlock(); enterClaw(); });
-$('go-list').addEventListener('click', () => { sound.unlock(); showList(); });
+$('go-list').addEventListener('click', () => { sound.unlock(); $('no-input').value = ''; noSay(); showList(); });
 $('open-mine').addEventListener('click', () => showMine());
+
+/* 번호 칸 — 주제 고르기 화면 위쪽. 잘못 넣으면 '번호로 찾기' 자리에 알려 준다(화상 키보드에 가리지 않게 칸 옆에). */
+function noSay(msg = '') {
+  $('no-msg').textContent = msg || '번호로 찾기';
+  $('no-msg').classList.toggle('bad', !!msg);
+}
 
 $('no-input').addEventListener('input', () => {
   $('no-input').value = $('no-input').value.replace(/\D/g, '').slice(0, 3);
-  $('no-msg').textContent = '';
+  noSay();
 });
 $('no-form').addEventListener('submit', (e) => {
   e.preventDefault();
   sound.unlock();
   const v = $('no-input').value.trim();
-  if (!v) { $('no-msg').textContent = '칠판에 있는 주제 번호를 넣어요'; $('no-input').focus(); return; }
+  if (!v) { noSay('번호를 넣어요'); $('no-input').focus(); return; }
   const p = prompts.byNo(data, v);
-  if (!p) { $('no-msg').textContent = '그런 번호가 없어요'; $('no-input').select(); return; }
+  if (!p) { noSay('그런 번호가 없어요'); $('no-input').select(); return; }
   st.saveRecent(prompts.remember(st.recent(), p.no));
   $('no-input').value = '';
   current = p;
