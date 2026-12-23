@@ -81,21 +81,8 @@
           <path d="M42 32 H76 M42 50 H76 M42 68 H66" stroke="#C9BFA6" stroke-width="5" stroke-linecap="round"/>
           <path d="M60 58 L86 70 L75 74 L71 86 Z" fill="#9A6A00" stroke="#4A3A1A" stroke-width="3" stroke-linejoin="round"/>
         </svg>
-        <span class="door-text"><b>주제 고르기</b><span>보고 마음에 드는 것으로</span></span>
+        <span class="door-text"><b>주제 고르기</b><span>목록에서, 또는 번호로</span></span>
       </button>
-      <form class="door door-no" id="no-form" autocomplete="off">
-        <svg class="door-art" viewBox="0 0 100 100" aria-hidden="true">
-          <rect x="16" y="12" width="60" height="76" rx="8" fill="#FFFFFF" stroke="#DAD0B8" stroke-width="3"/>
-          <path d="M28 34 H64 M28 48 H64 M28 62 H50" stroke="#C9BFA6" stroke-width="5" stroke-linecap="round"/>
-          <path d="M58 78 L84 38 L92 44 L66 84 L56 88 Z" fill="#F2C230" stroke="#4A3A1A" stroke-width="3" stroke-linejoin="round"/>
-        </svg>
-        <span class="door-text"><b>번호로 쓰기</b><span>선생님이 알려 준 번호</span></span>
-        <span class="no-row">
-          <input id="no-input" inputmode="numeric" pattern="[0-9]*" maxlength="3" placeholder="번호" aria-label="주제 번호">
-          <button class="big-btn" type="submit">쓰기</button>
-        </span>
-        <span class="no-msg" id="no-msg" role="status"></span>
-      </form>
     </div>
     <section class="opts" id="opts" aria-label="설정" aria-live="polite"><p class="opts-wait">주제를 불러오는 중…</p></section>
     <p class="home-note">쓴 글은 이 기기 안에만 남아요(지켜 낸 글 10편까지). <button class="link" id="open-mine" type="button">내 글 서랍</button></p>
@@ -117,10 +104,15 @@
     </aside>
   </main>
 
-  <!-- 주제 고르기 — 학년·서랍마다 주제를 번호와 함께 보여 준다 -->
+  <!-- 주제 고르기 — 학년·서랍마다 주제를 번호와 함께 보여 준다. 칠판에 뜬 번호는 위 칸에 넣으면 바로 쓰기가 열린다(반 전체가 같은 주제로 쓸 때). -->
   <main id="list" class="screen" hidden>
     <div class="list-head">
       <h2 class="side-title">주제 고르기</h2>
+      <form class="no-form" id="no-form" autocomplete="off">
+        <span class="no-msg" id="no-msg" role="status">번호로 찾기</span>
+        <input id="no-input" inputmode="numeric" pattern="[0-9]*" maxlength="3" placeholder="번호" aria-label="칠판에 있는 주제 번호">
+        <button class="big-btn" type="submit">쓰기</button>
+      </form>
       <div class="opt-items" id="list-grades" role="group" aria-label="학년"></div>
     </div>
     <div class="opt-items list-drawers" id="list-drawers" role="group" aria-label="주제 서랍"></div>
