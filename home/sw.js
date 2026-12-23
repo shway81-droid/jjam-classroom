@@ -26,6 +26,8 @@ const VERSION = 'jjam-classroom-dev';
 const ASSETS = [
   './',
   'index.html',
+  'standards.html',
+  'data/standards.json',
   'favicon.svg',
   'manifest.json',
   'assets/fonts/PretendardVariable.subset.woff2',

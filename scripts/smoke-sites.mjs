@@ -32,7 +32,8 @@ const WAIT_MS = 2500;          // 첫 데이터 fetch·그리기를 기다리는
 const MIN_TEXT = 20;           // 이보다 글자가 적으면 빈 화면으로 본다
 
 const pick = process.argv.slice(2);
-const targets = [...SITES.map((s) => ({ folder: s.folder, name: s.name })), { folder: HOME.folder, name: HOME.name }]
+const targets = [...SITES.map((s) => ({ folder: s.folder, name: s.name })), { folder: HOME.folder, name: HOME.name },
+  { folder: HOME.folder, name: '성취기준으로 찾기', page: 'standards.html' }]
   .filter((t) => !pick.length || pick.includes(t.folder));
 if (!targets.length) {
   console.error(`✗ 고른 폴더가 명부에 없습니다: ${pick.join(' ')}`);
@@ -86,7 +87,7 @@ for (const t of targets) {
   });
 
   try {
-    await page.goto(`${ORIGIN}/${t.folder}/index.html`, { waitUntil: 'load', timeout: 30000 });
+    await page.goto(`${ORIGIN}/${t.folder}/${t.page || 'index.html'}`, { waitUntil: 'load', timeout: 30000 });
     await page.waitForTimeout(WAIT_MS);
     const look = await page.evaluate(() => {
       const sw = document.querySelector('.jjam-switch');

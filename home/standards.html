@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>성취기준으로 찾기 — 짬짬이 교실</title>
+<meta name="description" content="초등 성취기준을 고르면 그 수업에 맞는 짬짬이 활동을 바로 열 수 있습니다.">
+<meta name="theme-color" content="#0E6573">
+<!-- 첫 화면에 단추를 달기 전까지는 검색에 나오지 않게 한다(2026-12-23). 단추를 다는 PR 에서 이 줄을 지우고 sitemap.xml 에 더한다. -->
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/PretendardVariable.subset.woff2" as="font" type="font/woff2" crossorigin>
+<!-- 카드 그림: Tabler Icons (MIT License, Copyright (c) 2020-2024 Paweł Kuna) https://tabler.io/icons -->
+<style>
+/* 성취기준으로 찾기(2026-12-23) — 설계 docs/superpowers/specs/2026-12-23-standards-finder-design.md
+   자료 data/standards.json 은 생성물이다. 연결은 docs/curriculum/links.txt, 주제 이름은 topics.txt 를 고치고 build.mjs 를 돌린다.
+   한 화면에 하나씩 고른다: 학년 → 과목 → 짧은 주제 단추. 단계마다 되돌아가기가 있다(사용자 결정: 한꺼번에 보이면 복잡하다). 긴 성취기준 문장은 단추를 누른 뒤에만 보인다(사용자 결정: 문장 목록은 복잡하다). */
+@font-face {
+  font-family: 'Pretendard';
+  src: url('assets/fonts/PretendardVariable.subset.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  --ink: #17232B; --ink-soft: #4A5A63; --ground: #BFEAF0; --paper: #FFFFFF; --line: #CFDDE1; --tint: #EDF6F7;
+  --hero: #0E6573; --fit: #FFB703; --with: #9FB0B8; --fit-bg: #FFF4D6; --fit-ink: #6B4700; --drop: rgba(15, 80, 95, .22);
+  --font: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #E9F2F4; --ink-soft: #A9BCC3; --ground: #0D272D; --paper: #17363D; --line: #2C505A; --tint: #1F434B;
+    --with: #6E868F; --fit-bg: #3A3010; --fit-ink: #FFD36B; --drop: rgba(0, 0, 0, .35);
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; min-width: 0; }
+html, body { margin: 0; }
+body {
+  background: var(--ground); color: var(--ink); font-family: var(--font); font-size: 17px; line-height: 1.55;
+  word-break: keep-all; overflow-wrap: anywhere; padding-bottom: max(48px, env(safe-area-inset-bottom, 0px));
+}
+h1, h2, h3, h4, p, ul { margin: 0; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 4px solid #1F6FD0; outline-offset: 2px; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-inline: 16px; }
+@media (min-width: 720px) { .wrap { padding-inline: 32px; } }
+
+.hero { background: var(--hero); color: #fff; padding-top: max(10px, env(safe-area-inset-top, 0px)); padding-bottom: 18px; }
+.back, .step { display: inline-flex; align-items: center; min-height: 44px; color: #fff; font-weight: 700; font-size: 16px; text-decoration: none; background: none; border: 0; padding: 0; cursor: pointer; }
+.back:hover, .step:hover { text-decoration: underline; }
+.find { margin-top: 20px; }
+.find input { width: 100%; min-height: 60px; border: 3px solid var(--hero); border-radius: 16px; background: var(--paper); color: var(--ink); padding: 8px 20px; font-size: 1.25rem; font-weight: 600; }
+.find input::placeholder { color: var(--ink-soft); opacity: 1; font-weight: 500; }
+#nav { margin-top: 8px; }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; }
+h1 { font-size: 1.05rem; font-weight: 700; }
+h2 { font-size: clamp(1.8rem, 5vw, 2.5rem); font-weight: 900; letter-spacing: -0.02em; line-height: 1.2; }
+h2 i { display: inline-grid; place-items: center; width: 1.35em; height: 1.35em; margin-right: .35em; border: 2px solid #fff; border-radius: 12px; background: var(--p); vertical-align: middle; }
+h2 svg { width: .95em; height: .95em; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* 그림 카드 — 학년·과목·주제가 모두 같은 모양이다. 위는 색과 그림, 아래는 이름. */
+.card { background: var(--paper); border-radius: 16px; padding: 18px; margin-bottom: 16px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr)); grid-auto-flow: dense; gap: 16px; margin: 22px 0 18px; }
+@media (max-width: 560px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
+.pc { display: flex; flex-direction: column; overflow: hidden; padding: 0; border: 0; border-radius: 16px; background: var(--paper); color: inherit; text-align: center; text-decoration: none; cursor: pointer; box-shadow: 0 4px 0 var(--drop); }
+.pc:hover .pic svg, .pc:hover .pic b { transform: scale(1.1); }
+.pic { position: relative; display: grid; place-items: center; height: 118px; background: var(--p); color: #fff; }
+.pic svg { width: 74px; height: 74px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .15s; }
+.pic:has(.star) svg { width: 66px; height: 66px; margin-top: 24px; }
+.pic b { font-size: 4rem; font-weight: 900; line-height: 1; transition: transform .15s; }
+@media (prefers-reduced-motion: reduce) { .pic svg, .pic b { transition: none; } }
+.pc > strong { font-size: 1.25rem; font-weight: 800; line-height: 1.3; padding: 12px 8px; margin: auto 0; }
+/* 첫 화면 — 찾기 칸 · 최근에 찾은 낱말 · 학년 카드 */
+.first h1 { display: none; }
+.sub { display: flex; align-items: center; justify-content: space-between; min-height: 44px; margin-top: 18px; }
+.sub h3 { font-size: 1.3rem; font-weight: 800; }
+.sub button { min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--ink-soft); font-size: 16px; font-weight: 700; cursor: pointer; }
+.sub button:hover { text-decoration: underline; }
+.words { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-top: 6px; }
+.words button { display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 8px 14px; border: 0; border-radius: 14px; background: var(--paper); box-shadow: 0 3px 0 var(--drop); font-size: 1.15rem; font-weight: 800; text-align: left; cursor: pointer; }
+.words button:hover { background: var(--tint); }
+.words svg { flex: none; width: 40px; height: 40px; padding: 7px; border-radius: 10px; background: var(--p); fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.nowords { margin-top: 6px; padding: 16px 18px; border: 2px dashed var(--with); border-radius: 14px; color: var(--ink-soft); }
+.cards.g { grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 6px; }
+.g .pic { height: 170px; align-content: center; gap: 8px; }
+.g .pic svg { order: -1; width: 62px; height: 62px; }
+.g .pic b { font-size: clamp(3.4rem, 7vw, 4.8rem); letter-spacing: -0.04em; white-space: nowrap; }
+@media (max-width: 640px) {
+  .words { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cards.g { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cards.g .pc:first-child { grid-column: span 2; }
+  .g .pic { height: 140px; }
+  .g .pic svg { width: 52px; height: 52px; }
+}
+.pc > strong small { display: block; font-size: 14px; font-weight: 600; color: var(--ink-soft); }
+.star { position: absolute; left: 8px; top: 8px; background: var(--fit); color: #17232B; font-size: 14px; font-weight: 800; line-height: 1.4; padding: 2px 9px; border-radius: 8px; }
+.pc[aria-expanded="true"] { outline: 5px solid var(--ink); }
+.detail { grid-column: 1 / -1; margin: 0; scroll-margin-top: 12px; }
+.detail > p { font-weight: 700; }
+.detail small { color: var(--ink-soft); font-size: 14px; font-weight: 500; white-space: nowrap; }
+.detail .why { color: var(--ink-soft); font-size: 16px; font-weight: 400; margin: 2px 0 12px; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+.two > :only-child { grid-column: 1 / -1; }
+@media (max-width: 720px) { .two { grid-template-columns: minmax(0, 1fr); } }
+.box { border: 2px solid var(--line); border-radius: 14px; padding: 12px; }
+.box.fit { background: var(--fit-bg); border-color: var(--fit); }
+.box h4 { margin: 0 4px 8px; font-size: 1.1rem; font-weight: 900; }
+.box.fit h4 { color: var(--fit-ink); }
+.act { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; min-height: 56px; padding: 10px 14px; margin-top: 8px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; text-decoration: none; color: inherit; }
+.act:hover { border-color: var(--ink-soft); }
+.site { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; color: var(--ink-soft); }
+.site i { width: 11px; height: 11px; border-radius: 4px; background: var(--c); }
+.act strong { display: block; font-weight: 800; line-height: 1.4; }
+.hint { display: block; font-size: 15px; color: var(--ink-soft); }
+.go { font-size: 15px; font-weight: 800; white-space: nowrap; }
+
+/* 아직 활동이 없는 성취기준 — 접어 둔다. */
+.rest summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 800; }
+.rest li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; list-style: none; padding: 10px 0; border-top: 1px solid var(--line); font-size: 16px; }
+.rest ul { padding: 0; margin-top: 8px; }
+.rest small { color: var(--ink-soft); font-size: 14px; white-space: nowrap; }
+.rest button { min-height: 40px; border: 1px solid var(--line); background: none; border-radius: 10px; padding: 4px 12px; font-size: 15px; font-weight: 700; cursor: pointer; }
+.rest button:disabled { border-color: transparent; color: var(--ink-soft); cursor: default; }
+@media (max-width: 560px) { .rest li { grid-template-columns: minmax(0, 1fr); } .rest button { justify-self: start; } }
+.empty { font-weight: 600; }
+.src { margin-top: 24px; font-size: 14px; color: var(--ink-soft); }
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="top"><a class="back" href="./">← 짬짬이 교실</a><h1>성취기준으로 찾기</h1></div>
+  <div id="nav"></div>
+</div></header>
+<main class="wrap">
+  <div class="find"><input id="find" type="search" autocomplete="off" enterkeyhint="search" placeholder="낱말로 바로 찾기 (예: 분수, 독도)" aria-label="낱말로 성취기준 찾기"></div>
+  <div id="list"><p class="card empty" style="margin-top:22px">불러오는 중입니다</p></div>
+  <p class="src">성취기준은 교육부 고시 제2022-33호(2022 개정 교육과정)이며, 공개 자료 greatsong/k-curriculum-2022(CC BY 4.0)를 옮겼습니다.</p>
+</main>
+<script>
+(function () {
+  'use strict';
+  /* 1~2학년은 학년군 그대로, 3~6학년은 학년 하나씩(교과서 기준, docs/curriculum/grades.txt). 사용자 결정 2026-12-23. */
+  var GRADES = ['1-2', '3', '4', '5', '6'];
+  var ORDER = ['국어', '수학', '바른 생활', '슬기로운 생활', '즐거운 생활', '사회', '과학', '도덕', '영어', '음악', '미술', '체육', '실과'];
+  var COLOR = { 게임: '#FFB703', 퀴즈: '#12A57C', 낱말: '#E4576E', 사진: '#2B7BB9', 이야기: '#6145B5', 영상: '#4FA8E8', 그리기: '#E4572E',
+    그림책: '#6A9A1F', 받아쓰기: '#0B7A75', 종이접기: '#3F8F3A', 한국사: '#0F5C63', 기억력: '#B5179E', 글쓰기: '#9A6A00' };
+  /* 과목마다 색과 그림 하나 — 과목 카드와 제목 옆 그림에 쓴다(머리띠 색은 바꾸지 않는다). 흰 글씨가 읽히는 짙은 색만. */
+  var SUBJECT = { 국어: ['#B83A4B', 'book'], 수학: ['#2B62B8', 'calculator'], '바른 생활': ['#B4541A', 'heart'], '슬기로운 생활': ['#2F7A35', 'trees'], '즐거운 생활': ['#9A3FA0', 'confetti'],
+    사회: ['#A35A00', 'map-2'], 과학: ['#157A41', 'flask'], 도덕: ['#6A4BC0', 'scale'], 영어: ['#0F6FA8', 'abc'], 음악: ['#A8327A', 'music'], 미술: ['#B0452B', 'palette'], 체육: ['#0C7770', 'ball-football'], 실과: ['#6B6410', 'tools-kitchen-2'] };
+  var GRADE = ['#B83A4B', '#B4541A', '#157A41', '#2B62B8', '#6A4BC0'];
+  var GROW = ['seedling', 'plant', 'flower', 'tree', 'trees'];   // 학년이 오를수록 자란다
+  /* 주제 카드의 색: 같은 영역은 같은 색 */
+  var TONE = ['#8A5A2B', '#7A3FC0', '#C23B4E', '#0E7480', '#2B62B8', '#B4501A', '#4A750F', '#A8327A'];
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
+  var gradeName = function (g) { return g.replace('-', '~') + '학년'; };
+  /* 찾기 결과의 묶음 이름: 한 학년에만 나오면 그 학년, 두 학년에 걸치면 학년군 */
+  var yearName = function (r) { return (r.years.length === 1 ? r.years[0] : r.g.replace('-', '~')) + '학년'; };
+  var squash = function (s) { return s.replace(/\s+/g, '').toLowerCase(); };
+
+  var acts = [], rows = [], icons = {}, opened = '', query = '', restOpen = false, asked = {};
+  var state = function (r) { return r.fit.length ? 'fit' : r.also.length ? 'with' : 'none'; };
+  var of = function (g, s) {
+    return rows.filter(function (r) { return (g === '1-2' ? r.g === g : r.years.indexOf(+g) !== -1) && (!s || r.s === s); });
+  };
+  var ready = function (list) { return list.filter(function (r) { return state(r) !== 'none'; }); };
+
+  /* 어디까지 골랐는지는 주소의 # 뒤에 둔다(#5 → #5/과학). 그래서 브라우저의 뒤로 가기도 한 단계씩 되돌아간다. */
+  function where() {
+    var p = [];
+    try { p = decodeURIComponent(location.hash.slice(1)).split('/'); } catch (e) {}
+    var g = GRADES.indexOf(p[0]) !== -1 ? p[0] : '';
+    var s = g && ORDER.indexOf(p[1]) !== -1 && of(g, p[1]).length ? p[1] : '';
+    return { g: g, s: s };
+  }
+
+  function act(n) {
+    var a = acts[n];
+    return '<a class="act" href="' + esc(a[2]) + '" target="_blank" rel="noopener"><span><span class="site"><i style="--c:' + COLOR[a[0]] + '"></i>짬짬이 ' + esc(a[0]) +
+      '</span><strong>' + esc(a[1]) + '</strong>' + (a[3] ? '<span class="hint">' + esc(a[3]) + '</span>' : '') + '</span><span class="go">열기 →</span></a>';
+  }
+  function box(name, cls, list) {
+    return list.length ? '<section class="box ' + cls + '"><h4>' + name + '</h4>' + list.map(act).join('') + '</section>' : '';
+  }
+  function pic(name, color, mark) {
+    return '<span class="pic" style="--p:' + color + '">' + (/^[0-9~]+$/.test(name) ? '<b>' + name + '</b>' : svg(name)) + (mark || '') + '</span>';
+  }
+  var svg = function (name) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + (icons[name] || '') + '</svg>'; };
+  /* 주제 하나 = 그림 카드 하나. 딱 맞는 활동이 있으면 그림 위에 표시한다. */
+  function chip(r, color) {
+    return '<button type="button" class="pc chip" data-code="' + r.code + '" aria-expanded="' + (r.code === opened) + '">' +
+      pic(r.pic, color, r.fit.length ? '<span class="star">딱 맞아요</span>' : '') + '<strong>' + esc(r.topic) + (query ? '<small>' + yearName(r) + ' ' + esc(r.s) + '</small>' : '') + '</strong></button>';
+  }
+  function detail(r) {
+    return '<div class="card detail"><p>' + esc(r.text) + ' <small>' + r.code + '</small></p><p class="why">' + esc(r.why) + '.</p><div class="two">' +
+      box('딱 맞아요', 'fit', r.fit) + box('함께 하면 좋아요', '', r.also) + '</div></div>';
+  }
+  /* 누른 카드 바로 다음에 펼친 판을 넣는다 — 판은 한 줄을 다 차지하고, 빈 칸은 뒤 카드가 채운다(grid dense). */
+  function groups(list) {
+    var seen = [];
+    return '<div class="cards">' + list.map(function (r) {
+      if (seen.indexOf(r.area) === -1) seen.push(r.area);
+      return chip(r, query ? SUBJECT[r.s][0] : TONE[seen.indexOf(r.area) % TONE.length]) + (r.code === opened ? detail(r) : '');
+    }).join('') + '</div>';
+  }
+  function rest(list) {
+    if (!list.length) return '';
+    return '<details class="card rest"' + (restOpen ? ' open' : '') + '><summary>아직 활동이 없는 성취기준 ' + list.length + '개</summary><ul>' + list.map(function (r) {
+      return '<li><span>' + esc(r.text) + ' <small>' + (query ? yearName(r) + ' ' + esc(r.s) + ' · ' : '') + r.code + '</small></span>' +
+        (asked[r.code] ? '<button type="button" disabled>전했습니다</button>' : '<button type="button" data-ask="' + r.code + '">필요해요</button>') + '</li>';
+    }).join('') + '</ul></details>';
+  }
+  /* 찾기: 띄어쓰기를 무시하고, 여러 낱말이면 모두 든 것만. 성취기준 글·주제에 든 것 → 활동 이름에 든 것, 그 안에서 활동이 있는 것부터. */
+  function search(q) {
+    var words = q.split(/\s+/).map(squash).filter(Boolean);
+    var has = function (text) { return words.every(function (w) { return text.indexOf(w) !== -1; }); };
+    var rank = { fit: 0, with: 1, none: 2 };
+    return rows.map(function (r) { return [has(r.own) ? 0 : has(r.all) ? 1 : 9, r]; })
+      .filter(function (x) { return x[0] < 9; })
+      .sort(function (a, b) { return a[0] - b[0] || rank[state(a[1])] - rank[state(b[1])]; })
+      .map(function (x) { return x[1]; });
+  }
+  /* 최근에 찾은 낱말 — 이 기기에만 둔다(최근 것부터 열 개). 결과가 있는 낱말만, 다 쓰고 칸을 벗어나거나 엔터를 눌렀을 때 남긴다. */
+  var RECENT = 'jjam-standards-recent', recent = [];
+  try {
+    recent = JSON.parse(localStorage.getItem(RECENT));
+    recent = Array.isArray(recent) ? recent.filter(function (w) { return typeof w === 'string' && w; }).slice(0, 10) : [];
+  } catch (e) { recent = []; }
+  function keep(list) {
+    recent = list.slice(0, 10);
+    try { localStorage.setItem(RECENT, JSON.stringify(recent)); } catch (e) {}
+  }
+  function remember(w) {
+    w = w.trim().replace(/\s+/g, ' ').slice(0, 20);
+    if (w && ready(search(w)).length) keep([w].concat(recent.filter(function (x) { return squash(x) !== squash(w); })));
+  }
+  function recents() {
+    var some = recent.map(function (w) { return [w, ready(search(w))[0]]; }).filter(function (x) { return x[1]; });
+    return '<div class="sub"><h3>최근에 찾은 낱말</h3>' + (some.length ? '<button type="button" id="forget">모두 지우기</button>' : '') + '</div>' +
+      (some.length ? '<div class="words">' + some.map(function (x) {
+        return '<button type="button" data-word="' + esc(x[0]) + '" style="--p:' + SUBJECT[x[1].s][0] + '">' + svg(x[1].pic) + '<span>' + esc(x[0]) + '</span></button>';
+      }).join('') + '</div>' : '<p class="nowords">위 칸에서 낱말을 찾으면 여기에 카드로 모여요.</p>');
+  }
+  function head(back, title, subject) {
+    $('nav').innerHTML = (back || '') + '<h2 aria-live="polite">' + (subject ? '<i style="--p:' + SUBJECT[subject][0] + '">' + svg(SUBJECT[subject][1]) + '</i>' : '') + esc(title) + '</h2>';
+  }
+  function topics(found, nothing) {
+    var some = ready(found), none = found.filter(function (r) { return state(r) === 'none'; });
+    $('list').innerHTML = (some.length ? groups(some) : '<p class="card empty" style="margin-top:22px">' + nothing(none.length) + '</p>') + rest(none);
+  }
+  function draw() {
+    var at = where();
+    document.body.classList.toggle('first', !query && !at.g);
+    if (query) {   // 낱말로 찾기 — 어느 단계에서든 전 학년에서 찾는다
+      head('<button type="button" class="step" id="clear">← 찾기 그만두기</button>', '‘' + query + '’ 찾기');
+      topics(search(query), function (n) { return n ? '이 낱말에 맞는 활동은 아직 없어요.' : '찾는 낱말이 든 성취기준이 없어요. 더 짧은 낱말로 찾아 보세요.'; });
+    } else if (!at.g) {   // 1. 학년
+      head('', '성취기준으로 찾기');
+      $('list').innerHTML = recents() + '<div class="sub"><h3>학년을 골라 주세요</h3></div><div class="cards g">' + GRADES.map(function (g, i) {
+        return '<a class="pc" href="#' + g + '" aria-label="' + gradeName(g) + '">' + pic(g.replace('-', '~'), GRADE[i], svg(GROW[i])) + '</a>';
+      }).join('') + '</div>';
+    } else if (!at.s) {   // 2. 과목
+      head('<a class="step" href="#">← 학년 다시 고르기</a>', gradeName(at.g) + ' · 과목을 골라 주세요');
+      $('list').innerHTML = '<div class="cards">' + ORDER.filter(function (s) { return of(at.g, s).length; }).map(function (s) {
+        return '<a class="pc" href="#' + at.g + '/' + encodeURIComponent(s) + '">' + pic(SUBJECT[s][1], SUBJECT[s][0]) + '<strong>' + esc(s) + '<small>주제 ' + ready(of(at.g, s)).length + '개</small></strong></a>';
+      }).join('') + '</div>';
+    } else {   // 3. 주제
+      head('<a class="step" href="#' + at.g + '">← 과목 다시 고르기</a>', gradeName(at.g) + ' ' + at.s, at.s);
+      topics(of(at.g, at.s), function () { return '이 과목에는 아직 활동이 없어요.'; });
+    }
+  }
+  function reset() { opened = ''; restOpen = false; }
+  var tell = function (code, st) { dispatchEvent(new CustomEvent('jjam-standard', { detail: code + ' ' + st })); };
+  addEventListener('hashchange', function () {
+    reset(); query = $('find').value = '';
+    if (rows.length) draw();
+    scrollTo(0, 0);
+  });
+  $('find').addEventListener('input', function () { query = this.value.trim(); reset(); if (rows.length) draw(); });
+  $('find').addEventListener('change', function () { if (rows.length) remember(this.value); });
+  $('nav').addEventListener('click', function (e) {
+    if (!e.target.closest('#clear')) return;
+    query = $('find').value = ''; reset(); draw();
+  });
+  $('list').addEventListener('toggle', function (e) { if (e.target.matches('.rest')) restOpen = e.target.open; }, true);
+  $('list').addEventListener('click', function (e) {
+    var ask = e.target.closest('[data-ask]');
+    if (ask) {   // 아직 없는 성취기준에 '필요해요' — 무엇이 비어서 아쉬운지 센다
+      asked[ask.dataset.ask] = 1;
+      tell(ask.dataset.ask, 'none');
+      ask.disabled = true; ask.removeAttribute('data-ask'); ask.textContent = '전했습니다';
+      return;
+    }
+    if (e.target.closest('#forget')) { keep([]); draw(); $('find').focus({ preventScroll: true }); return; }
+    var word = e.target.closest('[data-word]');
+    if (word) {
+      query = $('find').value = word.dataset.word; remember(query); reset(); draw(); scrollTo(0, 0);
+      $('clear').focus({ preventScroll: true });
+      return;
+    }
+    var b = e.target.closest('.chip');
+    if (!b) return;
+    var code = b.dataset.code, before = b.getBoundingClientRect().top;
+    opened = opened === code ? '' : code;
+    draw();
+    /* 위쪽 판에 펼쳐져 있던 것이 접히면 누른 단추가 튀어 오른다 — 누른 자리에 그대로 있게 한다. */
+    var next = $('list').querySelector('.chip[data-code="' + code + '"]');
+    scrollBy(0, next.getBoundingClientRect().top - before);
+    next.focus({ preventScroll: true });
+    if (opened) tell(code, state(rows.filter(function (x) { return x.code === code; })[0]));
+  });
+
+  fetch('data/standards.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+    acts = d.acts; icons = d.icons;
+    rows = d.rows.map(function (x) {
+      var names = x[6].concat(x[7]).map(function (n) { return acts[n][0] + ' ' + acts[n][1]; }).join(' ');
+      return { code: x[0], g: x[1], s: x[2], area: x[3], text: x[4], why: x[5], fit: x[6], also: x[7], topic: x[8], years: x[9], pic: x[10],
+        own: squash(x[4] + x[0] + x[3] + x[8]), all: squash(x[4] + x[0] + x[3] + x[8] + x[5] + names) };
+    });
+    query = $('find').value.trim();
+    draw();
+  }).catch(function () {
+    head('', '성취기준을 불러오지 못했어요');
+    $('list').innerHTML = '<p class="card empty">인터넷에 연결한 뒤 새로 고침해 주세요.</p>';
+  });
+})();
+</script>
+<script>
+/* 익명 사용 통계 — 모아보기(index.html)와 같은 방식이다. 거기에 더해 펼친 성취기준의 번호와
+   활동 유무(fit·with), 아직 없는 것에 누른 '필요해요'(none)를 센다: 무엇이 비어서 아쉬운지 알려고(2026-12-23 사용자 결정).
+   이름·계정·IP·찾기 칸에 쓴 글자는 보내지 않는다. 실제 주소에서만 보내고, 실패해도 화면에는 영향이 없다. */
+(function () {
+  try {
+    if (location.hostname !== 'xn--hu5b58ba.com' || navigator.webdriver) return;
+    var ENDPOINT = 'https://whynmjgkdvdwqhztyojm.supabase.co/rest/v1/events';
+    var KEY = 'sb_publishable_uqDEP8KLALiIPfjYiiX9Eg_e1mcQD3s';
+    var APP = 'standards';
+    var uuid = function () {
+      if (crypto.randomUUID) return crypto.randomUUID();
+      var b = crypto.getRandomValues(new Uint8Array(16));
+      b[6] = (b[6] & 15) | 64; b[8] = (b[8] & 63) | 128;
+      var h = Array.prototype.map.call(b, function (x) { return (x + 256).toString(16).slice(1); }).join('');
+      return h.slice(0, 8) + '-' + h.slice(8, 12) + '-' + h.slice(12, 16) + '-' + h.slice(16, 20) + '-' + h.slice(20);
+    };
+    var device;
+    try {
+      device = localStorage.getItem('jjam-device-id');
+      if (!device) { device = uuid(); localStorage.setItem('jjam-device-id', device); }
+    } catch (e) { device = uuid(); }
+    var session = uuid();
+    var send = function (event, sec, detail) {
+      try {
+        var row = { app: APP, event: event, device_id: device, session_id: session, duration_sec: sec };
+        if (detail) row.detail = detail;
+        fetch(ENDPOINT, {
+          method: 'POST',
+          keepalive: true,
+          headers: { apikey: KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+          body: JSON.stringify(row),
+        }).catch(function () {});
+      } catch (e) {}
+    };
+    send('visit', null);
+    var sent = {};
+    addEventListener('jjam-standard', function (e) {
+      if (sent[e.detail]) return;   // 한 번 온 동안 같은 성취기준은 한 번만 센다
+      sent[e.detail] = 1;
+      send('standard', null, e.detail);
+    });
+    var active = 0;
+    var since = document.visibilityState === 'visible' ? Date.now() : 0;
+    var pause = function () {
+      if (!since) return;
+      active += Date.now() - since;
+      since = 0;
+      send('leave', Math.min(43200, Math.round(active / 1000)));
+    };
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'hidden') pause();
+      else if (!since) since = Date.now();
+    });
+    addEventListener('pagehide', pause);
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

@@ -415,3 +415,14 @@ PNG 를 굽는 데는 크로미움이 필요하다(`cd game && npm ci`). `--chec
   - **수업영상(`1min/`)은 넣지 않는다**(사용자 결정).
 - 바깥 사이트: 합주디딤돌(`ensemble-classroom` 저장소, `ensemble-probe.onrender.com`, 선생님 쪽 `ensemble`·학생 태블릿 `ensemble-student` 나눠 셈 — 그 저장소 PR #3),
   딸깍 보결(`ttalkkak-bogyul`)은 저장소마다 따로 한다. 새 사이트를 만들면 처음부터 같은 스크립트를 넣는다(`APP` = 폴더 이름).
+
+## 성취기준으로 찾기 (`home/standards.html`, 2026-12-24)
+
+모아보기에 딸린 한 쪽이다. 주소 `https://짬짬이.com/standards.html`. 학년 → 과목 → 주제를 고르거나 낱말로 찾아 활동을 바로 연다.
+**첫 화면 단추는 아직 없다** — 사용자의 '딱 맞아요' 검수가 끝나면 단추를 달고 `noindex` 줄을 지우고 `sitemap.xml` 에 더한다.
+
+- `home/data/standards.json` 은 **생성물이다. 손으로 고치지 마라.** `docs/curriculum/` 의 아래 파일을 고치고 `node docs/curriculum/build.mjs` 를 돌린다(`--check` 는 `home.yml` 이 돌린다 — 없어진 게임·영상을 가리키면 멈춘다).
+  - `links.txt` 성취기준과 활동의 연결 · `topics.txt` 주제 이름과 그림 · `grades.txt` 3~6학년을 학년별로 나눈 근거 · `icons.json` 카드 그림(Tabler Icons, MIT) · `standards.json` 고시 원문.
+- 게임·퀴즈·영상을 지우거나 이름을 바꾸면 이 검사가 걸린다. `links.txt` 를 함께 고친다.
+- 통계는 `APP = 'standards'`, 펼친 성취기준 번호는 사건 `standard` 로 센다. 대시보드에서 `select * from stats_standards;`. 찾은 낱말은 보내지 않고 그 기기에만 둔다(`jjam-standards-recent`).
+- 설계와 바뀐 까닭: `docs/superpowers/specs/2026-12-23-standards-finder-design.md`.
