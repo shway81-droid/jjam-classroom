@@ -138,6 +138,7 @@ cd intro && npm run render:guides
 | 종이접기 | https://youtu.be/gaUe-_yRvRM |
 | 한국사 | https://youtu.be/Z0r78Fljg8Q |
 | 기억력 | https://youtu.be/CZRnGrMPrkw |
+| 글쓰기 | https://youtu.be/4x9M56e2jK4 |
 | 수업영상 | 모아보기 카드에서 빠져(2026-11-24) 걸지 않음 |
 
 ## 저작권
