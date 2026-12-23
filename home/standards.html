@@ -57,6 +57,8 @@ button, input { font: inherit; color: inherit; }
 .top { display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; }
 h1 { font-size: 1.05rem; font-weight: 700; }
 h2 { font-size: clamp(1.8rem, 5vw, 2.5rem); font-weight: 900; letter-spacing: -0.02em; line-height: 1.2; }
+h2 i { display: inline-grid; place-items: center; width: 1.35em; height: 1.35em; margin-right: .35em; border: 2px solid #fff; border-radius: 12px; background: var(--p); vertical-align: middle; }
+h2 svg { width: .95em; height: .95em; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 /* 그림 카드 — 학년·과목·주제가 모두 같은 모양이다. 위는 색과 그림, 아래는 이름. */
 .card { background: var(--paper); border-radius: 16px; padding: 18px; margin-bottom: 16px; }
@@ -144,7 +146,7 @@ h2 { font-size: clamp(1.8rem, 5vw, 2.5rem); font-weight: 900; letter-spacing: -0
   var ORDER = ['국어', '수학', '바른 생활', '슬기로운 생활', '즐거운 생활', '사회', '과학', '도덕', '영어', '음악', '미술', '체육', '실과'];
   var COLOR = { 게임: '#FFB703', 퀴즈: '#12A57C', 낱말: '#E4576E', 사진: '#2B7BB9', 이야기: '#6145B5', 영상: '#4FA8E8', 그리기: '#E4572E',
     그림책: '#6A9A1F', 받아쓰기: '#0B7A75', 종이접기: '#3F8F3A', 한국사: '#0F5C63', 기억력: '#B5179E', 글쓰기: '#9A6A00' };
-  /* 과목마다 색과 그림 하나 — 위 띠와 과목 카드에 쓴다. 흰 글씨가 읽히는 짙은 색만. */
+  /* 과목마다 색과 그림 하나 — 과목 카드와 제목 옆 그림에 쓴다(머리띠 색은 바꾸지 않는다). 흰 글씨가 읽히는 짙은 색만. */
   var SUBJECT = { 국어: ['#B83A4B', 'book'], 수학: ['#2B62B8', 'calculator'], '바른 생활': ['#B4541A', 'heart'], '슬기로운 생활': ['#2F7A35', 'trees'], '즐거운 생활': ['#9A3FA0', 'confetti'],
     사회: ['#A35A00', 'map-2'], 과학: ['#157A41', 'flask'], 도덕: ['#6A4BC0', 'scale'], 영어: ['#0F6FA8', 'abc'], 음악: ['#A8327A', 'music'], 미술: ['#B0452B', 'palette'], 체육: ['#0C7770', 'ball-football'], 실과: ['#6B6410', 'tools-kitchen-2'] };
   var GRADE = ['#B83A4B', '#B4541A', '#157A41', '#2B62B8', '#6A4BC0'];
@@ -241,9 +243,8 @@ h2 { font-size: clamp(1.8rem, 5vw, 2.5rem); font-weight: 900; letter-spacing: -0
         return '<button type="button" data-word="' + esc(x[0]) + '" style="--p:' + SUBJECT[x[1].s][0] + '">' + svg(x[1].pic) + '<span>' + esc(x[0]) + '</span></button>';
       }).join('') + '</div>' : '<p class="nowords">위 칸에서 낱말을 찾으면 여기에 카드로 모여요.</p>');
   }
-  function head(back, title, color) {
-    $('nav').innerHTML = (back || '') + '<h2 aria-live="polite">' + esc(title) + '</h2>';
-    document.querySelector('.hero').style.background = color || '';
+  function head(back, title, subject) {
+    $('nav').innerHTML = (back || '') + '<h2 aria-live="polite">' + (subject ? '<i style="--p:' + SUBJECT[subject][0] + '">' + svg(SUBJECT[subject][1]) + '</i>' : '') + esc(title) + '</h2>';
   }
   function topics(found, nothing) {
     var some = ready(found), none = found.filter(function (r) { return state(r) === 'none'; });
@@ -266,7 +267,7 @@ h2 { font-size: clamp(1.8rem, 5vw, 2.5rem); font-weight: 900; letter-spacing: -0
         return '<a class="pc" href="#' + at.g + '/' + encodeURIComponent(s) + '">' + pic(SUBJECT[s][1], SUBJECT[s][0]) + '<strong>' + esc(s) + '<small>주제 ' + ready(of(at.g, s)).length + '개</small></strong></a>';
       }).join('') + '</div>';
     } else {   // 3. 주제
-      head('<a class="step" href="#' + at.g + '">← 과목 다시 고르기</a>', gradeName(at.g) + ' ' + at.s, SUBJECT[at.s][0]);
+      head('<a class="step" href="#' + at.g + '">← 과목 다시 고르기</a>', gradeName(at.g) + ' ' + at.s, at.s);
       topics(of(at.g, at.s), function () { return '이 과목에는 아직 활동이 없어요.'; });
     }
   }
