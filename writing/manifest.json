@@ -1,0 +1,15 @@
+{
+  "name": "짬짬이 글쓰기",
+  "short_name": "짬짬이글쓰기",
+  "description": "인형뽑기 기계로 주제를 뽑고, 멈추면 마지막 문장이 흐려지다 사라지는 글쓰기",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F7F3E8",
+  "theme_color": "#9A6A00",
+  "lang": "ko",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
