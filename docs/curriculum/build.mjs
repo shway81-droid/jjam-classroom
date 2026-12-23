@@ -122,17 +122,36 @@ for (const line of text('docs/curriculum/links.txt').split('\n')) {
   links[code] = [pick(a, seen), pick(b, seen), why];
 }
 
+// 찾기 쪽의 단추에 쓰는 짧은 주제 이름. 활동이 연결된 성취기준은 모두 있어야 하고, 한 학년·과목 안에서 겹치면 안 된다.
+const topics = {};
+for (const line of text('docs/curriculum/topics.txt').split('\n')) {
+  if (!line.trim() || line.startsWith('#')) continue;
+  const [code, name = ''] = line.split('|').map((s) => s.trim());
+  if (!known[code]) { errors.push(`주제 이름: 없는 성취기준 ${code}`); continue; }
+  if (topics[code]) errors.push(`주제 이름: ${code} 가 두 번 적혀 있습니다`);
+  if (!name || name.length > 14) errors.push(`주제 이름: ${code} 는 1~14자여야 합니다`);
+  topics[code] = name;
+}
+const taken = {};
+for (const { code, g, s } of standards) {
+  if (!links[code] || !(links[code][0].length + links[code][1].length)) continue;
+  if (!topics[code]) { errors.push(`주제 이름: ${code} 에 이름이 없습니다 (topics.txt)`); continue; }
+  const key = `${g} ${s} ${topics[code]}`;
+  if (taken[key]) errors.push(`주제 이름: ${code} 와 ${taken[key]} 의 이름이 같습니다`);
+  taken[key] = code;
+}
+
 const rows = standards.map(({ code, g, s, area, t }) => {
   const [fit, with_, why] = links[code] || [[], [], ''];
   // 고시 원문의 가운뎃점(U+22C5)은 웹폰트에 없어 화면용은 같은 모양의 · 로 바꾼다
   const dot = (x) => x.replaceAll('⋅', '·');
-  return [code, g.slice(1), s, dot(area), dot(t), fit.length + with_.length ? why : '', fit, with_];
+  return [code, g.slice(1), s, dot(area), dot(t), fit.length + with_.length ? why : '', fit, with_, topics[code] || ''];
 });
 const out = `{"acts":[\n${acts.map((x) => JSON.stringify(x)).join(',\n')}\n],"rows":[\n${rows.map((x) => JSON.stringify(x)).join(',\n')}\n]}\n`;
 
 if (errors.length) {
   console.error(errors.map((e) => `✗ ${e}`).join('\n'));
-  console.error(`연결표(docs/curriculum/links.txt)에 고칠 곳이 ${errors.length}개 있습니다.`);
+  console.error(`연결표(docs/curriculum/links.txt·topics.txt)에 고칠 곳이 ${errors.length}개 있습니다.`);
   process.exit(1);
 }
 const count = [0, 0, 0];
