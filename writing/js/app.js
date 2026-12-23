@@ -651,10 +651,11 @@ $('finish-btn').addEventListener('click', () => {
     cuts: lost,
     at: Date.now(),
   };
-  st.keep(piece);
+  const kept = st.keep(piece);
   saved = true;
   stopWrite();
   showDone(piece);
+  if (!kept) toast('이 기기에 저장하지 못했어요. [파일로 받기]로 남겨 두세요', 7000);
 });
 
 /* 화상 키보드가 올라오면 보이는 높이에 맞춰 쓰는 칸을 줄인다 — 쓰는 줄이 가려지지 않게. */
@@ -746,7 +747,7 @@ function showMine() {
     const d = new Date(p.at);
     const what = document.createElement('div');
     what.className = 'mine-what';
-    what.innerHTML = `<b>${esc(p.no)} · ${esc(p.text)}</b><span>${esc(p.chars)}자 · ${d.getMonth() + 1}월 ${d.getDate()}일</span>`;
+    what.innerHTML = `<b>${esc(p.no)} · ${esc(p.text)}</b><span>${esc(p.chars)}자 · ${d.getFullYear() === new Date().getFullYear() ? '' : `${d.getFullYear()}년 `}${d.getMonth() + 1}월 ${d.getDate()}일</span>`;
     const see = document.createElement('button');
     see.type = 'button';
     see.className = 'big-btn ghost';

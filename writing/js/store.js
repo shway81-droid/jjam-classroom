@@ -2,13 +2,12 @@
 
    jjam-writing:settings  { grade, level, drawers[], goal:{kind,value}, cut, gentle, sound }
    jjam-writing:recent    [no, …] 최근 30 (prompts.remember 가 만든다)
-   jjam-writing:drawer    [{ no, text, body, chars, ms, cuts, at }] 최근 10 — 지켜 낸 글만. 쓰는 중인 글은 저장하지 않는다.
+   jjam-writing:drawer    [{ no, text, body, chars, ms, cuts, at }] 새 글이 앞. 수 제한 없음(2026-12-23) — 지켜 낸 글만. 쓰는 중인 글은 저장하지 않는다.
 
    localStorage 가 막힌 기기(사생활 보호 모드)에서는 메모리로만 돈다 — 오류로 멈추지 않는다.
    밖으로 나가는 것은 없다. */
 
 export const KEY = 'jjam-writing:';
-export const DRAWER_MAX = 10;
 
 export const GRADES = ['low', 'mid', 'high'];
 export const LEVEL_IDS = ['sprout', 'normal', 'challenge'];
@@ -60,7 +59,8 @@ export function open(storage) {
   const write = (name, value) => {
     const v = JSON.stringify(value);
     mem.set(name, v);
-    try { if (storage) storage.setItem(KEY + name, v); } catch (e) { /* 막혀 있으면 메모리로만 */ }
+    try { if (storage) { storage.setItem(KEY + name, v); return true; } } catch (e) { /* 막혔거나 가득 찼으면 메모리로만 */ }
+    return false;
   };
   return {
     settings: (drawerIds) => clean(read('settings', null), drawerIds),
@@ -68,11 +68,10 @@ export function open(storage) {
     recent: () => { const r = read('recent', []); return Array.isArray(r) ? r.filter(Number.isInteger) : []; },
     saveRecent: (r) => write('recent', r),
     drawer: () => { const d = read('drawer', []); return Array.isArray(d) ? d : []; },
+    /* 기기에 남았으면 true. 저장 공간이 가득 찼거나 막혔으면 false — 먼저 있던 글은 그대로 있다. */
     keep: (piece) => {
       const d = read('drawer', []);
-      const next = [piece, ...(Array.isArray(d) ? d : [])].slice(0, DRAWER_MAX);
-      write('drawer', next);
-      return next;
+      return write('drawer', [piece, ...(Array.isArray(d) ? d : [])]);
     },
     drop: (at) => {
       const d = read('drawer', []);
