@@ -68,9 +68,9 @@ h2 { font-size: clamp(1.5rem, 4vw, 1.9rem); font-weight: 900; margin: 14px 2px 1
 
 /* 학년·과목 고르기 — 큰 단추 */
 .pick { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 12px; }
-.pick.g { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pick.g { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
 .pick a { display: grid; place-content: center; text-align: center; gap: 2px; min-height: 96px; padding: 14px 10px; background: var(--paper); border: 2px solid var(--line); border-radius: 20px; font-size: 1.35rem; font-weight: 900; text-decoration: none; color: inherit; }
-.pick.g a { min-height: 150px; font-size: clamp(1.35rem, 5vw, 2rem); }
+.pick.g a { min-height: 130px; font-size: clamp(1.35rem, 5vw, 2rem); }
 .pick a:hover { border-color: var(--ink); background: var(--tint); }
 .pick small { font-size: 14px; font-weight: 600; color: var(--ink-soft); }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -127,21 +127,26 @@ h3 { font-size: 16px; font-weight: 800; color: var(--ink-soft); margin-bottom: 1
 <script>
 (function () {
   'use strict';
-  var GRADES = ['1-2', '3-4', '5-6'];
+  /* 1~2학년은 학년군 그대로, 3~6학년은 학년 하나씩(교과서 기준, docs/curriculum/grades.txt). 사용자 결정 2026-12-23. */
+  var GRADES = ['1-2', '3', '4', '5', '6'];
   var ORDER = ['국어', '수학', '바른 생활', '슬기로운 생활', '즐거운 생활', '사회', '과학', '도덕', '영어', '음악', '미술', '체육', '실과'];
   var COLOR = { 게임: '#FFB703', 퀴즈: '#12A57C', 낱말: '#E4576E', 사진: '#2B7BB9', 이야기: '#6145B5', 영상: '#4FA8E8', 그리기: '#E4572E',
     그림책: '#6A9A1F', 받아쓰기: '#0B7A75', 종이접기: '#3F8F3A', 한국사: '#0F5C63', 기억력: '#B5179E', 글쓰기: '#9A6A00' };
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
   var gradeName = function (g) { return g.replace('-', '~') + '학년'; };
+  /* 찾기 결과의 묶음 이름: 한 학년에만 나오면 그 학년, 두 학년에 걸치면 학년군 */
+  var yearName = function (r) { return (r.years.length === 1 ? r.years[0] : r.g.replace('-', '~')) + '학년'; };
   var squash = function (s) { return s.replace(/\s+/g, '').toLowerCase(); };
 
   var acts = [], rows = [], opened = '', query = '', restOpen = false, asked = {};
   var state = function (r) { return r.fit.length ? 'fit' : r.also.length ? 'with' : 'none'; };
-  var of = function (g, s) { return rows.filter(function (r) { return r.g === g && (!s || r.s === s); }); };
+  var of = function (g, s) {
+    return rows.filter(function (r) { return (g === '1-2' ? r.g === g : r.years.indexOf(+g) !== -1) && (!s || r.s === s); });
+  };
   var ready = function (list) { return list.filter(function (r) { return state(r) !== 'none'; }); };
 
-  /* 어디까지 골랐는지는 주소의 # 뒤에 둔다(#5-6 → #5-6/과학). 그래서 브라우저의 뒤로 가기도 한 단계씩 되돌아간다. */
+  /* 어디까지 골랐는지는 주소의 # 뒤에 둔다(#5 → #5/과학). 그래서 브라우저의 뒤로 가기도 한 단계씩 되돌아간다. */
   function where() {
     var p = [];
     try { p = decodeURIComponent(location.hash.slice(1)).split('/'); } catch (e) {}
@@ -171,7 +176,7 @@ h3 { font-size: 16px; font-weight: 800; color: var(--ink-soft); margin-bottom: 1
   function groups(list) {
     var keys = [], map = {};
     list.forEach(function (r) {
-      var k = query ? gradeName(r.g) + ' ' + r.s : r.area;
+      var k = query ? yearName(r) + ' ' + r.s : r.area;
       if (!map[k]) { map[k] = []; keys.push(k); }
       map[k].push(r);
     });
@@ -183,7 +188,7 @@ h3 { font-size: 16px; font-weight: 800; color: var(--ink-soft); margin-bottom: 1
   function rest(list) {
     if (!list.length) return '';
     return '<details class="card rest"' + (restOpen ? ' open' : '') + '><summary>아직 활동이 없는 성취기준 ' + list.length + '개</summary><ul>' + list.map(function (r) {
-      return '<li><span>' + esc(r.text) + ' <small>' + (query ? gradeName(r.g) + ' ' + esc(r.s) + ' · ' : '') + r.code + '</small></span>' +
+      return '<li><span>' + esc(r.text) + ' <small>' + (query ? yearName(r) + ' ' + esc(r.s) + ' · ' : '') + r.code + '</small></span>' +
         (asked[r.code] ? '<button type="button" disabled>전했습니다</button>' : '<button type="button" data-ask="' + r.code + '">필요해요</button>') + '</li>';
     }).join('') + '</ul></details>';
   }
@@ -262,7 +267,7 @@ h3 { font-size: 16px; font-weight: 800; color: var(--ink-soft); margin-bottom: 1
     acts = d.acts;
     rows = d.rows.map(function (x) {
       var names = x[6].concat(x[7]).map(function (n) { return acts[n][0] + ' ' + acts[n][1]; }).join(' ');
-      return { code: x[0], g: x[1], s: x[2], area: x[3], text: x[4], why: x[5], fit: x[6], also: x[7], topic: x[8],
+      return { code: x[0], g: x[1], s: x[2], area: x[3], text: x[4], why: x[5], fit: x[6], also: x[7], topic: x[8], years: x[9],
         own: squash(x[4] + x[0] + x[3] + x[8]), all: squash(x[4] + x[0] + x[3] + x[8] + x[5] + names) };
     });
     query = $('find').value.trim();

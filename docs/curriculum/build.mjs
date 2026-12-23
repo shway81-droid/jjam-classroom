@@ -141,17 +141,30 @@ for (const { code, g, s } of standards) {
   taken[key] = code;
 }
 
+// 3~6학년 성취기준이 교과서에서 나오는 학년(grades.txt). 적히지 않은 것은 그 학년군의 두 학년 모두다. 1~2학년은 나누지 않는다.
+const years = {};
+for (const line of text('docs/curriculum/grades.txt').split('\n')) {
+  if (!line.trim() || line.startsWith('#')) continue;
+  const [code, ys = ''] = line.split('|').map((s) => s.trim());
+  if (!known[code]) { errors.push(`학년: 없는 성취기준 ${code}`); continue; }
+  if (years[code]) errors.push(`학년: ${code} 가 두 번 적혀 있습니다`);
+  years[code] = ys.split(/\s+/).filter(Boolean).map(Number);
+  const band = known[code].g.slice(1).split('-').map(Number);
+  if (band[0] < 3 || !years[code].length || years[code].some((y) => !band.includes(y))) errors.push(`학년: ${code} 의 학년(${ys})이 학년군과 맞지 않습니다`);
+}
+const yearsOf = (code, g) => (g === '초1-2' ? [] : years[code] || g.slice(1).split('-').map(Number));
+
 const rows = standards.map(({ code, g, s, area, t }) => {
   const [fit, with_, why] = links[code] || [[], [], ''];
   // 고시 원문의 가운뎃점(U+22C5)은 웹폰트에 없어 화면용은 같은 모양의 · 로 바꾼다
   const dot = (x) => x.replaceAll('⋅', '·');
-  return [code, g.slice(1), s, dot(area), dot(t), fit.length + with_.length ? why : '', fit, with_, topics[code] || ''];
+  return [code, g.slice(1), s, dot(area), dot(t), fit.length + with_.length ? why : '', fit, with_, topics[code] || '', yearsOf(code, g)];
 });
 const out = `{"acts":[\n${acts.map((x) => JSON.stringify(x)).join(',\n')}\n],"rows":[\n${rows.map((x) => JSON.stringify(x)).join(',\n')}\n]}\n`;
 
 if (errors.length) {
   console.error(errors.map((e) => `✗ ${e}`).join('\n'));
-  console.error(`연결표(docs/curriculum/links.txt·topics.txt)에 고칠 곳이 ${errors.length}개 있습니다.`);
+  console.error(`연결표(docs/curriculum/links.txt·topics.txt·grades.txt)에 고칠 곳이 ${errors.length}개 있습니다.`);
   process.exit(1);
 }
 const count = [0, 0, 0];
