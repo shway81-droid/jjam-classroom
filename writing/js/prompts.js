@@ -3,6 +3,7 @@
    pick(data, { grade, drawers, recent, month, rand }) → 주제 하나 (후보가 없으면 null)
      켜 둔 서랍이면서 고른 학년인 주제 → 최근에 나온 주제 제외 → 이번 달 season 이 맞으면 무게 3 → 무게 무작위.
      후보가 모두 최근이면 그중 가장 오래전에 나온 절반에서 고른다(방금 나온 주제가 또 나오지 않게).
+   list(data, { grade, drawer }) → 그 학년·서랍의 주제를 번호 차례로 (주제 고르기 화면)
    byNo(data, no) → 번호로 찾기 (학년·서랍 설정과 상관없다)
    remember(recent, no) → 최근 30개 목록에 더한 새 배열 */
 
@@ -33,6 +34,10 @@ export function pick(data, { grade, drawers, recent = [], month = null, rand = M
     if (r < 0) return p;
   }
   return pool[pool.length - 1];
+}
+
+export function list(data, { grade, drawer }) {
+  return data.prompts.filter((p) => p.drawer === drawer && p.grades.includes(grade)).sort((a, b) => a.no - b.no);
 }
 
 export function byNo(data, no) {

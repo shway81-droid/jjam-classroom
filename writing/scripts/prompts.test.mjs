@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { pick, byNo, remember, RECENT_MAX } from '../js/prompts.js';
+import { pick, list, byNo, remember, RECENT_MAX } from '../js/prompts.js';
 import { validate } from './validate-data.mjs';
 
 const real = JSON.parse(readFileSync(new URL('../data/prompts.json', import.meta.url), 'utf8'));
@@ -64,4 +64,16 @@ test('최근 기억은 30개까지, 같은 번호는 뒤로 옮긴다', () => {
   assert.equal(r.length, RECENT_MAX);
   assert.equal(r[0], 11);
   assert.deepEqual(remember([1, 2, 3], 1), [2, 3, 1]);
+});
+
+test('주제 고르기 — 학년·서랍 칸을 합치면 모든 주제가 빠짐없이, 번호 차례로 나온다', () => {
+  assert.deepEqual(list(data, { grade: 'low', drawer: 'day' }).map((p) => p.no), [1, 2]);
+  const seen = new Set();
+  for (const d of real.drawers) for (const grade of ['low', 'mid', 'high']) {
+    const nos = list(real, { grade, drawer: d.id }).map((p) => p.no);
+    assert.ok(nos.length > 0, `${d.id}/${grade} 칸이 비었다`);
+    assert.deepEqual(nos, [...nos].sort((a, b) => a - b));
+    nos.forEach((n) => seen.add(n));
+  }
+  assert.equal(seen.size, real.prompts.length);
 });
