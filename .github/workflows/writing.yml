@@ -1,0 +1,28 @@
+name: 글쓰기 검증
+
+on:
+  pull_request:
+    paths: ['writing/**', '.github/workflows/writing.yml']
+  push:
+    branches: [main]
+    paths: ['writing/**', '.github/workflows/writing.yml']
+  workflow_dispatch:
+
+defaults:
+  run:
+    working-directory: writing
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      # v4 는 Node 20 을 대상으로 해서 러너가 경고를 낸다(곧 지원이 끊긴다). v5 는 Node 24.
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+
+      # 의존성도 잠금 파일도 없다 — npm ci 없이 바로 검사한다.
+      # 시계·자르기·글자 수·주제 고르기·뽑기·저장·서비스 워커 시험, 웹폰트 글자, 그리고 주제 발행 기준(칸마다 6개).
+      - run: npm test && node scripts/validate-data.mjs --publish

@@ -1,0 +1,11 @@
+{
+  "name": "jjam-writing",
+  "version": "1.0.0",
+  "private": true,
+  "description": "짬짬이 글쓰기 — 인형뽑기 기계로 주제를 뽑고, 멈추면 마지막 문장이 흐려지다 사라지는 글쓰기",
+  "type": "module",
+  "scripts": {
+    "test": "node --test && node scripts/validate-data.mjs && node scripts/check-font-coverage.mjs",
+    "start": "python3 -m http.server 8799"
+  }
+}

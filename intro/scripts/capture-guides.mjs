@@ -31,7 +31,7 @@ const W = 1920;
 const H = 1080;
 // 1280×720 기준으로 짜여 1920 창에서 아래가 비는 사이트 — 그 크기 창을 3배 해상도로 찍는다(그림은 다른 사이트와 같은 3840×2160).
 // 누를 곳의 자리는 창에 대한 비율로 남으므로 영상 쪽은 바꿀 것이 없다.
-const VIEW = { memory: { width: 1280, height: 720, scale: 3 } };
+const VIEW = { memory: { width: 1280, height: 720, scale: 3 }, writing: { width: 1280, height: 720, scale: 3 } };
 
 // ── 도우미 ─────────────────────────────────────────────────────────────
 
@@ -641,6 +641,46 @@ const FLOWS = {
     await p.waitForTimeout(4500); // 꽃가루가 다 내려앉게
     await g.shot(p, 'name', { target: '#kb [data-act="submit"]', click: true, wait: 900 });
     await g.must(p, '#screen-home:not([hidden]) #board li', '순위표 첫 줄');
+    await p.close();
+  },
+
+  // 짬짬이 글쓰기: [주제 뽑기] → 뽑기 → 주제 카드 → 다 같이 쓰기(시계) → 나만의 글쓰기(목록) → 멈춰서 흐려지는 글 → 지켜 낸 글
+  // 꿀팁: 번호로 찾기 · 처음 화면 설정. 목표는 100자로 두어 짧은 글 하나로 끝까지 간다.
+  async writing(g) {
+    const p = await g.open('writing/', { wait: 1500 });
+    await g.must(p, '#home:not([inert]) .chip', '처음 화면 설정');
+    await g.shot(p, 'home', { target: '#go-claw', click: true });
+    await g.must(p, '#claw-svg *', '뽑기 기계');
+    await g.shot(p, 'claw', { target: '#draw-btn', click: true });
+    // 주제 카드는 찍지 않고 지나간다(배경음악 55초 안에 들게)
+    await (await g.must(p, '#card:not([hidden]) #class-btn', '[다 같이 쓰기] 단추', 20000)).click();
+    await p.waitForTimeout(1200);
+    await g.shot(p, 'class', { mark: '#class-clock' });
+    await p.locator('#exit-btn').click();
+    await g.must(p, '#home:not([hidden])', '처음 화면');
+
+    // 혼자 쓰기 — 목표 100자, 상상 서랍의 10번
+    await p.locator('.chip', { hasText: '100자' }).first().click();
+    await p.waitForTimeout(300);
+    await g.shot(p, 'options', { mark: '.chip:has-text("편하게 쓰기")' });
+    await p.locator('#go-list').click();
+    await p.locator('#list-drawers .chip', { hasText: '상상' }).click();
+    await p.waitForTimeout(400);
+    await g.shot(p, 'number', { mark: '#no-form' });
+    await g.shot(p, 'list', { target: '.topic-btn:has(b:text-is("10"))', click: true });
+    await (await g.must(p, '#write-btn', '[이 화면에서 쓰기] 단추')).click();
+    const type = (text) => p.keyboard.type(text, { delay: 40 });
+    await type('아침에 교실 문을 열었더니 창밖이 온통 파란 바다였다. 커다란 거북이가 유리창에 코를 대고 우리를 구경했다. 짝꿍이 손을 흔들자 거북이도 지느러미를 흔들었다.');
+    await g.must(p, '#editor.fade .fading', '흐려지는 글', 12000);
+    await p.waitForTimeout(700);
+    await g.shot(p, 'fade', { mark: '#editor .fading' });
+    await type(' 쉬는 시간에는 모두 잠수복을 입고 운동장으로 헤엄쳐 나갔다. 물고기 떼와 함께 술래잡기를 하니 숨이 찼지만 정말 신났다.');
+    await (await g.must(p, '#finish-btn', '[다 썼어요] 단추')).click();
+    await g.must(p, '#done:not([hidden])', '지켜 낸 글');
+    const stats = await p.locator('#done-stats').innerText();
+    if (!stats.includes('한 번도 사라지지 않았어요')) throw new Error(`[writing] 찍는 사이에 글이 사라졌습니다 (${stats})`);
+    await p.waitForTimeout(500);
+    await g.shot(p, 'done', { mark: '#file-btn' });
     await p.close();
   },
 };
