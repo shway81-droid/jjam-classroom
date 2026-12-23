@@ -108,10 +108,12 @@ body {
    (저장함 숫자 한~세 자리). 그래서 영상에서는 어느 폭에서나 아이콘만 두고, 1170px 이하에서는
    '전체 보기' 하나만 남긴다. 바로가기 공통 규칙보다 앞서도록 .topbar 를 붙였다. */
 .topbar .jjam-switch-btn:not(.is-home) span { display: none; }
-.topbar .jjam-switch-btn:not(.is-home) { padding: 6px; }
+/* 2026-12-23 글쓰기를 더해 아이콘이 열셋이 되자 37~46px 넘쳐 좌우 여백을 6px → 3px 로 줄였다(아이콘 크기는 그대로). */
+.topbar .jjam-switch-btn:not(.is-home) { padding: 6px 3px; }
 /* 2026-12-12 한국사를 더해 아이콘이 열하나가 되자 1141~1150px 에서 2~11px 넘쳐 1140 → 1170 으로 올렸다(1171px 에서 여유 약 20px). */
 /* 2026-12-13 기억력을 더해 아이콘이 열둘이 되자 1171~1180px 에서 막대 밖으로 넘쳐 1170 → 1190 으로 올렸다. */
-@media (max-width: 1190px) {
+/* 2026-12-23 글쓰기를 더한 뒤 1191~1199px 에서 저장함 숫자가 세 자리면 9px 모자라 1190 → 1199 로 올렸다. */
+@media (max-width: 1199px) {
   .topbar .jjam-switch-btn:not(.is-home), .topbar .jjam-switch-sep { display: none; }
 }
 

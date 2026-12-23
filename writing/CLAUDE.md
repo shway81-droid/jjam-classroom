@@ -7,7 +7,7 @@
 
 **2026-12-23 부터 발행한다** — 발행 저장소 `shway81-droid/jjam-writing`(Pages = GitHub Actions, `publish.yml` 이 `npm test`·`validate-data --publish` 뒤 `scripts/`·문서를 빼고 올린다).
 `writing/` 이 바뀐 채 main 에 머지되면 몇 분 안에 다시 발행된다 — **이 폴더의 커밋 하나가 곧 배포다.**
-모아보기 카드(개수는 `sync-counts.mjs` 가 `prompts.json` 에서 센다)와 공유 카드(`og-image.*`, `gen-og.mjs` 의 생성물)를 걸었다. 바로가기·깨워 두기는 **사용자 승인 뒤 한 단계씩** — 루트 `CLAUDE.md` 의 ⛔ 배포 규칙.
+모아보기 카드(개수는 `sync-counts.mjs` 가 `prompts.json` 에서 센다)와 공유 카드(`og-image.*`, `gen-og.mjs` 의 생성물)를 걸었다. 헤더 바로가기·깨워 두기도 걸었다(2026-12-23). 발행에 닿는 일은 루트 `CLAUDE.md` 의 ⛔ 배포 규칙을 따른다.
 
 ## 규칙
 
