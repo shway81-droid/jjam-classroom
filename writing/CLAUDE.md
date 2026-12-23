@@ -5,8 +5,9 @@
 요구사항은 [짬짬이_글쓰기_PRD.md](짬짬이_글쓰기_PRD.md), 설계는 `docs/superpowers/specs/2026-12-12-jjam-writing-design.md`,
 구현 계획은 `docs/superpowers/plans/2026-12-12-jjam-writing.md`.
 
-**아직 발행하지 않는다(2026-12-23 현재, 계획의 부분 A~D 까지).** 명부(`scripts/sites.mjs`)에는 `UPCOMING` 한 줄만 있다.
-발행 저장소·토큰·발행 신호·모아보기 카드·바로가기·공유 카드·깨워 두기(부분 E)는 **사용자 승인 뒤 한 단계씩** 한다 — 루트 `CLAUDE.md` 의 ⛔ 배포 규칙.
+**2026-12-23 부터 발행한다(1단계)** — 발행 저장소 `shway81-droid/jjam-writing`(Pages = GitHub Actions, `publish.yml` 이 `npm test`·`validate-data --publish` 뒤 `scripts/`·문서를 빼고 올린다).
+`writing/` 이 바뀐 채 main 에 머지되면 몇 분 안에 다시 발행된다 — **이 폴더의 커밋 하나가 곧 배포다.**
+모아보기 카드·공유 카드·바로가기·깨워 두기(2단계)는 **사용자 승인 뒤 한 단계씩** — 루트 `CLAUDE.md` 의 ⛔ 배포 규칙.
 
 ## 규칙
 
@@ -17,7 +18,7 @@
   루트에서 `node scripts/sync-shared.mjs` 로만 맞춘다.
 - 다른 사이트 폴더·`home/`·발행 워크플로는 이 폴더 작업에서 함께 고치지 않는다.
 - 캐시: `var CACHE = 'jjam-writing-v1';`, `var PREFIX = 'jjam-writing-';`. activate 는 `k.startsWith(PREFIX) && k !== CACHE` 만 지운다. 인터넷 먼저.
-  **발행할 때 `scripts/check-precache.mjs` 의 `NETWORK_FIRST` 에 `writing` 을 더한다.** 파일을 더하면 `sw.js` 의 `ASSETS` 에도 더한다.
+  `publish.yml` 은 정해진 파일·폴더만 올린다 — 맨 위에 새 파일을 두면 발행 저장소의 `cp` 줄에도 더한다. 파일을 더하면 `sw.js` 의 `ASSETS` 에도 더한다.
 - 강조색 `--accent: #9A6A00`(호박색 — 흰 글자 대비 4.74:1. 처음 제안값 `#A8740A` 는 4.06:1 이라 바꿨다).
 - 화면 기준 1280×720 에서 스크롤 없이 한 화면. 더 큰 화면은 `index.html` 머리의 스크립트가 `<html>` 에 `zoom` 을 건다(종이접기와 같은 방식).
   고친 뒤 1280×720·768×1024(학생 태블릿)·1920×1080 에서 본다.
