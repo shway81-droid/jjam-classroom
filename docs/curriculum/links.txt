@@ -1,0 +1,334 @@
+2국01-01|m:|b:tortoise-hare b:lion-and-mouse q:folktale-quiz|한 번 듣고 순서대로 기억해 쓰는 것이 중심입니다
+2국01-02|v:yt-UmzYomHJjeQ|s:mind b:wind-and-sun v:yt-HW0aNTJri9Y|감정을 말로 나누고 사과하는 말을 다룹니다
+2국01-03|v:yt-abeXHRCUEII|w:chain w:relay m:|차례를 지키며 듣고 이어 말합니다
+2국01-04||r:day r:opinion s:next-story|내 경험과 생각을 말할 거리를 줍니다
+2국01-05|w:chain w:relay|q:riddle-quiz w:mimetic m:|듣고 말하는 재미를 느끼는 말놀이입니다
+2국02-01|d:liaison d:tensing|b:ant-grasshopper q:hangul-jamo w:choseong|소리와 글자를 맞추어 읽는 연습이 됩니다
+2국02-02||b:good-brothers b:fox-grapes|그림책 문장을 띄어 읽어 볼 수 있습니다
+2국02-03||b:golden-axe b:shepherd-boy b:crow-and-pitcher|짧은 이야기를 읽고 중심 내용을 확인합니다
+2국02-04|s:mind|b:ugly-duckling b:lion-and-mouse b:heungbu-nolbu|인물의 마음을 짐작하고 나와 견줍니다
+2국02-05|b:goblin-club b:red-bean-granny b:sun-moon-siblings|q:folktale-quiz q:fairytale-quiz|즐겨 읽을 그림책입니다
+2국03-01|d:no-batchim d:vowels d:batchim d:double-initial|q:jamo-merge g:word-build|글자와 낱말을 받아쓰며 바르게 씁니다
+2국03-02|r:day r:imagine r:whatif|r:senses|생각과 느낌을 문장으로 씁니다
+2국03-03|r:opinion|r:senses|좋아하는 것·주변 소재를 소개해 씁니다
+2국03-04|r:day||오늘 겪은 일을 글로 씁니다
+2국04-01|q:hangul-jamo q:jamo-merge d:no-batchim d:vowels d:batchim|w:choseong q:initial-quiz|자모의 이름과 소릿값을 익힙니다
+2국04-02|d:liaison d:tensing d:same-sound-batchim d:double-batchim-1 d:h-sound d:palatal|q:spelling-quiz d:double-batchim-2|소리와 표기가 다른 낱말을 듣고 씁니다
+2국04-03|q:punctuation-quiz|q:sentence-type-quiz v:yt-HPPpiTuILz4 v:yt-z2kHXQTdVK0|문장 부호의 이름과 쓰임을 묻습니다
+2국05-01|w:chain w:mimetic w:relay q:what-sound|w:choseong w:scramble q:riddle-quiz w:fourword|말의 재미를 느끼는 말놀이입니다
+2국05-02|b:golden-axe b:wind-and-sun b:tortoise-hare|q:folktale-quiz q:aesop-quiz|작품을 보고 끝의 물음에 답합니다
+2국05-03|s:mind s:next-story|b:ugly-duckling r:next w:gesture|인물의 마음과 뒷이야기를 상상합니다
+2국05-04|b:bremen-musicians b:windy-bride b:goblin-club|q:folktale-quiz q:aesop-quiz q:fairytale-quiz|이야기에 흥미를 갖게 합니다
+2국06-01||v:yt-jfkiGfRqiP4 b:elves-shoemaker|영상과 그림책을 매체로 접합니다
+2국06-02||r:day D:season|경험을 글로 쓰고 그림을 곁들입니다
+2수01-01|g:ten-blocks g:number-tap g:ordinal-tap g:even-odd g:dot-match g:hundred-chart|g:color-count g:num-path g:more-or-less|100까지의 수를 세고 읽고 차례를 봅니다
+2수01-02|g:place-value g:read-number g:ten-blocks|g:big-number|자릿값과 네 자리 수 읽기를 다룹니다
+2수01-03|g:size-compare g:skip-count g:hundred-chart g:number-line g:big-number q:num-riddle|g:high-low g:biggest-tap g:smallest-tap g:middle-tap g:swap-sort g:second-big|수의 계열과 크기 비교를 합니다
+2수01-04|g:number-bond g:make-ten g:ten-friend|g:sum-relay|가르기와 모으기, 10의 짝을 찾습니다
+2수01-05||q:quick-math g:change-money q:money-count|덧셈·뺄셈 상황을 가볍게 만납니다
+2수01-06|q:quick-math g:sum-relay g:diff-pair|g:sum-pyramid g:dice-sum q:chain-calc g:op-combo q:compare-tf|두 자리 수 안의 덧셈과 뺄셈을 합니다
+2수01-07||g:number-bond g:sum-pyramid|합과 부분의 관계로 빈칸을 찾습니다
+2수01-08|q:path-sum q:running-sum|g:magic-square q:chain-calc|여러 수를 이어서 더합니다
+2수01-09|g:number-bond|g:math-sign g:sum-pyramid|식의 빈칸에 들어갈 수를 찾습니다
+2수01-10||g:skip-count q:times-quiz|뛰어 세기로 곱셈의 뜻에 다가갑니다
+2수01-11|q:times-quiz g:times-pair|g:multiply-quiz|곱셈구구를 연습합니다
+2수02-01|q:pattern-next g:num-rule g:missing-piece|g:skip-count|무늬와 수 배열의 규칙을 찾습니다
+2수02-02||q:pattern-next g:missing-piece|규칙을 만들기 전에 규칙 찾기로 엽니다
+2수03-03||g:feature-hunt D:thing|색과 모양 조건으로 도형을 찾습니다
+2수03-04||g:vertex-quiz g:dots-and-boxes|도형 이름과 모양을 익힙니다
+2수03-05|g:vertex-quiz||삼각형·사각형의 변과 꼭짓점 수를 묻습니다
+2수03-06|g:area-compare|g:size-order|칸 수로 넓이를 비교합니다
+2수03-07|g:clock-build q:clock-reading||시계를 읽고 시각을 맞춥니다. 시계 읽기는 정각과 30분 위주입니다
+2수03-08|g:time-add|q:measure-unit|몇 분 후의 시각을 구합니다
+2수03-09|q:measure-unit||시간·하루·1년 단위의 관계를 묻습니다
+2수03-10||q:measure-unit g:unit-convert|길이 단위 감각을 익힙니다
+2수03-11|g:unit-convert|q:measure-unit|m와 cm를 바꾸어 나타냅니다
+2수03-12||q:measure-unit|물건에 알맞은 길이 단위를 고릅니다
+2수04-01|g:color-count g:most-shape|q:animal-sort g:feature-hunt|기준에 따라 세고 많은 것을 찾습니다
+4국01-01||m: b:rabbit-liver b:one-millet|듣고 기억하는 연습입니다. 요약까지는 하지 않습니다
+4국01-02|s:why|s:next-story|왜 그랬을까를 추측하며 듣고 말합니다
+4국01-03|w:gesture||말 없이 몸짓으로 뜻을 전합니다
+4국01-04|q:manner-quiz|q:honorific-quiz s:choice b:fox-crane|상황에 맞는 예의를 묻습니다
+4국01-06|s:choice s:solve v:yt-9mBaktli3yA|r:opinion v:yt-gwKSG0DuIj0|의견과 이유를 말하고 생각을 나눕니다
+4국02-01||b:heungbu-nolbu b:magpie-bell|소리 내어 읽을 이야기입니다
+4국02-02||b:golden-goose b:salt-millstone|이야기의 중심 생각을 말해 봅니다
+4국02-03|s:next-story|b:emperor-clothes|다음 내용을 예측합니다
+4국02-05||v:yt-UFpg9PIMtK4|믿을 만한 정보인지 따져 봅니다
+4국03-01||r:day r:senses|문단으로 써 볼 글감을 줍니다
+4국03-03|r:opinion||의견과 이유를 쓰는 주제입니다
+4국03-04||r:4 v:yt-xu-zUGODNjs|마음을 전할 상황을 떠올립니다
+4국03-05||r:|멈추지 않고 쓰며 쓰기에 익숙해집니다
+4국04-01|q:synonym-quiz q:opposite-word w:opposite q:analogy-quiz q:odd-one-out||비슷한 말·반대말·상하 관계를 다룹니다
+4국04-02||q:odd-one-out q:native-word w:urimal|낱말을 무리 짓고 뜻을 찾습니다
+4국04-03||q:sentence-type-quiz q:punctuation-quiz|문장의 종류를 묻습니다. 문장의 짜임은 다루지 않습니다
+4국04-04|q:honorific-quiz|q:family-quiz|예사말을 높임말로 바꿉니다
+4국04-05||v:yt-HPPpiTuILz4 v:yt-THHV2B0S9g8 q:native-word|우리말과 한글을 소중히 여기게 합니다
+4국05-01|b:heungbu-nolbu b:rabbit-liver b:dog-cat-bead b:sun-moon-siblings|q:folktale-quiz q:fairytale-quiz|인물과 이야기의 흐름을 따라갑니다
+4국05-02||b:town-country-mouse b:green-frog s:mind|작품 속 상황을 내 경험과 견줍니다
+4국05-03||q:fairytale-quiz q:folktale-quiz q:aesop-quiz|소개할 작품을 떠올립니다
+4국05-04|r:senses|w:mimetic q:what-sound q:sense-quiz|보고 듣고 느낀 것을 감각적으로 씁니다
+4국05-05|b:windy-bride b:lump-grandpa b:goblin-club|b:one-millet|재미있게 즐길 그림책입니다
+4국06-03|v:yt-PtGLuX225V0|v:yt-JX0Jeb8zdKY v:yt-Nqg1Bw3njWE v:yt-TMQEK5MAwFE|저작권과 사이버 예절을 다룹니다
+4수01-01||g:read-number g:place-value|네 자리 이하 수로 자릿값을 복습합니다
+4수01-02||g:big-number g:size-compare|더 작은 수로 크기 비교 방법을 복습합니다
+4수01-04|g:multiply-quiz|q:times-quiz|(두 자리 수)×(한 자리 수)를 풀어 봅니다. 두 자리 수를 곱하는 문제는 없습니다
+4수01-05|g:share-equal g:divide-pair q:division-quiz|q:times-quiz|똑같이 나누기와 몫을 다룹니다
+4수01-06|g:remainder-quiz|q:division-quiz|나눗셈의 나머지를 구합니다
+4수01-09|g:fraction-build q:fraction-match||그림이 나타내는 분수를 찾고 만듭니다
+4수01-10||g:fraction-build q:fraction-match|단위분수·진분수를 그림으로 봅니다
+4수01-11||q:fraction-match|분수의 크기를 비교하는 문제가 섞여 있습니다
+4수02-01|g:num-rule|g:skip-count|수의 배열에서 규칙을 찾습니다
+4수02-03||g:math-sign q:compare-tf|등호와 부등호가 맞는지 판단합니다
+4수03-02|g:angle-type||예각·직각·둔각을 구별합니다. 평각도 나옵니다
+4수03-04|g:shape-rotate g:mirror-match|g:arrow-rotate|돌리고 뒤집은 모양을 찾습니다
+4수03-05||g:direction-relay g:dir-combo g:maze-run|방향으로 이동을 나타냅니다
+4수03-11|g:vertex-quiz||다각형의 변과 꼭짓점 수를 묻습니다
+4수03-12|g:block-fit||조각으로 판을 빈틈없이 채웁니다
+4수03-14||g:time-add|분 단위 시간의 덧셈을 복습합니다
+4수03-15||q:measure-unit|길이 단위의 관계를 묻습니다
+4수03-16|g:unit-convert q:measure-unit||mm·cm·m·km를 바꾸어 나타냅니다
+4수03-17||q:measure-unit|알맞은 들이 단위를 고릅니다
+4수03-18|q:measure-unit||L와 mL의 관계를 묻습니다
+4수03-19||q:measure-unit|mL를 합치는 문제가 있습니다
+4수03-20||q:measure-unit|무게 단위의 관계를 묻습니다
+4수03-21|q:measure-unit||kg과 g의 관계를 묻습니다
+6국01-01|s:why||드러나지 않은 까닭을 추론합니다
+6국01-02||s:choice v:yt-UFpg9PIMtK4|근거가 타당한지 따져 봅니다
+6국01-06|s:solve v:yt-gwKSG0DuIj0|s:choice|함께 의견을 모으고 해결 방법을 찾습니다
+6국01-07||r:opinion s:choice|찬반을 나눌 주제를 줍니다
+6국02-02|s:why||글에서 생략된 까닭을 추론합니다
+6국02-03||v:yt-UFpg9PIMtK4|내용이 사실인지 확인합니다
+6국03-02|r:opinion||주장하는 글을 쓸 주제입니다. 출처 밝히기는 따로 다룹니다
+6국03-03||r:day|하루의 경험과 감상을 씁니다
+6국03-06||r:|쓰기에 적극적으로 참여하게 합니다
+6국04-03|w:urimal w:proverb w:idiom q:native-word q:idiom-expr q:proverb-quiz|q:idiom-quiz q:unit-noun|고유어·관용구·속담의 뜻과 쓰임을 다룹니다
+6국04-04||q:honorific-quiz q:sentence-type-quiz|높임말과 문장 종류만 닿습니다. 문장 성분·호응을 묻는 활동은 아직 없습니다
+6국04-06|q:spelling-quiz d:homophone|d:double-batchim-2|헷갈리는 맞춤법을 바로잡습니다
+
+6국05-05|r:next r:imagine r:mix|r:senses|이야기를 스스로 지어 씁니다
+6국05-06||s:mind|이야기를 내 삶과 이어 봅니다
+6국06-02|v:yt-r3IJah-uePU v:yt-UFpg9PIMtK4|v:yt-QLNewPMQcGc v:yt-0DsGfGfrFCk|가짜 뉴스를 가려내는 법을 다룹니다
+6국06-04||v:yt-Gi03F6crb8Q r:18 r:23|내 매체 사용을 돌아봅니다
+6수01-01||g:math-sign g:calc-maze|사칙연산을 차례로 씁니다. 계산 순서 규칙은 다루지 않습니다
+6수01-03|g:round-ten|g:near-tap|반올림하여 십의 자리까지 나타냅니다
+6수01-05||q:times-quiz|곱셈구구로 배수를 떠올립니다
+6수03-02|g:symmetry-find g:decalco q:fold-guess|g:mirror-match|접으면 겹치는 선대칭 무늬를 다룹니다. 점대칭은 없습니다
+6수03-04|q:dice-net||전개도에서 마주 보는 면을 찾습니다. 직접 그리지는 않습니다
+6수03-03||q:dice-net|정육면체의 마주 보는 면을 생각합니다
+6수03-13||g:area-compare|칸 수로 넓이를 비교합니다
+6수04-01|g:average-quiz||여러 수의 평균을 구합니다
+2바01-01|v:yt-e9mTfT-jQFs v:yt-LtloTvikhc4|q:safety-quiz q:health-habit v:yt-k1PPLWq_X5k|학교에서 지킬 약속과 습관을 다룹니다
+2바01-02|v:yt-RhRev04BwKI|b:ugly-duckling s:mind|나를 소중히 여기게 합니다
+2바01-03|v:yt-E91YvKqyi1I v:yt-y61JaicTeLA|b:good-brothers b:fox-crane b:green-frog|가족과 친구를 배려하는 이야기입니다
+2바01-04|v:yt-saa3RwztcwQ|q:eco-save-quiz v:yt-BKE42eh-C1k v:yt-UHxFx8IRZb0|자연과 더불어 사는 태도를 다룹니다
+2바02-01||q:eco-save-quiz r:102|교실에서 내가 할 일을 떠올립니다
+2바02-02|v:yt-L9AqhWrBAbU|q:nationalday-quiz v:yt-Uae2CmoCNbQ v:yt-0h0I_DfiKJY|우리나라의 상징과 소중함을 다룹니다
+2바02-03|v:yt-QtQBh8OZdr0 v:yt-RaODNfITqrQ|b:fox-crane b:ugly-duckling v:yt-dLAU0_ihJaU v:yt-PgRqHXNVbJ0|서로 다름을 존중하는 이야기입니다
+2바02-04||b:one-millet|새로운 일에 도전하는 이야기입니다
+2바03-01||r:day|오늘 하루를 돌아보며 씁니다
+2바03-02||q:season-match q:weather-quiz v:yt-NebZ88F9VrY|계절과 날씨에 맞는 생활을 이야기합니다
+2바03-03||v:yt-hIfvE7OLVyg b:good-brothers b:red-bean-granny|함께하는 인물의 이야기입니다
+2바03-04|q:trash-sort q:eco-save-quiz|v:yt-ro8cgMU8JAs v:yt-RG7c2JNCgOU|자원을 아끼고 나누어 버립니다
+2바04-01||v:yt-igUEBKmDzNY v:yt-t5QGEqZ2Qn4|모두가 함께 쓰는 공간을 생각합니다
+2바04-02||s:choice g:telepathy|서로 다른 생각을 들어 봅니다
+2바04-03|b:bremen-musicians b:red-bean-granny|g:telepathy g:half-match g:fill-exact|힘을 모아 해내는 활동입니다
+2슬01-01|q:safety-quiz v:yt-5_xt9Nme3VU|v:yt-wGvgcVTutew v:yt-oqr_DBWeEsc|안전 규칙을 묻습니다
+2슬01-02||q:body-quiz r:day r:opinion|나와 내 몸을 살펴봅니다
+2슬01-03|q:family-quiz|v:yt-I_3RZtXNk0c v:yt-XabJR2I1xXw|가족과 친척을 부르는 말을 묻습니다
+2슬01-04||q:habitat-quiz q:animal-quiz q:plant-quiz q:bird-quiz|동식물이 사는 모습을 만납니다
+2슬02-01|q:town-place q:job-do|q:job-tool w:gesture:직업 q:building-quiz|마을의 여러 곳과 하는 일을 묻습니다
+2슬02-02|q:korea-culture q:holiday-quiz q:korean-food|p:국내랜드마크 v:yt-ywIPpdRPRoc q:nationalday-quiz|우리나라의 문화를 묻습니다
+2슬02-03|q:world-quiz q:flag-quiz q:greeting-quiz|q:food-country q:world-culture p:세계랜드마크 q:world-landmark|다른 나라의 모습을 만납니다
+2슬03-02|q:season-match|q:weather-quiz D:season|계절에 어울리는 것을 고릅니다
+2슬03-04|q:trash-sort q:eco-save-quiz|v:yt-inifBO6x3C0 v:yt-yYQCHZbrgB4|지속가능한 생활 방법을 묻습니다
+2슬04-01|q:tool-quiz q:household-quiz|q:stationery-quiz q:job-tool q:tech-device|생활도구의 이름과 쓰임을 익힙니다
+2슬04-02||D:fantasy f: r:imagine|상상한 것을 그림·종이·글로 나타냅니다
+2즐01-01||q:safety-quiz v:yt-5GcR4JIpl3I|놀이 규칙과 안전을 다룹니다
+2즐01-02|w:gesture|q:sense-quiz g:simon-says|몸짓으로 낱말을 나타냅니다
+2즐01-03||g:telepathy g:half-match w:gesture|친구와 말과 몸짓을 주고받습니다
+2즐01-04||D:plant D:animal v:yt-QXCVdEmjWm4|자연물을 보고 그립니다
+2즐02-02|q:korea-culture v:yt-EIo67z1tE5M|v:yt-ywIPpdRPRoc|우리나라의 문화와 풍물놀이를 만납니다
+2즐02-03||q:world-culture q:greeting-quiz v:yt-2VgfnPLjOBc|다른 나라의 춤·축제·동화를 만납니다
+2즐02-04|D:fantasy r:imagine|r:whatif b:sweet-porridge|상상한 세상을 그리고 씁니다
+2즐03-02||D:season q:season-match|계절의 모습을 그립니다
+2즐03-03||f:kite b:lump-grandpa v:yt-9KbNdT2RJAI|전통 놀잇감과 이야기를 만납니다
+2즐03-04|v:yt-AaGdHTycJ6M|v:yt-3aMTJcep5tc v:yt-uDy0gXUJcac v:yt-JHFXuP8co_o|아동의 권리를 노래로 알려 줍니다
+2즐04-01|f:plane f:boat||종이를 접어 놀잇감을 만듭니다
+2즐04-02||f: D:fantasy r:whatif|자유롭게 상상하며 놉니다
+2즐04-04||r:day|기억에 남는 일을 씁니다
+4과01-01||v:yt-Ga1Q5Q9OaiA|힘을 주고받는 실험입니다. 고학년 수준 설명이 섞일 수 있습니다
+4과02-01|q:animal-sort|q:animal-quiz q:insect-quiz q:bird-quiz|동물을 포유류·조류·어류·곤충으로 나눕니다
+4과02-02|q:habitat-quiz|q:sea-life|동물이 사는 곳을 묻습니다
+4과03-01||q:plant-quiz q:plant-part-quiz|식물의 특징을 듣고 이름을 맞힙니다
+4과03-02||q:plant-quiz|식물의 생김새를 떠올립니다
+4과04-01|q:science-life||올챙이·애벌레 등 동물의 한살이를 묻습니다
+4과04-02||q:science-quiz|씨앗이 싹트는 조건을 묻는 문항이 있습니다
+4과04-03|q:science-life|v:yt-pTATthlT47o|동식물의 여러 한살이를 묻습니다
+4과05-01||q:science-quiz v:yt-2vVyciQtemc|물질의 성질을 묻는 문항이 섞여 있습니다
+4과05-02||q:water-state-quiz v:yt-txp3dEtDD2Y|고체·액체·기체를 물로 살펴봅니다
+4과06-01||q:landform-quiz|육지와 바다의 모습을 묻습니다
+4과06-02||q:landform-quiz q:sea-life|바닷가와 여러 지형을 묻습니다
+4과07-01|v:yt-_zMZNUTgaj4||소리의 떨림을 눈으로 봅니다
+4과07-02|g:pitch-compare||두 소리의 높낮이를 구별합니다. 세기는 다루지 않습니다
+4과08-01|v:yt-B25vOZn4fd0|v:yt-_WL2azoep4E|감염병의 사례를 다룹니다
+4과08-02|v:yt-ws3bkVdcpk8|v:yt-bYfuzbziaBU|생활 습관과 감염의 관계를 다룹니다
+4과08-03|v:yt-2TWYEziVdJo v:yt-aE0MEPeaks4|q:health-habit v:yt-sa3YJCWqE3I|손 씻기와 예방 수칙을 다룹니다
+4과09-01|q:magnet-quiz||자석에 붙는 물체를 묻습니다
+4과09-02|q:magnet-quiz||같은 극·다른 극의 성질을 묻습니다
+4과10-01|q:water-state-quiz|q:science-quiz|물의 세 가지 상태를 묻습니다
+4과10-02|q:water-state-quiz|q:weather-quiz|얼음·증발·응결의 변화를 묻습니다
+4과11-01||q:landform-quiz|강 주변 지형을 떠올립니다
+4과11-02|v:yt-i91IzvhXyR8||화산 활동을 실험으로 봅니다
+4과11-04|v:yt-BYS5daDjXC0|v:yt-kCR8AFoffCI v:yt-i91IzvhXyR8|지진이 났을 때의 대처를 다룹니다
+4과12-01||v:yt-BlatqBqvP70|효모를 관찰합니다
+4과12-02||v:yt-BlatqBqvP70 v:yt-dsuYJiYUSHE|미생물이 음식에 미치는 영향을 봅니다
+4과13-01||q:space-quiz|달에 관한 문항이 섞여 있습니다. 위상 변화는 없습니다
+4과13-02|q:space-quiz v:yt-brsZjP79u58||태양계 행성을 묻습니다
+4과13-03||q:space-quiz|북두칠성을 묻는 문항이 있습니다
+4과14-03|v:yt-EEvBV8mBG9o v:yt-Lumv-ioARP8|q:eco-save-quiz v:yt-3TcfQ9Lg_wY v:yt-saa3RwztcwQ|멸종위기와 생태계 보전을 다룹니다
+4과15-02||v:yt-SOZ5bO5LGlM v:yt-0Lswrqoszfc|공기의 힘을 실험으로 봅니다
+4과16-01|v:yt-Zj-Nm1HvNIA v:yt-a4xVRAIIZJA|v:yt-eLDHWRrDkoc|기후변화와 사람의 활동을 잇습니다
+4과16-02|v:yt-eLDHWRrDkoc|v:yt-Zj-Nm1HvNIA|기후변화가 미치는 영향을 다룹니다
+4과16-03|v:yt-KpC8LDpOb0Y q:eco-save-quiz|q:trash-sort v:yt-SP19UPKNBLE|생활 속 실천 방법을 묻습니다
+4도01-01|s:mind|r:day v:yt-CvtL6D5nEak|감정을 들여다보고 말합니다
+4도01-02|v:yt--90qCUNbhzk b:golden-axe b:shepherd-boy|b:lump-grandpa v:yt-I_RTJ-U-r2Y|정직한 인물과 행동을 다룹니다
+4도01-03|b:ant-grasshopper b:tortoise-hare|r:53|성실과 꾸준함을 다룹니다
+4도01-04||b:town-country-mouse s:choice b:fox-crane|다른 사람의 처지에서 생각해 봅니다
+4도02-01|b:good-brothers b:green-frog v:yt-PEbvOLHvY7Q|v:yt-3nwkbBhLSiQ v:yt-8mlREmbsXws v:yt-SLNzjet5pi4|효와 우애를 다룹니다
+4도02-02|b:fox-crane v:yt-iypL8ooz5Ag|v:yt-pKHPZtlDqZ8 b:lion-and-mouse|친구를 배려하는 이야기입니다
+4도02-03|s:mind|v:yt-KpNLsDD7DaI b:ugly-duckling|상대의 마음을 헤아립니다
+4도03-01|v:yt-JNSoZdDO-5g||공정의 뜻과 사례를 다룹니다
+4도03-02|v:yt-inTtUuhDjrQ v:yt-Nqg1Bw3njWE|v:yt-HG3LLJ0lm_0 v:yt-TMQEK5MAwFE v:yt-PtGLuX225V0|사이버 폭력과 디지털 예절을 다룹니다
+4도03-03|v:yt-UQ_GZ7lMHLI|v:yt-24IRXE5SHXw v:yt-c_iaGi0LCm0 v:yt-ao2wNbGKiC0|통일이 필요한 까닭을 다룹니다
+4도04-01|v:yt-IXjj669xHKU v:yt-2SVi2ws5K7k|v:yt--ZGldQzpLlM v:yt-KCBvcQr6YeY|생명의 소중함을 다룹니다
+4도04-02|v:yt-Lumv-ioARP8|v:yt-saa3RwztcwQ v:yt-3TcfQ9Lg_wY q:eco-save-quiz|자연과 함께 사는 까닭을 다룹니다
+4사01-01||q:town-place r:40|주변 장소의 경험을 떠올립니다
+4사01-02||q:town-place q:building-quiz r:|우리 동네의 여러 장소를 떠올립니다
+4사03-01|v:yt-VXO9dcv_5NY v:yt-qXwA5gOrohY|v:yt-lYmGM6oeh4E v:yt-q2zCJu3fL4c|저출생·고령화로 달라진 모습을 다룹니다
+4사03-02|v:yt-Lyp4POxO8VI v:yt-MOclk6hvJsE|v:yt--iwIIy5YfQU v:yt-zASsZc2k4SM q:world-culture|문화 다양성과 존중을 다룹니다
+4사04-01|q:holiday-quiz v:yt-W_ul5WmvxMY|q:korea-culture v:yt-eyP04YoDU2E v:yt-j69ES2_TzJ8|명절과 옛 풍습을 묻습니다
+4사04-02||q:vehicle-quiz|여러 탈것의 이름을 익힙니다
+4사04-03||q:tech-device|오늘날의 통신 기기를 떠올립니다
+4사05-02||q:province-quiz q:korea-geo|우리나라의 도와 도시를 묻습니다
+4사06-01|q:heritage-quiz v:yt-veO_ZKrFS9g|v:yt-gIt9Miu4RB8 v:yt-zJ7nc8nGO5c p:국내랜드마크|문화유산을 묻습니다. 우리 지역 것은 따로 찾아야 합니다
+4사06-02||v:yt-Qmhy8zLjDfE q:korea-history|박물관에서 일하는 사람과 역사를 만납니다
+4사07-01|v:yt-gDuuvm3-_f4 v:yt-UpIzD23wLNg|v:yt-mj-CqRevG3o v:yt-CaAAd9GtZCs v:yt-sDsERVPD-xU|현명한 소비와 합리적 선택을 다룹니다
+4사07-02|v:yt-AoCM0R89u_0|q:economy-quiz q:local-specialty v:yt-LP79GM3Ft28|시장과 생산·소비를 다룹니다
+4사08-01|v:yt-KZyB3GeydfA v:yt-6FjeqOlAeys|v:yt-9mBaktli3yA v:yt-z2hHnv2VWsk v:yt--bNDWyHXwDE v:yt-a6-n05lRLqA|학급 자치와 선거를 다룹니다
+4사08-02||v:yt-fdWpQ-Ie7fg v:yt-rEjzVNN7CYA|시민의 참여를 다룹니다
+4사09-01||s:solve v:yt-fdWpQ-Ie7fg|문제를 찾고 해결 방법을 모읍니다
+4사09-02||q:local-specialty q:province-quiz p:국내랜드마크|지역의 특산물과 명소를 묻습니다
+4사10-01||q:landform-quiz|여러 자연환경을 묻습니다
+6과01-03||q:dino-quiz|옛 생물인 공룡을 떠올립니다
+6과02-02|v:yt-JADt1RVxKnA|q:science-quiz q:rainbow-quiz|빛의 굴절 실험을 봅니다. 직진·반사는 따로 다룹니다
+6과04-01||q:body-quiz|뼈·관절·근육을 묻는 문항이 있습니다
+6과04-02||q:body-quiz|몸속 기관을 묻는 문항이 조금 있습니다
+6과04-03||q:health-habit v:yt-39kwkWHEiEI v:yt-woD943kA5yc|건강을 지키는 생활 습관을 다룹니다
+6과05-02||q:science-quiz|소금물을 증발시키는 문항이 있습니다
+6과06-01||q:weather-quiz v:yt-lKdvPD31xZ0|여러 날씨 현상을 묻습니다
+6과06-02|q:weather-quiz|q:water-state-quiz|이슬·구름 등 날씨 현상을 설명으로 맞힙니다
+6과06-03||v:yt-SOZ5bO5LGlM|기압을 실험으로 봅니다
+6과07-04|v:yt-cvh-D_ScKgs||단열의 원리를 다룹니다
+6과08-02||q:eco-save-quiz|햇빛 발전을 묻는 문항이 있습니다
+6과08-03|q:eco-save-quiz|v:yt-KpC8LDpOb0Y q:trash-sort|에너지와 자원을 아끼는 방법을 묻습니다
+6과10-03|v:yt-BLxy2jCrd8s|q:safety-quiz v:yt-6nDsvwT_UbQ|교통안전을 다룹니다
+6과11-02|q:plant-part-quiz v:yt-OMeHtXVZ2Ac|q:science-quiz|뿌리·잎·꽃이 하는 일을 묻습니다
+6과11-03||q:plant-quiz|여러 식물의 특징을 떠올립니다
+6과12-02|q:space-quiz||낮과 밤이 생기는 까닭을 묻는 문항이 있습니다
+6과12-03||q:space-quiz|공전 기간을 묻는 문항이 있습니다
+6과13-02||q:ox-quiz|여름에 낮이 길다는 문항이 있습니다
+6과13-03||q:ox-quiz|자전축 기울기를 묻는 문항이 있습니다
+6과14-01||v:yt-62pEFdRRtFM v:yt-nhwfz9OQty0|물질이 달라지는 반응을 봅니다
+6과15-01|q:magnet-quiz|v:yt-vKnbFhtJFhs|전구에 불이 켜지는 조건을 묻습니다
+6과15-04|v:yt-jbilXH68f9E|q:magnet-quiz q:eco-save-quiz|전기를 안전하게 쓰는 방법을 다룹니다
+6과16-01||v:yt-sjnecocHHxU v:yt-2-YeHsLqeQk|과학이 바꿀 미래를 이야기합니다
+6과16-02|v:yt-1VLBQ5mIxGw v:yt-kCR8AFoffCI|v:yt-WNNpQWwmTqM v:yt-Tb5kJbZitWg v:yt-lKdvPD31xZ0 w:person:과학자|과학과 관련된 직업을 소개합니다
+6도01-01||r:day r:60|하루와 앞으로의 나를 돌아봅니다
+6도01-02||r:57 q:health-habit|내 생활 습관을 점검합니다
+6도01-03||v:yt-HJHOeuLRlHY v:yt-mZmAvbc8vrI v:yt-GRocKZld0dQ v:yt-_1i_JkRAlfA|진로를 찾는 과정을 들려줍니다
+6도02-01||v:yt-uQefuakFleQ v:yt-GMb1JT_Or20 v:yt-ntmSQRMtHEM|남을 돕는 사람들을 만납니다
+6도02-02|v:yt--iwIIy5YfQU v:yt-gNkZC4w65RI|v:yt-zASsZc2k4SM v:yt-rDJt3FTepXI v:yt-h9km7GDSX0o|편견의 까닭과 해결을 다룹니다
+6도02-03||v:yt-OGEpZkBfJII v:yt-7s3c5ODXCVQ r:95 r:110|인공지능과 나의 관계를 생각합니다
+6도03-01|v:yt-EZ5Blq5qsFg v:yt-_LjjNF380g4|v:yt-nfJbRdl_JUw v:yt-g8xkO7AHJ3g v:yt-U1qv2zYslFc|인권의 뜻과 사례를 다룹니다
+6도03-02|v:yt-7HYIJlAQsXA v:yt-z2hHnv2VWsk|v:yt-JNSoZdDO-5g r:109|규칙이 필요한 까닭과 만드는 법을 다룹니다
+6도03-03|v:yt-nNI5j0nOj5s|v:yt-UQ_GZ7lMHLI v:yt-_hESKfIRTjE v:yt-cKDwx8solWw|통일과 통일 이후를 다룹니다
+6도03-04|v:yt-f7LoVU1q2K8 v:yt-da2XMm-BPNc|v:yt-hflwUbGsGWw v:yt-RssqT1eRG3I v:yt-lL1e_KNBDZI|다른 나라 사람들이 처한 상황을 다룹니다
+6도04-01|v:yt-eLDHWRrDkoc v:yt-KpC8LDpOb0Y|q:eco-save-quiz v:yt-vZBHlSycT8k v:yt-a4xVRAIIZJA|환경 위기와 실천을 다룹니다
+6도04-02||v:yt-jbstGSxjASU v:yt-gmz840J4z34 q:eco-save-quiz r:112|미래를 위한 실천을 생각합니다
+6사01-01||q:landform-quiz q:korea-geo q:province-quiz p:국내랜드마크|지형의 이름과 우리나라의 산·강을 묻습니다
+6사01-02|v:yt-a-KnfWBDbRY v:yt-muB4_LNZ2Rk v:yt-482CB2whFZc|v:yt-fEtQ6S1oMtE v:yt-63eSb64qnX4 v:yt-lab0Nl3jLq8|독도의 역사 기록과 특징을 다룹니다
+6사02-01||q:season-match q:weather-quiz v:yt-eLDHWRrDkoc|계절과 날씨를 떠올립니다
+6사02-02|v:yt-SLabqoXn4gk v:yt-bvCLryVdoU8|v:yt-kt62Cxt6DCs v:yt-IhMleelF_xs|우리나라 인구의 변화와 문제를 다룹니다
+6사03-01|v:yt-RPMUlQNR528 v:yt-7HYIJlAQsXA|v:yt-BKjAbGsZUfM v:yt-_LjjNF380g4|헌법의 기본권과 법의 필요를 다룹니다
+6사03-02|v:yt-g8xkO7AHJ3g v:yt-EZ5Blq5qsFg|v:yt-U1qv2zYslFc v:yt-i4NDclt9cDQ v:yt-RkPBEodLxck|인권 침해 사례와 해결을 다룹니다
+6사04-01|h:1|v:yt-dajNcGW2w7s v:yt-tUdzNQjOALU|선사 시대와 고조선을 교과서 범위로 다룹니다
+6사04-02|h:2|q:korea-history q:heritage-quiz|고대 사람들의 생각과 생활을 다룹니다
+6사04-03|h:3|q:heritage-quiz|고려 시대의 사회와 생활을 다룹니다
+6사05-01|h:4|q:hero-figure q:korea-history w:person:역사 v:yt--90qCUNbhzk|조선의 유교 문화를 다룹니다
+6사05-02|h:5|q:korea-history|조선 후기와 개항기의 생활을 다룹니다
+6사06-01|h:6 v:yt-3dMFYEYvB3M|v:yt-IklbsjwyYr8 v:yt-7G7y-T8IO2w v:yt-ndbClgzW1vQ|일제 식민 통치와 저항을 다룹니다
+6사06-02|h:7 v:yt-_zojHBvJe4w|v:yt-rYF7j6Q2-aI v:yt-b622iITs_f0 v:yt-Jc9TYv5Yhog|광복과 6·25 전쟁을 다룹니다
+6사07-01|v:yt-_hESKfIRTjE v:yt-UQ_GZ7lMHLI|v:yt-b622iITs_f0 v:yt-hZhZwElMhBQ v:yt-rYF7j6Q2-aI|분단의 문제와 평화를 위한 노력을 다룹니다
+6사07-02||v:yt-BjRsDyEQTZU v:yt-xrAylnelfN8 v:yt-j0SJRwogGu8|민주화 과정을 다룹니다. 산업화는 없습니다
+6사08-01|v:yt-kCS5xByL4X8 v:yt-XpDYpczAjOM|v:yt-9buXdLnft1Q v:yt-uWL7alF8wuw v:yt-BKjAbGsZUfM|선거의 뜻과 과정을 다룹니다
+6사08-02||v:yt-qpA3F6JRJEI|국회가 하는 일을 다룹니다. 행정부와 법원은 없습니다
+6사08-03|v:yt-r3IJah-uePU v:yt-0DsGfGfrFCk|v:yt-Gi03F6crb8Q v:yt-tJLgLKHz0sA v:yt-UFpg9PIMtK4|미디어를 비판적으로 보는 법을 다룹니다
+6사09-02|q:continent-quiz|q:flag-quiz q:capital-quiz q:world-quiz w:choseong:나라|대륙과 그 안의 나라를 묻습니다. 대양은 따로 다룹니다
+6사10-01||q:landform-quiz p:세계랜드마크 v:yt-RssqT1eRG3I|세계의 지형과 사는 모습을 만납니다
+6사10-02||q:world-culture q:food-country|기후에 따른 옷과 음식을 떠올립니다
+6사11-01|v:yt-LC53J7HrPl0|v:yt-u3C5-ExIxvk v:yt-UHmk3yal1dU v:yt-8fQ0g5_guJs|근로자의 권리를 다룹니다. 가계와 기업은 따로 다룹니다
+6사11-03||v:yt-vndB8jhDfYI|나라 사이의 돈 바꾸기를 다룹니다
+6사12-02|v:yt-vZBHlSycT8k|v:yt-da2XMm-BPNc v:yt-hflwUbGsGWw v:yt-kP8dNrlOXsM|지구촌의 문제와 해결 노력을 다룹니다
+4미01-01||q:sense-quiz r:senses|여러 감각을 떠올립니다
+4미01-02||D: r:senses|대상을 그림과 글로 나타냅니다
+4미02-01||D:fantasy r:imagine|상상으로 표현 주제를 떠올립니다
+4미02-02||f:|종이를 접는 방법을 익힙니다
+4미02-03|g:color-mix|q:rainbow-quiz D:|색을 섞어 새로운 색을 만듭니다
+4미03-01||v:yt-BpOHY7_M4K0 w:person:예술가|화가와 작품을 만납니다
+4미03-02||v:yt-l5BIsqlO1gw v:yt-BpOHY7_M4K0|작품의 특징과 느낌을 이야기합니다
+4미03-03||v:yt-Q60XIsHPJPg|어린이 미술관을 만납니다
+6미03-01||v:yt-l5BIsqlO1gw v:yt-BpOHY7_M4K0 w:person:예술가|화가가 살던 때와 작품을 만납니다
+6미03-02|v:yt-l5BIsqlO1gw|v:yt-NgbxBtkQA38 v:yt-rjhiIV4PuWQ|작품의 특징을 살펴봅니다
+4영01-05|q:english-word||쉬운 영어 단어의 뜻을 맞힙니다
+4영01-04||q:english-word|단어를 소리 내어 읽어 볼 수 있습니다
+4영01-10||q:greeting-quiz q:world-culture|여러 나라의 인사와 문화를 만납니다
+6영01-03||q:english-word|기초 단어의 뜻을 복습합니다
+6영01-10||q:greeting-quiz q:world-culture|여러 나라의 인사와 문화를 만납니다
+4음02-01|g:pitch-compare||음의 높고 낮음을 듣고 구별합니다
+4음02-02||q:instrument-quiz p:악기|악기의 종류를 구별합니다
+4음02-05||v:yt-PMHN8vr_66M v:yt-EIo67z1tE5M|사물놀이와 풍물놀이를 만납니다
+4음03-04||q:what-sound|주변의 소리를 흉내 냅니다
+6음02-01||g:pitch-compare q:instrument-quiz p:악기|음높이와 악기를 구별합니다
+6음02-05|v:yt-PMHN8vr_66M|v:yt-Lzoj_Z7uGII v:yt-EIo67z1tE5M|사물놀이로 국악을 만납니다
+4체01-03||q:health-habit|건강 습관을 묻습니다
+4체01-04|q:health-habit|v:yt-Xa84i8KqdDs v:yt-J-sO5JhmXW4|건강을 위한 생활 습관을 묻습니다
+4체02-01||w:choseong:운동 w:gesture:운동 v:yt-huZtmbB4zUs|여러 운동 종목을 떠올립니다
+4체02-06||v:yt-lRJrXDtANU4 v:yt-Q9h0OTCFiwQ v:yt-5EeXG2g-c7c|뉴스포츠 방법을 봅니다
+4체02-09|v:yt-ug1pOh2vLlA|v:yt-YDxSG9nQYkM|규칙과 최선을 다하는 태도를 다룹니다
+4체03-03||w:gesture:동물 w:gesture:자연|동물과 자연을 몸으로 흉내 냅니다
+4체03-04||w:gesture|생각을 몸짓으로 나타냅니다
+6체01-01||v:yt-88LvWoSdjJo v:yt-nltQYZ-aQZw|따라 하는 체력 운동입니다
+6체01-04||q:safety-quiz q:health-habit v:yt-6nDsvwT_UbQ|생활 속 위험과 예방을 묻습니다
+6체02-05||v:yt-v_Qt83bM4ik v:yt-EXPOHpnN34A v:yt-f6dIckXZsmg|뉴스포츠의 기본 기능을 봅니다
+6체02-06||v:yt-v_Qt83bM4ik v:yt-EXPOHpnN34A v:yt-lRJrXDtANU4|뉴스포츠의 활동 방법을 봅니다
+6체02-10|v:yt-ug1pOh2vLlA v:yt-YDxSG9nQYkM||상대를 인정하는 스포츠맨십을 다룹니다
+6체02-11||v:yt-YDxSG9nQYkM v:yt-ctQ3sOYgKGA|팀원과 협력하고 배려하는 모습을 봅니다
+6실01-02||q:health-habit v:yt-Xa84i8KqdDs|올바른 생활 습관을 묻습니다
+6실01-03||v:yt-u79kd-WDxlM v:yt-mk8K-tm5X9k q:family-quiz|가족끼리 이해하는 모습을 봅니다
+6실01-04|v:yt-C9p0aqbi1BQ v:yt-39kwkWHEiEI|v:yt-yZ-Rsgo7zVw v:yt-KAKC1NdjzxA|균형 잡힌 식사를 다룹니다
+6실01-05||q:clothing-quiz|옷의 종류를 떠올립니다
+6실01-07||v:yt-HJHOeuLRlHY q:job-do v:yt-2-YeHsLqeQk v:yt-mZmAvbc8vrI v:yt-C7nRUXOKBIY|직업과 진로 탐색을 다룹니다
+6실02-01|v:yt-UpIzD23wLNg|v:yt-K2driDfBWeY v:yt-mj-CqRevG3o q:economy-quiz|용돈과 합리적 소비를 다룹니다
+6실02-03|q:trash-sort q:eco-save-quiz|v:yt-hFnEnUdlr0w v:yt-Y9epTHqF_Zs|재활용과 자원 아끼기를 묻습니다
+6실02-06||q:korean-food q:manner-quiz|우리 음식과 예절을 묻습니다
+6실02-10|q:trash-sort|v:yt-yYQCHZbrgB4|쓰레기를 나누어 버리는 법을 묻습니다. 청소는 따로 다룹니다
+6실02-11||q:eco-save-quiz v:yt-KpC8LDpOb0Y|생태 지향적인 생활 방법을 묻습니다
+6실03-01|v:yt-sjnecocHHxU|q:tool-quiz r:12|세상을 바꾼 발명을 다룹니다
+6실03-02|v:yt-iAT1cl-JxFM|v:yt-3tgGGFrIu-A|발명 기법을 알려 줍니다
+6실03-03||v:yt-PtGLuX225V0 v:yt-N8Ck_ZqlZWw|저작권을 다룹니다. 특허는 없습니다
+6실03-04||q:vehicle-quiz w:choseong:탈것|여러 수송 수단을 떠올립니다
+6실04-03||v:yt-TD--XVJNiRk v:yt-IxM43x04Uz8|사이버 예절과 개인정보를 다룹니다
+6실04-04||v:yt-MdW3R-TG8mU|로봇을 만드는 학생을 만납니다
+6실04-11||v:yt-TAFCq7i4JSg v:yt-ybXckMoXTq8|농업의 가치를 다룹니다
+6실05-02||v:yt-i25Gj_yAV7I g:direction-relay|명령을 순서대로 전하는 놀이입니다
+6실05-05|v:yt-0aDyDvNdkjY v:yt-7s3c5ODXCVQ|v:yt-71BMf_yPF4M v:yt-Udkc6rkH_CQ v:yt-NbLVcMmxSw0|인공지능의 원리와 영향을 다룹니다
