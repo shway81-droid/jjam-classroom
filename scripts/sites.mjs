@@ -47,8 +47,8 @@ export const SITES = [
   { folder: 'history',     repo: 'jjam-history',     name: '한국사',   cache: 'jjam-history-',      listed: true },
   // 2026-12-13 발행(옛 이름 짬짬이 듣기). 같은 날 모아보기 카드·공유 카드, 이어서 헤더 바로가기·깨워 두기까지 모두 걸었다.
   { folder: 'memory',      repo: 'jjam-memory',      name: '기억력',   cache: 'jjam-memory-',       listed: true },
-  // 2026-12-23 발행. 1단계 — 발행 신호·발행 확인까지. 모아보기 카드·공유 카드·바로가기·깨워 두기는 2단계에서.
-  { folder: 'writing',     repo: 'jjam-writing',     name: '글쓰기',   cache: 'jjam-writing-',      listed: false, keepalive: false, og: false, switcher: false },
+  // 2026-12-23 발행, 같은 날 모아보기 카드·공유 카드(2단계 1). 바로가기·깨워 두기는 다음 PR.
+  { folder: 'writing',     repo: 'jjam-writing',     name: '글쓰기',   cache: 'jjam-writing-',      listed: true, switcher: false, keepalive: false },
 ];
 
 // 모아보기는 사이트 폴더와 따로 간다 — 이 저장소가 짬짬이.com 으로 직접 발행한다(home.yml).

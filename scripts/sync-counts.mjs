@@ -95,6 +95,8 @@ const SITES = [
   { key: 'history', label: '문제', count: () => HISTORY_TOPICS.reduce((n, t) => n + t.quiz.length, 0) },
   // 기억력은 2026-12-13 모아보기에 들어왔다. sentences.json 의 sentences 한 줄이 문장 하나다(숨긴 것은 빼고).
   { key: 'memory', label: '문장', count: () => shown('memory/data/sentences.json', 'sentences') },
+  // 글쓰기는 2026-12-23 모아보기에 들어왔다. prompts.json 의 prompts 한 줄이 주제 하나다.
+  { key: 'writing', label: '주제', count: () => shown('writing/data/prompts.json', 'prompts') },
 ];
 
 // 종이접기 작품 목록 — 모양이 다르면(배열이 아니거나 비면) 0 을 돌려주지 않고 멈춘다(머리말 '키를 추측하지 않는 이유').

@@ -5,9 +5,9 @@
 요구사항은 [짬짬이_글쓰기_PRD.md](짬짬이_글쓰기_PRD.md), 설계는 `docs/superpowers/specs/2026-12-12-jjam-writing-design.md`,
 구현 계획은 `docs/superpowers/plans/2026-12-12-jjam-writing.md`.
 
-**2026-12-23 부터 발행한다(1단계)** — 발행 저장소 `shway81-droid/jjam-writing`(Pages = GitHub Actions, `publish.yml` 이 `npm test`·`validate-data --publish` 뒤 `scripts/`·문서를 빼고 올린다).
+**2026-12-23 부터 발행한다** — 발행 저장소 `shway81-droid/jjam-writing`(Pages = GitHub Actions, `publish.yml` 이 `npm test`·`validate-data --publish` 뒤 `scripts/`·문서를 빼고 올린다).
 `writing/` 이 바뀐 채 main 에 머지되면 몇 분 안에 다시 발행된다 — **이 폴더의 커밋 하나가 곧 배포다.**
-모아보기 카드·공유 카드·바로가기·깨워 두기(2단계)는 **사용자 승인 뒤 한 단계씩** — 루트 `CLAUDE.md` 의 ⛔ 배포 규칙.
+모아보기 카드(개수는 `sync-counts.mjs` 가 `prompts.json` 에서 센다)와 공유 카드(`og-image.*`, `gen-og.mjs` 의 생성물)를 걸었다. 바로가기·깨워 두기는 **사용자 승인 뒤 한 단계씩** — 루트 `CLAUDE.md` 의 ⛔ 배포 규칙.
 
 ## 규칙
 
