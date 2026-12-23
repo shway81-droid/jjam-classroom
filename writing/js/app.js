@@ -155,6 +155,7 @@ function goHome() {
 }
 
 async function exit() {
+  if (!data) return;   // 아직 주제를 불러오는 중이다
   if (screen === 'write' && pad.value.trim() && !(fl && fl.phase === 'SAFE' && saved)) {
     const msg = fl && fl.phase === 'SAFE' ? '지킨 글을 서랍에 넣지 않고 나갈까요?' : '쓰던 글이 사라져요. 그만할까요?';
     if (!(await ask(msg, '나가기', '계속 쓰기'))) { pad.focus(); return; }
@@ -837,12 +838,14 @@ async function start() {
   try {
     data = await prompts.load();
   } catch (e) {
-    $('opts').textContent = '주제를 불러오지 못했어요. 인터넷을 확인하고 새로 고쳐 주세요.';
-    $('go-claw').disabled = true;
+    $('opts').innerHTML = '<p class="opts-wait">주제를 불러오지 못했어요. 인터넷을 확인하고 새로 고쳐 주세요.</p>';
     return;
   }
   settings = st.settings(data.drawers.map((d) => d.id));
   renderHome();
+  $('opts').removeAttribute('aria-live');   // 설정을 누를 때마다 읽지 않게
+  $('sound-btn').disabled = false;
+  $('home').removeAttribute('inert');
   show('home');
 }
 
