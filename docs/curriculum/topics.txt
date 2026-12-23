@@ -81,7 +81,7 @@
 2즐02-03|다른 나라 문화 예술|masks-theater
 2즐02-04|상상 표현|rocket
 2즐03-02|계절 놀이|snowman
-2즐03-03|전통문화|torii
+2즐03-03|전통문화|building-pavilion
 2즐03-04|아동의 권리|shield-heart
 2즐04-01|놀잇감 만들기|scissors
 2즐04-02|상상 놀이|ghost-2
@@ -167,11 +167,11 @@
 4사01-02|살기 좋은 곳|home-star
 4사03-01|사회 변화|trending-up
 4사03-02|다양한 문화|world
-4사04-01|옛날 풍습|building-castle
+4사04-01|옛날 풍습|building-cottage
 4사04-02|교통의 변화|train
 4사04-03|통신의 변화|phone
 4사05-02|지도와 우리 지역|map-2
-4사06-01|문화유산|torii
+4사06-01|문화유산|building-pavilion
 4사06-02|지역의 역사|history
 4사07-01|합리적 선택|shopping-cart
 4사07-02|생산과 소비|building-factory-2
@@ -283,7 +283,7 @@
 6사05-01|조선과 유교|book-2
 6사05-02|조선 후기·개항|train
 6사06-01|일제 강점기|flag-2
-6사06-02|광복과 6·25|confetti
+6사06-02|광복과 6·25|building-monument
 6사07-01|분단과 통일|peace
 6사07-02|민주화와 산업화|building-factory-2
 6사08-01|선거|checkbox
