@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>성취기준으로 찾기 — 짬짬이 교실</title>
 <meta name="description" content="초등 성취기준을 고르면 그 수업에 맞는 짬짬이 활동을 바로 열 수 있습니다.">
-<meta name="theme-color" content="#FFD545">
+<meta name="theme-color" content="#152447">
 <!-- 첫 화면에 단추를 달기 전까지는 검색에 나오지 않게 한다(2026-12-23). 단추를 다는 PR 에서 이 줄을 지우고 sitemap.xml 에 더한다. -->
 <meta name="robots" content="noindex">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -14,7 +14,7 @@
 <style>
 /* 성취기준으로 찾기(2026-12-23) — 설계 docs/superpowers/specs/2026-12-23-standards-finder-design.md
    자료 data/standards.json 은 생성물이다. 연결은 docs/curriculum/links.txt, 주제 이름은 topics.txt 를 고치고 build.mjs 를 돌린다.
-   학년 → 과목 → 짧은 주제 단추 순서다. 긴 성취기준 문장은 단추를 누른 뒤에만 보인다(사용자 결정: 문장 목록은 복잡하다). */
+   한 화면에 하나씩 고른다: 학년 → 과목 → 짧은 주제 단추. 단계마다 되돌아가기가 있다(사용자 결정: 한꺼번에 보이면 복잡하다). 긴 성취기준 문장은 단추를 누른 뒤에만 보인다(사용자 결정: 문장 목록은 복잡하다). */
 @font-face {
   font-family: 'Pretendard';
   src: url('assets/fonts/PretendardVariable.subset.woff2') format('woff2');
@@ -22,15 +22,15 @@
   font-display: swap;
 }
 :root {
-  --ink: #152447; --ink-soft: #55607A; --ground: #FFD545; --paper: #FFFFFF; --line: #E3E6EE; --tint: #F1F3F8;
-  --fit: #E4472B; --with: #FFC4B0; --fit-bg: #FFF1EC; --fit-ink: #A5270F; --pick: #152447; --on-pick: #FFFFFF;
+  --ink: #152447; --ink-soft: #55607A; --ground: #F4F6FA; --paper: #FFFFFF; --line: #DCE1EC; --tint: #E9EDF5;
+  --hero: #152447; --on-hero: #FFFFFF; --fit: #FFB703; --with: #AEB7CB; --fit-bg: #FFF4D6; --fit-ink: #6B4700; --pick: #152447; --on-pick: #FFFFFF;
   --font: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --ink: #F1ECDD; --ink-soft: #B9B29D; --ground: #2A2410; --paper: #3A331C; --line: #57503A; --tint: #4A4228;
-    --fit: #FF6B4F; --with: #A8705F; --fit-bg: #4A2A20; --fit-ink: #FFB8A6; --pick: #FFD545; --on-pick: #2A2410;
+    --ink: #E8ECF6; --ink-soft: #A3ADC4; --ground: #0E1524; --paper: #172036; --line: #2A3550; --tint: #1C2741;
+    --hero: #1B2B52; --with: #5A6685; --fit-bg: #33290F; --fit-ink: #FFD36B; --pick: #E8ECF6; --on-pick: #172036;
     color-scheme: dark;
   }
 }
@@ -42,33 +42,41 @@ body {
 }
 h1, h2, h3, h4, p, ul { margin: 0; }
 button, input { font: inherit; color: inherit; }
-:focus-visible { outline: 3px solid #1F6FD0; outline-offset: 2px; }
+:focus-visible { outline: 3px solid #4FA8E8; outline-offset: 2px; }
 .wrap { max-width: 1180px; margin: 0 auto; padding-inline: 16px; }
 @media (min-width: 720px) { .wrap { padding-inline: 32px; } }
 
-.hero { padding-top: max(14px, env(safe-area-inset-top, 0px)); padding-bottom: 18px; }
+.hero { background: var(--hero); color: var(--on-hero); padding-top: max(14px, env(safe-area-inset-top, 0px)); padding-bottom: 24px; }
 .back { display: inline-flex; align-items: center; min-height: 44px; color: inherit; font-weight: 700; font-size: 16px; text-decoration: none; }
 .back:hover { text-decoration: underline; }
 h1 { font-size: clamp(1.9rem, 5vw, 2.7rem); font-weight: 900; letter-spacing: -0.02em; line-height: 1.2; }
 .hero p { font-size: clamp(1.05rem, 2.4vw, 1.2rem); font-weight: 600; margin-top: 6px; }
 
 .card { background: var(--paper); border-radius: 22px; padding: 18px; margin-bottom: 14px; }
-.panel { display: grid; gap: 12px; }
-.step { font-size: 15px; font-weight: 800; color: var(--ink-soft); margin-bottom: -4px; }
-.grades { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.subjects, .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.panel button, .chip { min-height: 48px; border: 0; background: var(--tint); font-weight: 800; cursor: pointer; border-radius: 14px; padding: 8px 18px; }
-.grades button { min-height: 58px; font-size: 1.2rem; padding-inline: 6px; }
-.panel button:hover, .chip:hover { background: color-mix(in oklab, var(--ink) 12%, var(--tint)); }
-.panel button[aria-pressed="true"], .chip[aria-expanded="true"] { background: var(--pick); color: var(--on-pick); }
-.find input { width: 100%; min-height: 52px; border: 2px solid var(--line); border-radius: 14px; background: var(--paper); padding: 8px 16px; font-size: 1.05rem; }
+.find { margin: 18px 0 6px; }
+.find input { width: 100%; min-height: 54px; border: 2px solid var(--line); border-radius: 14px; background: var(--paper); padding: 8px 16px; font-size: 1.05rem; }
 .find input::placeholder { color: var(--ink-soft); opacity: 1; }
 
-.head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 22px 2px 12px; }
-h2 { font-size: 1.5rem; font-weight: 900; }
-.key { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 600; }
+/* 단계 머리: 되돌아가기 + 지금 고를 것 */
+.step { display: inline-flex; align-items: center; min-height: 46px; margin-top: 8px; padding: 6px 16px 6px 12px; border: 2px solid var(--line); border-radius: 999px; background: var(--paper); font-weight: 800; font-size: 16px; text-decoration: none; color: inherit; cursor: pointer; }
+.step:hover { border-color: var(--ink-soft); }
+h2 { font-size: clamp(1.5rem, 4vw, 1.9rem); font-weight: 900; margin: 14px 2px 12px; }
+.keys { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: -6px 2px 12px; }
+.key { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 600; color: var(--ink-soft); }
 .dot { flex: none; width: 14px; height: 14px; border-radius: 4px; background: var(--fit); }
 .dot.with { background: var(--with); }
+
+/* 학년·과목 고르기 — 큰 단추 */
+.pick { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 12px; }
+.pick.g { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pick a { display: grid; place-content: center; text-align: center; gap: 2px; min-height: 96px; padding: 14px 10px; background: var(--paper); border: 2px solid var(--line); border-radius: 20px; font-size: 1.35rem; font-weight: 900; text-decoration: none; color: inherit; }
+.pick.g a { min-height: 150px; font-size: clamp(1.35rem, 5vw, 2rem); }
+.pick a:hover { border-color: var(--ink); background: var(--tint); }
+.pick small { font-size: 14px; font-weight: 600; color: var(--ink-soft); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { min-height: 48px; border: 0; background: var(--tint); font-weight: 800; cursor: pointer; border-radius: 14px; padding: 8px 18px; }
+.chip:hover { background: color-mix(in oklab, var(--ink) 12%, var(--tint)); }
+.chip[aria-expanded="true"] { background: var(--pick); color: var(--on-pick); }
 
 /* 영역 하나가 흰 판 하나. 그 안에 짧은 주제 단추가 놓이고, 누른 것이 단추들 아래에 펼쳐진다. */
 h3 { font-size: 16px; font-weight: 800; color: var(--ink-soft); margin-bottom: 10px; }
@@ -101,29 +109,19 @@ h3 { font-size: 16px; font-weight: 800; color: var(--ink-soft); margin-bottom: 1
 .rest button:disabled { border-color: transparent; color: var(--ink-soft); cursor: default; }
 @media (max-width: 560px) { .rest li { grid-template-columns: minmax(0, 1fr); } .rest button { justify-self: start; } }
 .empty { font-weight: 600; }
-.src { margin-top: 24px; font-size: 14px; }
+.src { margin-top: 24px; font-size: 14px; color: var(--ink-soft); }
 </style>
 </head>
 <body>
 <header class="hero"><div class="wrap">
   <a class="back" href="./">← 짬짬이 교실</a>
   <h1>성취기준으로 찾기</h1>
-  <p>학년과 과목을 고르고, 오늘 수업 주제를 누르세요.</p>
+  <p>학년, 과목, 수업 주제를 차례로 고르면 맞는 활동이 나옵니다.</p>
 </div></header>
 <main class="wrap">
-  <div class="card panel">
-    <p class="step" id="step1">1. 학년</p>
-    <div class="grades" id="grades" role="group" aria-labelledby="step1"></div>
-    <p class="step" id="step2">2. 과목</p>
-    <div class="subjects" id="subjects" role="group" aria-labelledby="step2"></div>
-    <div class="find"><input id="find" type="search" autocomplete="off" enterkeyhint="search" placeholder="또는 낱말로 찾기 (예: 분수, 독도, 감염병)" aria-label="낱말로 성취기준 찾기"></div>
-  </div>
-  <div class="head">
-    <h2 id="title" aria-live="polite">불러오는 중입니다</h2>
-    <span class="key"><i class="dot"></i>딱 맞는 활동</span>
-    <span class="key"><i class="dot with"></i>함께 하면 좋은 활동</span>
-  </div>
-  <div id="list"></div>
+  <div class="find"><input id="find" type="search" autocomplete="off" enterkeyhint="search" placeholder="낱말로 바로 찾기 (예: 분수, 독도, 감염병)" aria-label="낱말로 성취기준 찾기"></div>
+  <div id="nav"></div>
+  <div id="list"><p class="card empty">불러오는 중입니다</p></div>
   <p class="src">성취기준은 교육부 고시 제2022-33호(2022 개정 교육과정)이며, 공개 자료 greatsong/k-curriculum-2022(CC BY 4.0)를 옮겼습니다.</p>
 </main>
 <script>
@@ -133,26 +131,25 @@ h3 { font-size: 16px; font-weight: 800; color: var(--ink-soft); margin-bottom: 1
   var ORDER = ['국어', '수학', '바른 생활', '슬기로운 생활', '즐거운 생활', '사회', '과학', '도덕', '영어', '음악', '미술', '체육', '실과'];
   var COLOR = { 게임: '#FFB703', 퀴즈: '#12A57C', 낱말: '#E4576E', 사진: '#2B7BB9', 이야기: '#6145B5', 영상: '#4FA8E8', 그리기: '#E4572E',
     그림책: '#6A9A1F', 받아쓰기: '#0B7A75', 종이접기: '#3F8F3A', 한국사: '#0F5C63', 기억력: '#B5179E', 글쓰기: '#9A6A00' };
-  var SAVE = 'jjam-standards';
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
   var gradeName = function (g) { return g.replace('-', '~') + '학년'; };
   var squash = function (s) { return s.replace(/\s+/g, '').toLowerCase(); };
 
   var acts = [], rows = [], opened = '', query = '', restOpen = false, asked = {};
-  var now = { g: '1-2', s: '국어' };
-  try { Object.assign(now, JSON.parse(localStorage.getItem(SAVE) || '{}')); } catch (e) {}
-
   var state = function (r) { return r.fit.length ? 'fit' : r.also.length ? 'with' : 'none'; };
-  var subjects = function () {
-    return ORDER.filter(function (s) { return rows.some(function (r) { return r.g === now.g && r.s === s; }); });
-  };
+  var of = function (g, s) { return rows.filter(function (r) { return r.g === g && (!s || r.s === s); }); };
+  var ready = function (list) { return list.filter(function (r) { return state(r) !== 'none'; }); };
 
-  function buttons(host, list, current) {
-    host.innerHTML = list.map(function (x) {
-      return '<button type="button" data-v="' + esc(x[0]) + '" aria-pressed="' + (x[0] === current) + '">' + esc(x[1]) + '</button>';
-    }).join('');
+  /* 어디까지 골랐는지는 주소의 # 뒤에 둔다(#5-6 → #5-6/과학). 그래서 브라우저의 뒤로 가기도 한 단계씩 되돌아간다. */
+  function where() {
+    var p = [];
+    try { p = decodeURIComponent(location.hash.slice(1)).split('/'); } catch (e) {}
+    var g = GRADES.indexOf(p[0]) !== -1 ? p[0] : '';
+    var s = g && ORDER.indexOf(p[1]) !== -1 && of(g, p[1]).length ? p[1] : '';
+    return { g: g, s: s };
   }
+
   function act(n) {
     var a = acts[n];
     return '<a class="act" href="' + esc(a[2]) + '" target="_blank" rel="noopener"><span><span class="site"><i style="--c:' + COLOR[a[0]] + '"></i>짬짬이 ' + esc(a[0]) +
@@ -200,37 +197,46 @@ h3 { font-size: 16px; font-weight: 800; color: var(--ink-soft); margin-bottom: 1
       .sort(function (a, b) { return a[0] - b[0] || rank[state(a[1])] - rank[state(b[1])]; })
       .map(function (x) { return x[1]; });
   }
+  var KEY = '<p class="keys"><span class="key"><i class="dot"></i>딱 맞는 활동</span><span class="key"><i class="dot with"></i>함께 하면 좋은 활동</span></p>';
+  function head(back, title, key) {
+    $('nav').innerHTML = (back || '') + '<h2 aria-live="polite">' + esc(title) + '</h2>' + (key ? KEY : '');
+  }
+  function topics(found, nothing) {
+    var some = ready(found), none = found.filter(function (r) { return state(r) === 'none'; });
+    $('list').innerHTML = (some.length ? groups(some) : '<p class="card empty">' + nothing(none.length) + '</p>') + rest(none);
+  }
   function draw() {
-    var list = subjects();
-    if (list.indexOf(now.s) === -1) now.s = list[0];
-    buttons($('grades'), GRADES.map(function (g) { return [g, gradeName(g)]; }), query ? '' : now.g);
-    buttons($('subjects'), list.map(function (s) { return [s, s]; }), query ? '' : now.s);
-    var found = query ? search() : rows.filter(function (r) { return r.g === now.g && r.s === now.s; });
-    var ready = found.filter(function (r) { return state(r) !== 'none'; });
-    var none = found.filter(function (r) { return state(r) === 'none'; });
-    $('title').textContent = query ? '‘' + query + '’ 찾기' : gradeName(now.g) + ' ' + now.s;
-    $('list').innerHTML = (ready.length ? groups(ready) : '<p class="card empty">' +
-      (query ? (none.length ? '이 낱말에 맞는 활동은 아직 없어요.' : '찾는 낱말이 든 성취기준이 없어요. 더 짧은 낱말로 찾아 보세요.') : '이 과목에는 아직 활동이 없어요.') + '</p>') + rest(none);
+    var at = where();
+    if (query) {   // 낱말로 찾기 — 어느 단계에서든 전 학년에서 찾는다
+      head('<button type="button" class="step" id="clear">← 찾기 그만두기</button>', '‘' + query + '’ 찾기', true);
+      topics(search(), function (n) { return n ? '이 낱말에 맞는 활동은 아직 없어요.' : '찾는 낱말이 든 성취기준이 없어요. 더 짧은 낱말로 찾아 보세요.'; });
+    } else if (!at.g) {   // 1. 학년
+      head('', '학년을 골라 주세요');
+      $('list').innerHTML = '<div class="pick g">' + GRADES.map(function (g) {
+        return '<a href="#' + g + '">' + gradeName(g) + '</a>';
+      }).join('') + '</div>';
+    } else if (!at.s) {   // 2. 과목
+      head('<a class="step" href="#">← 학년 다시 고르기</a>', gradeName(at.g) + ' · 과목을 골라 주세요');
+      $('list').innerHTML = '<div class="pick">' + ORDER.filter(function (s) { return of(at.g, s).length; }).map(function (s) {
+        return '<a href="#' + at.g + '/' + encodeURIComponent(s) + '">' + esc(s) + '<small>주제 ' + ready(of(at.g, s)).length + '개</small></a>';
+      }).join('') + '</div>';
+    } else {   // 3. 주제
+      head('<a class="step" href="#' + at.g + '">← 과목 다시 고르기</a>', gradeName(at.g) + ' ' + at.s, true);
+      topics(of(at.g, at.s), function () { return '이 과목에는 아직 활동이 없어요.'; });
+    }
   }
-  function save() { try { localStorage.setItem(SAVE, JSON.stringify(now)); } catch (e) {} }
-  function choose(key, value) {
-    if (key === 'g' && GRADES.indexOf(value) === -1) return;
-    now[key] = value; query = $('find').value = ''; opened = ''; restOpen = false;
-    draw(); save();
-  }
-  function onPick(host, key) {
-    host.addEventListener('click', function (e) {
-      var b = e.target.closest('button');
-      if (!b) return;
-      choose(key, b.dataset.v);
-      var again = host.querySelector('[aria-pressed="true"]');
-      if (again) again.focus({ preventScroll: true });
-    });
-  }
+  function reset() { opened = ''; restOpen = false; }
   var tell = function (code, st) { dispatchEvent(new CustomEvent('jjam-standard', { detail: code + ' ' + st })); };
-  onPick($('grades'), 'g');
-  onPick($('subjects'), 's');
-  $('find').addEventListener('input', function () { query = this.value.trim(); opened = ''; restOpen = false; if (rows.length) draw(); });
+  addEventListener('hashchange', function () {
+    reset(); query = $('find').value = '';
+    if (rows.length) draw();
+    scrollTo(0, 0);
+  });
+  $('find').addEventListener('input', function () { query = this.value.trim(); reset(); if (rows.length) draw(); });
+  $('nav').addEventListener('click', function (e) {
+    if (!e.target.closest('#clear')) return;
+    query = $('find').value = ''; reset(); draw();
+  });
   $('list').addEventListener('toggle', function (e) { if (e.target.matches('.rest')) restOpen = e.target.open; }, true);
   $('list').addEventListener('click', function (e) {
     var ask = e.target.closest('[data-ask]');
@@ -259,11 +265,10 @@ h3 { font-size: 16px; font-weight: 800; color: var(--ink-soft); margin-bottom: 1
       return { code: x[0], g: x[1], s: x[2], area: x[3], text: x[4], why: x[5], fit: x[6], also: x[7], topic: x[8],
         own: squash(x[4] + x[0] + x[3] + x[8]), all: squash(x[4] + x[0] + x[3] + x[8] + x[5] + names) };
     });
-    if (GRADES.indexOf(now.g) === -1) now.g = '1-2';
     query = $('find').value.trim();
     draw();
   }).catch(function () {
-    $('title').textContent = '성취기준을 불러오지 못했어요';
+    head('', '성취기준을 불러오지 못했어요');
     $('list').innerHTML = '<p class="card empty">인터넷에 연결한 뒤 새로 고침해 주세요.</p>';
   });
 })();
