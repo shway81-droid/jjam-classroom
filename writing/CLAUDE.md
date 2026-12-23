@@ -12,7 +12,7 @@
 
 - 빌드 도구 없음. Vanilla HTML/CSS/JS(ES modules). 외부 CDN·라이브러리·폰트 의존 금지. `package.json` 에 dependencies 없음.
 - `npm test` = `node --test`(시계·자르기·글자 수·주제 고르기·뽑기·저장·서비스 워커) + `validate-data` + `check-font-coverage`.
-  발행 기준은 `node scripts/validate-data.mjs --publish`(서랍×학년 칸마다 6개 이상) — 지금은 칸마다 2개(42개)라 통과하지 못한다.
+  발행 기준은 `node scripts/validate-data.mjs --publish`(서랍×학년 칸마다 6개 이상) — 168개(칸마다 8개)로 통과한다(2026-12-23).
 - `shared/jjam-switcher.js`, `scripts/check-font-coverage.mjs`, `assets/fonts/*` 다섯 파일은 **생성물이다. 손으로 고치지 마라.**
   루트에서 `node scripts/sync-shared.mjs` 로만 맞춘다.
 - 다른 사이트 폴더·`home/`·발행 워크플로는 이 폴더 작업에서 함께 고치지 않는다.
@@ -51,4 +51,5 @@
 
 - 서랍 7개: 나의 하루 `day` · 상상 `imagine` · 만약에 `whatif` · 내 생각 `opinion` · 이어 쓰기 `next`(`starter`) · 낱말 섞기 `mix`(`words` 셋) · 오감 `senses`.
 - **`no` 는 학생이 번호로 찾는 값이다. 한 번 내보낸 번호는 바꾸거나 다시 쓰지 않는다** — 빼는 주제는 `retired` 에 번호를 적는다.
-- 지금 42개(서랍 7 × 학년 3 × 2)는 **말투 검토용**이다. 사용자 확인 뒤 168개(칸마다 8개)로 채운다.
+- 지금 168개(서랍 7 × 학년 3 × 8, 번호 1~168). 1~42 로 말투를 사용자에게 확인받고 나머지를 같은 말투로 채웠다(2026-12-23).
+- 쓰기 규칙: 초등 교과서 어휘, 슬픈 일을 캐묻지 않기, 가족·외모·성적은 묻지 않기(설계서 11절). `season` 은 그 달에 더 자주 나오게 할 뿐 다른 달에도 나온다.
