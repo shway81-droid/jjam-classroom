@@ -39,6 +39,7 @@ on:
       - 'history/data/**'
       - 'memory/data/sentences.json'
       - 'writing/data/prompts.json'
+      - 'game3d/games/**/game.json'
   push:
     branches: [main]
     paths:
@@ -59,6 +60,7 @@ on:
       - 'history/data/**'
       - 'memory/data/sentences.json'
       - 'writing/data/prompts.json'
+      - 'game3d/games/**/game.json'
   workflow_dispatch:
 
 permissions:

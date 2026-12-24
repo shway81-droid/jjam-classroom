@@ -11,5 +11,5 @@
 - 함께 굴려라·색 구슬 정렬은 3D로 만들었다가 2D가 나아서 뺐고, 사다리 타기도 뺐다(사용자 결정).
 - 게임을 더하면 `sw.js` 의 `EXTRA_FILES`(카드 그림 `assets/thumbs/<게임>.jpg` 와 그 게임만 쓰는 파일)에도 더하고, 첫 화면의 개수를 고친다.
 - `shared/style.css`·`shared/engine.js` 는 `game/` 에서 가져온 것이다. 메타데이터는 `game.json` 이 원본 → `npm run gen`.
-- 공유 카드(`og-image.*`)는 아직 없다. 발행할 때 루트 `scripts/gen-og.mjs` 에 더해 만든다.
+- 공유 카드(`og-image.*`)는 루트 `scripts/gen-og.mjs` 가 `favicon.svg` 에서 만든다. 손으로 고치지 않는다.
 - 검사: `npm test`. 화면은 직접 열어 끝까지 해 본다.
