@@ -3,6 +3,7 @@
 **전자칠판으로 즐기는 3D 퀴즈 18종.** 짬짬이 퀴즈(`quiz/`)에서 고른 문제를 입체로 바꾼 자매 사이트입니다.
 문제와 정답은 `quiz/` 의 것을 그대로 쓰고, 원래 2D 사이트는 바꾸지 않습니다.
 발행: 2026-12-25 부터 `shway81-droid/jjam-quiz3d` 저장소가 https://shway81-droid.github.io/jjam-quiz3d/ 로 올립니다(소스는 이 폴더).
+아이콘은 짬짬이 퀴즈 아이콘에 3D 글자 판을 넣은 `favicon.svg` 하나가 원본입니다. 앱 아이콘은 `npm run gen:icons`, 공유 카드(`og-image.*`)는 루트 `scripts/gen-og.mjs` 가 여기서 만드니 손으로 고치지 않습니다.
 
 ## 지키는 것
 

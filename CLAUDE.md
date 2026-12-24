@@ -17,6 +17,7 @@ history/ 짬짬이 한국사 — 5-2 사회 한국사 주제로 번호 뽑힌 �
 memory/ 짬짬이 기억력 — 엉뚱한 문장을 딱 한 번 듣고 기억해서 화면 자판으로 쓰는 15단계 게임 (옛 이름 짬짬이 듣기, 2026-12-13 발행 · 모아보기 카드·공유 카드·바로가기·깨워 두기 · memory/CLAUDE.md)
 writing/ 짬짬이 글쓰기 — 뽑기 기계로 주제를 뽑고, 멈추면 글이 흐려지다 사라지는 긴장감으로 쓰기 (2026-12-23 발행 · 모아보기 카드·공유 카드·바로가기·깨워 두기 · writing/CLAUDE.md)
 game3d/ 짬짬이 게임(3D) — 짬짬이 게임 가운데 20종을 입체로 옮긴 자매 사이트. 규칙·점수는 2D 와 같다 (2026-12-24 발행 · 모아보기 카드·공유 카드·바로가기·깨워 두기 · game3d/CLAUDE.md)
+quiz3d/ 짬짬이 퀴즈(3D) — 짬짬이 퀴즈에서 고른 18종을 입체로 옮긴 자매 사이트. 문제·정답은 2D 와 같다 (2026-12-25 발행 · 모아보기 카드·공유 카드 — 바로가기·깨워 두기는 아직 · quiz3d/README.md)
 ```
 
 **`dictation/` 은 2026-12-03 부터 발행한다 — 다만 1단계다.** 발행 저장소 `shway81-droid/jjam-dictation`(Pages = GitHub Actions),
@@ -51,7 +52,7 @@ CI 는 걸지 않았다(크로미움과 캡처가 있어야 검사가 된다).
 커밋 하나가 옛 내용 전체를 다시 발행시켰다. 이 표(아래 "지금 배포는…")에 이미 적혀 있던 사실을
 확인하지 않은 것이 원인이다. 선생님들이 수업 중에 쓰는 사이트다 — 다음 규칙은 예외 없다.
 
-1. **발행 대상 저장소(jjam · jjam-quiz · jjam-video · jjam-story · jjam-word · jjam-1min · jjam-draw · jjam-picturebook · jjam-photo · jjam-dictation · jjam-fold · jjam-history · jjam-memory · jjam-writing · jjam-game3d)에
+1. **발행 대상 저장소(jjam · jjam-quiz · jjam-video · jjam-story · jjam-word · jjam-1min · jjam-draw · jjam-picturebook · jjam-photo · jjam-dictation · jjam-fold · jjam-history · jjam-memory · jjam-writing · jjam-game3d · jjam-quiz3d)에
    무엇이든 쓰기 전에** 그 저장소가 어떻게 발행되는지(Pages Source, 워크플로) 먼저 확인한다.
    "이 파일은 사이트와 무관하다"고 단정하지 않는다 — **커밋이 생기는 것 자체가 발행을 일으킬 수 있다.**
    **이 저장소(jjam-classroom)도 2026-10-01 부터 발행처다** — `home/`(모아보기 첫 화면)을
@@ -65,21 +66,21 @@ CI 는 걸지 않았다(크로미움과 캡처가 있어야 검사가 된다).
 4. **사고가 나면 먼저 되돌린다.** 여덟 곳에 발행 신호를 다시 보내 최신으로 덮어쓰고
    (jjam-classroom `발행 신호 보내기` 수동 실행, 또는 각 저장소 발행 워크플로 Run workflow),
    여덟 사이트 sw.js 의 커밋 번호가 jjam-classroom main 과 같은지 확인한 다음 원인을 고친다.
-5. 확인 명령(열다섯 사이트와 모아보기, 열여섯 곳의 발행 버전):
-   `for r in jjam jjam-quiz jjam-video jjam-story jjam-word jjam-1min jjam-draw jjam-picturebook jjam-photo jjam-dictation jjam-fold jjam-history jjam-memory jjam-writing jjam-game3d jjam-classroom; do curl -sL https://shway81-droid.github.io/$r/sw.js | grep -oE "(CACHE(_NAME)?|VERSION) = '[^']*'"; done`
+5. 확인 명령(열여섯 사이트와 모아보기, 열일곱 곳의 발행 버전):
+   `for r in jjam jjam-quiz jjam-video jjam-story jjam-word jjam-1min jjam-draw jjam-picturebook jjam-photo jjam-dictation jjam-fold jjam-history jjam-memory jjam-writing jjam-game3d jjam-quiz3d jjam-classroom; do curl -sL https://shway81-droid.github.io/$r/sw.js | grep -oE "(CACHE(_NAME)?|VERSION) = '[^']*'"; done`
    — 커밋 번호 없이 `jjamquiz-v3` 같은 이름이 나오면 옛 내용이 발행된 것이다.
-   **줄 수를 세라. 열여섯 줄이 나와야 한다**(2026-12-01 사진이 더해져 아홉에서 열, 2026-12-03 받아쓰기가 더해져 열한, 2026-12-12 종이접기가 더해져 열두, 같은 날 한국사가 더해져 열셋, 2026-12-13 기억력이 더해져 열넷, 2026-12-23 글쓰기가 더해져 열다섯, 2026-12-24 게임(3D)가 더해져 열여섯). 어느 사이트가 `sw.js` 를 안 돌려주면 그 자리는
+   **줄 수를 세라. 열일곱 줄이 나와야 한다**(2026-12-01 사진이 더해져 아홉에서 열, 2026-12-03 받아쓰기가 더해져 열한, 2026-12-12 종이접기가 더해져 열두, 같은 날 한국사가 더해져 열셋, 2026-12-13 기억력이 더해져 열넷, 2026-12-23 글쓰기가 더해져 열다섯, 2026-12-24 게임(3D)가 더해져 열여섯, 2026-12-25 퀴즈(3D)가 더해져 열일곱). 어느 사이트가 `sw.js` 를 안 돌려주면 그 자리는
    **빈 줄이 아니라 아예 빠진 채** 결과가 짧아진다. `grep` 은 못 찾아도 0 으로 끝나기 때문에
    **"조용하다"가 "정상이다"로 보인다** — 9/30 사고와 같은 종류의 함정이다.
    줄이 모자라면 그 사이트는 "정상"도 "고장"도 아니라 **판정 불가**이니 따로 열어 봐야 한다.
    **같은 확인을 판정까지 해 주는 명령**(2026-11-14): `node scripts/verify-publish.mjs`
-   — 열여섯 줄을 늘 다 찍고(`?` 판정 불가도 줄로 남김), 커밋 번호가 main 과 달라도 그 뒤로 **그 사이트
+   — 열일곱 줄을 늘 다 찍고(`?` 판정 불가도 줄로 남김), 커밋 번호가 main 과 달라도 그 뒤로 **그 사이트
    파일이 안 바뀌었으면 ✓** 로 본다(사이트는 자기 폴더가 바뀔 때만 다시 발행되므로). `--wait 900` 이면
    다 맞을 때까지 기다린다. 이 명령을 `발행 확인`(`publish-verify.yml`)이 머지 뒤와 매일 아침 돌린다(아래 '반영은 자동이다').
 6. **`home/`(모아보기)은 서비스워커의 성격이 다르다.** 여덟 발행 사이트는 캐시 우선인데
    `home/sw.js` 는 **네트워크 우선**이다 — 원래 서비스워커를 두지 않은 이유가 "고치면 새로
    고침 없이 바로 보이게"였기 때문이다(`home/sw.js` 머리말 참고). 그래서 캐시 이름이
-   최신이어도 **화면이 실제로 뜨는지는 따로 본다.** 아래가 `200` 과 `14` 이면 정상이다(2026-11-14 그림책이 더해져 여덟이었다가, 2026-11-24 수업영상 카드를 빼 일곱, 2026-12-01 사진 카드가 더해져 다시 여덟. '처음 오셨나요?' 시간별 추천 칸은 같은 날 뺐다. 2026-12-07 받아쓰기 카드가 더해져 아홉 — 셋째 줄의 '추가 예정' 세 칸은 class 값이 `card soon` 이라 세지 않는다. 2026-12-12 종이접기 카드로 열, 같은 날 한국사 카드로 열하나 — 추가 예정은 듣기 한 칸만 남았다. 2026-12-13 그 칸이 기억력 카드가 되어 열둘, 추가 예정 칸은 없다. 2026-12-23 글쓰기 카드로 열셋 — 넓은 화면은 7열 2줄. 2026-12-24 게임(3D) 카드로 열넷 — 7열 2줄이 꽉 찼다)
+   최신이어도 **화면이 실제로 뜨는지는 따로 본다.** 아래가 `200` 과 `15` 이면 정상이다(2026-11-14 그림책이 더해져 여덟이었다가, 2026-11-24 수업영상 카드를 빼 일곱, 2026-12-01 사진 카드가 더해져 다시 여덟. '처음 오셨나요?' 시간별 추천 칸은 같은 날 뺐다. 2026-12-07 받아쓰기 카드가 더해져 아홉 — 셋째 줄의 '추가 예정' 세 칸은 class 값이 `card soon` 이라 세지 않는다. 2026-12-12 종이접기 카드로 열, 같은 날 한국사 카드로 열하나 — 추가 예정은 듣기 한 칸만 남았다. 2026-12-13 그 칸이 기억력 카드가 되어 열둘, 추가 예정 칸은 없다. 2026-12-23 글쓰기 카드로 열셋 — 넓은 화면은 7열 2줄. 2026-12-24 게임(3D) 카드로 열넷 — 7열 2줄이 꽉 찼다. 2026-12-25 퀴즈(3D) 카드로 열다섯 — 넓은 화면은 8열 2줄)
    (프록시 뒤에서는 `-I` 의 첫 줄이 프록시 응답이라 못 믿는다. `-w '%{http_code}'` 를 쓴다):
    `curl -s -o /dev/null -w '%{http_code}\n' https://xn--hu5b58ba.com/`
    `curl -s https://xn--hu5b58ba.com/ | grep -c 'class="card"'`
@@ -112,6 +113,7 @@ CI 는 걸지 않았다(크로미움과 캡처가 있어야 검사가 된다).
 | `memory/` | `shway81-droid/jjam-memory` | Pages Source = **GitHub Actions** (`publish.yml` → `actions/deploy-pages`). 2026-12-13 첫 발행(옛 이름 짬짬이 듣기), 같은 날 모아보기 카드·공유 카드·헤더 바로가기·깨워 두기. 받아쓰기 것을 복사: 발행 직전 `npm test && validate-data --publish`, `scripts/`·`docs/`·`voice-picks.json`·`listened.json` 은 배포하지 않는다, `voice.json` 이 가리키는 소리가 하나라도 없으면 실패, sw.js 의 `CACHE` 를 커밋 번호로. 크론 KST 05:45 |
 | `writing/` | `shway81-droid/jjam-writing` | Pages Source = **GitHub Actions** (`publish.yml` → `actions/deploy-pages`). 2026-12-23 첫 발행, 이어서 모아보기 카드·공유 카드·헤더 바로가기·깨워 두기. 발행 직전 `npm test && validate-data --publish`, `scripts/`·문서·`package.json` 은 배포하지 않는다, sw.js 의 `CACHE` 를 커밋 번호로. 크론 KST 05:55 |
 | `game3d/` | `shway81-droid/jjam-game3d` | Pages Source = **GitHub Actions** (`publish.yml` → `actions/deploy-pages`). 2026-12-24 첫 발행, 같은 날 모아보기 카드·공유 카드·헤더 바로가기·깨워 두기. 발행 직전 `npm test`, `scripts/`·문서·`package.json` 은 배포하지 않는다, sw.js 의 `CACHE_NAME` 을 커밋 번호로. 크론 KST 06:05 |
+| `quiz3d/` | `shway81-droid/jjam-quiz3d` | Pages Source = **GitHub Actions** (`publish.yml` → `actions/deploy-pages`). 2026-12-25 첫 발행, 같은 날 모아보기 카드·공유 카드. 발행 직전 `npm test`, sw.js 의 `CACHE_NAME` 을 커밋 번호로. 크론 KST 06:15 |
 
 **`home/` 만 예외다 — 이 저장소가 직접 발행한다.** 주소 **`https://짬짬이.com/`**(퓨니코드 `xn--hu5b58ba.com`,
 2026-11-21 연결 — 도메인은 호스팅케이알, DNS 는 A 4개 185.199.108~111.153 + `www` CNAME `shway81-droid.github.io`,
@@ -150,7 +152,7 @@ Pages Source = **GitHub Actions**, 워크플로 `.github/workflows/home.yml`. �
 신호를 보내려면 다른 저장소를 두드려야 하므로 `PUBLISH_TOKEN` 시크릿(저 여덟
 저장소에 대한 Contents 쓰기 권한만 가진 fine-grained PAT)이 필요하다.
 
-`PUBLISH_TOKEN` 에는 발행 저장소 열다섯 곳(jjam-draw·jjam-picturebook·jjam-photo·jjam-dictation·jjam-fold·jjam-history·jjam-memory·jjam-writing·jjam-game3d 포함)이 모두 들어 있어야 한다.
+`PUBLISH_TOKEN` 에는 발행 저장소 열여섯 곳(jjam-draw·jjam-picturebook·jjam-photo·jjam-dictation·jjam-fold·jjam-history·jjam-memory·jjam-writing·jjam-game3d·jjam-quiz3d 포함)이 모두 들어 있어야 한다.
 토큰 이름은 **`jjam-classroom-publish`**(fine-grained, 만료 2027-01-27)다. **발행 저장소를 새로 만들면 이 토큰의 Repository access 에
 그 저장소를 더한다**(GitHub → Settings → Developer settings → Fine-grained tokens → 토큰 → Access 의 Edit → Select repositories → Update.
 권한·토큰 값은 그대로라 시크릿을 다시 넣지 않는다). 아래 '사이트를 더하거나 뺄 때'의 ⚠️ 참고.
@@ -230,6 +232,7 @@ cd history && npm test
 cd memory && npm test && node scripts/validate-data.mjs --publish
 cd writing && npm test && node scripts/validate-data.mjs --publish
 cd game3d && npm test
+cd quiz3d && npm test
 ```
 
 ### 서비스 워커는 자기 캐시만 지운다 (2026-12-02)
@@ -259,7 +262,7 @@ cd game3d && npm test
 받아 둔 것으로 답하고, 받던 새 파일은 끝까지 받아 다음 방문에 쓴다. 나머지 다섯 곳(이야기·낱말·사진·받아쓰기·종이접기)은 원래 인터넷 먼저다.
 사이트별 sw 검사(`sw-cache.test.mjs`·`sw.test.mjs`)가 새 파일·오프라인·느린 회선 세 경우를 본다. 새 사이트를 캐시 우선으로 만들면 이것도 넣는다.
 
-CI 는 `.github/workflows/{game,quiz,video,story,word,1min,draw,picturebook,photo,dictation,fold,history,memory,writing,game3d}.yml` 열다섯 벌이고 각각
+CI 는 `.github/workflows/{game,quiz,video,story,word,1min,draw,picturebook,photo,dictation,fold,history,memory,writing,game3d,quiz3d}.yml` 열여섯 벌이고 각각
 **경로 필터**가 걸려 있다. 필터를 지우지 마라 — 지우면 낱말 문항 하나를 고쳐도
 게임 105종 검증이 따라 돌아 커밋 하나에 수십 분이 걸린다.
 
@@ -410,7 +413,7 @@ PNG 를 굽는 데는 크로미움이 필요하다(`cd game && npm ci`). `--chec
   게임에서 돌아와도 같은 방문으로 친다(30분 넘게 비면 새 방문). 머문 시간 = 처음 연 때부터 마지막으로 첫 화면을 떠난 때까지(게임 시간 포함,
   게임에서 바로 탭을 닫으면 마지막 게임 시간은 빠진다). 사용자 결정. 첫 화면이 따로 있는 사이트로 넓힐 때 이 모양을 쓴다
   — sessionStorage 이름은 사이트마다 달리 한다(github.io 아래 사이트끼리 같은 탭에서 공유된다).
-- **게임(3D)(`game3d/`, 2026-12-24)** 은 게임과 같은 모양이다(`APP` = `game3d`, 처음부터 넣었다).
+- **게임(3D)(`game3d/`, 2026-12-24)** 은 게임과 같은 모양이다(`APP` = `game3d`, 처음부터 넣었다). **퀴즈(3D)(`quiz3d/`, 2026-12-25)** 도 같다(`APP` = `quiz3d`).
 - **나머지 짬짬이 사이트(2026-12-13 셋째, 한 PR)** — 모아보기·게임에서 두 모양을 확인한 뒤 사용자 결정으로 한꺼번에 넣었다
   (화면·기능을 바꾸지 않고 기록 스크립트만 붙이는 일이라). 각 사이트 `index.html` 맨 아래, 그 사이트 경로(`/<발행 저장소>/`)에서만 보낸다.
   - 탭 하나 = 방문 하나(게임 모양): **퀴즈**(`quiz`, sessionStorage `jjam-quiz-visit`), **사진**(`photo`, `jjam-photo-visit`, 칠판 `index.html` 과 열려라 사진 `surprise/index.html` 두 쪽에 같은 것).
