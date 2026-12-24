@@ -544,7 +544,7 @@ function updateSaveBtn() {
 function updatePremiumBtn() {
   const b = $('premiumBtn');
   if (!b) return;
-  b.innerHTML = `${s3d('noads', 18)} ${premiumOn ? '광고 제거 켜짐(프리미엄)' : '광고 제거(프리미엄)'}`;
+  b.innerHTML = `${s3d('noads', 18)} ${premiumOn ? '광고 제거 켜짐' : '광고 제거'}`;
   b.classList.toggle('on', premiumOn);
   b.setAttribute('aria-pressed', premiumOn ? 'true' : 'false');
 }

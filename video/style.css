@@ -108,10 +108,10 @@ body {
    (저장함 숫자 한~세 자리). 그래서 영상에서는 어느 폭에서나 아이콘만 둔다. 바로가기 공통 규칙보다 앞서도록 .topbar 를 붙였다. */
 .topbar .jjam-switch-btn:not(.is-home) span { display: none; }
 /* 좌우 여백 — 2026-12-23 글쓰기를 더해(열셋) 6px → 3px, 2026-12-24 게임(3D)를 더해(열넷) 3px → 1px.
-   2026-12-25 퀴즈(3D)를 더해(열다섯) 17px 넘쳐, 여백은 더 줄일 수 없어 아이콘을 34 → 31px 로 줄였다.
+   2026-12-25 퀴즈(3D)를 더해(열다섯) 17px 넘쳐, '광고 제거' 단추의 '(프리미엄)' 을 빼고(켜면 더 길어져 '전체 보기'가 띠 밖으로 나갔다 — 뜻은 단추 풍선·재생 창·켤 때 알림에 있다) 아이콘을 34 → 32px, 여백은 2px 로 했다.
    '전체 보기' 하나만 남기는 폭은 이제 공통 규칙(1239px 이하)이 더 넓어 여기서 따로 두지 않는다. */
-.topbar .jjam-switch-btn:not(.is-home) { padding: 6px 1px; }
-.topbar .jjam-switch-btn:not(.is-home) svg { width: 31px; height: 31px; }
+.topbar .jjam-switch-btn:not(.is-home) { padding: 6px 2px; }
+.topbar .jjam-switch-btn:not(.is-home) svg { width: 32px; height: 32px; }
 
 /* 헤더 토글 버튼 (광고 제거·저장함·전체화면) */
 .wood-btn {

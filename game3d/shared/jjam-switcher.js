@@ -246,10 +246,12 @@
        '전체 보기'는 어느 폭에서나 이름을 단다 — 그림만으로는 무엇인지 모른다.
        2026-12-13 기억력을 더해 아이콘이 열둘이 되자, 이름까지 두면 1281px 에서 게임 부제가, 1599px 까지
        이야기·그리기 부제가(헤더 폭이 묶여 있다) 두 줄로 눌려 1280 → 1599 로 올렸다. 마우스를 올리면 이름 풍선이 뜬다.
-       2026-12-25 퀴즈(3D)를 더해 아이콘이 열다섯이 되자 1600px 에서 종이접기·글쓰기가 눌리거나 넘쳐 1599 → 1699 로 올리고,
-       1240·1281px 에서 게임 부제가 두 줄로 눌려 이 폭에서는 아이콘을 34 → 32px 로 줄였다. */
-    '@media (max-width:1699px){.jjam-switch-btn:not(.is-home) span{display:none}',
-    '.jjam-switch-btn:not(.is-home){padding:6px}.jjam-switch-btn:not(.is-home) svg{width:32px;height:32px}}'
+       2026-12-25 퀴즈(3D)를 더해 아이콘이 열다섯이 되자 1600~1707px 에서 종이접기·글쓰기가 눌리거나 넘쳐 1599 → 1879 로 올리고,
+       1240·1281px 에서 게임 부제가 두 줄로 눌려 이 폭에서는 아이콘을 34 → 32px 로 줄였다.
+       스크롤 막대(17px)가 자리를 차지하는 컴퓨터에서는 1300px 까지도 눌려, 그 폭에서는 좌우 여백도 6 → 3px 로 줄인다. */
+    '@media (max-width:1879px){.jjam-switch-btn:not(.is-home) span{display:none}',
+    '.jjam-switch-btn:not(.is-home){padding:6px}.jjam-switch-btn:not(.is-home) svg{width:32px;height:32px}}',
+    '@media (max-width:1319px){.jjam-switch-btn:not(.is-home){padding:6px 3px}}'
   ].join('');
 
   function injectStyle() {
