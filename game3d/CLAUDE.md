@@ -1,6 +1,6 @@
 # 짬짬이 게임(3D) — 작업 규칙
 
-2026-12-24 에 만들었다. `game/` 의 게임 몇 종을 골라 3D로 옮긴 자매 사이트다. **아직 발행하지 않는다**(`scripts/sites.mjs` 의 `UPCOMING`).
+2026-12-24 에 만들었다. `game/` 의 게임 몇 종을 골라 3D로 옮긴 자매 사이트다. **2026-12-24 부터 발행한다** — 발행 저장소 `shway81-droid/jjam-game3d`(Pages = GitHub Actions). 이 폴더가 바뀐 채 main 에 머지되면 몇 분 안에 다시 발행된다 — **이 폴더의 커밋 하나가 곧 배포다.** `publish.yml` 은 정해진 파일·폴더(`index.html`·`sw.js`·`favicon.svg`·`manifest.json`·`og-image.png`·`assets`·`games`·`shared`)만 올린다.
 
 - **규칙과 점수는 `games/<게임>/game.js`, 그림은 `view3d.js`.** `game.js` 는 `if (window.game3D) window.game3D.xxx(…)` 로 알려 주기만 한다.
   2D 화면도 그대로 그리고 `body.k3d` 일 때 CSS 로 숨긴다 — 3D가 안 열리면 2D로 논다. 규칙을 `view3d.js` 에 넣지 않는다.
