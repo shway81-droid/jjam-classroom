@@ -227,6 +227,66 @@ const FLOWS = {
     await h.close();
   },
 
+  // 짬짬이 퀴즈(3D): 고르기 → PLAY → 전개도 문제 → 접히는 정답 → 결과 / 꿀팁: 달리는 퀴즈 · 룰렛
+  // 3D 가 안 열리면 2D 로 돌아가는 사이트라, 2D 가 찍히지 않게 먼저 확인한다.
+  async quiz3d(g) {
+    const p = await g.open('quiz3d/', { wait: 2000 });
+    await g.must(p, 'a.game-card', '퀴즈 카드');
+    await g.shot(p, 'home', { target: 'a.game-card[data-name="각기둥과 원기둥의 전개도"]', click: true, wait: 2500 });
+    await g.must(p, '#introScreen.active', '퀴즈 첫 화면');
+    if (!(await p.evaluate(() => document.body.classList.contains('k3d')))) throw new Error('[quiz3d] 전개도 퀴즈가 3D 로 열리지 않았습니다(WebGL 확인).');
+    await g.shot(p, 'intro', { target: '#playBtn', click: true, wait: 400 });
+    await g.must(p, '#gameScreen.active', '퀴즈 화면', 8000);
+    // '접으면 어떤 도형' 문제가 나오면 찍고 P1 이 맞힌다(옆면 수로 답을 안다). 다른 문제는 P1·P2 가 번갈아 아무거나 누른다.
+    let shot = false;
+    for (let i = 0; i < 60; i++) {
+      if (await p.locator('#resultScreen.active').count()) break;
+      await p.waitForFunction(() => { const b = document.querySelector('.answer-btn'); return document.querySelector('#resultScreen.active') || (b && !b.disabled && b.textContent !== '?' && !document.querySelector('.state-correct, .state-reveal')); }, null, { timeout: 40000 });
+      if (await p.locator('#resultScreen.active').count()) break;
+      const fold = (await p.locator('#problemExpr').innerText()).includes('접으면');
+      if (fold && !shot) { await p.waitForTimeout(2200); await g.shot(p, 'play'); }
+      await p.evaluate(([isFold, k]) => {
+        const zones = document.querySelectorAll('#zonesWrap > *');
+        const hit = (b) => { for (const t of ['pointerdown', 'pointerup']) b.dispatchEvent(new PointerEvent(t, { bubbles: true, cancelable: true, pointerId: 1 })); b.click(); };
+        const n = document.querySelectorAll('#problemFig .side').length;
+        const name = { 3: '삼각기둥', 4: '사각기둥', 5: '오각기둥', 6: '육각기둥' }[n];
+        const btns = [...zones[k % 2].querySelectorAll('.answer-btn')];
+        if (isFold && name) hit([...zones[0].querySelectorAll('.answer-btn')].find((b) => b.textContent.trim() === name));
+        else { hit(btns[k % 4]); const other = [...zones[(k + 1) % 2].querySelectorAll('.answer-btn')]; setTimeout(() => hit(other[(k + 1) % 4]), 500); }
+      }, [fold, i]);
+      if (fold && !shot) {
+        await g.must(p, '#nextBtn', '정답 까닭', 8000);
+        if (!(await p.locator('.answer-btn.state-correct').count())) throw new Error('[quiz3d] 전개도 문제를 맞히지 못했습니다 — 답 고르는 방법을 고쳐야 합니다.');
+        await p.waitForTimeout(1500);
+        await g.shot(p, 'reveal');
+        shot = true;
+      }
+      await (await g.must(p, '#nextBtn', '[다음 문제] 단추', 8000)).click({ timeout: 3000 }).catch(() => {});
+      await p.waitForTimeout(700);
+    }
+    if (!shot) throw new Error('[quiz3d] 전개도를 접는 문제가 나오지 않았습니다.');
+    await g.must(p, '#resultScreen.active', '결과 화면', 45000);
+    await p.waitForTimeout(1500);
+    await g.shot(p, 'result', { target: '#retryBtn' });
+    await p.close();
+
+    // 달리면서 푸는 퀴즈 — 맞나 틀리나. 문이 가까이 보일 때 찍는다
+    const o = await g.open('quiz3d/games/compare-tf/', { wait: 3000 });
+    await (await g.must(o, '#playBtn', '[PLAY] 단추')).click();
+    await g.must(o, '#gameScreen.active', '맞나 틀리나 화면', 20000);
+    if (await o.locator('#view').isHidden()) throw new Error('[quiz3d] 맞나 틀리나가 3D 로 열리지 않았습니다(WebGL 확인).');
+    await o.waitForTimeout(2600);
+    await g.shot(o, 'other');
+    await o.close();
+
+    const h = await g.open('quiz3d/', { wait: 2000 });
+    await g.shot(h, 'roulette', { target: '#rouletteCta', click: true });
+    await g.must(h, '#rouletteWindow.landed', '룰렛 멈춤', 8000);
+    await h.waitForTimeout(700);
+    await g.shot(h, 'picked', { target: '#rouletteStart' });
+    await h.close();
+  },
+
   // 짬짬이 퀴즈: 고르기 → 혼자(로봇)·PLAY → 문제 풀기 → 결과 / 꿀팁: 종류 탭 · 초성 검색
   async quiz(g) {
     const p = await g.open('quiz/');
