@@ -129,7 +129,7 @@ cd intro && npm run render:guides
 | 게임 | https://youtu.be/eqD7PLIKZus |
 | 게임(3D) | https://youtu.be/DwjUems3FMc |
 | 퀴즈 | https://youtu.be/eZVwsBZGYNs |
-| 퀴즈(3D) | https://youtu.be/eVUSDae6Vzw |
+| 퀴즈(3D) | https://youtu.be/udQ8X60g7Ig |
 | 낱말 | https://youtu.be/maU-2chMDkA |
 | 사진 | https://youtu.be/Wtn71GWWbYE |
 | 이야기 | https://youtu.be/hfhuCrdKMhY |
