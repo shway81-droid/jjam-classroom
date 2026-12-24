@@ -1,0 +1,13 @@
+{
+  "name": "세포와 현미경",
+  "description": "세포의 생김새와 현미경 다루는 방법을 맞혀요",
+  "icon": "🔬",
+  "color": "#7B1FA2",
+  "playTime": "2~3분",
+  "category": "science",
+  "players": "2-4명",
+  "course": true,
+  "grade": ["6"],
+  "seconds": 12,
+  "how": "아주 작은 세상을 떠올리며<br>알맞은 답을 먼저 눌러요!"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "비례식과 비례배분",
+  "description": "비례식의 빈칸을 채우고 비례배분을 해요",
+  "icon": "🤝",
+  "color": "#6D4C41",
+  "playTime": "3~5분",
+  "category": "math",
+  "players": "2-4명",
+  "course": true,
+  "grade": ["6"],
+  "seconds": 30,
+  "how": "비율이 같은지 살펴보고<br>알맞은 답을 먼저 눌러요!"
+}

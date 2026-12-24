@@ -1,0 +1,13 @@
+{
+  "name": "비와 비율",
+  "description": "두 양을 비로 나타내고 비율과 백분율을 구해요",
+  "icon": "⚖️",
+  "color": "#558B2F",
+  "playTime": "3~5분",
+  "category": "math",
+  "players": "2-4명",
+  "course": true,
+  "grade": ["6"],
+  "seconds": 30,
+  "how": "기준이 되는 양을 잘 찾아<br>알맞은 답을 먼저 눌러요!"
+}

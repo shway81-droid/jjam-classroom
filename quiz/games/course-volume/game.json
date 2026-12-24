@@ -1,0 +1,13 @@
+{
+  "name": "겉넓이와 부피",
+  "description": "직육면체와 정육면체의 겉넓이와 부피를 구해요",
+  "icon": "🧱",
+  "color": "#8D6E63",
+  "playTime": "3~5분",
+  "category": "math",
+  "players": "2-4명",
+  "course": true,
+  "grade": ["6"],
+  "seconds": 30,
+  "how": "길이를 잘 보고<br>알맞은 답을 먼저 눌러요!"
+}

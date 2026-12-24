@@ -1,0 +1,13 @@
+{
+  "name": "합동",
+  "description": "합동인 두 도형의 대응점, 대응변, 대응각을 찾아요",
+  "icon": "📐",
+  "color": "#AD1457",
+  "playTime": "2~4분",
+  "category": "math",
+  "players": "2-4명",
+  "course": true,
+  "grade": ["5"],
+  "seconds": 20,
+  "how": "두 도형을 겹쳐 본다고 생각하고<br>알맞은 답을 먼저 눌러요!"
+}

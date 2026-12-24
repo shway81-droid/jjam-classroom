@@ -122,6 +122,9 @@ async function verifyGame(browser, folder) {
       for (let i = 0; i < 24; i++) {
         if (await page.$('#resultScreen.active')) break;
         await page.evaluate((sel) => {
+          // 교과 퀴즈: 까닭을 읽고 누르는 [다음 문제] 단추가 떠 있으면 그것부터
+          const next = document.getElementById('nextBtn');
+          if (next && !next.hidden) { next.click(); return; }
           const zones = document.querySelectorAll('.zone');
           const scope = zones.length ? zones : [document.getElementById('gameScreen')].filter(Boolean);
           scope.forEach((z) => {

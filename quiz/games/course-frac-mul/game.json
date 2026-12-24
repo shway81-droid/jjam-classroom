@@ -1,0 +1,13 @@
+{
+  "name": "분수의 곱셈",
+  "description": "분수와 자연수, 분수와 분수를 곱해요",
+  "icon": "🍰",
+  "color": "#C2185B",
+  "playTime": "3~5분",
+  "category": "math",
+  "players": "2-4명",
+  "course": true,
+  "grade": ["5"],
+  "seconds": 30,
+  "how": "분수를 곱해 보고<br>알맞은 답을 먼저 눌러요!"
+}

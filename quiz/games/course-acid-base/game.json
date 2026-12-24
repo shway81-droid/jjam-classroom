@@ -1,0 +1,13 @@
+{
+  "name": "산과 염기",
+  "description": "지시약의 색과 산성, 염기성 용액의 성질을 맞혀요",
+  "icon": "🧪",
+  "color": "#00796B",
+  "playTime": "2~3분",
+  "category": "science",
+  "players": "2-4명",
+  "course": true,
+  "grade": ["6"],
+  "seconds": 12,
+  "how": "산성일까, 염기성일까?<br>알맞은 답을 먼저 눌러요!"
+}

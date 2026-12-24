@@ -1,0 +1,13 @@
+{
+  "name": "연소와 소화",
+  "description": "물질이 타는 조건과 불을 끄는 방법을 맞혀요",
+  "icon": "🔥",
+  "color": "#DD2C00",
+  "playTime": "2~3분",
+  "category": "science",
+  "players": "2-4명",
+  "course": true,
+  "grade": ["6"],
+  "seconds": 12,
+  "how": "불은 언제 붙고 언제 꺼질까?<br>알맞은 답을 먼저 눌러요!"
+}

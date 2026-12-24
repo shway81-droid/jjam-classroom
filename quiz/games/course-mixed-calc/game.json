@@ -1,0 +1,13 @@
+{
+  "name": "혼합 계산",
+  "description": "덧셈, 뺄셈, 곱셈, 나눗셈이 섞인 식을 차례에 맞게 계산해요",
+  "icon": "🧮",
+  "color": "#5E35B1",
+  "playTime": "3~5분",
+  "category": "math",
+  "players": "2-4명",
+  "course": true,
+  "grade": ["5"],
+  "seconds": 30,
+  "how": "계산하는 차례를 생각하며<br>알맞은 답을 먼저 눌러요!"
+}

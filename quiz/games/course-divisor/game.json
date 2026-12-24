@@ -1,0 +1,13 @@
+{
+  "name": "약수와 배수",
+  "description": "약수와 배수, 최대공약수와 최소공배수를 구해요",
+  "icon": "🔗",
+  "color": "#2E7D32",
+  "playTime": "3~5분",
+  "category": "math",
+  "players": "2-4명",
+  "course": true,
+  "grade": ["5"],
+  "seconds": 30,
+  "how": "약수와 배수를 떠올리며<br>알맞은 답을 먼저 눌러요!"
+}

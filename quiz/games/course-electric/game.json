@@ -1,0 +1,13 @@
+{
+  "name": "전기의 이용",
+  "description": "전지의 직렬연결과 전자석의 성질을 맞혀요",
+  "icon": "💡",
+  "color": "#FF8F00",
+  "playTime": "2~3분",
+  "category": "science",
+  "players": "2-4명",
+  "course": true,
+  "grade": ["6"],
+  "seconds": 12,
+  "how": "전기와 전자석을 떠올리며<br>알맞은 답을 먼저 눌러요!"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "혼합물의 분리",
+  "description": "섞여 있는 물질을 나누는 방법을 맞혀요",
+  "icon": "🧂",
+  "color": "#5D4037",
+  "playTime": "2~3분",
+  "category": "science",
+  "players": "2-4명",
+  "course": true,
+  "grade": ["5"],
+  "seconds": 12,
+  "how": "어떻게 나누면 좋을까?<br>알맞은 답을 먼저 눌러요!"
+}

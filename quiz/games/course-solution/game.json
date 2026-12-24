@@ -1,0 +1,13 @@
+{
+  "name": "용해와 용액",
+  "description": "물에 녹는 현상과 용액의 진하기를 맞혀요",
+  "icon": "🥤",
+  "color": "#0097A7",
+  "playTime": "2~3분",
+  "category": "science",
+  "players": "2-4명",
+  "course": true,
+  "grade": ["5"],
+  "seconds": 12,
+  "how": "물에 녹으면 어떻게 될까?<br>알맞은 답을 먼저 눌러요!"
+}

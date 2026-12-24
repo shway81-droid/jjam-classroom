@@ -1,0 +1,13 @@
+{
+  "name": "원주와 원의 넓이",
+  "description": "원주율을 써서 원주와 원의 넓이를 구해요",
+  "icon": "⭕",
+  "color": "#C62828",
+  "playTime": "3~5분",
+  "category": "math",
+  "players": "2-4명",
+  "course": true,
+  "grade": ["6"],
+  "seconds": 30,
+  "how": "반지름인지 지름인지 잘 보고<br>알맞은 답을 먼저 눌러요!"
+}

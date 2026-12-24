@@ -1,0 +1,13 @@
+{
+  "name": "지구의 운동",
+  "description": "자전과 공전, 계절에 따라 보이는 별자리를 맞혀요",
+  "icon": "🌏",
+  "color": "#1A237E",
+  "playTime": "2~3분",
+  "category": "science",
+  "players": "2-4명",
+  "course": true,
+  "grade": ["6"],
+  "seconds": 12,
+  "how": "지구가 어떻게 움직일까?<br>알맞은 답을 먼저 눌러요!"
+}

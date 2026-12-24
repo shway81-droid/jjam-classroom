@@ -1,0 +1,13 @@
+{
+  "name": "가능성",
+  "description": "일이 일어날 가능성을 말과 수로 나타내요",
+  "icon": "🎲",
+  "color": "#4527A0",
+  "playTime": "2~4분",
+  "category": "math",
+  "players": "2-4명",
+  "course": true,
+  "grade": ["5"],
+  "seconds": 20,
+  "how": "일이 일어날 가능성을 생각하고<br>알맞은 답을 먼저 눌러요!"
+}

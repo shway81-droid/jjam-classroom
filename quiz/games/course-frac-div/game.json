@@ -1,0 +1,13 @@
+{
+  "name": "분수의 나눗셈",
+  "description": "분수를 나누고 곱셈으로 바꾸어 계산해요",
+  "icon": "🧁",
+  "color": "#B71C1C",
+  "playTime": "3~5분",
+  "category": "math",
+  "players": "2-4명",
+  "course": true,
+  "grade": ["6"],
+  "seconds": 30,
+  "how": "나눗셈을 곱셈으로 바꾸어 보고<br>알맞은 답을 먼저 눌러요!"
+}
