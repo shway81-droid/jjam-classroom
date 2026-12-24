@@ -1,0 +1,24 @@
+name: 퀴즈(3D) 검증
+
+on:
+  pull_request:
+    paths: ['quiz3d/**', '.github/workflows/quiz3d.yml']
+  push:
+    branches: [main]
+    paths: ['quiz3d/**', '.github/workflows/quiz3d.yml']
+  workflow_dispatch:
+
+defaults:
+  run:
+    working-directory: quiz3d
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: 전 퀴즈 정적 검증
+        run: npm test

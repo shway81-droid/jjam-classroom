@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <!-- scripts/gen-course.mjs 가 만든 파일입니다. 손으로 고치지 마세요. -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>쌓기나무</title>
+  <link rel="stylesheet" href="../../shared/style.css?v=7">
+  <link rel="stylesheet" href="../../shared/course-quiz.css?v=2">
+</head>
+<body class="cq" data-seconds="20">
+  <section class="screen screen-intro active" id="introScreen">
+    <header class="game-header">
+      <button class="icon-btn" id="backBtn" aria-label="뒤로가기">←</button>
+      <h1 class="game-title">📦 쌓기나무</h1>
+      <button class="sound-toggle" id="soundToggleIntro" aria-label="사운드 토글">🔊</button>
+    </header>
+    <div class="intro-body">
+      <p class="intro-text">쌓기나무를 잘 살펴보고<br>알맞은 답을 먼저 눌러요!</p>
+      <p class="intro-subtext">한 문제에 20초 · 10문제 · 틀리면 1점을 잃고 그 문제는 쉬어요</p>
+      <div class="select-label">인원 선택</div>
+      <div class="player-select-row">
+        <button class="player-btn active" data-count="2">2명</button>
+        <button class="player-btn" data-count="3">3명</button>
+        <button class="player-btn" data-count="4">4명</button>
+      </div>
+    </div>
+    <button class="btn btn-primary btn-play" id="playBtn">PLAY</button>
+  </section>
+
+  <section class="screen screen-countdown" id="countdownScreen">
+    <div class="countdown-number" id="countdownNumber">3</div>
+  </section>
+
+  <section class="screen screen-game" id="gameScreen">
+    <div class="cq-panel" aria-live="polite">
+      <div class="cq-time" id="timeBar"></div>
+      <div class="question-counter" id="questionCounter"></div>
+      <div class="cq-body">
+        <div id="problemFig"></div>
+        <div class="cq-text">
+          <div class="cq-q" id="problemExpr"></div>
+          <div class="cq-why" id="problemWhy"></div>
+          <button class="cq-next" id="nextBtn" hidden>다음 문제 ▶</button>
+        </div>
+      </div>
+    </div>
+    <div class="zones-wrap" id="zonesWrap"></div>
+    <button class="icon-btn close-btn" id="closeBtn" aria-label="홈으로">✕</button>
+  </section>
+
+  <section class="screen screen-result" id="resultScreen">
+    <h2 class="result-title" id="resultTitle"></h2>
+    <div class="result-winner" id="resultWinner"></div>
+    <div class="total-row" id="totalRow"></div>
+    <div class="result-table-wrap">
+      <table class="result-table"><thead id="resultTableHead"></thead><tbody id="resultTableBody"></tbody></table>
+    </div>
+    <div class="result-actions">
+      <button class="btn btn-primary" id="retryBtn">다시하기</button>
+      <button class="btn btn-secondary" id="homeBtn">홈으로</button>
+    </div>
+  </section>
+
+  <script src="../../shared/engine.js?v=13"></script>
+  <script src="../../shared/course-kit.js?v=1"></script>
+  <script src="../../shared/course-quiz.js?v=2"></script>
+  <script src="game.js"></script>
+  <script src="view3d.js"></script>
+</body>
+</html>

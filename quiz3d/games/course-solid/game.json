@@ -1,0 +1,13 @@
+{
+  "name": "각기둥과 각뿔, 원기둥",
+  "description": "각기둥과 각뿔, 원기둥, 원뿔, 구의 특징을 맞혀요",
+  "icon": "🔺",
+  "color": "#283593",
+  "playTime": "2~4분",
+  "category": "math",
+  "players": "2-4명",
+  "course": true,
+  "grade": ["6"],
+  "seconds": 20,
+  "how": "입체도형을 머릿속에 그려 보고<br>알맞은 답을 먼저 눌러요!"
+}
