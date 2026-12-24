@@ -31,7 +31,8 @@ export const GUIDES: Record<string, Guide> = {
       { shot: "result", title: "결과 보고 [{btn}]", sub: "한 판 더 하거나 다른 게임으로 넘어가요" },
     ],
     tips: [
-      { shot: "roulette", title: "고르기 어려우면 룰렛", sub: "룰렛이 오늘의 게임을 골라 줘요" },
+      { shot: "roulette", title: "고르기 어려우면 룰렛", sub: "위쪽의 [{btn}] 단추를 눌러요" },
+      { shot: "picked", title: "골라 준 게임 바로 시작", sub: "마음에 안 들면 [다시 돌리기]로 또 골라요" },
       { shot: "student", title: "학생 뽑기", sub: "번호만으로 발표할 학생을 뽑아요 · 이름은 적지 않아요" },
     ],
   },

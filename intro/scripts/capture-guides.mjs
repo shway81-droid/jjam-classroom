@@ -131,10 +131,11 @@ const FLOWS = {
 
     const h = await g.open('game/');
     await g.must(h, 'a.game-card', '게임 카드');
-    await (await g.must(h, '#rouletteCta', '룰렛 단추')).click();
+    // 여는 단추를 먼저 보여 준다 — 다 돈 뒤의 [시작!]만 보여 주면 설명(룰렛)과 화면이 어긋난다
+    await g.shot(h, 'roulette', { target: '#rouletteCta', click: true });
     await g.must(h, '#rouletteWindow.landed', '룰렛 멈춤', 8000);
     await h.waitForTimeout(700);
-    await g.shot(h, 'roulette', { mark: '#rouletteStart' });
+    await g.shot(h, 'picked', { target: '#rouletteStart' });
     await (await g.must(h, '#rouletteClose', '룰렛 닫기')).click();
     await h.waitForTimeout(500);
     // 학생 뽑기: 오른쪽에 붙어 있는 판
