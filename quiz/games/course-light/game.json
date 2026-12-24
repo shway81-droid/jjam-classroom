@@ -1,0 +1,13 @@
+{
+  "name": "빛과 렌즈",
+  "description": "빛의 성질과 거울, 렌즈의 쓰임새를 맞혀요",
+  "icon": "🔦",
+  "color": "#F57F17",
+  "playTime": "2~3분",
+  "category": "science",
+  "players": "2-4명",
+  "course": true,
+  "grade": ["5"],
+  "seconds": 12,
+  "how": "빛이 어떻게 나아갈까?<br>알맞은 답을 먼저 눌러요!"
+}

@@ -1,7 +1,7 @@
 {
   "name": "짬짬이 퀴즈",
   "short_name": "짬짬이 퀴즈",
-  "description": "전자칠판으로 즐기는 자투리 시간 초등 문답형 미니게임 101개",
+  "description": "전자칠판으로 즐기는 자투리 시간 초등 문답형 미니게임 139개",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

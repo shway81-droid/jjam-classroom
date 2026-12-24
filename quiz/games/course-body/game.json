@@ -1,0 +1,13 @@
+{
+  "name": "우리 몸의 기관",
+  "description": "소화, 호흡, 순환, 배설, 자극과 반응을 맞혀요",
+  "icon": "🫀",
+  "color": "#D32F2F",
+  "playTime": "2~3분",
+  "category": "science",
+  "players": "2-4명",
+  "course": true,
+  "grade": ["5"],
+  "seconds": 12,
+  "how": "우리 몸속을 떠올리며<br>알맞은 답을 먼저 눌러요!"
+}

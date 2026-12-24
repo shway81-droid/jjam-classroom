@@ -1,0 +1,13 @@
+{
+  "name": "직육면체와 정육면체",
+  "description": "직육면체의 면, 모서리, 꼭짓점을 살펴봐요",
+  "icon": "🎁",
+  "color": "#1565C0",
+  "playTime": "2~4분",
+  "category": "math",
+  "players": "2-4명",
+  "course": true,
+  "grade": ["5"],
+  "seconds": 20,
+  "how": "직육면체를 잘 살펴보고<br>알맞은 답을 먼저 눌러요!"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "쌓기나무",
+  "description": "쌓기나무의 개수와 앞, 옆, 위에서 본 모양을 맞혀요",
+  "icon": "📦",
+  "color": "#B26A00",
+  "playTime": "2~4분",
+  "category": "math",
+  "players": "2-4명",
+  "course": true,
+  "grade": ["6"],
+  "seconds": 20,
+  "how": "쌓기나무를 잘 살펴보고<br>알맞은 답을 먼저 눌러요!"
+}

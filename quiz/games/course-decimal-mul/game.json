@@ -1,0 +1,13 @@
+{
+  "name": "소수의 곱셈",
+  "description": "소수를 곱하고 소수점의 자리를 찾아요",
+  "icon": "✖️",
+  "color": "#0277BD",
+  "playTime": "3~5분",
+  "category": "math",
+  "players": "2-4명",
+  "course": true,
+  "grade": ["5"],
+  "seconds": 30,
+  "how": "소수점의 자리를 잘 보고<br>알맞은 답을 먼저 눌러요!"
+}

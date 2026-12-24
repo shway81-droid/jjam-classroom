@@ -1,0 +1,13 @@
+{
+  "name": "약분과 통분",
+  "description": "크기가 같은 분수를 찾고, 약분하고 통분해요",
+  "icon": "➗",
+  "color": "#3949AB",
+  "playTime": "3~5분",
+  "category": "math",
+  "players": "2-4명",
+  "course": true,
+  "grade": ["5"],
+  "seconds": 30,
+  "how": "분수를 약분하고 통분해<br>알맞은 답을 먼저 눌러요!"
+}

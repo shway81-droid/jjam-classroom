@@ -1,0 +1,13 @@
+{
+  "name": "날씨와 기압",
+  "description": "기온, 습도, 바람과 고기압, 저기압을 맞혀요",
+  "icon": "🌤️",
+  "color": "#1976D2",
+  "playTime": "2~3분",
+  "category": "science",
+  "players": "2-4명",
+  "course": true,
+  "grade": ["5"],
+  "seconds": 12,
+  "how": "오늘 날씨를 떠올리며<br>알맞은 답을 먼저 눌러요!"
+}

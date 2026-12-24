@@ -1,0 +1,13 @@
+{
+  "name": "지층과 화석",
+  "description": "지층과 퇴적암, 화석이 만들어지는 과정을 맞혀요",
+  "icon": "🦕",
+  "color": "#795548",
+  "playTime": "2~3분",
+  "category": "science",
+  "players": "2-4명",
+  "course": true,
+  "grade": ["5"],
+  "seconds": 12,
+  "how": "땅속 이야기를 떠올리며<br>알맞은 답을 먼저 눌러요!"
+}

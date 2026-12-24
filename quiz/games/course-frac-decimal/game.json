@@ -1,0 +1,13 @@
+{
+  "name": "분수와 소수",
+  "description": "분수를 소수로, 소수를 분수로 나타내고 크기를 비교해요",
+  "icon": "🔄",
+  "color": "#6A1B9A",
+  "playTime": "2~4분",
+  "category": "math",
+  "players": "2-4명",
+  "course": true,
+  "grade": ["5"],
+  "seconds": 20,
+  "how": "분수와 소수를 바꾸어 보고<br>알맞은 답을 먼저 눌러요!"
+}

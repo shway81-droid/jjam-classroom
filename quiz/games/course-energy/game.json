@@ -1,0 +1,13 @@
+{
+  "name": "자원과 에너지",
+  "description": "생활에서 쓰는 자원과 재생에너지를 맞혀요",
+  "icon": "🔋",
+  "color": "#388E3C",
+  "playTime": "2~3분",
+  "category": "science",
+  "players": "2-4명",
+  "course": true,
+  "grade": ["5"],
+  "seconds": 12,
+  "how": "에너지를 어떻게 쓸까?<br>알맞은 답을 먼저 눌러요!"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "대응 관계",
+  "description": "표에서 규칙을 찾아 식으로 나타내요",
+  "icon": "🔀",
+  "color": "#00695C",
+  "playTime": "3~5분",
+  "category": "math",
+  "players": "2-4명",
+  "course": true,
+  "grade": ["5"],
+  "seconds": 30,
+  "how": "두 양 사이의 규칙을 찾아<br>알맞은 답을 먼저 눌러요!"
+}

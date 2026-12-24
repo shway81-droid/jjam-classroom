@@ -1,0 +1,13 @@
+{
+  "name": "온도와 열",
+  "description": "온도를 재고 열이 이동하는 방법을 맞혀요",
+  "icon": "🌡️",
+  "color": "#E53935",
+  "playTime": "2~3분",
+  "category": "science",
+  "players": "2-4명",
+  "course": true,
+  "grade": ["5"],
+  "seconds": 12,
+  "how": "열은 어디로 갈까?<br>알맞은 답을 먼저 눌러요!"
+}

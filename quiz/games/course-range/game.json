@@ -1,0 +1,13 @@
+{
+  "name": "수의 범위",
+  "description": "이상, 이하, 초과, 미만의 뜻을 알고 수의 범위를 찾아요",
+  "icon": "🎢",
+  "color": "#00838F",
+  "playTime": "2~4분",
+  "category": "math",
+  "players": "2-4명",
+  "course": true,
+  "grade": ["5"],
+  "seconds": 20,
+  "how": "이상, 이하, 초과, 미만을 살펴보고<br>알맞은 답을 먼저 눌러요!"
+}

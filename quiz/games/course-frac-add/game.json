@@ -1,0 +1,13 @@
+{
+  "name": "분모가 다른 분수의 덧셈과 뺄셈",
+  "description": "분모가 다른 분수를 통분해서 더하고 빼요",
+  "icon": "🍕",
+  "color": "#D84315",
+  "playTime": "3~5분",
+  "category": "math",
+  "players": "2-4명",
+  "course": true,
+  "grade": ["5"],
+  "seconds": 30,
+  "how": "분모를 같게 만들어 계산하고<br>알맞은 답을 먼저 눌러요!"
+}

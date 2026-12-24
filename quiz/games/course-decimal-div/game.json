@@ -1,0 +1,13 @@
+{
+  "name": "소수의 나눗셈",
+  "description": "몫을 소수로 나타내고 소수의 나눗셈을 해요",
+  "icon": "💧",
+  "color": "#0288D1",
+  "playTime": "3~5분",
+  "category": "math",
+  "players": "2-4명",
+  "course": true,
+  "grade": ["6"],
+  "seconds": 30,
+  "how": "소수점의 자리를 잘 보고<br>알맞은 답을 먼저 눌러요!"
+}

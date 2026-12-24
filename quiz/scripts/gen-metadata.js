@@ -42,7 +42,8 @@ const fallbackBlock =
     const obj = {
       folder: g.folder, name: g.name, description: g.description,
       icon: g.icon, color: g.color,
-      playTime: g.playTime, category: g.category, players: g.players
+      playTime: g.playTime, category: g.category, players: g.players,
+      course: g.course, grade: g.grade   // 교과 퀴즈만 (없으면 JSON 에 안 나온다)
     };
     return '      ' + JSON.stringify(obj) + ',';
   }).join('\n') +
@@ -55,7 +56,8 @@ const metaJson =
   games.map(g => JSON.stringify({
     folder: g.folder, name: g.name, description: g.description,
     icon: g.icon, color: g.color,
-    playTime: g.playTime, category: g.category, players: g.players
+    playTime: g.playTime, category: g.category, players: g.players,
+    course: g.course, grade: g.grade
   })).join(',\n') +
   '\n]\n';
 
