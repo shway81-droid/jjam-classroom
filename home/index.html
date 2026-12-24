@@ -119,16 +119,17 @@ p { margin: 0; }
 .card .line { font-size: 15px; color: var(--ink-soft); }
 .time { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding-top: 14px; border-top: 1px solid var(--line); margin-top: auto; }
 .min { font-size: 1.05rem; font-weight: 900; padding: 4px 12px; border-radius: 999px; background: var(--tint); color: var(--ink); font-variant-numeric: tabular-nums; }
-.amt { font-size: 14px; font-weight: 600; color: var(--ink-soft); }
-.go { font-size: 14px; font-weight: 800; }
-/* 카드 전체가 '열기' 링크다. 링크 안에 링크(사용법 영상)를 넣을 수 없어서(2026-11-24),
+/* 개수('미니게임 105')와 '열기 →' 는 2026-12-25 화면에서 뺐다(사용자 결정 — 카드가 열다섯이 되어 좁다).
+   개수 칸은 지우지 말고 숨겨만 둔다: sync-counts.mjs 가 여기에 세어 넣고 intro/ 의 영상이 여기서 읽는다. */
+.amt { display: none; }
+/* 카드 전체가 여는 링크다. 링크 안에 링크(사용법 영상)를 넣을 수 없어서(2026-11-24),
    카드는 그냥 상자로 두고 투명한 .card-link 를 카드 전체에 덮는다. 사용법 단추만 그 위로 올린다. */
 .card-link { position: absolute; inset: 0; border-radius: 22px; z-index: 1; }
-.card-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 32px; /* 사용법 단추가 없는 카드도 줄이 맞게 */ }
+.card-foot { display: flex; align-items: center; min-height: 32px; /* 사용법 단추가 없는 카드도 줄이 맞게 */ }
 /* 사이트별 1분 사용법 영상(유튜브 '짬짬이 1분사회', 새 창). 위쪽 '3~10분' 알약과 같은 모양에
-   사이트 색 재생 동그라미를 붙였다 — 전자칠판에서 누르기 쉽고 '열기'와 헷갈리지 않게. */
+   사이트 색 재생 동그라미를 붙였다 — 전자칠판에서 누르기 쉽게. */
 .guide {
-  position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 7px;
+  position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 7px; white-space: nowrap;
   font-size: 13px; font-weight: 800; color: var(--ink); text-decoration: none;
   background: var(--tint); padding: 5px 12px 5px 5px; border-radius: 999px; transition: background .15s ease;
 }
@@ -156,7 +157,7 @@ p { margin: 0; }
 /* 넓은 화면은 8열 2줄(2026-12-25, 그 전에는 7열 2줄 2026-12-23, 6열 2줄 2026-12-12) — 사이트가 열하나(+추가 예정 한 칸)가 되자 4열 3줄의 셋째 줄이
    1080p 화면(브라우저 창 높이 약 950px)에서 아이콘 윗부분만 보였다. 폭 제한을 1640px 로 풀고 여러 열로 놓고,
    카드·머리띠를 조금 줄여 1366×650 노트북에서도 거의 한 화면에 들게 했다. 1200px 보다 좁으면 위의 2열·1열 그대로.
-   글쓰기로 카드가 열셋이 되어 7열로 늘렸다. 1200~1479px 에서는 카드가 좁아 사용법 단추가 있는 카드의 '열기 →' 글자를 숨긴다(카드 전체가 여는 링크다).
+   글쓰기로 카드가 열셋이 되어 7열로 늘렸다.
    퀴즈(3D)로 열다섯이 되어 8열로 늘렸다(2026-12-25). 1329px 이하에서는 제목이 두 줄이 되지 않게 글자를 조금 줄인다.
    칸이 열여섯을 넘으면 다시 셋째 줄이 생긴다 — 그때는 배치부터 다시 정한다. */
 @media (min-width: 1200px) {
@@ -177,9 +178,7 @@ p { margin: 0; }
   .card .line { font-size: 14px; }
   .time { gap: 4px 6px; }
   .min { font-size: .9rem; padding: 3px 7px; }
-  .amt { font-size: 13px; }
 }
-@media (min-width: 1200px) and (max-width: 1479px) { .card-foot:has(.guide) .go { display: none; } }
 @media (min-width: 1200px) and (max-width: 1329px) { .card h3 { font-size: .95rem; } }
 
 /* 아래 줄 */
@@ -247,7 +246,6 @@ p { margin: 0; }
       <p class="line">전자칠판으로 즐기는 미니게임</p>
       <div class="time"><span class="min">3~10분</span><span class="amt" data-count="game">미니게임 105</span></div>
       <div class="card-foot">
-        <span class="go" style="color:var(--ink)">열기 →</span>
         <a class="guide" href="https://youtu.be/eqD7PLIKZus" target="_blank" rel="noopener" style="--c:#FFB703;--c-on:#152447" aria-label="짬짬이 게임 1분 사용법 영상 보기(유튜브, 새 창)"><i aria-hidden="true"><svg width="9" height="10"><use href="#i-play"/></svg></i>1분 사용법</a>
       </div>
     </div>
@@ -258,7 +256,6 @@ p { margin: 0; }
       <p class="line">입체로 움직이는 미니게임</p>
       <div class="time"><span class="min">3~10분</span><span class="amt" data-count="game3d">미니게임 20</span></div>
       <div class="card-foot">
-        <span class="go" style="color:var(--ink)">열기 →</span>
         <a class="guide" href="https://youtu.be/DwjUems3FMc" target="_blank" rel="noopener" style="--c:#FFB703;--c-on:#152447" aria-label="짬짬이 게임(3D) 1분 사용법 영상 보기(유튜브, 새 창)"><i aria-hidden="true"><svg width="9" height="10"><use href="#i-play"/></svg></i>1분 사용법</a>
       </div>
     </div>
@@ -269,7 +266,6 @@ p { margin: 0; }
       <p class="line">퀴즈도 풀고, 게임도 하고</p>
       <div class="time"><span class="min">3~10분</span><span class="amt" data-count="quiz">문답 게임 139</span></div>
       <div class="card-foot">
-        <span class="go" style="color:#12A57C">열기 →</span>
         <a class="guide" href="https://youtu.be/eZVwsBZGYNs" target="_blank" rel="noopener" style="--c:#12A57C;--c-on:#FFFFFF" aria-label="짬짬이 퀴즈 1분 사용법 영상 보기(유튜브, 새 창)"><i aria-hidden="true"><svg width="9" height="10"><use href="#i-play"/></svg></i>1분 사용법</a>
       </div>
     </div>
@@ -280,7 +276,6 @@ p { margin: 0; }
       <p class="line">짬짬이 퀴즈가 3D로 업그레이드!</p>
       <div class="time"><span class="min">3~10분</span><span class="amt" data-count="quiz3d">3D 퀴즈 18</span></div>
       <div class="card-foot">
-        <span class="go" style="color:#12A57C">열기 →</span>
         <a class="guide" href="https://youtu.be/udQ8X60g7Ig" target="_blank" rel="noopener" style="--c:#12A57C;--c-on:#FFFFFF" aria-label="짬짬이 퀴즈(3D) 1분 사용법 영상 보기(유튜브, 새 창)"><i aria-hidden="true"><svg width="9" height="10"><use href="#i-play"/></svg></i>1분 사용법</a>
       </div>
     </div>
@@ -291,7 +286,6 @@ p { margin: 0; }
       <p class="line">맞히고 외치며, 낱말은 쑥쑥</p>
       <div class="time"><span class="min">3~7분</span><span class="amt" data-count="word">문항 1,988</span></div>
       <div class="card-foot">
-        <span class="go" style="color:#E4576E">열기 →</span>
         <a class="guide" href="https://youtu.be/maU-2chMDkA" target="_blank" rel="noopener" style="--c:#E4576E;--c-on:#FFFFFF" aria-label="짬짬이 낱말 1분 사용법 영상 보기(유튜브, 새 창)"><i aria-hidden="true"><svg width="9" height="10"><use href="#i-play"/></svg></i>1분 사용법</a>
       </div>
     </div>
@@ -302,7 +296,6 @@ p { margin: 0; }
       <p class="line">사진 한 장 보고, 다 함께 외쳐요</p>
       <div class="time"><span class="min">3~7분</span><span class="amt" data-count="photo">사진 629</span></div>
       <div class="card-foot">
-        <span class="go" style="color:#2B7BB9">열기 →</span>
         <a class="guide" href="https://youtu.be/Wtn71GWWbYE" target="_blank" rel="noopener" style="--c:#2B7BB9;--c-on:#FFFFFF" aria-label="짬짬이 사진 1분 사용법 영상 보기(유튜브, 새 창)"><i aria-hidden="true"><svg width="9" height="10"><use href="#i-play"/></svg></i>1분 사용법</a>
       </div>
     </div>
@@ -313,7 +306,6 @@ p { margin: 0; }
       <p class="line">이야기 한 편에 생각이 와글와글</p>
       <div class="time"><span class="min">5~10분</span><span class="amt" data-count="story">이야기 100</span></div>
       <div class="card-foot">
-        <span class="go" style="color:#6145B5">열기 →</span>
         <a class="guide" href="https://youtu.be/hfhuCrdKMhY" target="_blank" rel="noopener" style="--c:#6145B5;--c-on:#FFFFFF" aria-label="짬짬이 이야기 1분 사용법 영상 보기(유튜브, 새 창)"><i aria-hidden="true"><svg width="9" height="10"><use href="#i-play"/></svg></i>1분 사용법</a>
       </div>
     </div>
@@ -324,7 +316,6 @@ p { margin: 0; }
       <p class="line">준비 없이 바로 트는 교육 영상</p>
       <div class="time"><span class="min">1~10분</span><span class="amt" data-count="video">영상 645</span></div>
       <div class="card-foot">
-        <span class="go" style="color:#4FA8E8">열기 →</span>
         <a class="guide" href="https://youtu.be/uyK4XkpIi-k" target="_blank" rel="noopener" style="--c:#4FA8E8;--c-on:#FFFFFF" aria-label="짬짬이 영상 1분 사용법 영상 보기(유튜브, 새 창)"><i aria-hidden="true"><svg width="9" height="10"><use href="#i-play"/></svg></i>1분 사용법</a>
       </div>
     </div>
@@ -335,7 +326,6 @@ p { margin: 0; }
       <p class="line">화면 따라 쓱쓱, 종이 위에 짠</p>
       <div class="time"><span class="min">5~10분</span><span class="amt" data-count="draw">그림 90</span></div>
       <div class="card-foot">
-        <span class="go" style="color:#E4572E">열기 →</span>
         <a class="guide" href="https://youtu.be/93mmde_tZT4" target="_blank" rel="noopener" style="--c:#E4572E;--c-on:#FFFFFF" aria-label="짬짬이 그리기 1분 사용법 영상 보기(유튜브, 새 창)"><i aria-hidden="true"><svg width="9" height="10"><use href="#i-play"/></svg></i>1분 사용법</a>
       </div>
     </div>
@@ -346,7 +336,6 @@ p { margin: 0; }
       <p class="line">넘기며 읽어 주는 옛이야기</p>
       <div class="time"><span class="min">3~5분</span><span class="amt" data-count="picturebook">그림책 12</span></div>
       <div class="card-foot">
-        <span class="go" style="color:#4E7614">열기 →</span>
         <a class="guide" href="https://youtu.be/rzgJEgzTC8g" target="_blank" rel="noopener" style="--c:#6A9A1F;--c-on:#FFFFFF" aria-label="짬짬이 그림책 1분 사용법 영상 보기(유튜브, 새 창)"><i aria-hidden="true"><svg width="9" height="10"><use href="#i-play"/></svg></i>1분 사용법</a>
       </div>
     </div>
@@ -357,7 +346,6 @@ p { margin: 0; }
       <p class="line">듣고 쓰고, 정답 공개!</p>
       <div class="time"><span class="min">5~10분</span><span class="amt" data-count="dictation">낱말·문장 235</span></div>
       <div class="card-foot">
-        <span class="go" style="color:#0B7A75">열기 →</span>
         <a class="guide" href="https://youtu.be/9bNVRiUjt18" target="_blank" rel="noopener" style="--c:#0B7A75;--c-on:#FFFFFF" aria-label="짬짬이 받아쓰기 1분 사용법 영상 보기(유튜브, 새 창)"><i aria-hidden="true"><svg width="9" height="10"><use href="#i-play"/></svg></i>1분 사용법</a>
       </div>
     </div>
@@ -368,7 +356,6 @@ p { margin: 0; }
       <p class="line">한 번씩 보고 따라 접기</p>
       <div class="time"><span class="min">10~20분</span><span class="amt" data-count="fold">작품 60</span></div>
       <div class="card-foot">
-        <span class="go" style="color:#2F7A2B">열기 →</span>
         <a class="guide" href="https://youtu.be/gaUe-_yRvRM" target="_blank" rel="noopener" style="--c:#3F8F3A;--c-on:#FFFFFF" aria-label="짬짬이 종이접기 1분 사용법 영상 보기(유튜브, 새 창)"><i aria-hidden="true"><svg width="9" height="10"><use href="#i-play"/></svg></i>1분 사용법</a>
       </div>
     </div>
@@ -379,7 +366,6 @@ p { margin: 0; }
       <p class="line">뽑힌 친구들이 한국사로 겨루기</p>
       <div class="time"><span class="min">10~15분</span><span class="amt" data-count="history">문제 252</span></div>
       <div class="card-foot">
-        <span class="go" style="color:#0F5C63">열기 →</span>
         <a class="guide" href="https://youtu.be/Z0r78Fljg8Q" target="_blank" rel="noopener" style="--c:#0F5C63;--c-on:#FFFFFF" aria-label="짬짬이 한국사 1분 사용법 영상 보기(유튜브, 새 창)"><i aria-hidden="true"><svg width="9" height="10"><use href="#i-play"/></svg></i>1분 사용법</a>
       </div>
     </div>
@@ -390,7 +376,6 @@ p { margin: 0; }
       <p class="line">딱 한 번 듣고 기억해서 쓰기</p>
       <div class="time"><span class="min">5~10분</span><span class="amt" data-count="memory">문장 300</span></div>
       <div class="card-foot">
-        <span class="go" style="color:#B5179E">열기 →</span>
         <a class="guide" href="https://youtu.be/CZRnGrMPrkw" target="_blank" rel="noopener" style="--c:#B5179E;--c-on:#FFFFFF" aria-label="짬짬이 기억력 1분 사용법 영상 보기(유튜브, 새 창)"><i aria-hidden="true"><svg width="9" height="10"><use href="#i-play"/></svg></i>1분 사용법</a>
       </div>
     </div>
@@ -401,7 +386,6 @@ p { margin: 0; }
       <p class="line">주제를 뽑아 멈추지 않고 쓰기</p>
       <div class="time"><span class="min">5~10분</span><span class="amt" data-count="writing">주제 168</span></div>
       <div class="card-foot">
-        <span class="go" style="color:#9A6A00">열기 →</span>
         <a class="guide" href="https://youtu.be/4x9M56e2jK4" target="_blank" rel="noopener" style="--c:#9A6A00;--c-on:#FFFFFF" aria-label="짬짬이 글쓰기 1분 사용법 영상 보기(유튜브, 새 창)"><i aria-hidden="true"><svg width="9" height="10"><use href="#i-play"/></svg></i>1분 사용법</a>
       </div>
     </div>
