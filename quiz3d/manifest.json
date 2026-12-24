@@ -1,7 +1,7 @@
 {
   "name": "짬짬이 퀴즈(3D)",
   "short_name": "짬짬이 퀴즈(3D)",
-  "description": "도형을 돌려 보고 접어 보고 달리는 초등 3D 퀴즈 19개",
+  "description": "도형을 돌려 보고 접어 보고 달리는 초등 3D 퀴즈 18개",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

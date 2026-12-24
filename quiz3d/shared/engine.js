@@ -1045,7 +1045,6 @@ const _GAME_CATEGORY_MAP = {
   'times-quiz': 'math',
   'ox-quiz': 'life',
   'running-sum': 'math',
-  'trash-sort': 'life',
   'share-equal': 'math',
   'shape-overlay': 'math',
   'clock-reading': 'math',
