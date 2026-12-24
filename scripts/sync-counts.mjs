@@ -99,6 +99,8 @@ const SITES = [
   { key: 'writing', label: '주제', count: () => shown('writing/data/prompts.json', 'prompts') },
   // 게임(3D)는 2026-12-24 모아보기에 들어왔다. game/ 과 같이 폴더 하나가 게임 하나다.
   { key: 'game3d', label: '미니게임', count: () => folders('game3d/games') },
+  // 퀴즈(3D)는 2026-12-25 모아보기에 들어왔다. 폴더 하나가 퀴즈 하나다.
+  { key: 'quiz3d', label: '3D 퀴즈', count: () => folders('quiz3d/games') },
 ];
 
 // 종이접기 작품 목록 — 모양이 다르면(배열이 아니거나 비면) 0 을 돌려주지 않고 멈춘다(머리말 '키를 추측하지 않는 이유').

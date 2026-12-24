@@ -1,4 +1,4 @@
-/* 발행 확인 — 열여섯 사이트(열다섯 발행 저장소 + 모아보기)에 지금 main 내용이 올라가 있는지 본다.
+/* 발행 확인 — 열일곱 사이트(열여섯 발행 저장소 + 모아보기)에 지금 main 내용이 올라가 있는지 본다.
  *
  *   node scripts/verify-publish.mjs              한 번 보고 끝낸다
  *   node scripts/verify-publish.mjs --wait 900   다 맞을 때까지 30초마다 다시 본다(최대 900초)
@@ -16,7 +16,7 @@
  *   ✖ 옛 내용   — 그 뒤로 사이트 파일이 바뀌었는데 발행이 안 됐거나, 앞 배포가 다시 올라왔다
  *                 (커밋 번호 없이 'jjamquiz-v3' 같은 이름만 나와도 옛 내용이다)
  *   ? 판정 불가 — sw.js 를 못 받았다. **조용히 빠지지 않게** 줄로 남긴다(5절의 함정)
- * 줄은 늘 사이트 수만큼이다(2026-12-03 받아쓰기가 더해져 열한 줄, 2026-12-12 종이접기가 더해져 열두 줄, 같은 날 한국사가 더해져 열세 줄, 2026-12-13 기억력이 더해져 열네 줄, 2026-12-23 글쓰기가 더해져 열다섯 줄, 2026-12-24 게임(3D)가 더해져 열여섯 줄). 끝 코드: 모두 ✓ 이면 0, 아니면 1.
+ * 줄은 늘 사이트 수만큼이다(2026-12-03 받아쓰기가 더해져 열한 줄, 2026-12-12 종이접기가 더해져 열두 줄, 같은 날 한국사가 더해져 열세 줄, 2026-12-13 기억력이 더해져 열네 줄, 2026-12-23 글쓰기가 더해져 열다섯 줄, 2026-12-24 게임(3D)가 더해져 열여섯 줄, 2026-12-25 퀴즈(3D)가 더해져 열일곱 줄). 끝 코드: 모두 ✓ 이면 0, 아니면 1.
  *
  * GitHub Actions 안에서 돌면($GITHUB_OUTPUT) `bad`(문제 있는 폴더, 빈칸으로 구분)와 `report`(표)를 남긴다.
  * 쓰는 곳: .github/workflows/publish-verify.yml
@@ -43,6 +43,7 @@ const SITES = [
   { folder: 'memory', name: '기억력', repo: 'jjam-memory' },
   { folder: 'writing', name: '글쓰기', repo: 'jjam-writing' },
   { folder: 'game3d', name: '게임(3D)', repo: 'jjam-game3d' },
+  { folder: 'quiz3d', name: '퀴즈(3D)', repo: 'jjam-quiz3d' },
   {
     folder: 'home', name: '모아보기', repo: 'jjam-classroom',
     // 2026-11-21 부터 자기 도메인 짬짬이.com(퓨니코드 xn--hu5b58ba.com)으로 발행한다.
@@ -54,7 +55,7 @@ const SITES = [
       'word/data/words.json', 'story/data/stories.json', 'video/data/videos.json',
       'draw/data/drawings.json', 'picturebook/data/books.json', 'photo/data/photos.json',
       'dictation/data/items.json', 'fold/js/models.js', 'history/data', 'memory/data/sentences.json',
-      'writing/data/prompts.json', 'game3d/games/**/game.json',
+      'writing/data/prompts.json', 'game3d/games/**/game.json', 'quiz3d/games/**/game.json',
     ],
   },
 ];

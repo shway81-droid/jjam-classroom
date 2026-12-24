@@ -51,6 +51,8 @@ export const SITES = [
   { folder: 'writing',     repo: 'jjam-writing',     name: '글쓰기',   cache: 'jjam-writing-',      listed: true },
   // 2026-12-24 발행. 같은 날 모아보기 카드·공유 카드·바로가기·깨워 두기.
   { folder: 'game3d',      repo: 'jjam-game3d',      name: '게임(3D)', cache: 'jjam-game3d-',       listed: true },
+  // 2026-12-25 발행. 같은 날 모아보기 카드·공유 카드. 바로가기·깨워 두기는 다음 PR.
+  { folder: 'quiz3d',      repo: 'jjam-quiz3d',      name: '퀴즈(3D)', cache: 'jjam-quiz3d-',       listed: true, switcher: false, keepalive: false },
 ];
 
 // 모아보기는 사이트 폴더와 따로 간다 — 이 저장소가 짬짬이.com 으로 직접 발행한다(home.yml).
@@ -68,8 +70,6 @@ export const OUTSIDE_CACHES = ['jjam-rest-', 'jjam-stretch-', 'jjamjjami-gyosil-
 // check-sites 가 가리키는 자리를 채운다(받아쓰기 계획서 부분 E·스펙 10절 등록 점검표).
 // (깜짝사진은 2026-12-07 하루 여기 있다가 사이트가 아니라 사진 안의 한 쪽 photo/surprise/ 가 되어 빠졌다.)
 export const UPCOMING = [
-  // 퀴즈에서 고른 3D 퀴즈. 2026-12-25 첫 발행 — 발행 신호·발행 확인·모아보기·바로가기에 걸면서 SITES 로 옮긴다.
-  { folder: 'quiz3d', repo: 'jjam-quiz3d', name: '퀴즈(3D)', cache: 'jjam-quiz3d-' },
 ];
 
 // 사이트처럼 생겼지만(폴더 바로 아래 index.html 이나 sw.js) 사이트가 아닌 폴더.

@@ -22,6 +22,7 @@
    - 기억력 https://github.com/__OWNER__/jjam-memory/actions
    - 글쓰기 https://github.com/__OWNER__/jjam-writing/actions
    - 게임(3D) https://github.com/__OWNER__/jjam-game3d/actions
+   - 퀴즈(3D) https://github.com/__OWNER__/jjam-quiz3d/actions
    - 모아보기는 이 저장소 Actions → `모아보기 검증·발행` → Run workflow
 2. 몇 분 뒤 이 저장소 Actions → `발행 확인` → Run workflow. 모든 곳이 맞으면 이 이슈가 저절로 닫힙니다.
 3. 그래도 안 맞으면 원인을 봅니다.
