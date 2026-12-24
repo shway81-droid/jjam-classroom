@@ -16,7 +16,7 @@ fold/   짬짬이 종이접기 — 접히는 모습을 한 번씩 보고 색종�
 history/ 짬짬이 한국사 — 5-2 사회 한국사 주제로 번호 뽑힌 학생 2~4명이 겨루는 게임 셋(말판·방탈출·기차 경주) (2026-12-12 발행 · 모아보기 카드·바로가기·공유 카드·깨워 두기 · history/README.md)
 memory/ 짬짬이 기억력 — 엉뚱한 문장을 딱 한 번 듣고 기억해서 화면 자판으로 쓰는 15단계 게임 (옛 이름 짬짬이 듣기, 2026-12-13 발행 · 모아보기 카드·공유 카드·바로가기·깨워 두기 · memory/CLAUDE.md)
 writing/ 짬짬이 글쓰기 — 뽑기 기계로 주제를 뽑고, 멈추면 글이 흐려지다 사라지는 긴장감으로 쓰기 (2026-12-23 발행 · 모아보기 카드·공유 카드·바로가기·깨워 두기 · writing/CLAUDE.md)
-game3d/ 짬짬이 게임(3D) — 짬짬이 게임 가운데 20종을 입체로 옮긴 자매 사이트. 규칙·점수는 2D 와 같다 (2026-12-24 발행 1단계 — 모아보기 카드·공유 카드·바로가기·깨워 두기는 아직 · game3d/CLAUDE.md)
+game3d/ 짬짬이 게임(3D) — 짬짬이 게임 가운데 20종을 입체로 옮긴 자매 사이트. 규칙·점수는 2D 와 같다 (2026-12-24 발행 · 모아보기 카드·공유 카드 — 바로가기·깨워 두기는 아직 · game3d/CLAUDE.md)
 ```
 
 **`dictation/` 은 2026-12-03 부터 발행한다 — 다만 1단계다.** 발행 저장소 `shway81-droid/jjam-dictation`(Pages = GitHub Actions),
@@ -79,7 +79,7 @@ CI 는 걸지 않았다(크로미움과 캡처가 있어야 검사가 된다).
 6. **`home/`(모아보기)은 서비스워커의 성격이 다르다.** 여덟 발행 사이트는 캐시 우선인데
    `home/sw.js` 는 **네트워크 우선**이다 — 원래 서비스워커를 두지 않은 이유가 "고치면 새로
    고침 없이 바로 보이게"였기 때문이다(`home/sw.js` 머리말 참고). 그래서 캐시 이름이
-   최신이어도 **화면이 실제로 뜨는지는 따로 본다.** 아래가 `200` 과 `13` 이면 정상이다(2026-11-14 그림책이 더해져 여덟이었다가, 2026-11-24 수업영상 카드를 빼 일곱, 2026-12-01 사진 카드가 더해져 다시 여덟. '처음 오셨나요?' 시간별 추천 칸은 같은 날 뺐다. 2026-12-07 받아쓰기 카드가 더해져 아홉 — 셋째 줄의 '추가 예정' 세 칸은 class 값이 `card soon` 이라 세지 않는다. 2026-12-12 종이접기 카드로 열, 같은 날 한국사 카드로 열하나 — 추가 예정은 듣기 한 칸만 남았다. 2026-12-13 그 칸이 기억력 카드가 되어 열둘, 추가 예정 칸은 없다. 2026-12-23 글쓰기 카드로 열셋 — 넓은 화면은 7열 2줄)
+   최신이어도 **화면이 실제로 뜨는지는 따로 본다.** 아래가 `200` 과 `14` 이면 정상이다(2026-11-14 그림책이 더해져 여덟이었다가, 2026-11-24 수업영상 카드를 빼 일곱, 2026-12-01 사진 카드가 더해져 다시 여덟. '처음 오셨나요?' 시간별 추천 칸은 같은 날 뺐다. 2026-12-07 받아쓰기 카드가 더해져 아홉 — 셋째 줄의 '추가 예정' 세 칸은 class 값이 `card soon` 이라 세지 않는다. 2026-12-12 종이접기 카드로 열, 같은 날 한국사 카드로 열하나 — 추가 예정은 듣기 한 칸만 남았다. 2026-12-13 그 칸이 기억력 카드가 되어 열둘, 추가 예정 칸은 없다. 2026-12-23 글쓰기 카드로 열셋 — 넓은 화면은 7열 2줄. 2026-12-24 게임(3D) 카드로 열넷 — 7열 2줄이 꽉 찼다)
    (프록시 뒤에서는 `-I` 의 첫 줄이 프록시 응답이라 못 믿는다. `-w '%{http_code}'` 를 쓴다):
    `curl -s -o /dev/null -w '%{http_code}\n' https://xn--hu5b58ba.com/`
    `curl -s https://xn--hu5b58ba.com/ | grep -c 'class="card"'`
@@ -111,7 +111,7 @@ CI 는 걸지 않았다(크로미움과 캡처가 있어야 검사가 된다).
 | `history/` | `shway81-droid/jjam-history` | Pages Source = **GitHub Actions** (`publish.yml` → `actions/deploy-pages`). 2026-12-12 첫 발행, 같은 날 모아보기 카드·헤더 바로가기·공유 카드·깨워 두기. 발행 직전 `npm test`, `scripts/`·문서·`package.json` 은 배포하지 않는다, sw.js 의 `CACHE` 를 커밋 번호로 |
 | `memory/` | `shway81-droid/jjam-memory` | Pages Source = **GitHub Actions** (`publish.yml` → `actions/deploy-pages`). 2026-12-13 첫 발행(옛 이름 짬짬이 듣기), 같은 날 모아보기 카드·공유 카드·헤더 바로가기·깨워 두기. 받아쓰기 것을 복사: 발행 직전 `npm test && validate-data --publish`, `scripts/`·`docs/`·`voice-picks.json`·`listened.json` 은 배포하지 않는다, `voice.json` 이 가리키는 소리가 하나라도 없으면 실패, sw.js 의 `CACHE` 를 커밋 번호로. 크론 KST 05:45 |
 | `writing/` | `shway81-droid/jjam-writing` | Pages Source = **GitHub Actions** (`publish.yml` → `actions/deploy-pages`). 2026-12-23 첫 발행, 이어서 모아보기 카드·공유 카드·헤더 바로가기·깨워 두기. 발행 직전 `npm test && validate-data --publish`, `scripts/`·문서·`package.json` 은 배포하지 않는다, sw.js 의 `CACHE` 를 커밋 번호로. 크론 KST 05:55 |
-| `game3d/` | `shway81-droid/jjam-game3d` | Pages Source = **GitHub Actions** (`publish.yml` → `actions/deploy-pages`). 2026-12-24 첫 발행(1단계). 발행 직전 `npm test`, `scripts/`·문서·`package.json` 은 배포하지 않는다, sw.js 의 `CACHE_NAME` 을 커밋 번호로. 크론 KST 06:05 |
+| `game3d/` | `shway81-droid/jjam-game3d` | Pages Source = **GitHub Actions** (`publish.yml` → `actions/deploy-pages`). 2026-12-24 첫 발행, 같은 날 모아보기 카드·공유 카드. 발행 직전 `npm test`, `scripts/`·문서·`package.json` 은 배포하지 않는다, sw.js 의 `CACHE_NAME` 을 커밋 번호로. 크론 KST 06:05 |
 
 **`home/` 만 예외다 — 이 저장소가 직접 발행한다.** 주소 **`https://짬짬이.com/`**(퓨니코드 `xn--hu5b58ba.com`,
 2026-11-21 연결 — 도메인은 호스팅케이알, DNS 는 A 4개 185.199.108~111.153 + `www` CNAME `shway81-droid.github.io`,
