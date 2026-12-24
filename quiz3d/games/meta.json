@@ -1,0 +1,21 @@
+[
+{"folder":"course-cubes","name":"쌓기나무","description":"쌓기나무의 개수와 앞, 옆, 위에서 본 모양을 맞혀요","icon":"📦","color":"#B26A00","playTime":"2~4분","category":"math","players":"2-4명","course":true,"grade":["6"]},
+{"folder":"dice-net","name":"주사위 전개도","description":"주사위는 마주 보는 면의 합이 7! 펼친 그림의 빈 면에 들어갈 수를 가장 먼저 골라요!","icon":"🎲","color":"#7E57C2","playTime":"1~2분","category":"math","players":"2-4명"},
+{"folder":"course-net","name":"각기둥과 원기둥의 전개도","description":"전개도를 접으면 어떤 도형이 되는지 맞혀요","icon":"✂️","color":"#00796B","playTime":"2~4분","category":"math","players":"2-4명","course":true,"grade":["6"]},
+{"folder":"course-solid","name":"각기둥과 각뿔, 원기둥","description":"각기둥과 각뿔, 원기둥, 원뿔, 구의 특징을 맞혀요","icon":"🔺","color":"#283593","playTime":"2~4분","category":"math","players":"2-4명","course":true,"grade":["6"]},
+{"folder":"course-box","name":"직육면체와 정육면체","description":"직육면체의 면, 모서리, 꼭짓점을 살펴봐요","icon":"🎁","color":"#1565C0","playTime":"2~4분","category":"math","players":"2-4명","course":true,"grade":["5"]},
+{"folder":"course-volume","name":"겉넓이와 부피","description":"직육면체와 정육면체의 겉넓이와 부피를 구해요","icon":"🧱","color":"#8D6E63","playTime":"3~5분","category":"math","players":"2-4명","course":true,"grade":["6"]},
+{"folder":"course-season","name":"계절의 변화","description":"태양 고도와 기온, 계절이 바뀌는 까닭을 맞혀요","icon":"🍂","color":"#BF360C","playTime":"2~3분","category":"science","players":"2-4명","course":true,"grade":["6"]},
+{"folder":"fold-guess","name":"종이접기","description":"접은 종이를 펼치면 어떤 모양일까요?","icon":"📄","color":"#7C4DFF","playTime":"1분","category":"math","players":"2-4명"},
+{"folder":"compare-tf","name":"맞나 틀리나","description":"식이 맞으면 ⭕문, 틀리면 ❌문으로 달려 들어가요","icon":"⚖️","color":"#7E57C2","playTime":"1분","category":"math","players":"1-4명"},
+{"folder":"times-quiz","name":"구구단","description":"곱셈 답이 적힌 문으로 달려 들어가요","icon":"✖️","color":"#FF7043","playTime":"1분","category":"math","players":"1-4명"},
+{"folder":"ox-quiz","name":"OX 퀴즈","description":"O판일까 X판일까? 틀린 판은 꺼져요!","icon":"❓","color":"#EC407A","playTime":"1~2분","category":"life","players":"2-4명"},
+{"folder":"running-sum","name":"달리는 덧셈","description":"기차가 싣고 가는 수를 계속 더해요! 지금까지 합은?","icon":"🚂","color":"#6D4C41","playTime":"1분","category":"math","players":"2-4명"},
+{"folder":"trash-sort","name":"분리수거","description":"쓰레기를 알맞은 분리수거함에 넣어요!","icon":"♻️","color":"#2E7D32","playTime":"1분","category":"life","players":"2-4명"},
+{"folder":"share-equal","name":"똑같이 나누기","description":"물건을 바구니에 똑같이 나누면 하나에 몇 개일까요? 나눗셈을 가장 먼저 풀어요!","icon":"🍪","color":"#EF6C00","playTime":"1~2분","category":"math","players":"2-4명"},
+{"folder":"shape-overlay","name":"겹쳐 보기","description":"투명한 두 그림판을 겹치면 색칠된 칸은? 합친 모양을 가장 먼저 골라요","icon":"🟪","color":"#7E57C2","playTime":"1분","category":"math","players":"2-4명"},
+{"folder":"clock-reading","name":"시계 읽기","description":"시계를 보고 맞는 시간을 터치!","icon":"🕐","color":"#78909C","playTime":"1분","category":"math","players":"2-4명"},
+{"folder":"money-count","name":"얼마일까?","description":"동전과 지폐를 계산해 금액을 가장 먼저 맞혀요! 돈 계산을 익히는 수학 게임","icon":"💰","color":"#F9A825","playTime":"1~2분","category":"math","players":"2-4명"},
+{"folder":"dice-sum","name":"주사위 합","description":"주사위 두 개의 눈을 더하면?","icon":"🎲","color":"#F9A825","playTime":"1분","category":"math","players":"2-4명"},
+{"folder":"ten-blocks","name":"십 묶음 세기","description":"십 묶음과 낱개를 보고 수가 얼마인지 가장 먼저 맞혀요!","icon":"🔟","color":"#26A69A","playTime":"1~2분","category":"math","players":"2-4명"}
+]

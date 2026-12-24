@@ -1,0 +1,9 @@
+{
+  "name": "구구단",
+  "description": "곱셈 답이 적힌 문으로 달려 들어가요",
+  "icon": "✖️",
+  "color": "#FF7043",
+  "playTime": "1분",
+  "category": "math",
+  "players": "1-4명"
+}

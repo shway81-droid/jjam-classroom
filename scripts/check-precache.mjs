@@ -19,7 +19,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
-import { SITES, HOME } from './sites.mjs';
+import { SITES, HOME, UPCOMING } from './sites.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ORIGIN = 'https://check.invalid';
@@ -96,7 +96,7 @@ async function inspect(folder) {
   return { got, installError: failed ? String(failed.reason?.message || failed.reason) : null };
 }
 
-const targets = [...SITES.map((s) => s.folder), HOME.folder];
+const targets = [...SITES.map((s) => s.folder), HOME.folder, ...UPCOMING.map((s) => s.folder)];   // 발행 전 사이트도 미리 본다
 const problems = [];
 for (const folder of targets) {
   const r = await inspect(folder);

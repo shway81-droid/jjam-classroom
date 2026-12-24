@@ -1,0 +1,9 @@
+{
+  "name": "맞나 틀리나",
+  "description": "식이 맞으면 ⭕문, 틀리면 ❌문으로 달려 들어가요",
+  "icon": "⚖️",
+  "color": "#7E57C2",
+  "playTime": "1분",
+  "category": "math",
+  "players": "1-4명"
+}

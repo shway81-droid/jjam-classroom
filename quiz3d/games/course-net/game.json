@@ -1,0 +1,13 @@
+{
+  "name": "각기둥과 원기둥의 전개도",
+  "description": "전개도를 접으면 어떤 도형이 되는지 맞혀요",
+  "icon": "✂️",
+  "color": "#00796B",
+  "playTime": "2~4분",
+  "category": "math",
+  "players": "2-4명",
+  "course": true,
+  "grade": ["6"],
+  "seconds": 20,
+  "how": "전개도를 접는다고 생각하고<br>알맞은 답을 먼저 눌러요!"
+}
