@@ -209,4 +209,20 @@ export const GUIDES: Record<string, Guide> = {
       { shot: "options", title: "학년·목표·멈춰도 되는 시간", sub: "처음이라면 '편하게 쓰기'로 사라짐을 꺼 두어도 돼요" },
     ],
   },
+
+  // 순서는 게임 편과 같다. 화면은 펭귄 빙판길(게임 편은 풍선 터트리기).
+  game3d: {
+    hook: ["늘 하던 미니게임도", "입체로 움직이면 더 신나요"],
+    steps: [
+      { shot: "home", title: "게임 고르기", sub: "종류 탭이나 검색으로도 찾을 수 있어요" },
+      { shot: "intro", title: "인원 고르고 [{btn}]", sub: "2~4명이 화면을 나눠 겨뤄요 · 2명 게임도 있어요" },
+      { shot: "play", title: "입체 화면에서 겨루기", sub: "펭귄을 밀어 물고기까지 — 화살표를 누르거나 빙판을 밀어요" },
+      { shot: "result", title: "결과 보고 [{btn}]", sub: "한 판 더 하거나 다른 게임으로 넘어가요" },
+    ],
+    tips: [
+      { shot: "other", title: "다른 게임도 모두 입체로", sub: "규칙과 점수는 짬짬이 게임과 같아서 바로 할 수 있어요" },
+      { shot: "roulette", title: "고르기 어려우면 룰렛", sub: "룰렛이 오늘의 게임을 골라 줘요" },
+      { shot: "student", title: "학생 뽑기", sub: "번호만으로 겨룰 학생을 뽑아요 · 이름은 적지 않아요" },
+    ],
+  },
 };

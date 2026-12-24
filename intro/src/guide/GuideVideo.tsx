@@ -43,7 +43,7 @@ function fill(text: string, key: string, sc: Scene): string {
 // 마무리 장면의 아이콘 줄과 'N 사이트를 한곳에서' — 모아보기(짬짬이.com)에 카드가 있는 곳만 센다.
 // 손으로 '여덟'이라 적어 두었더니 사진이 들어와(2026-12-01) 아이콘은 아홉인데 글은 여덟이 되었다.
 const ON_HOME = SITES.filter((x) => x.home !== false);
-const KO_NUM: Record<number, string> = { 6: "여섯", 7: "일곱", 8: "여덟", 9: "아홉", 10: "열", 11: "열한", 12: "열두", 13: "열세" };
+const KO_NUM: Record<number, string> = { 6: "여섯", 7: "일곱", 8: "여덟", 9: "아홉", 10: "열", 11: "열한", 12: "열두", 13: "열세", 14: "열네" };
 function homeCount(): string {
   const n = KO_NUM[ON_HOME.length];
   if (!n) throw new Error(`모아보기 사이트 수 ${ON_HOME.length} 를 우리말로 바꾸지 못했습니다 — KO_NUM 에 더하세요.`);
@@ -67,7 +67,7 @@ const Hook: React.FC<{ lines: [string, string]; s: Site }> = ({ lines, s }) => {
         style={{
           fontSize: 112,
           fontWeight: 900,
-          color: s.key === "game" || s.key === "video" ? s.color : C.accent,
+          color: s.key === "game" || s.key === "game3d" || s.key === "video" ? s.color : C.accent,
           letterSpacing: "-0.02em",
           ...enter(frame, 30, 20, 60),
           scale: interpolate(frame, [30, 50], [0.92, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
