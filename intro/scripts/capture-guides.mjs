@@ -147,6 +147,84 @@ const FLOWS = {
     await h.close();
   },
 
+  // 짬짬이 게임(3D): 고르기 → PLAY → 빙판 위 겨루기 → 결과 / 꿀팁: 다른 게임도 입체 · 룰렛 · 학생 뽑기
+  // 게임 편이 풍선이라 여기서는 펭귄 빙판길을 쓴다. 3D 가 안 열리면 2D 로 돌아가는 사이트라, 2D 가 찍히지 않게 먼저 확인한다.
+  async game3d(g) {
+    const p = await g.open('game3d/', { wait: 2000 });
+    await g.must(p, 'a.game-card', '게임 카드');
+    await g.shot(p, 'home', { target: 'a.game-card[data-name="펭귄 빙판길"]', click: true, wait: 2500 });
+    await g.must(p, '#introScreen.active', '게임 첫 화면');
+    if (!(await p.evaluate(() => document.body.classList.contains('ice3d')))) throw new Error('[game3d] 펭귄 빙판길이 3D 로 열리지 않았습니다(WebGL 확인).');
+    await g.shot(p, 'intro', { target: '#playBtn', click: true, wait: 400 });
+    await g.must(p, '#gameScreen.active', '게임 화면', 8000);
+    // 물고기까지 가장 짧은 길을 찾아 한 번 민다(0 = 왼쪽, 1 = 오른쪽)
+    await p.evaluate(() => {
+      /* global iceCurLevelDef, iceSlideTo, icePhase, iceMoving, icePenguinPos, iceRoundIdx */
+      const path = ({ row, col }) => {
+        const goal = iceCurLevelDef.fish, q = [[row, col, []]], seen = new Set([`${row},${col}`]);
+        while (q.length) {
+          const [r, c, way] = q.shift();
+          if (r === goal.row && c === goal.col) return way;
+          for (const [name, dr, dc] of [['up', -1, 0], ['down', 1, 0], ['left', 0, -1], ['right', 0, 1]]) {
+            const d = iceSlideTo(r, c, dr, dc), k = `${d.row},${d.col}`;
+            if (!seen.has(k)) { seen.add(k); q.push([d.row, d.col, [...way, name]]); }
+          }
+        }
+        return [];
+      };
+      window.guidePush = (i) => {
+        if (icePhase !== 'active' || iceMoving[i]) return;
+        const [next] = path(icePenguinPos[i]);
+        if (next) document.getElementById(`ice-${next}-${i}`).click();
+      };
+    });
+    // 둘째 판은 오른쪽이 이긴다. 셋째 판(바위가 많다)에서 둘 다 한 번씩 민 뒤에 겨루는 화면을 찍는다.
+    let shot = false;
+    for (let i = 0; i < 160; i++) {
+      if (await p.locator('#resultScreen.active').count()) break;
+      const [round, active] = await p.evaluate(() => [iceRoundIdx, icePhase === 'active']);
+      if (active && round === 2 && !shot) {
+        await p.waitForTimeout(600);
+        await p.evaluate(() => { window.guidePush(0); window.guidePush(1); });
+        await p.waitForTimeout(900);
+        await g.shot(p, 'play');
+        shot = true;
+      }
+      await p.evaluate((n) => window.guidePush(n), round === 1 ? 1 : 0);
+      await p.waitForTimeout(500);
+    }
+    if (!shot) throw new Error('[game3d] 셋째 판을 찍지 못했습니다.');
+    await g.must(p, '#resultScreen.active', '결과 화면', 45000);
+    await p.waitForTimeout(1500);
+    await g.shot(p, 'result', { target: '#retryBtn' });
+    await p.close();
+
+    // 다른 게임도 입체 — 뭉치 터트리기(네 명 판이 색이 많아 잘 보인다)
+    const o = await g.open('game3d/games/block-pop/', { wait: 2000 });
+    if (!(await o.evaluate(() => document.body.classList.contains('k3d')))) throw new Error('[game3d] 뭉치 터트리기가 3D 로 열리지 않았습니다(WebGL 확인).');
+    await (await g.must(o, '.player-btn[data-count="4"]', '[4명] 단추')).click();
+    await (await g.must(o, '#playBtn', '[PLAY] 단추')).click();
+    await g.must(o, '#gameScreen.active', '뭉치 터트리기 게임 화면', 8000);
+    await o.waitForTimeout(2500);
+    await g.shot(o, 'other');
+    await o.close();
+
+    const h = await g.open('game3d/', { wait: 2000 });
+    await (await g.must(h, '#rouletteCta', '룰렛 단추')).click();
+    await g.must(h, '#rouletteWindow.landed', '룰렛 멈춤', 8000);
+    await h.waitForTimeout(700);
+    await g.shot(h, 'roulette', { mark: '#rouletteStart' });
+    await (await g.must(h, '#rouletteClose', '룰렛 닫기')).click();
+    await h.waitForTimeout(500);
+    const confirm = h.locator('#totalConfirm');
+    if (await confirm.isVisible().catch(() => false)) await confirm.click();
+    await h.waitForTimeout(300);
+    await (await g.must(h, '#drawBtn', '학생 [뽑기!] 단추')).click();
+    await h.waitForTimeout(1800);
+    await g.shot(h, 'student', { mark: '#studentPanel' });
+    await h.close();
+  },
+
   // 짬짬이 퀴즈: 고르기 → 혼자(로봇)·PLAY → 문제 풀기 → 결과 / 꿀팁: 종류 탭 · 초성 검색
   async quiz(g) {
     const p = await g.open('quiz/');
@@ -728,7 +806,8 @@ const server = await startServer(0);
 const base = `http://127.0.0.1:${server.address().port}/`;
 const browser = await chromium.launch({
   ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}),
-  args: ['--autoplay-policy=no-user-gesture-required'],
+  // 맥에서는 그래픽 장치로 그린다 — 게임(3D)를 4K 로 찍을 때 소프트웨어로 그리면 몹시 느리다
+  args: ['--autoplay-policy=no-user-gesture-required', ...(process.platform === 'darwin' ? ['--use-angle=metal'] : [])],
 });
 
 const problems = [];
