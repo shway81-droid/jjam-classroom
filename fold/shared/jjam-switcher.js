@@ -14,7 +14,7 @@
      <div class="jjam-switch" data-site="game"></div>
      <script src="shared/jjam-switcher.js" defer></script>
 
-   data-site 는 "지금 있는 곳"이다(game | quiz | video | story | word | 1min | draw | picturebook | photo | dictation | fold | history | memory | writing).
+   data-site 는 "지금 있는 곳"이다(game | quiz | video | story | word | 1min | draw | picturebook | photo | dictation | fold | history | memory | writing | game3d).
    그 항목은 빠지고 SITES 의 나머지가 그려진 뒤, 맨 끝에 '전체 보기'(모아보기)가 붙는다.
 
    이 파일은 여섯 저장소에서 글자 하나까지 같아야 한다.
@@ -30,21 +30,19 @@
   // label — 화면에 보이는 이름. 폭을 맞추려고 띄어쓰기를 넣지 않았다.
   // go    — 화면 낭독기가 읽는 문장. 조사(으로/로)가 이름마다 달라 통째로 적는다.
   //
-  // 헤더에 거는 것은 **열셋**이다 — 게임·퀴즈·영상·이야기·낱말·사진·그리기·그림책·받아쓰기·종이접기·한국사·기억력·글쓰기.
+  // 헤더에 거는 것은 **열넷**이다 — 게임·게임(3D)·퀴즈·영상·이야기·낱말·사진·그리기·그림책·받아쓰기·종이접기·한국사·기억력·글쓰기.
   // 수업영상(1min, 옛 1분사회)은 발행은 계속하지만 2026-11-24 바로가기·모아보기 카드에서 뺐다(사용자 요청).
   // 수업영상 사이트 안에서는 여전히 나머지 아홉 + '전체 보기'가 보인다. 되살릴 때는 아래 한 벌을 SITES 에 다시 넣는다
   // (아이콘은 ART['1min'] 에 그대로 있다).
   //   { key: '1min',  label: '짬짬이수업영상', go: '짬짬이 수업영상으로 가기',
   //     url: 'https://shway81-droid.github.io/jjam-1min/' },
-  // (그리기는 2026-10-01, 그림책은 2026-11-14, 사진은 2026-12-01, 받아쓰기는 2026-12-07, 종이접기·한국사는 2026-12-12, 기억력은 2026-12-13, 글쓰기는 2026-12-23 에 더했다.) 쉼·스트레칭은 저장소는 있지만 아직 작업 중이라 넣지 않는다.
-  // (완성되면 여기에 한 벌씩 더하면 된다.)
-  //
-  // 나중에 쉼을 걸 때는 아래 한 벌만 되살리면 된다(아이콘은 ART.rest 에 그대로 있다).
-  //   { key: 'rest', label: '짬짬이쉼', go: '짬짬이 쉼으로 가기',
-  //     url: 'https://shway81-droid.github.io/jjam-rest/' }
+  // (그리기는 2026-10-01, 그림책은 2026-11-14, 사진은 2026-12-01, 받아쓰기는 2026-12-07, 종이접기·한국사는 2026-12-12, 기억력은 2026-12-13, 글쓰기는 2026-12-23, 게임(3D)는 2026-12-24 에 더했다.)
   var SITES = [
     { key: 'game',  label: '짬짬이게임',   go: '짬짬이 게임으로 가기',
       url: 'https://shway81-droid.github.io/jjam/' },
+    // 게임(3D)는 짝인 게임 바로 옆에 둔다(2026-12-24 사용자 결정)
+    { key: 'game3d', label: '짬짬이게임(3D)', go: '짬짬이 게임(3D)으로 가기',
+      url: 'https://shway81-droid.github.io/jjam-game3d/' },
     { key: 'quiz',  label: '짬짬이퀴즈',   go: '짬짬이 퀴즈로 가기',
       url: 'https://shway81-droid.github.io/jjam-quiz/' },
     { key: 'video', label: '짬짬이영상',   go: '짬짬이 영상으로 가기',
@@ -180,20 +178,21 @@
       '<path d="M23 72 H43" stroke="#6F4B00" stroke-width="5" stroke-linecap="round" opacity="0.3"/>' +
       '<path d="M50 84 L54 70 L78 46 L88 56 L64 80 Z" fill="#FFD34D" stroke="#3B2A05" stroke-width="3" stroke-linejoin="round"/>' +
       '<path d="M50 84 L54 70 L64 80 Z" fill="#3B2A05"/>' + BADGE,
+    // jjam-game3d 의 favicon.svg 와 같은 그림(2026-12-24) — 게임 로고에 3D 글자 판. 판이 배지보다 뒤에 그려진다.
+    game3d:
+      '<rect width="100" height="100" rx="24" fill="#FFB703"/>' +
+      '<circle cx="37" cy="46" r="27" fill="#152447"/>' +
+      '<path d="M30 33 L30 59 L52.5 46 Z" fill="#FFB703"/>' + BADGE +
+      '<rect x="34" y="55" width="59" height="37" rx="13" fill="#FFFFFF" stroke="#FFB703" stroke-width="4"/>' +
+      '<g transform="translate(44.3 62.2) scale(0.8)" fill="none" stroke="#E4572E" stroke-width="8.2" stroke-linecap="round" stroke-linejoin="round">' +
+      '<path d="M1 2 H17 L9 11.5 C15 11 19 14.5 19 19.5 C19 25 14.5 28 9.5 28 C5.5 28 2.5 26.5 0.5 23.5"/>' +
+      '<path d="M28 2 V28 H34 C42.5 28 47 22.5 47 15 C47 7.5 42.5 2 34 2 Z"/></g>',
     // 모아보기(짬짬이 교실) 로고 — home/favicon.svg 와 같은 그림. 흰 타일이라 네이비 헤더 위에서 구분된다.
     home:
       '<rect width="100" height="100" rx="24" fill="#FFFFFF"/>' +
       '<circle cx="50" cy="52" r="28" fill="none" stroke="#152447" stroke-width="9"/>' +
       '<path d="M50 35 V53 L62 61" fill="none" stroke="#FFB703" stroke-width="9" ' +
-      'stroke-linecap="round" stroke-linejoin="round"/>',
-    // rest 는 SITES 에 아직 없어서 지금은 그려지지 않는다. 링크를 거는 순간
-    // 바로 쓰도록 그림만 남겨 둔다 (jjam-rest 의 favicon.svg 와 같은 그림).
-    rest:
-      '<rect width="100" height="100" rx="24" fill="#0E7C86"/>' +
-      '<circle cx="44" cy="58" r="9" fill="#FFFFFF"/>' +
-      '<circle cx="44" cy="58" r="17.5" fill="none" stroke="#FFFFFF" stroke-width="6"/>' +
-      '<circle cx="44" cy="58" r="27" fill="none" stroke="#FFFFFF" stroke-width="6" ' +
-      'stroke-opacity="0.62"/>' + BADGE
+      'stroke-linecap="round" stroke-linejoin="round"/>'
   };
 
   var CSS = [
@@ -228,8 +227,9 @@
        영상(768~1024px)·1분사회(390px)의 제목과 버튼 글자가 세로로 눌려 있었다.
        모아보기에서 한 번 더 누르면 어디든 갈 수 있으니 여기서는 한 칸으로 줄인다(2026-10-01).
        2026-12-13 아이콘이 열둘이 되자 1101~1140px 에서 게임 부제가 두 줄로 눌리고 열려라 사진이 가로로 넘쳐 1100 → 1140 으로 올렸다.
-       2026-12-23 글쓰기를 더해 아이콘이 열셋이 되자 1141px 에서 게임 부제가 두 줄로 눌려 1140 → 1160 으로 올렸다. */
-    '@media (max-width:1160px){.jjam-switch-btn:not(.is-home),.jjam-switch-sep{display:none}}',
+       2026-12-23 글쓰기를 더해 아이콘이 열셋이 되자 1141px 에서 게임 부제가 두 줄로 눌려 1140 → 1160 으로 올렸다.
+       2026-12-24 게임(3D)를 더해 아이콘이 열넷이 되자 1200px 에서 게임 부제가 두 줄, 영상이 가로로 넘쳐 1160 → 1239 로 올렸다. */
+    '@media (max-width:1239px){.jjam-switch-btn:not(.is-home),.jjam-switch-sep{display:none}}',
     /* 중간 폭 — 아이콘은 두고 이름만 숨긴다(영상 960~1280px 에서 이름까지 두면 헤더가 눌렸다).
        '전체 보기'는 어느 폭에서나 이름을 단다 — 그림만으로는 무엇인지 모른다.
        2026-12-13 기억력을 더해 아이콘이 열둘이 되자, 이름까지 두면 1281px 에서 게임 부제가, 1599px 까지
