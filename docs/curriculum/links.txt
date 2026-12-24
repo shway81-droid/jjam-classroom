@@ -109,14 +109,51 @@
 6국05-06||s:mind|이야기를 내 삶과 이어 봅니다
 6국06-02|v:yt-r3IJah-uePU v:yt-UFpg9PIMtK4|v:yt-QLNewPMQcGc v:yt-0DsGfGfrFCk|가짜 뉴스를 가려내는 법을 다룹니다
 6국06-04||v:yt-Gi03F6crb8Q r:18 r:23|내 매체 사용을 돌아봅니다
-6수01-01||g:math-sign g:calc-maze|사칙연산을 차례로 씁니다. 계산 순서 규칙은 다루지 않습니다
+6수01-01|q:course-mixed-calc|g:math-sign g:calc-maze|괄호가 있는 식까지 순서에 맞게 계산합니다
+6수01-02|q:course-range||이상·이하·초과·미만을 수직선과 생활 문제로 묻습니다
 6수01-03|g:round-ten|g:near-tap|반올림하여 십의 자리까지 나타냅니다
-6수01-05||q:times-quiz|곱셈구구로 배수를 떠올립니다
+6수01-04|q:course-divisor||약수와 최대공약수를 구합니다
+6수01-05|q:course-divisor|q:times-quiz|배수와 최소공배수를 구합니다
+6수01-06|q:course-reduce||크기가 같은 분수, 약분과 통분을 묻습니다
+6수01-07|q:course-reduce||분모가 다른 분수의 크기를 비교합니다
+6수01-08|q:course-frac-add||분모가 다른 분수의 덧셈과 뺄셈을 합니다
+6수01-09|q:course-frac-mul||분수의 곱셈을 합니다
+6수01-10|q:course-frac-div||나눗셈의 몫을 분수로 나타냅니다
+6수01-11|q:course-frac-div||분수의 나눗셈을 합니다
+6수01-12|q:course-frac-decimal||분수와 소수를 바꾸고 크기를 비교합니다
+6수01-13|q:course-decimal-mul||소수의 곱셈을 합니다
+6수01-14|q:course-decimal-div||나눗셈의 몫을 소수로 나타냅니다
+6수01-15|q:course-decimal-div||소수의 나눗셈을 합니다
+6수02-01|q:course-relation||두 양 사이의 규칙을 찾아 식으로 나타냅니다
+6수02-02|q:course-ratio||두 양을 비로 나타냅니다
+6수02-03|q:course-ratio||비율을 분수와 백분율로 나타냅니다
+6수02-04|q:course-proportion||비례식의 성질로 빈칸을 구합니다
+6수02-05|q:course-proportion||주어진 양을 비에 맞게 나눕니다
+6수03-01|q:course-congruent||합동인 도형의 대응점·대응변·대응각을 묻습니다
 6수03-02|g:symmetry-find g:decalco q:fold-guess|g:mirror-match|접으면 겹치는 선대칭 무늬를 다룹니다. 점대칭은 없습니다
 6수03-04|q:dice-net||전개도에서 마주 보는 면을 찾습니다. 직접 그리지는 않습니다
-6수03-03||q:dice-net|정육면체의 마주 보는 면을 생각합니다
-6수03-13||g:area-compare|칸 수로 넓이를 비교합니다
+6수03-03|q:course-box|q:dice-net|면·모서리·꼭짓점의 수와 성질을 묻습니다
+6수03-05|q:course-solid||각기둥과 각뿔의 이름과 구성 요소를 묻습니다
+6수03-06|q:course-net||각기둥의 전개도를 살펴봅니다. 직접 그리지는 않습니다
+6수03-07|q:course-solid||원기둥·원뿔·구의 성질을 묻습니다
+6수03-08|q:course-net||원기둥의 전개도를 살펴봅니다. 직접 그리지는 않습니다
+6수03-09|q:course-cubes||쌓기나무의 개수를 구합니다
+6수03-10|q:course-cubes||위·앞·옆에서 본 모양을 찾습니다
+6수03-11|q:course-area||여러 도형의 둘레를 구합니다
+6수03-12|q:course-area||넓이 단위 사이의 관계를 묻습니다
+6수03-13|q:course-area|g:area-compare|직사각형과 정사각형의 넓이를 구합니다
+6수03-14|q:course-area||평행사변형·삼각형·사다리꼴·마름모의 넓이를 구합니다
+6수03-15|q:course-circle||원주율을 써서 원주와 지름을 구합니다
+6수03-16|q:course-circle||원주와 원의 넓이를 구합니다
+6수03-17|q:course-volume||직육면체와 정육면체의 겉넓이를 구합니다
+6수03-18|q:course-volume||부피 단위 사이의 관계를 묻습니다
+6수03-19|q:course-volume||직육면체와 정육면체의 부피를 구합니다
 6수04-01|g:average-quiz||여러 수의 평균을 구합니다
+6수04-02|q:course-ratio-graph||띠그래프와 원그래프를 읽습니다. 직접 그리지는 않습니다
+6수04-03||q:course-ratio-graph|그래프를 해석하는 연습입니다. 자료 모으기는 따로 합니다
+6수04-04|q:course-chance||가능성을 말로 나타냅니다
+6수04-05|q:course-chance||가능성을 0부터 1까지의 수로 나타냅니다
+6수04-06||q:course-chance|판단하기 전에 가능성을 어림하는 연습입니다
 2바01-01|v:yt-e9mTfT-jQFs v:yt-LtloTvikhc4|q:safety-quiz q:health-habit v:yt-k1PPLWq_X5k|학교에서 지킬 약속과 습관을 다룹니다
 2바01-02|v:yt-RhRev04BwKI|b:ugly-duckling s:mind|나를 소중히 여기게 합니다
 2바01-03|v:yt-E91YvKqyi1I v:yt-y61JaicTeLA|b:good-brothers b:fox-crane b:green-frog|가족과 친구를 배려하는 이야기입니다
@@ -204,11 +241,15 @@
 4도04-02|v:yt-Lumv-ioARP8|v:yt-saa3RwztcwQ v:yt-3TcfQ9Lg_wY q:eco-save-quiz|자연과 함께 사는 까닭을 다룹니다
 4사01-01||q:town-place r:40|주변 장소의 경험을 떠올립니다
 4사01-02||q:town-place q:building-quiz r:|우리 동네의 여러 장소를 떠올립니다
+4사02-01|v:yt-WS_HE0hiFyU||옛날과 오늘날처럼 시간을 나타내는 말을 다룹니다
+4사02-02|v:yt-JLBYao5iEd4||낫·가마솥·절구 같은 옛날 도구를 봅니다
+4사02-03|v:yt-g6p9_dztrcg||사진과 영상으로 지역의 변화를 알아봅니다
 4사03-01|v:yt-VXO9dcv_5NY v:yt-qXwA5gOrohY|v:yt-lYmGM6oeh4E v:yt-q2zCJu3fL4c|저출생·고령화로 달라진 모습을 다룹니다
 4사03-02|v:yt-Lyp4POxO8VI v:yt-MOclk6hvJsE|v:yt--iwIIy5YfQU v:yt-zASsZc2k4SM q:world-culture|문화 다양성과 존중을 다룹니다
 4사04-01|q:holiday-quiz v:yt-W_ul5WmvxMY|q:korea-culture v:yt-eyP04YoDU2E v:yt-j69ES2_TzJ8|명절과 옛 풍습을 묻습니다
 4사04-02||q:vehicle-quiz|여러 탈것의 이름을 익힙니다
 4사04-03||q:tech-device|오늘날의 통신 기기를 떠올립니다
+4사05-01|v:yt-j_Eiw0GIrxc||지도가 필요한 까닭과 지도의 요소를 다룹니다
 4사05-02||q:province-quiz q:korea-geo|우리나라의 도와 도시를 묻습니다
 4사06-01|q:heritage-quiz v:yt-veO_ZKrFS9g|v:yt-gIt9Miu4RB8 v:yt-zJ7nc8nGO5c p:국내랜드마크|문화유산을 묻습니다. 우리 지역 것은 따로 찾아야 합니다
 4사06-02||v:yt-Qmhy8zLjDfE q:korea-history|박물관에서 일하는 사람과 역사를 만납니다
@@ -219,28 +260,56 @@
 4사09-01||s:solve v:yt-fdWpQ-Ie7fg|문제를 찾고 해결 방법을 모읍니다
 4사09-02||q:local-specialty q:province-quiz p:국내랜드마크|지역의 특산물과 명소를 묻습니다
 4사10-01||q:landform-quiz|여러 자연환경을 묻습니다
-6과01-03||q:dino-quiz|옛 생물인 공룡을 떠올립니다
+4사10-02|v:yt-uk9iEVD2X3Y||도시의 특징과 사는 모습을 정리합니다
+6과01-01|q:course-strata||지층의 특징과 만들어지는 과정을 묻습니다
+6과01-02|q:course-strata||퇴적암의 종류와 알갱이 크기를 묻습니다
+6과01-03|q:course-strata|q:dino-quiz|화석이 만들어지는 과정과 화석으로 알 수 있는 것을 묻습니다
+6과02-01|q:course-light||물체를 보려면 빛이 필요함을 묻습니다
 6과02-02|v:yt-JADt1RVxKnA|q:science-quiz q:rainbow-quiz|빛의 굴절 실험을 봅니다. 직진·반사는 따로 다룹니다
-6과04-01||q:body-quiz|뼈·관절·근육을 묻는 문항이 있습니다
-6과04-02||q:body-quiz|몸속 기관을 묻는 문항이 조금 있습니다
-6과04-03||q:health-habit v:yt-39kwkWHEiEI v:yt-woD943kA5yc|건강을 지키는 생활 습관을 다룹니다
-6과05-02||q:science-quiz|소금물을 증발시키는 문항이 있습니다
-6과06-01||q:weather-quiz v:yt-lKdvPD31xZ0|여러 날씨 현상을 묻습니다
+6과02-03||q:course-light|거울과 렌즈의 쓰임을 묻습니다. 장치 만들기는 따로 합니다
+6과03-01|q:course-solution||용질의 종류와 물의 온도에 따른 용해를 묻습니다
+6과03-02|q:course-solution||용액의 진하기를 비교합니다
+6과03-03||q:course-solution|생활 속 용액을 떠올립니다
+6과04-01|q:course-body|q:body-quiz|뼈와 근육이 하는 일을 묻습니다
+6과04-02|q:course-body|q:body-quiz|소화·순환·호흡·배설 기관을 묻습니다
+6과04-03||q:course-body q:health-habit v:yt-39kwkWHEiEI v:yt-woD943kA5yc|우리 몸의 기관과 건강을 지키는 생활 습관을 다룹니다
+6과05-01|q:course-mixture||알갱이 크기와 섞이지 않는 성질로 나누는 방법을 묻습니다
+6과05-02|q:course-mixture|q:science-quiz|물에 녹여 거르고 증발시키는 방법을 묻습니다
+6과05-03||q:course-mixture|생활 속 혼합물의 분리를 떠올립니다
+6과06-01|q:course-weather|q:weather-quiz v:yt-lKdvPD31xZ0|기온·습도·바람 같은 기상 요소와 날씨를 묻습니다
 6과06-02|q:weather-quiz|q:water-state-quiz|이슬·구름 등 날씨 현상을 설명으로 맞힙니다
-6과06-03||v:yt-SOZ5bO5LGlM|기압을 실험으로 봅니다
+6과06-03|q:course-weather|v:yt-SOZ5bO5LGlM|고기압과 저기압의 날씨를 묻습니다
+6과07-01|q:course-heat||온도와 온도계 사용법을 묻습니다
+6과07-02|q:course-heat||온도가 다른 두 물체가 닿았을 때를 묻습니다
+6과07-03|q:course-heat||전도와 대류 등 열의 이동을 묻습니다
 6과07-04|v:yt-cvh-D_ScKgs||단열의 원리를 다룹니다
-6과08-02||q:eco-save-quiz|햇빛 발전을 묻는 문항이 있습니다
-6과08-03|q:eco-save-quiz|v:yt-KpC8LDpOb0Y q:trash-sort|에너지와 자원을 아끼는 방법을 묻습니다
+6과08-01|q:course-energy||자원의 종류와 유한함을 묻습니다
+6과08-02|q:course-energy|q:eco-save-quiz|재생 에너지의 종류를 묻습니다
+6과08-03|q:eco-save-quiz|q:course-energy v:yt-KpC8LDpOb0Y q:trash-sort|에너지와 자원을 아끼는 방법을 묻습니다
+6과09-01|q:course-acid-base||지시약의 색 변화로 용액을 나눕니다
+6과09-02|q:course-acid-base||산성·염기성 용액의 성질과 섞었을 때를 묻습니다
+6과09-03|q:course-acid-base||생활 속 산성·염기성 용액의 쓰임을 묻습니다
+6과09-04||q:course-acid-base|산성화를 이야기하기 전에 산과 염기를 되짚습니다
+6과10-01|q:course-speed||시간에 따라 위치가 바뀌는 운동을 묻습니다
+6과10-02|q:course-speed||이동 거리와 걸린 시간으로 속력을 구합니다
 6과10-03|v:yt-BLxy2jCrd8s|q:safety-quiz v:yt-6nDsvwT_UbQ|교통안전을 다룹니다
+6과11-01|q:course-cell||세포의 구조와 현미경 사용법을 묻습니다
 6과11-02|q:plant-part-quiz v:yt-OMeHtXVZ2Ac|q:science-quiz|뿌리·잎·꽃이 하는 일을 묻습니다
 6과11-03||q:plant-quiz|여러 식물의 특징을 떠올립니다
-6과12-02|q:space-quiz||낮과 밤이 생기는 까닭을 묻는 문항이 있습니다
-6과12-03||q:space-quiz|공전 기간을 묻는 문항이 있습니다
-6과13-02||q:ox-quiz|여름에 낮이 길다는 문항이 있습니다
-6과13-03||q:ox-quiz|자전축 기울기를 묻는 문항이 있습니다
-6과14-01||v:yt-62pEFdRRtFM v:yt-nhwfz9OQty0|물질이 달라지는 반응을 봅니다
-6과15-01|q:magnet-quiz|v:yt-vKnbFhtJFhs|전구에 불이 켜지는 조건을 묻습니다
-6과15-04|v:yt-jbilXH68f9E|q:magnet-quiz q:eco-save-quiz|전기를 안전하게 쓰는 방법을 다룹니다
+6과12-01|q:course-earth-move||하루 동안 태양과 별의 위치 변화를 묻습니다
+6과12-02|q:space-quiz|q:course-earth-move|지구의 자전과 낮과 밤이 생기는 까닭을 묻습니다
+6과12-03|q:course-earth-move|q:space-quiz|지구의 공전과 계절별 별자리를 묻습니다
+6과13-01|q:course-season||태양 고도와 그림자 길이, 기온의 관계를 묻습니다
+6과13-02|q:course-season|q:ox-quiz|계절에 따른 남중 고도와 낮의 길이를 묻습니다
+6과13-03|q:course-season|q:ox-quiz|자전축이 기울어진 채 공전함을 묻습니다
+6과14-01|q:course-fire|v:yt-62pEFdRRtFM v:yt-nhwfz9OQty0|물질의 성질이 달라지는 변화를 가립니다
+6과14-02|q:course-fire||연소의 조건과 나타나는 현상을 묻습니다
+6과14-03|q:course-fire||연소 전과 후에 달라진 물질을 묻습니다
+6과14-04||q:course-fire|환경 피해를 이야기하기 전에 연소로 생기는 물질을 되짚습니다
+6과15-01|q:magnet-quiz|q:course-electric v:yt-vKnbFhtJFhs|전구에 불이 켜지는 조건을 묻습니다
+6과15-02|q:course-electric||전지의 직렬연결을 묻습니다
+6과15-03|q:course-electric||전자석의 성질과 쓰임을 묻습니다
+6과15-04|v:yt-jbilXH68f9E|q:course-electric q:magnet-quiz q:eco-save-quiz|전기를 안전하게 쓰는 방법을 다룹니다
 6과16-01||v:yt-sjnecocHHxU v:yt-2-YeHsLqeQk|과학이 바꿀 미래를 이야기합니다
 6과16-02|v:yt-1VLBQ5mIxGw v:yt-kCR8AFoffCI|v:yt-WNNpQWwmTqM v:yt-Tb5kJbZitWg v:yt-lKdvPD31xZ0 w:person:과학자|과학과 관련된 직업을 소개합니다
 6도01-01||r:day r:60|하루와 앞으로의 나를 돌아봅니다
@@ -273,11 +342,14 @@
 6사08-01|v:yt-kCS5xByL4X8 v:yt-XpDYpczAjOM|v:yt-9buXdLnft1Q v:yt-uWL7alF8wuw v:yt-BKjAbGsZUfM|선거의 뜻과 과정을 다룹니다
 6사08-02||v:yt-qpA3F6JRJEI|국회가 하는 일을 다룹니다. 행정부와 법원은 없습니다
 6사08-03|v:yt-r3IJah-uePU v:yt-0DsGfGfrFCk|v:yt-Gi03F6crb8Q v:yt-tJLgLKHz0sA v:yt-UFpg9PIMtK4|미디어를 비판적으로 보는 법을 다룹니다
+6사09-01|v:yt-7tYbL41eMz0||세계 지도와 지구본의 특성을 견줍니다
 6사09-02|q:continent-quiz|q:flag-quiz q:capital-quiz q:world-quiz w:choseong:나라|대륙과 그 안의 나라를 묻습니다. 대양은 따로 다룹니다
 6사10-01||q:landform-quiz p:세계랜드마크 v:yt-RssqT1eRG3I|세계의 지형과 사는 모습을 만납니다
 6사10-02||q:world-culture q:food-country|기후에 따른 옷과 음식을 떠올립니다
 6사11-01|v:yt-LC53J7HrPl0|v:yt-u3C5-ExIxvk v:yt-UHmk3yal1dU v:yt-8fQ0g5_guJs|근로자의 권리를 다룹니다. 가계와 기업은 따로 다룹니다
+6사11-02|v:yt-jl0eaAIAKvw||경제 성장 과정을 정리합니다. 문제의 해결 방안은 따로 이야기합니다
 6사11-03||v:yt-vndB8jhDfYI|나라 사이의 돈 바꾸기를 다룹니다
+6사12-01|v:yt-u8d3EEU8a5E||인구가 많은 곳과 적은 곳을 까닭과 함께 다룹니다
 6사12-02|v:yt-vZBHlSycT8k|v:yt-da2XMm-BPNc v:yt-hflwUbGsGWw v:yt-kP8dNrlOXsM|지구촌의 문제와 해결 노력을 다룹니다
 4미01-01||q:sense-quiz r:senses|여러 감각을 떠올립니다
 4미01-02||D: r:senses|대상을 그림과 글로 나타냅니다
@@ -294,41 +366,117 @@
 4영01-10||q:greeting-quiz q:world-culture|여러 나라의 인사와 문화를 만납니다
 6영01-03||q:english-word|기초 단어의 뜻을 복습합니다
 6영01-10||q:greeting-quiz q:world-culture|여러 나라의 인사와 문화를 만납니다
+4음01-01|v:yt-C_gCH31TCFE||리코더 연주법을 배웁니다
+4음01-02||v:yt-NPWQORFA_hE|셈여림표를 익힙니다. 노래나 연주에 살려 보는 활동은 따로 합니다
+4음01-03|v:yt-YngEwZdg9rk||노래에 맞추어 컵으로 리듬을 칩니다
+4음01-04||v:yt-YI8yaXlANRw|주방 도구로 박자를 칩니다
 4음02-01|g:pitch-compare||음의 높고 낮음을 듣고 구별합니다
 4음02-02||q:instrument-quiz p:악기|악기의 종류를 구별합니다
+4음02-03|v:yt-RWSpEC3uDiM||음악을 듣고 어울리는 동물을 맞힙니다
+4음02-04||v:yt-NuyRA_XgdR0|생활 속 여러 소리를 듣습니다
 4음02-05||v:yt-PMHN8vr_66M v:yt-EIo67z1tE5M|사물놀이와 풍물놀이를 만납니다
+4음03-01||v:yt-yziTvlcSNpg|즉흥 연주를 다룬 영상입니다. 표현은 이어서 직접 해 봅니다
+4음03-02||v:yt-MNUt177nb6E|노래의 리듬과 가락을 바꾸어 부릅니다. 악보로 나타내기는 따로 합니다
+4음03-03|v:yt-a1Ajv6S78PA||송메이커로 짧은 곡을 만듭니다
 4음03-04||q:what-sound|주변의 소리를 흉내 냅니다
+6음01-01|v:yt-wTQHpqG63UU||단소의 바른 운지법을 익힙니다
+6음01-02||v:yt-bJhOxX0kFQ4|장구의 기초와 장단을 배웁니다. 발표하고 돌아보기는 따로 합니다
+6음01-03||v:yt-csfeXNws680|주요 3화음을 알아봅니다. 함께 소리 내기는 따로 합니다
+6음01-04||v:yt-V4hEda-QEv0|칼림바 연주를 준비할 악보와 반주입니다
 6음02-01||g:pitch-compare q:instrument-quiz p:악기|음높이와 악기를 구별합니다
+6음02-02|v:yt-NxzfP7gsg-s||여러 나라의 악기를 소개합니다
+6음02-03|v:yt--EeOwtQ3V3U||판소리가 어떤 음악인지 알려 줍니다
+6음02-04||v:yt-EIiBibv-Btk|어린이 국악 연주를 감상합니다
 6음02-05|v:yt-PMHN8vr_66M|v:yt-Lzoj_Z7uGII v:yt-EIo67z1tE5M|사물놀이로 국악을 만납니다
+6음03-01||v:yt-xgKy1gCugKY|몸으로 빗소리를 표현합니다
+6음03-02||v:yt-McDSIoDXv7A|악보를 읽는 데 필요한 계이름과 음자리표를 익힙니다
+6음03-03||v:yt-vy1nGI_jJcg|노래가 만들어지는 과정을 봅니다
+6음03-04||v:yt-wSZP6i58DvA|이야기를 음악으로 표현한 수업의 모습입니다
+4체01-01|v:yt-wxibJ-Htpw8||건강 체력의 뜻과 중요성을 다룹니다
+4체01-02|v:yt-vNoYq5hf3gI||교실에서 따라 하는 체력 운동입니다
 4체01-03||q:health-habit|건강 습관을 묻습니다
 4체01-04|q:health-habit|v:yt-Xa84i8KqdDs v:yt-J-sO5JhmXW4|건강을 위한 생활 습관을 묻습니다
+4체01-05||v:yt-O-wkFkqEWm8|안전한 활동을 위한 준비 운동입니다. 운동 계획은 따로 세웁니다
+4체01-06|v:yt-NUN7Sk-OUdM||건강한 생활 습관을 알려 줍니다
 4체02-01||w:choseong:운동 w:gesture:운동 v:yt-huZtmbB4zUs|여러 운동 종목을 떠올립니다
+4체02-02|v:yt-3v3Ytex2TqI||움직임 기술을 이동·비이동·조작으로 나눕니다
+4체02-03|v:yt-whfncAhyn5w||달리기의 호흡·자세·속도를 다룹니다
+4체02-04|v:yt-Wlag9tVwj7Y||이동하며 공을 다루는 드리블 게임입니다
+4체02-05|v:yt-c_06VIs2-Bk||매트 운동 구르기의 시범을 봅니다
 4체02-06||v:yt-lRJrXDtANU4 v:yt-Q9h0OTCFiwQ v:yt-5EeXG2g-c7c|뉴스포츠 방법을 봅니다
+4체02-07|v:yt-nJU8EZYz_A4||생존 수영의 누워 뜨기를 배웁니다
+4체02-08||v:yt-SNC04hlGt6Y|줄넘기 기본 동작에 하나씩 도전합니다
 4체02-09|v:yt-ug1pOh2vLlA|v:yt-YDxSG9nQYkM|규칙과 최선을 다하는 태도를 다룹니다
+4체02-10|v:yt-8GwCv1SCxZk||체육 시간의 안전 수칙을 알려 줍니다
+4체03-01|v:yt-ubM30masiRw||몸으로 나타내는 움직임 언어를 배웁니다
+4체03-02|v:yt-zhtso8JvDjQ||제자리에서 하는 비이동 움직임을 알아봅니다
 4체03-03||w:gesture:동물 w:gesture:자연|동물과 자연을 몸으로 흉내 냅니다
 4체03-04||w:gesture|생각을 몸짓으로 나타냅니다
+4체03-05|v:yt-z7YBV5ueV94||리듬에 맞추어 움직입니다
+4체03-06|v:yt-AJcrxNzOt2Q||줄·천·공·훌라후프로 표현합니다
+4체03-07||v:yt-QKJ8okoP-oU|어린이 무용 활동의 모습을 봅니다
 6체01-01||v:yt-88LvWoSdjJo v:yt-nltQYZ-aQZw|따라 하는 체력 운동입니다
+6체01-02||v:yt-eTOMW-kYeYQ|체력을 재는 PAPS를 소개합니다. 실제 측정은 따로 합니다
+6체01-03||v:yt-QWH0Febtpbw|키 성장과 뛰기 운동의 관계를 다룬 방송입니다
 6체01-04||q:safety-quiz q:health-habit v:yt-6nDsvwT_UbQ|생활 속 위험과 예방을 묻습니다
+6체01-05||v:yt-ZzZNhpNcaHQ|타바타 운동을 따라 합니다. 꾸준히 이어 갈 계획은 따로 세웁니다
+6체01-06|v:yt-FWcolm4WPVg||사춘기의 변화와 건강하게 보내는 법을 다룹니다
+6체02-01|v:yt-MiHlSzPiFZU||기계 체조의 종목을 소개합니다
+6체02-02|v:yt-lQgK4evV6SY||뒤구르기와 옆돌기를 배웁니다
+6체02-03|v:yt-qql8hqVrllg||이어달리기의 경기 방법과 규칙을 다룹니다
+6체02-04|v:yt-CpcH6_LUY30||필드형 경쟁의 뜻을 발야구로 알아봅니다
 6체02-05||v:yt-v_Qt83bM4ik v:yt-EXPOHpnN34A v:yt-f6dIckXZsmg|뉴스포츠의 기본 기능을 봅니다
 6체02-06||v:yt-v_Qt83bM4ik v:yt-EXPOHpnN34A v:yt-lRJrXDtANU4|뉴스포츠의 활동 방법을 봅니다
+6체02-07||v:yt-npZ0q5AJtUY|클라이밍을 소개합니다. 다른 생태형 스포츠는 따로 찾아봅니다
+6체02-08||v:yt-3QjW-Dp6618|인라인을 처음 타는 기초 동작을 봅니다
+6체02-09|v:yt-QpojzY7ZBCk||숲에서 하는 오리엔티어링을 체험합니다
 6체02-10|v:yt-ug1pOh2vLlA v:yt-YDxSG9nQYkM||상대를 인정하는 스포츠맨십을 다룹니다
 6체02-11||v:yt-YDxSG9nQYkM v:yt-ctQ3sOYgKGA|팀원과 협력하고 배려하는 모습을 봅니다
+6체02-12|v:yt-JTTpnh4_S2E||운동하며 쓰레기를 줍는 줍깅을 소개합니다
+6체03-01||v:yt-Jd4Fg5THlo0|우리나라 민속춤을 알아봅니다. 다른 표현 유형은 따로 다룹니다
+6체03-02|v:yt-FfWEnOqH9Ts||음악 줄넘기의 기본 스텝을 따라 합니다
+6체03-03||v:yt-rpAtI0mwBpE|음악 줄넘기 공연을 감상합니다. 구성과 발표는 직접 합니다
+6체03-04|v:yt-tbXUSP89R1g||탈춤의 기본 동작을 익힙니다
+6체03-05||v:yt-zjg757sy8k8|강강술래를 감상합니다. 구성과 발표는 직접 합니다
+6체03-06|v:yt-AWG-HnNfSM4||힙합의 기본 스텝을 배웁니다
+6체03-07||v:yt-vfGpwkM1Z3w|현대 무용을 만납니다. 구성과 발표는 직접 합니다
+6체03-08||v:yt-KvUGzlCiunM|여러 나라의 민속춤을 만납니다
+6실01-01|v:yt-mbUKPreGzNs||발달의 특징과 개인차를 다룹니다
 6실01-02||q:health-habit v:yt-Xa84i8KqdDs|올바른 생활 습관을 묻습니다
 6실01-03||v:yt-u79kd-WDxlM v:yt-mk8K-tm5X9k q:family-quiz|가족끼리 이해하는 모습을 봅니다
 6실01-04|v:yt-C9p0aqbi1BQ v:yt-39kwkWHEiEI|v:yt-yZ-Rsgo7zVw v:yt-KAKC1NdjzxA|균형 잡힌 식사를 다룹니다
 6실01-05||q:clothing-quiz|옷의 종류를 떠올립니다
+6실01-06|v:yt-JVc3j73TF90||가족이 함께 나누는 가정일을 다룹니다
 6실01-07||v:yt-HJHOeuLRlHY q:job-do v:yt-2-YeHsLqeQk v:yt-mZmAvbc8vrI v:yt-C7nRUXOKBIY|직업과 진로 탐색을 다룹니다
 6실02-01|v:yt-UpIzD23wLNg|v:yt-K2driDfBWeY v:yt-mj-CqRevG3o q:economy-quiz|용돈과 합리적 소비를 다룹니다
+6실02-02|v:yt-McdB3w2ZTSM||정리 정돈하고 보관하는 방법을 알려 줍니다
 6실02-03|q:trash-sort q:eco-save-quiz|v:yt-hFnEnUdlr0w v:yt-Y9epTHqF_Zs|재활용과 자원 아끼기를 묻습니다
+6실02-04||v:yt-2sNppZ1e-sI|친환경 농산물이 급식이 되는 과정을 봅니다. 맛보기는 따로 합니다
+6실02-05|v:yt-DWl96Odt-5k||밥과 빵으로 한 그릇 음식을 만드는 실습을 봅니다
 6실02-06||q:korean-food q:manner-quiz|우리 음식과 예절을 묻습니다
+6실02-07|v:yt-3hd4oJaAnq4||옷과 생활 소품이 만들어지는 과정을 다룹니다
+6실02-08|v:yt-8nnDwwfHqWI||손바느질로 주머니를 만듭니다
+6실02-09|v:yt-hd9usOc8_JI||세 가지 단추를 다는 방법을 보여 줍니다
 6실02-10|q:trash-sort|v:yt-yYQCHZbrgB4|쓰레기를 나누어 버리는 법을 묻습니다. 청소는 따로 다룹니다
 6실02-11||q:eco-save-quiz v:yt-KpC8LDpOb0Y|생태 지향적인 생활 방법을 묻습니다
 6실03-01|v:yt-sjnecocHHxU|q:tool-quiz r:12|세상을 바꾼 발명을 다룹니다
 6실03-02|v:yt-iAT1cl-JxFM|v:yt-3tgGGFrIu-A|발명 기법을 알려 줍니다
 6실03-03||v:yt-PtGLuX225V0 v:yt-N8Ck_ZqlZWw|저작권을 다룹니다. 특허는 없습니다
 6실03-04||q:vehicle-quiz w:choseong:탈것|여러 수송 수단을 떠올립니다
+6실03-05||v:yt-CgsD48sidUQ|친환경 자동차를 다룹니다. 시제품 만들기는 따로 합니다
+6실04-01||v:yt-w2gKngumxao|제로 에너지 건축물을 소개합니다. 구조물 만들기는 따로 합니다
+6실04-02|v:yt-CtzIhZArfbA||발표 자료 만드는 방법을 알려 줍니다
 6실04-03||v:yt-TD--XVJNiRk v:yt-IxM43x04Uz8|사이버 예절과 개인정보를 다룹니다
 6실04-04||v:yt-MdW3R-TG8mU|로봇을 만드는 학생을 만납니다
+6실04-05|v:yt-vY6gFwJNoo0||생활 속 로봇의 종류와 쓰임을 봅니다
+6실04-06|v:yt-OjiLfXAMoTE||센서를 단 자동차 로봇을 다룹니다
+6실04-07||v:yt-hTrB25qslGw|식물을 쓰임에 따라 나눕니다. 동물과 생명 기술은 따로 다룹니다
+6실04-08|v:yt-BEaQGrSdUEc||동물을 돌보고 기르는 방법을 다룹니다
+6실04-09|v:yt-1PLMz_jmIgE||친환경 농업이 지구에 도움이 되는 까닭을 다룹니다
+6실04-10|v:yt-0I6p_cHqI9o||학교 텃밭을 가꾸는 방법을 배웁니다
 6실04-11||v:yt-TAFCq7i4JSg v:yt-ybXckMoXTq8|농업의 가치를 다룹니다
+6실05-01|v:yt-bARLa_4dSN4||문제를 푸는 순서인 알고리즘을 설명합니다
 6실05-02||v:yt-i25Gj_yAV7I g:direction-relay|명령을 순서대로 전하는 놀이입니다
+6실05-03|v:yt-iWFCMz1T4fw||엔트리로 나이 계산 프로그램을 만듭니다
+6실05-04|v:yt-SnmiPBOyC8c||데이터의 유형과 표현을 다룹니다
 6실05-05|v:yt-0aDyDvNdkjY v:yt-7s3c5ODXCVQ|v:yt-71BMf_yPF4M v:yt-Udkc6rkH_CQ v:yt-NbLVcMmxSw0|인공지능의 원리와 영향을 다룹니다
