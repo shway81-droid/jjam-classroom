@@ -227,4 +227,19 @@ export const GUIDES: Record<string, Guide> = {
       { shot: "student", title: "학생 뽑기", sub: "번호만으로 겨룰 학생을 뽑아요 · 이름은 적지 않아요" },
     ],
   },
+  quiz3d: {
+    hook: ["전개도를 접으면 어떤 모양일까?", "말로 설명하기 어려웠다면"],
+    steps: [
+      { shot: "home", title: "퀴즈 고르기", sub: "그림을 보고 골라요 · 교과 퀴즈에는 학년도 적혀 있어요" },
+      { shot: "intro", title: "인원 고르고 [{btn}]", sub: "2~4명이 화면을 나눠 함께 풀어요" },
+      { shot: "play", title: "입체 도형 보고 먼저 누르기", sub: "가장 먼저 맞힌 사람이 점수를 얻어요" },
+      { shot: "reveal", title: "정답은 움직여서 보여 줘요", sub: "전개도가 접히는 모습을 보고 까닭도 함께 읽어요" },
+      { shot: "result", title: "결과 보고 [{btn}]", sub: "한 판 더 하거나 다른 퀴즈로 넘어가요" },
+    ],
+    tips: [
+      { shot: "other", title: "달리면서 푸는 퀴즈도", sub: "식이 맞으면 ⭕문, 틀리면 ❌문으로 달려 들어가요" },
+      { shot: "roulette", title: "고르기 어려우면 룰렛", sub: "위쪽의 [{btn}] 단추를 눌러요" },
+      { shot: "picked", title: "골라 준 퀴즈 바로 시작", sub: "마음에 안 들면 [다시 돌리기]로 또 골라요" },
+    ],
+  },
 };
