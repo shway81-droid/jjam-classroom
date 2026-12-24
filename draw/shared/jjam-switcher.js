@@ -14,7 +14,7 @@
      <div class="jjam-switch" data-site="game"></div>
      <script src="shared/jjam-switcher.js" defer></script>
 
-   data-site 는 "지금 있는 곳"이다(game | quiz | video | story | word | 1min | draw | picturebook | photo | dictation | fold | history | memory | writing | game3d).
+   data-site 는 "지금 있는 곳"이다(game | quiz | video | story | word | 1min | draw | picturebook | photo | dictation | fold | history | memory | writing | game3d | quiz3d).
    그 항목은 빠지고 SITES 의 나머지가 그려진 뒤, 맨 끝에 '전체 보기'(모아보기)가 붙는다.
 
    이 파일은 여섯 저장소에서 글자 하나까지 같아야 한다.
@@ -30,13 +30,13 @@
   // label — 화면에 보이는 이름. 폭을 맞추려고 띄어쓰기를 넣지 않았다.
   // go    — 화면 낭독기가 읽는 문장. 조사(으로/로)가 이름마다 달라 통째로 적는다.
   //
-  // 헤더에 거는 것은 **열넷**이다 — 게임·게임(3D)·퀴즈·영상·이야기·낱말·사진·그리기·그림책·받아쓰기·종이접기·한국사·기억력·글쓰기.
+  // 헤더에 거는 것은 **열다섯**이다 — 게임·게임(3D)·퀴즈·퀴즈(3D)·영상·이야기·낱말·사진·그리기·그림책·받아쓰기·종이접기·한국사·기억력·글쓰기.
   // 수업영상(1min, 옛 1분사회)은 발행은 계속하지만 2026-11-24 바로가기·모아보기 카드에서 뺐다(사용자 요청).
   // 수업영상 사이트 안에서는 여전히 나머지 아홉 + '전체 보기'가 보인다. 되살릴 때는 아래 한 벌을 SITES 에 다시 넣는다
   // (아이콘은 ART['1min'] 에 그대로 있다).
   //   { key: '1min',  label: '짬짬이수업영상', go: '짬짬이 수업영상으로 가기',
   //     url: 'https://shway81-droid.github.io/jjam-1min/' },
-  // (그리기는 2026-10-01, 그림책은 2026-11-14, 사진은 2026-12-01, 받아쓰기는 2026-12-07, 종이접기·한국사는 2026-12-12, 기억력은 2026-12-13, 글쓰기는 2026-12-23, 게임(3D)는 2026-12-24 에 더했다.)
+  // (그리기는 2026-10-01, 그림책은 2026-11-14, 사진은 2026-12-01, 받아쓰기는 2026-12-07, 종이접기·한국사는 2026-12-12, 기억력은 2026-12-13, 글쓰기는 2026-12-23, 게임(3D)는 2026-12-24, 퀴즈(3D)는 2026-12-25 에 더했다.)
   var SITES = [
     { key: 'game',  label: '짬짬이게임',   go: '짬짬이 게임으로 가기',
       url: 'https://shway81-droid.github.io/jjam/' },
@@ -45,6 +45,9 @@
       url: 'https://shway81-droid.github.io/jjam-game3d/' },
     { key: 'quiz',  label: '짬짬이퀴즈',   go: '짬짬이 퀴즈로 가기',
       url: 'https://shway81-droid.github.io/jjam-quiz/' },
+    // 퀴즈(3D)도 짝인 퀴즈 바로 옆에 둔다(2026-12-25 사용자 결정)
+    { key: 'quiz3d', label: '짬짬이퀴즈(3D)', go: '짬짬이 퀴즈(3D)로 가기',
+      url: 'https://shway81-droid.github.io/jjam-quiz3d/' },
     { key: 'video', label: '짬짬이영상',   go: '짬짬이 영상으로 가기',
       url: 'https://shway81-droid.github.io/jjam-video/' },
     { key: 'story', label: '짬짬이이야기', go: '짬짬이 이야기로 가기',
@@ -187,6 +190,15 @@
       '<g transform="translate(44.3 62.2) scale(0.8)" fill="none" stroke="#E4572E" stroke-width="8.2" stroke-linecap="round" stroke-linejoin="round">' +
       '<path d="M1 2 H17 L9 11.5 C15 11 19 14.5 19 19.5 C19 25 14.5 28 9.5 28 C5.5 28 2.5 26.5 0.5 23.5"/>' +
       '<path d="M28 2 V28 H34 C42.5 28 47 22.5 47 15 C47 7.5 42.5 2 34 2 Z"/></g>',
+    // jjam-quiz3d 의 favicon.svg 와 같은 그림(2026-12-25) — 퀴즈 로고에 3D 글자 판.
+    quiz3d:
+      '<rect width="100" height="100" rx="24" fill="#12A57C"/>' +
+      '<circle cx="37" cy="46" r="27" fill="#FFFFFF"/>' +
+      '<path d="M26.4 34.4 A7.6 7.6 0 1 1 34 42 L34 44" fill="none" stroke="#12A57C" stroke-width="5.8" stroke-linecap="round"/>' +
+      '<circle cx="34" cy="52" r="3.5" fill="#12A57C"/>' +
+      BADGE +
+      '<rect x="34" y="55" width="59" height="37" rx="13" fill="#FFFFFF" stroke="#12A57C" stroke-width="4"/>' +
+      '<g transform="translate(44.3 62.2) scale(0.8)" fill="none" stroke="#E4572E" stroke-width="8.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 2 H17 L9 11.5 C15 11 19 14.5 19 19.5 C19 25 14.5 28 9.5 28 C5.5 28 2.5 26.5 0.5 23.5"/><path d="M28 2 V28 H34 C42.5 28 47 22.5 47 15 C47 7.5 42.5 2 34 2 Z"/></g>',
     // 모아보기(짬짬이 교실) 로고 — home/favicon.svg 와 같은 그림. 흰 타일이라 네이비 헤더 위에서 구분된다.
     home:
       '<rect width="100" height="100" rx="24" fill="#FFFFFF"/>' +
@@ -233,9 +245,11 @@
     /* 중간 폭 — 아이콘은 두고 이름만 숨긴다(영상 960~1280px 에서 이름까지 두면 헤더가 눌렸다).
        '전체 보기'는 어느 폭에서나 이름을 단다 — 그림만으로는 무엇인지 모른다.
        2026-12-13 기억력을 더해 아이콘이 열둘이 되자, 이름까지 두면 1281px 에서 게임 부제가, 1599px 까지
-       이야기·그리기 부제가(헤더 폭이 묶여 있다) 두 줄로 눌려 1280 → 1599 로 올렸다. 마우스를 올리면 이름 풍선이 뜬다. */
-    '@media (max-width:1599px){.jjam-switch-btn:not(.is-home) span{display:none}',
-    '.jjam-switch-btn:not(.is-home){padding:6px}}'
+       이야기·그리기 부제가(헤더 폭이 묶여 있다) 두 줄로 눌려 1280 → 1599 로 올렸다. 마우스를 올리면 이름 풍선이 뜬다.
+       2026-12-25 퀴즈(3D)를 더해 아이콘이 열다섯이 되자 1600px 에서 종이접기·글쓰기가 눌리거나 넘쳐 1599 → 1699 로 올리고,
+       1240·1281px 에서 게임 부제가 두 줄로 눌려 이 폭에서는 아이콘을 34 → 32px 로 줄였다. */
+    '@media (max-width:1699px){.jjam-switch-btn:not(.is-home) span{display:none}',
+    '.jjam-switch-btn:not(.is-home){padding:6px}.jjam-switch-btn:not(.is-home) svg{width:32px;height:32px}}'
   ].join('');
 
   function injectStyle() {
