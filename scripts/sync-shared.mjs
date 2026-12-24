@@ -33,9 +33,9 @@ const CHECK = process.argv.includes('--check');
 const SOURCE = 'game';
 // dictation(받아쓰기)은 2026-12-03 발행, 2026-12-07 바로가기에도 걸었다.
 // memory(짬짬이 기억력)는 2026-12-13 발행 — 바로가기 목록에는 아직 없지만(2단계) 같은 웹폰트·바로가기 파일을 쓴다.
-const TARGETS = ['quiz', 'video', 'story', 'word', '1min', 'draw', 'home', 'picturebook', 'photo', 'dictation', 'memory', 'fold', 'history', 'writing'];
+const TARGETS = ['quiz', 'video', 'story', 'word', '1min', 'draw', 'home', 'picturebook', 'photo', 'dictation', 'memory', 'fold', 'history', 'writing', 'game3d'];
 
-// 열다섯 폴더(사이트 열넷 + 모아보기 home — game 과 TARGETS 열넷, writing 은 2026-12-23 발행)에서 동일해야 하는 파일 (폴더 기준 상대경로).
+// 열여섯 폴더(사이트 열넷 + 모아보기 home + 아직 발행 전인 game3d)에서 동일해야 하는 파일 (폴더 기준 상대경로).
 // picturebook/(짬짬이 그림책)은 2026-11-14 부터 발행 중이고, 같은 웹폰트와 바로가기를 쓴다.
 // 여기 없는 파일은 사이트마다 다른 것이 정상 — index.html·sw.js·데이터가 그렇다.
 // game/shared/style.css 와 game/shared/engine.js 는 게임 전용이라 들어가지 않는다.
