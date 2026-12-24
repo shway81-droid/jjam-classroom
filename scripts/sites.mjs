@@ -51,8 +51,8 @@ export const SITES = [
   { folder: 'writing',     repo: 'jjam-writing',     name: '글쓰기',   cache: 'jjam-writing-',      listed: true },
   // 2026-12-24 발행. 같은 날 모아보기 카드·공유 카드·바로가기·깨워 두기.
   { folder: 'game3d',      repo: 'jjam-game3d',      name: '게임(3D)', cache: 'jjam-game3d-',       listed: true },
-  // 2026-12-25 발행. 같은 날 모아보기 카드·공유 카드. 바로가기·깨워 두기는 다음 PR.
-  { folder: 'quiz3d',      repo: 'jjam-quiz3d',      name: '퀴즈(3D)', cache: 'jjam-quiz3d-',       listed: true, switcher: false, keepalive: false },
+  // 2026-12-25 발행. 같은 날 모아보기 카드·공유 카드·바로가기·깨워 두기.
+  { folder: 'quiz3d',      repo: 'jjam-quiz3d',      name: '퀴즈(3D)', cache: 'jjam-quiz3d-',       listed: true },
 ];
 
 // 모아보기는 사이트 폴더와 따로 간다 — 이 저장소가 짬짬이.com 으로 직접 발행한다(home.yml).
