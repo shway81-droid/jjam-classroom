@@ -127,7 +127,7 @@ cd intro && npm run render:guides
 | 사이트 | 올린 영상 |
 | --- | --- |
 | 게임 | https://youtu.be/6Cc38dfHg-8 |
-| 게임(3D) | https://youtu.be/B7sB0-0x7oU |
+| 게임(3D) | https://youtu.be/DwjUems3FMc |
 | 퀴즈 | https://youtu.be/eZVwsBZGYNs |
 | 낱말 | https://youtu.be/maU-2chMDkA |
 | 사진 | https://youtu.be/Wtn71GWWbYE |
