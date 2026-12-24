@@ -221,7 +221,8 @@ export const GUIDES: Record<string, Guide> = {
     ],
     tips: [
       { shot: "other", title: "다른 게임도 모두 입체로", sub: "규칙과 점수는 짬짬이 게임과 같아서 바로 할 수 있어요" },
-      { shot: "roulette", title: "고르기 어려우면 룰렛", sub: "룰렛이 오늘의 게임을 골라 줘요" },
+      { shot: "roulette", title: "고르기 어려우면 룰렛", sub: "위쪽의 [{btn}] 단추를 눌러요" },
+      { shot: "picked", title: "골라 준 게임 바로 시작", sub: "마음에 안 들면 [다시 돌리기]로 또 골라요" },
       { shot: "student", title: "학생 뽑기", sub: "번호만으로 겨룰 학생을 뽑아요 · 이름은 적지 않아요" },
     ],
   },
