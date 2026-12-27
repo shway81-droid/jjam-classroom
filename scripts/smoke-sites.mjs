@@ -33,7 +33,7 @@ const MIN_TEXT = 20;           // 이보다 글자가 적으면 빈 화면으로
 
 const pick = process.argv.slice(2);
 const targets = [...SITES.map((s) => ({ folder: s.folder, name: s.name })), { folder: HOME.folder, name: HOME.name },
-  { folder: HOME.folder, name: '성취기준으로 찾기', page: 'standards.html' }]
+  { folder: HOME.folder, name: '수업 주제로 찾기', page: 'standards.html' }]
   .filter((t) => !pick.length || pick.includes(t.folder));
 if (!targets.length) {
   console.error(`✗ 고른 폴더가 명부에 없습니다: ${pick.join(' ')}`);
