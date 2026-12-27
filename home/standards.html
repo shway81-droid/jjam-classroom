@@ -3,17 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>성취기준으로 찾기 — 짬짬이 교실</title>
-<meta name="description" content="초등 성취기준을 고르면 그 수업에 맞는 짬짬이 활동을 바로 열 수 있습니다.">
+<title>수업 주제로 찾기 — 짬짬이 교실</title>
+<meta name="description" content="학년과 과목, 수업 주제를 고르면 초등 성취기준에 맞는 짬짬이 활동을 바로 열 수 있습니다.">
 <meta name="theme-color" content="#0E6573">
-<!-- 첫 화면에 단추를 달기 전까지는 검색에 나오지 않게 한다(2026-12-23). 단추를 다는 PR 에서 이 줄을 지우고 sitemap.xml 에 더한다. -->
-<meta name="robots" content="noindex">
+<link rel="canonical" href="https://xn--hu5b58ba.com/standards.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/PretendardVariable.subset.woff2" as="font" type="font/woff2" crossorigin>
 <!-- 카드 그림: Tabler Icons (MIT License, Copyright (c) 2020-2024 Paweł Kuna) https://tabler.io/icons -->
 <style>
-/* 성취기준으로 찾기(2026-12-23) — 설계 docs/superpowers/specs/2026-12-23-standards-finder-design.md
+/* 수업 주제로 찾기(2026-12-23, 옛 이름 성취기준으로 찾기 — 2026-12-28 사용자 결정으로 바꿈) — 설계 docs/superpowers/specs/2026-12-23-standards-finder-design.md
    자료 data/standards.json 은 생성물이다. 연결은 docs/curriculum/links.txt, 주제 이름은 topics.txt 를 고치고 build.mjs 를 돌린다.
    한 화면에 하나씩 고른다: 학년 → 과목 → 짧은 주제 단추. 단계마다 되돌아가기가 있다(사용자 결정: 한꺼번에 보이면 복잡하다). 긴 성취기준 문장은 단추를 누른 뒤에만 보인다(사용자 결정: 문장 목록은 복잡하다). */
 @font-face {
@@ -130,11 +129,11 @@ h2 svg { width: .95em; height: .95em; fill: none; stroke: #fff; stroke-width: 2;
 </head>
 <body>
 <header class="hero"><div class="wrap">
-  <div class="top"><a class="back" href="./">← 짬짬이 교실</a><h1>성취기준으로 찾기</h1></div>
+  <div class="top"><a class="back" href="./">← 짬짬이 교실</a><h1>수업 주제로 찾기</h1></div>
   <div id="nav"></div>
 </div></header>
 <main class="wrap">
-  <div class="find"><input id="find" type="search" autocomplete="off" enterkeyhint="search" placeholder="낱말로 바로 찾기 (예: 분수, 독도)" aria-label="낱말로 성취기준 찾기"></div>
+  <div class="find"><input id="find" type="search" autocomplete="off" enterkeyhint="search" placeholder="낱말로 바로 찾기 (예: 분수, 독도)" aria-label="낱말로 수업 주제 찾기"></div>
   <div id="list"><p class="card empty" style="margin-top:22px">불러오는 중입니다</p></div>
   <p class="src">성취기준은 교육부 고시 제2022-33호(2022 개정 교육과정)이며, 공개 자료 greatsong/k-curriculum-2022(CC BY 4.0)를 옮겼습니다.</p>
 </main>
@@ -255,9 +254,9 @@ h2 svg { width: .95em; height: .95em; fill: none; stroke: #fff; stroke-width: 2;
     document.body.classList.toggle('first', !query && !at.g);
     if (query) {   // 낱말로 찾기 — 어느 단계에서든 전 학년에서 찾는다
       head('<button type="button" class="step" id="clear">← 찾기 그만두기</button>', '‘' + query + '’ 찾기');
-      topics(search(query), function (n) { return n ? '이 낱말에 맞는 활동은 아직 없어요.' : '찾는 낱말이 든 성취기준이 없어요. 더 짧은 낱말로 찾아 보세요.'; });
+      topics(search(query), function (n) { return n ? '이 낱말에 맞는 활동은 아직 없어요.' : '찾는 낱말이 든 수업 주제가 없어요. 더 짧은 낱말로 찾아 보세요.'; });
     } else if (!at.g) {   // 1. 학년
-      head('', '성취기준으로 찾기');
+      head('', '수업 주제로 찾기');
       $('list').innerHTML = recents() + '<div class="sub"><h3>학년을 골라 주세요</h3></div><div class="cards g">' + GRADES.map(function (g, i) {
         return '<a class="pc" href="#' + g + '" aria-label="' + gradeName(g) + '">' + pic(g.replace('-', '~'), GRADE[i], svg(GROW[i])) + '</a>';
       }).join('') + '</div>';
@@ -322,7 +321,7 @@ h2 svg { width: .95em; height: .95em; fill: none; stroke: #fff; stroke-width: 2;
     query = $('find').value.trim();
     draw();
   }).catch(function () {
-    head('', '성취기준을 불러오지 못했어요');
+    head('', '수업 주제를 불러오지 못했어요');
     $('list').innerHTML = '<p class="card empty">인터넷에 연결한 뒤 새로 고침해 주세요.</p>';
   });
 })();
