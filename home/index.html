@@ -154,15 +154,12 @@ p { margin: 0; }
   .soon .time { border-top: 0; padding-top: 0; margin: 0 0 0 auto; }
 }
 
-/* 수업 주제로 찾기(2026-12-28) — 사이트가 아니라 찾는 길이라 색을 달리한다. 어느 폭에서나 맨 앞(왼쪽 위) — 사용자 결정.
+/* 수업 주제로 찾기(2026-12-28) — 바탕은 다른 카드와 같다(노란 바탕은 너무 튀어 뺐다 — 사용자 결정).
+   그림과 단추 색은 글자색에서 가져와 어두운 화면에서도 보인다. 어느 폭에서나 맨 앞(왼쪽 위) — 사용자 결정.
    2열·1열에서는 맨 위 한 줄을 다 쓴다. class 값이 'card finder' 라 사이트 카드 세기에 잡히지 않는다. */
-.card.finder { background: var(--highlight); color: #152447; }
-.finder .line { color: #152447; }
-.finder .tile { width: 72px; height: 72px; border-radius: 22%; background: #152447; color: #FFFFFF; display: grid; place-items: center; }
+.finder .tile { width: 72px; height: 72px; border-radius: 22%; background: var(--ink); color: var(--paper); display: grid; place-items: center; }
 .finder .tile svg { width: 58%; height: 58%; }
-.finder .time { border-top-color: rgba(21, 36, 71, .25); }
-.finder .min { background: rgba(255, 255, 255, .6); color: #152447; }
-.finder .go { font-size: 14px; font-weight: 800; background: #152447; color: #FFFFFF; padding: 5px 14px; border-radius: 999px; white-space: nowrap; }
+.finder .go { font-size: 14px; font-weight: 800; background: var(--ink); color: var(--paper); padding: 5px 14px; border-radius: 999px; white-space: nowrap; }
 @media (max-width: 1040px) {
   .card.finder { grid-column: 1 / -1; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 16px; row-gap: 2px; align-items: center; }
   .finder .tile { width: 56px; height: 56px; grid-row: 1 / 3; }
