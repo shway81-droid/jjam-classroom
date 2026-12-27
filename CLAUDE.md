@@ -426,7 +426,7 @@ PNG 를 굽는 데는 크로미움이 필요하다(`cd game && npm ci`). `--chec
 ## 수업 주제로 찾기 (`home/standards.html`, 2026-12-24)
 
 모아보기에 딸린 한 쪽이다. 주소 `https://짬짬이.com/standards.html`. 학년 → 과목 → 주제를 고르거나 낱말로 찾아 활동을 바로 연다.
-옛 이름은 '성취기준으로 찾기'였다. **2026-12-28 첫 화면에 카드를 달고 이름을 바꿨다**(사용자 결정). 카드는 `class="card finder"` 라 사이트 카드 수(열다섯)에 세지 않는다 — 넓은 화면은 8열의 마지막 칸, 1040px 이하는 맨 위. 사이트를 하나 더하면 이 칸이 셋째 줄로 밀리니 배치부터 정한다. 같은 날 `noindex` 를 지우고 `sitemap.xml` 에 더했다.
+옛 이름은 '성취기준으로 찾기'였다. **2026-12-28 첫 화면에 카드를 달고 이름을 바꿨다**(사용자 결정). 카드는 `class="card finder"` 라 사이트 카드 수(열다섯)에 세지 않는다 — 어느 폭에서나 맨 앞(왼쪽 위)이고, 1040px 이하는 맨 위 한 줄을 다 쓴다. 8열 2줄이 꽉 찼으니 사이트를 하나 더하면 셋째 줄이 생긴다 — 배치부터 정한다. 같은 날 `noindex` 를 지우고 `sitemap.xml` 에 더했다.
 
 - `home/data/standards.json` 은 **생성물이다. 손으로 고치지 마라.** `docs/curriculum/` 의 아래 파일을 고치고 `node docs/curriculum/build.mjs` 를 돌린다(`--check` 는 `home.yml` 이 돌린다 — 없어진 게임·영상을 가리키면 멈춘다).
   - `links.txt` 성취기준과 활동의 연결 · `topics.txt` 주제 이름과 그림 · `grades.txt` 3~6학년을 학년별로 나눈 근거 · `icons.json` 카드 그림(Tabler Icons, MIT) · `standards.json` 고시 원문.
