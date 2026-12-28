@@ -9,7 +9,7 @@
     "gen:icons": "node scripts/gen-icons.mjs",
     "verify": "node scripts/verify-all.js",
     "verify:browser": "node scripts/browser-verify.js",
-    "test": "node --test scripts/sw.test.mjs scripts/sw-cache.test.mjs scripts/course.test.mjs scripts/dice-net.test.mjs scripts/figures.test.mjs scripts/launcher.test.mjs && node scripts/gen-metadata.js --check && node scripts/gen-course.mjs --check && node scripts/check-font-coverage.mjs && node scripts/verify-all.js"
+    "test": "node --test scripts/sw.test.mjs scripts/sw-cache.test.mjs scripts/course.test.mjs scripts/dice-net.test.mjs scripts/figures.test.mjs scripts/launcher.test.mjs scripts/pick-quiz.test.mjs && node scripts/gen-metadata.js --check && node scripts/gen-course.mjs --check && node scripts/check-font-coverage.mjs && node scripts/verify-all.js"
   },
   "license": "MIT",
   "devDependencies": {

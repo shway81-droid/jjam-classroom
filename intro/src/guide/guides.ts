@@ -237,7 +237,7 @@ export const GUIDES: Record<string, Guide> = {
       { shot: "result", title: "결과 보고 [{btn}]", sub: "한 판 더 하거나 다른 퀴즈로 넘어가요" },
     ],
     tips: [
-      { shot: "other", title: "달리면서 푸는 퀴즈도", sub: "식이 맞으면 ⭕문, 틀리면 ❌문으로 달려 들어가요" },
+      { shot: "other", title: "저울이 답을 보여 주는 퀴즈도", sub: "식이 맞는지 ⭕❌로 고르면 양팔저울이 기울어요" },
       { shot: "roulette", title: "고르기 어려우면 룰렛", sub: "위쪽의 [{btn}] 단추를 눌러요" },
       { shot: "picked", title: "골라 준 퀴즈 바로 시작", sub: "마음에 안 들면 [다시 돌리기]로 또 골라요" },
     ],
