@@ -87,19 +87,27 @@
 2즐04-02|상상 놀이|ghost-2
 2즐04-04|기억에 남는 일|photo
 4과01-01|밀기와 당기기|hand-move
+4과01-02|수평 잡기|scale
+4과01-03|저울|scale-outline
+4과01-04|지레와 빗면|tools
 4과02-01|동물 분류|dog
 4과02-02|동물과 환경|fish
+4과02-03|동물 모방 발명|bulb
 4과03-01|식물 분류|plant
 4과03-02|식물과 환경|cactus
+4과03-03|식물 모방 발명|leaf
 4과04-01|동물의 한살이|egg-cracked
 4과04-02|식물이 자라는 조건|seedling
 4과04-03|여러 가지 한살이|butterfly
 4과05-01|물질의 성질|hammer
 4과05-02|고체·액체·기체|flask
+4과05-03|물질로 물건 설계|tools
 4과06-01|육지와 바다|mountain
 4과06-02|바닷물과 바닷가|ripple
+4과06-03|갯벌 보전|fish-bone
 4과07-01|소리와 떨림|volume
 4과07-02|소리의 세기와 높낮이|wave-sine
+4과07-03|소리의 전달과 소음|headphones
 4과08-01|감염병|virus
 4과08-02|감염 과정|transfer
 4과08-03|감염병 예방|face-mask
@@ -109,14 +117,20 @@
 4과10-02|물의 상태 변화|droplets
 4과11-01|강과 지형|sailboat
 4과11-02|화산|volcano
+4과11-03|화강암과 현무암|mountain
 4과11-04|화산·지진 대처|alert-triangle
 4과12-01|균류·세균|mushroom
 4과12-02|균류·세균과 생활|microscope
+4과12-03|작은 생물의 이용|flask
 4과13-01|달|moon
 4과13-02|태양계|planet
 4과13-03|별자리|stars
+4과14-01|생물과 환경|leaf
+4과14-02|먹이 관계|link
 4과14-03|생태계 보전|tree
+4과15-01|기체의 무게|weight
 4과15-02|기체의 부피|balloon
+4과15-03|기체의 쓰임새|wind
 4과16-01|기후변화|temperature-sun
 4과16-02|기후변화의 영향|ripple
 4과16-03|기후변화 대응|world-heart
@@ -127,6 +141,7 @@
 4국01-06|토의|messages
 4국02-02|중심 생각|focus-2
 4국02-03|예측하며 읽기|crystal-ball
+4국02-04|사실과 의견|checks
 4국02-05|믿을 만한 출처|shield-check
 4국03-01|문단 쓰기|article
 4국03-03|의견 쓰기|bulb
@@ -142,6 +157,7 @@
 4국05-03|작품 소개|thumb-up
 4국05-04|감각적 표현|sparkles
 4국05-05|작품 즐기기|book
+4국06-01|알맞은 자료 찾기|search
 4국06-03|매체 예절|device-mobile-message
 4도01-01|내 감정|mood-heart
 4도01-02|정직|checks
@@ -187,19 +203,36 @@
 4사10-02|도시의 생활|road
 4수01-01|큰 수|number-9
 4수01-02|큰 수 크기 비교|math-greater
+4수01-03|세 자리 수 덧셈·뺄셈|plus-minus
 4수01-04|곱셈|x
 4수01-05|나눗셈의 뜻|cookie
 4수01-06|나눗셈|divide
+4수01-07|두 자리 수로 나누기|divide
+4수01-08|어림셈|calculator
 4수01-09|분수|pizza
 4수01-10|진분수·가분수·대분수|chart-pie
 4수01-11|분수 크기 비교|percentage-25
+4수01-12|소수 한 자리 수|number-1
+4수01-13|소수 두·세 자리 수|zoom-in
+4수01-14|소수 크기 비교|math-greater
+4수01-15|분수 덧셈·뺄셈|chart-pie
+4수01-16|소수 덧셈·뺄셈|plus-minus
 4수02-01|규칙 찾기|repeat
+4수02-02|계산식의 규칙|abacus
 4수02-03|등호와 식|equal
+4수03-01|직선·선분·반직선|ruler-2
 4수03-02|예각과 둔각|angle
+4수03-03|수직과 평행|road
 4수03-04|밀기·뒤집기·돌리기|rotate-rectangle
 4수03-05|점의 이동|arrow-move-right
+4수03-06|원|cookie
+4수03-07|원 그리기|compass
+4수03-08|이등변·정삼각형|triangles
+4수03-09|직각·예각·둔각삼각형|angle
+4수03-10|여러 가지 사각형|square
 4수03-11|다각형|hexagon
 4수03-12|모양 채우기|puzzle
+4수03-13|초 단위 시각|clock
 4수03-14|시간 계산|stopwatch
 4수03-15|mm와 km|road
 4수03-16|길이 단위 바꾸기|ruler-measure
@@ -208,9 +241,23 @@
 4수03-19|들이 계산|bottle
 4수03-20|g과 kg|weight
 4수03-21|무게 단위 바꾸기|scale
+4수03-22|1t|tractor
+4수03-23|무게 계산|weight
+4수03-24|각도 재기|angle
+4수03-25|각의 합|triangle-square-circle
+4수04-01|그림·막대그래프|chart-bar
+4수04-02|꺾은선그래프|trending-up
+4수04-03|알맞은 그래프|clipboard-list
+4영01-02|대문자와 소문자|abc
 4영01-04|소리 내어 읽기|abc
 4영01-05|낱말 뜻|vocabulary
 4영01-10|문화 이야기|world
+4영02-02|알파벳 쓰기|pencil
+4영02-03|낱말 쓰기|spaces
+4영02-04|그림 보고 말하기|photo
+4영02-05|소개하기|users
+4영02-06|부탁하기|hand-finger
+4영02-07|기분 말하기|mood-smile
 4음01-01|바른 연주법|music
 4음01-02|셈여림 살리기|volume
 4음01-03|음악 놀이|hand-finger
@@ -302,16 +349,22 @@
 6국01-02|주장 평가|scale
 6국01-06|토의|messages
 6국01-07|토론|gavel
+6국02-01|글의 짜임과 요약|article
 6국02-02|추론하며 읽기|crystal-ball
 6국02-03|글 평가하기|clipboard-check
 6국03-02|주장하는 글|speakerphone
 6국03-03|감상문|heart
 6국03-06|글 나누기|share
+6국04-02|표준어와 방언|map-2
 6국04-03|관용 표현|quote
 6국04-04|문장 성분|puzzle
+6국04-05|시간 표현|hourglass
 6국04-06|고쳐 쓰기|eraser
+6국05-02|비유하는 표현|sparkles
+6국05-03|인물·사건·배경|masks-theater
 6국05-05|경험을 작품으로|feather
 6국05-06|작품과 내 삶|user-circle
+6국06-01|매체 자료 찾기|search
 6국06-02|뉴스 믿을 만한가|news
 6국06-04|매체 이용 돌아보기|device-mobile
 6도01-01|자주적인 삶|compass
@@ -440,7 +493,16 @@
 6실05-04|데이터|grid-dots
 6실05-05|인공지능|ai
 6영01-03|낱말 뜻|vocabulary
+6영01-04|글에서 정보 찾기|zoom-check
+6영01-05|글의 중심 내용|focus-2
+6영01-06|일의 순서|list-numbers
 6영01-10|문화 이야기|world
+6영02-02|문장 쓰기|puzzle
+6영02-03|대문자와 문장 부호|quote
+6영02-04|사람 소개하기|user-circle
+6영02-05|위치와 길 설명|map-pin
+6영02-06|감정·경험·계획|calendar
+6영02-07|글 읽고 답하기|book
 6음01-01|바른 주법|music
 6음01-02|연주 발표|microphone-2
 6음01-03|소리의 어울림|users-group
