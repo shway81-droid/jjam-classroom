@@ -823,6 +823,75 @@ const FLOWS = {
     await g.shot(p, 'done', { mark: '#file-btn' });
     await p.close();
   },
+
+  // 수업 주제로 찾기(home/standards.html): 학년 → 과목 → 주제 → 딱 맞는 활동 → 그 활동이 열린 화면
+  // 꿀팁: 낱말로 찾기 · 최근에 찾은 낱말. 본보기는 5학년 수학 '직육면체'.
+  // 활동 칸은 발행 주소(https://shway81-droid.github.io/jjam-…/)로 걸려 있어 저장소의 같은 폴더로 바꿔 연다.
+  // 사이트가 아니라 모아보기 <symbol> 아이콘이 없다 — 찾기 칸의 그림(.finder .tile)을 480px 로 다시 그려
+  // public/shots/icon-standards.png 로 찍는다(영상의 이름·마무리 장면이 쓴다).
+  async standards(g) {
+    const p = await g.open('home/standards.html');
+    const grade = '#list a.pc[href="#5"]';
+    await g.must(p, grade, '학년 카드');
+    await g.shot(p, 'grade', { target: grade, click: true });
+    const subject = '#list a.pc:has-text("수학")';
+    await g.must(p, subject, '과목 카드');
+    await g.shot(p, 'subject', { target: subject, click: true });
+    const topic = '#list button.chip:has-text("직육면체")';
+    await g.must(p, topic, '주제 카드');
+    await g.shot(p, 'topic', { target: topic, click: true });
+    const act = '#list .card.detail .box.fit a.act';
+    await g.must(p, act, '딱 맞아요 활동');
+    await p.waitForTimeout(500);
+    await g.shot(p, 'fit', { target: act });
+    const href = await p.locator(act).first().getAttribute('href');
+    await p.close();
+
+    const DIR = {
+      jjam: 'game', 'jjam-game3d': 'game3d', 'jjam-quiz': 'quiz', 'jjam-quiz3d': 'quiz3d', 'jjam-word': 'word',
+      'jjam-photo': 'photo', 'jjam-story': 'story', 'jjam-video': 'video', 'jjam-draw': 'draw', 'jjam-picturebook': 'picturebook',
+      'jjam-dictation': 'dictation', 'jjam-fold': 'fold', 'jjam-history': 'history', 'jjam-memory': 'memory', 'jjam-writing': 'writing',
+    };
+    const m = href?.match(/^https:\/\/shway81-droid\.github\.io\/([^/]+)\/(.*)$/);
+    if (!m || !DIR[m[1]]) throw new Error(`[standards] 활동 주소를 저장소 폴더로 바꾸지 못했습니다: ${href}`);
+    const q = await g.open(`${DIR[m[1]]}/${m[2]}`, { wait: 1800 });
+    await g.shot(q, 'open', { target: '#playBtn' });
+    await q.close();
+
+    const s = await g.open('home/standards.html');
+    await s.locator('#find').fill('독도');
+    await s.waitForTimeout(900);
+    await g.shot(s, 'search', { mark: '#list .cards' });
+    await (await g.must(s, 'button:has-text("찾기 그만두기")', '찾기 그만두기')).click();
+    await s.waitForTimeout(700);
+    await g.shot(s, 'recent', { mark: '#list .words' });
+    await s.close();
+
+    const h = await g.open('home/');
+    const ok = await h.evaluate((size) => {
+      const tile = document.querySelector('.card.finder .tile');
+      if (!tile) return false;
+      const cs = getComputedStyle(tile);
+      document.documentElement.style.background = 'transparent';
+      document.body.style.background = 'transparent';
+      for (const el of document.body.children) el.style.visibility = 'hidden';
+      const box = document.createElement('div');
+      box.style.cssText = `position:fixed;left:0;top:0;width:${size}px;height:${size}px;z-index:9999;visibility:visible;border-radius:22%;background:${cs.backgroundColor};color:${cs.color};display:grid;place-items:center`;
+      box.innerHTML = tile.innerHTML;
+      const svg = box.querySelector('svg');
+      svg.removeAttribute('width');
+      svg.removeAttribute('height');
+      svg.style.width = '58%';
+      svg.style.height = '58%';
+      document.body.appendChild(box);
+      return true;
+    }, 480);
+    if (!ok) throw new Error('[standards] 모아보기에서 찾기 칸 그림(.card.finder .tile)을 찾지 못했습니다.');
+    mkdirSync(join(PUB, 'shots'), { recursive: true });
+    await h.screenshot({ path: join(PUB, 'shots', 'icon-standards.png'), clip: { x: 0, y: 0, width: 480, height: 480 }, omitBackground: true });
+    console.log('  · shots/icon-standards.png');
+    await h.close();
+  },
 };
 
 // 한글 글 → 두벌식 키 자리(Shift+… 포함). 겹모음·겹받침은 두 번 누른다. 문장부호는 판정에서 빠지므로 건너뛴다.

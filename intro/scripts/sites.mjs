@@ -76,8 +76,32 @@ try {
       home: false,
     });
   }
-  if (sites.length !== 16) {
-    throw new Error(`열여섯 사이트가 나와야 하는데 ${sites.length}개입니다(모아보기 + 앞선 sites.json 의 수업영상).`);
+  // 2026-12-28 '수업 주제로 찾기'(home/standards.html). 사이트가 아니라 모아보기 맨 앞의 찾기 칸이라
+  // <div class="card finder"> 이고(위 정규식에 잡히지 않는다) 개수 칸도 없다. 1분 사용법 영상에만 나오므로
+  // home:false 로 넣고(마무리 장면의 사이트 수에 세지 않는다), 수업 주제 수는 데이터에서 센다.
+  const finder = html.match(/<div class="card finder">\s*<a class="card-link" href="([^"]+)"[^>]*><\/a>([\s\S]*?)<div class="card-foot">/);
+  if (!finder) throw new Error('모아보기에서 수업 주제로 찾기 칸(<div class="card finder">)을 찾지 못했습니다.');
+  const fpick = (re, what) => {
+    const g = finder[2].match(re);
+    if (!g) throw new Error(`수업 주제로 찾기 칸에서 ${what} 를 찾지 못했습니다.`);
+    return g[1].trim();
+  };
+  const std = JSON.parse(readFileSync(join(REPO, 'home', 'data', 'standards.json'), 'utf8'));
+  const topics = std.rows.filter((r) => r[8]).length; // 주제 이름이 있는 성취기준 = 화면에 카드로 나오는 수업 주제
+  const old = sites.findIndex((x) => x.key === 'standards');
+  if (old >= 0) sites.splice(old, 1); // 앞선 sites.json 에서 이어 온 것은 버리고 새로 읽는다
+  sites.push({
+    key: 'standards',
+    url: 'https://xn--hu5b58ba.com/standards.html',
+    name: fpick(/<h3>([^<]+)<\/h3>/, '이름'),
+    line: fpick(/<p class="line">([^<]+)<\/p>/, '한 줄 소개'),
+    min: fpick(/<span class="min">([^<]+)<\/span>/, '학년'),
+    amt: `수업 주제 ${topics.toLocaleString('en-US')}`,
+    home: false,
+  });
+
+  if (sites.length !== 17) {
+    throw new Error(`열일곱이 나와야 하는데 ${sites.length}개입니다(모아보기 열다섯 + 수업영상 + 수업 주제로 찾기).`);
   }
 
   writeFileSync(OUT, JSON.stringify(sites, null, 2) + '\n');
