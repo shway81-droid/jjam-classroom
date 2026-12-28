@@ -160,7 +160,7 @@ p { margin: 0; }
 .finder .tile { width: 72px; height: 72px; border-radius: 22%; background: var(--ink); color: var(--paper); display: grid; place-items: center; }
 .finder .tile svg { width: 58%; height: 58%; }
 .finder .go { font-size: 14px; font-weight: 800; background: var(--ink); color: var(--paper); padding: 5px 14px; border-radius: 999px; white-space: nowrap; }
-/* 1분 사용법 단추(2026-12-28)는 다른 카드와 같은 모양으로 '찾아보기' 앞에 둔다. 칸이 좁으면 두 줄로 내려간다. */
+/* 1분 사용법 단추(2026-12-28)는 다른 카드처럼 카드 맨 끝('찾아보기' 다음)에 둔다. 칸이 좁으면 두 줄로 내려간다. */
 .finder .card-foot { flex-wrap: wrap; gap: 6px 8px; }
 @media (max-width: 1040px) {
   .card.finder { grid-column: 1 / -1; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 16px; row-gap: 2px; align-items: center; }
@@ -269,8 +269,8 @@ p { margin: 0; }
       <p class="line">학년과 과목을 고르면 딱 맞는 활동이 나와요</p>
       <div class="time"><span class="min">1~6학년</span></div>
       <div class="card-foot">
-        <a class="guide" href="https://youtu.be/QrsEXoZ0Ta4" target="_blank" rel="noopener" style="--c:#0E6573;--c-on:#FFFFFF" aria-label="수업 주제로 찾기 1분 사용법 영상 보기(유튜브, 새 창)"><i aria-hidden="true"><svg width="9" height="10"><use href="#i-play"/></svg></i>1분 사용법</a>
         <span class="go">찾아보기 →</span>
+        <a class="guide" href="https://youtu.be/QrsEXoZ0Ta4" target="_blank" rel="noopener" style="--c:#0E6573;--c-on:#FFFFFF" aria-label="수업 주제로 찾기 1분 사용법 영상 보기(유튜브, 새 창)"><i aria-hidden="true"><svg width="9" height="10"><use href="#i-play"/></svg></i>1분 사용법</a>
       </div>
     </div>
     <div class="card">
