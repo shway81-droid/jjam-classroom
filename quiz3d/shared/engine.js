@@ -153,8 +153,7 @@ function _jjamBotTest() {
 
 function _jjamBotAddButton() {
   var first = document.querySelector('.player-btn');
-  // [1명] 이 있는 게임(달리기)은 혼자서도 되므로 컴퓨터를 부르지 않는다
-  if (!first || document.querySelector('.player-btn[data-bot], .player-btn[data-count="1"]')) return;
+  if (!first || document.querySelector('.player-btn[data-bot]')) return;
   var row = first.parentElement;
   var bot = document.createElement('button');
   bot.className = 'player-btn jjam-bot-btn';

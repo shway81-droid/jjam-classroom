@@ -45,7 +45,7 @@ document.getElementById('introIllust').innerHTML = '<svg viewBox="0 0 220 110" x
 
 const TQ_COLORS = ['#E07A4F', '#5B9BD5', '#E2A93B', '#6BAF6B', '#B07CC6'];
 pickQuiz({
-  key: 'times-quiz-floors', total: TOTAL_QUESTIONS, limit: 12000, pause: 3400, tag: '성', unit: '층', each: true,
+  total: TOTAL_QUESTIONS, limit: 12000, pause: 3400, tag: '성', unit: '층', each: true,
   make: function () {
     return shuffle(QUESTION_POOL).slice(0, TOTAL_QUESTIONS).map(function (item, k) {
       const m = item.q.split(' '), x = +m[0], y = +m[2], options = shuffle([item.a].concat(item.o)), whole = item.q.replace('?', item.a);

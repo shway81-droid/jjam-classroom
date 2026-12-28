@@ -104,7 +104,7 @@ function eoScale(s, open) {
 document.getElementById('introIllust').innerHTML = eoScale(eoSides('7 > 5'), true);
 
 pickQuiz({
-  key: 'compare-tf', total: EO_PLAN.length, limit: 10000, pause: 3400, tag: '맞힘', unit: '개',
+  total: EO_PLAN.length, limit: 10000, pause: 3400, tag: '맞힘', unit: '개',
   make: function () {
     const seen = {};
     return EO_PLAN.map(function (phase) {
