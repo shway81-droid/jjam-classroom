@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
   <title>맞나 틀리나</title>
   <link rel="stylesheet" href="../../shared/style.css?v=5">
-  <link rel="stylesheet" href="../../shared/run-quiz.css">
+  <link rel="stylesheet" href="../../shared/pick-quiz.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -19,20 +19,16 @@
     </header>
 
     <div class="intro-body">
-      <div class="intro-illust" id="introIllust"></div>
-      <p class="intro-text">식이 맞으면 ⭕문, 틀리면 ❌문으로 달려요!</p>
-      <p class="intro-subtext">많이 맞힌 사람이 이겨요 · 같으면 먼저 도착한 사람 · 통은 뛰어넘기 · 16문제</p>
+      <div id="introIllust"></div>
+      <p class="intro-text">식이 맞을까요? ⭕ ❌를 고르면 저울이 답을 보여 줘요!</p>
+      <p class="intro-subtext">모두 고르면 저울이 움직여요 · 많이 맞힌 사람이 이겨요 · 같으면 빨리 고른 사람 · 16문제</p>
 
-      <div class="wr-choices">
-        <div>
-          <div class="select-label">인원 선택</div>
-          <div class="player-select-row">
-            <button class="player-btn" data-count="1">1명</button>
-            <button class="player-btn active" data-count="2">2명</button>
-            <button class="player-btn" data-count="3">3명</button>
-            <button class="player-btn" data-count="4">4명</button>
-          </div>
-        </div>
+      <div class="select-label">인원 선택</div>
+      <div class="player-select-row">
+        <button class="player-btn" data-count="1">1명</button>
+        <button class="player-btn active" data-count="2">2명</button>
+        <button class="player-btn" data-count="3">3명</button>
+        <button class="player-btn" data-count="4">4명</button>
       </div>
     </div>
 
@@ -42,31 +38,28 @@
   <!-- 화면 1-5: 카운트다운 -->
   <section class="screen screen-countdown" id="countdownScreen">
     <div class="countdown-number" id="countdownNumber">3</div>
-    <p class="wr-loading" id="loadingText"></p>
   </section>
 
   <!-- 화면 2: 게임 플레이 -->
   <section class="screen screen-game" id="gameScreen">
-    <div class="wr-race" id="raceBar">
-      <div class="wr-track" id="raceTrack"></div>
-      <span class="wr-flag" aria-hidden="true">🏁</span>
-      <button class="icon-btn wr-close" id="closeBtn" aria-label="홈으로">✕</button>
+    <div class="pq-bar">
+      <span class="pq-count" id="counter"></span>
+      <div class="pq-time" aria-hidden="true"><i id="timeBar"></i></div>
+      <button class="icon-btn" id="closeBtn" aria-label="홈으로">✕</button>
     </div>
-    <div class="wr-stage" id="stage">
-      <canvas id="view" aria-hidden="true"></canvas>
-      <canvas id="view2d" aria-hidden="true" hidden></canvas>
-      <div class="zones-wrap" id="zonesWrap"></div>
-    </div>
+    <div class="pq-card" id="card"></div>
+    <div class="pq-stage" id="stage"><div class="pq-flat" id="flat"></div></div>
+    <div class="zones-wrap" id="zonesWrap"></div>
   </section>
 
   <!-- 화면 3: 결과 -->
   <section class="screen screen-result" id="resultScreen">
     <header class="result-header">
-      <h2 class="result-title" id="resultTitle">도착!</h2>
+      <h2 class="result-title" id="resultTitle">게임 끝!</h2>
     </header>
     <div class="result-winner" id="resultWinner"></div>
-    <div class="wr-ranks" id="ranks"></div>
-    <div class="wr-review" id="review"></div>
+    <div class="pq-ranks" id="ranks"></div>
+    <div class="pq-review" id="review"></div>
     <div class="result-actions">
       <button class="btn btn-primary" id="retryBtn">다시하기</button>
       <button class="btn btn-secondary" id="homeBtn">홈으로</button>
@@ -74,7 +67,7 @@
   </section>
 
   <script src="../../shared/engine.js?v=12"></script>
-  <script src="../../shared/run-quiz.js"></script>
+  <script src="../../shared/pick-quiz.js"></script>
   <script src="game.js"></script>
   <script src="view3d.js"></script>
 </body>

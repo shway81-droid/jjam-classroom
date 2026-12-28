@@ -1,5 +1,5 @@
-/* games/times-quiz/game.js — 구구단: 곱셈 답이 적힌 문으로 달려 들어감
-   문제와 오답 후보는 quiz/ 의 구구단 그대로이고, 문이 둘이라 오답 셋 가운데 하나만 쓴다. 달리기 규칙은 shared/run-quiz.js */
+/* games/times-quiz/game.js — 구구단: 곱셈을 맞히면 곱한 만큼 벽돌을 쌓아 성을 높임 (7 × 6 → 7개씩 6층)
+   문제와 오답 후보는 quiz/ 의 구구단 그대로이고, 진행 규칙은 shared/pick-quiz.js 에 있다 */
 'use strict';
 
 const TOTAL_QUESTIONS = 10;
@@ -32,20 +32,32 @@ function shuffle(arr) {
   return a;
 }
 
+// 2D 벽돌: x개씩 y층
+function wall(x, y, color) {
+  return '<div class="tq-wall" style="grid-template-columns:repeat(' + x + ',1fr)">' + ('<i style="background:' + color + '"></i>').repeat(x * y) + '</div>';
+}
+
 // ── 첫 화면 그림 (3D를 못 여는 기기) ─────────────────────────
 document.getElementById('introIllust').innerHTML = '<svg viewBox="0 0 220 110" xmlns="http://www.w3.org/2000/svg">' +
-  '<rect x="6" y="6" width="208" height="98" rx="16" fill="#FFF8E1" stroke="#2C2C2C" stroke-width="3"/>' +
-  '<text x="110" y="42" text-anchor="middle" font-size="26" font-weight="900">6 × 7</text>' +
-  '<rect x="26" y="54" width="74" height="40" rx="10" fill="#FFE0B2" stroke="#2C2C2C" stroke-width="3"/><text x="63" y="82" text-anchor="middle" font-size="24" font-weight="900">42</text>' +
-  '<rect x="120" y="54" width="74" height="40" rx="10" fill="#C8E6C9" stroke="#2C2C2C" stroke-width="3"/><text x="157" y="82" text-anchor="middle" font-size="24" font-weight="900">48</text></svg>';
+  '<rect x="6" y="6" width="208" height="98" rx="16" fill="#CDEBFA" stroke="#2C2C2C" stroke-width="3"/>' +
+  '<text x="66" y="64" text-anchor="middle" font-size="28" font-weight="900">4 × 3</text>' +
+  [0, 1, 2].map(function (r) { return [0, 1, 2, 3].map(function (c) { return '<rect x="' + (118 + c * 21) + '" y="' + (76 - r * 20) + '" width="19" height="18" rx="4" fill="#E07A4F"/>'; }).join(''); }).join('') + '</svg>';
 
-runQuiz({
-  key: 'times-quiz', total: TOTAL_QUESTIONS,
+const TQ_COLORS = ['#E07A4F', '#5B9BD5', '#E2A93B', '#6BAF6B', '#B07CC6'];
+pickQuiz({
+  key: 'times-quiz-floors', total: TOTAL_QUESTIONS, limit: 12000, pause: 3400, tag: '성', unit: '층', each: true,
   make: function () {
-    return shuffle(QUESTION_POOL).slice(0, TOTAL_QUESTIONS).map(function (item) {
-      const right = Math.random() < 0.5, wrong = shuffle(item.o)[0], whole = item.q.replace('?', item.a);
-      return { q: item.q, left: right ? wrong : item.a, right: right ? item.a : wrong, side: right ? 1 : -1, fix: whole, why: whole };
+    return shuffle(QUESTION_POOL).slice(0, TOTAL_QUESTIONS).map(function (item, k) {
+      const m = item.q.split(' '), x = +m[0], y = +m[2], options = shuffle([item.a].concat(item.o)), whole = item.q.replace('?', item.a);
+      return { q: item.q, options: options, a: options.indexOf(item.a), fix: whole, tip: x + '개씩 ' + y + '층이면 ' + item.a + '개', why: whole, x: x, y: y, color: TQ_COLORS[k % TQ_COLORS.length] };
     });
   },
-  pad: function (t) { return '<b>' + t + '</b>'; },
+  face: function (t) { return t; },
+  gain: function (q) { return q.y; },   // 맞히면 y층 높아짐
+  keys: { Digit1: [0, 0], Digit2: [0, 1], Digit3: [0, 2], Digit4: [0, 3], Digit7: [1, 0], Digit8: [1, 1], Digit9: [1, 2], Digit0: [1, 3] },
+  flat: {
+    begin: function (people) { people.forEach(function (r) { r.area.innerHTML = '<div class="pq-flat tq-flat"></div>'; }); },
+    show: function () {},
+    reveal: function (q, people) { people.forEach(function (r) { if (r.ok) r.area.firstChild.insertAdjacentHTML('afterbegin', wall(q.x, q.y, q.color)); }); },
+  },
 });

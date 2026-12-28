@@ -1,9 +1,9 @@
 {
   "name": "맞나 틀리나",
-  "description": "식이 맞으면 ⭕문, 틀리면 ❌문으로 달려 들어가요",
+  "description": "식이 맞는지 ⭕❌로 고르면 양팔저울이 답을 보여 줘요",
   "icon": "⚖️",
   "color": "#7E57C2",
-  "playTime": "1분",
+  "playTime": "2분",
   "category": "math",
   "players": "1-4명"
 }

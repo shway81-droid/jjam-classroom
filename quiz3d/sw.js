@@ -45,14 +45,14 @@ self.addEventListener('install', function(event) {
         './shared/course-kit.js',
         './shared/course-view3d.js',
         './shared/sky-view3d.js',
-        './shared/run-quiz.js',
-        './shared/run-quiz.css',
-        './shared/run-view3d.js',
+        './shared/pick-quiz.js',
+        './shared/pick-quiz.css',
+        './shared/friends3d.js',
         './assets/3d/three.bundle.js',
         './assets/3d/kit.js',
         './assets/3d/kit.css',
         './assets/3d/props.glb',
-        // 달리기 게임의 네 친구
+        // 저울·성 쌓기의 네 친구
         './assets/3d/runners/knight.glb',
         './assets/3d/runners/barbarian.glb',
         './assets/3d/runners/rogue.glb',

@@ -227,7 +227,7 @@ const FLOWS = {
     await h.close();
   },
 
-  // 짬짬이 퀴즈(3D): 고르기 → PLAY → 전개도 문제 → 접히는 정답 → 결과 / 꿀팁: 달리는 퀴즈 · 룰렛
+  // 짬짬이 퀴즈(3D): 고르기 → PLAY → 전개도 문제 → 접히는 정답 → 결과 / 꿀팁: 저울 퀴즈 · 룰렛
   // 3D 가 안 열리면 2D 로 돌아가는 사이트라, 2D 가 찍히지 않게 먼저 확인한다.
   async quiz3d(g) {
     const p = await g.open('quiz3d/', { wait: 2000 });
@@ -270,12 +270,14 @@ const FLOWS = {
     await g.shot(p, 'result', { target: '#retryBtn' });
     await p.close();
 
-    // 달리면서 푸는 퀴즈 — 맞나 틀리나. 문이 가까이 보일 때 찍는다
+    // 저울이 답을 보여 주는 퀴즈 — 맞나 틀리나. 둘 다 고른 뒤 저울이 기운 모습을 찍는다
     const o = await g.open('quiz3d/games/compare-tf/', { wait: 3000 });
     await (await g.must(o, '#playBtn', '[PLAY] 단추')).click();
     await g.must(o, '#gameScreen.active', '맞나 틀리나 화면', 20000);
-    if (await o.locator('#view').isHidden()) throw new Error('[quiz3d] 맞나 틀리나가 3D 로 열리지 않았습니다(WebGL 확인).');
-    await o.waitForTimeout(2600);
+    if (!(await o.evaluate(() => window.pickState.is3D))) throw new Error('[quiz3d] 맞나 틀리나가 3D 로 열리지 않았습니다(WebGL 확인).');
+    await o.waitForTimeout(700);
+    await o.evaluate(() => window.pickState.people.forEach((r) => r.btns[window.pickState.question.a].click()));
+    await o.waitForTimeout(2500);
     await g.shot(o, 'other');
     await o.close();
 

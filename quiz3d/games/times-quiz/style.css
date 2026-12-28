@@ -1,2 +1,6 @@
-/* games/times-quiz/style.css — 달리기 모양은 shared/run-quiz.css 에 있다 */
-.intro-illust svg { height: 100%; }
+/* games/times-quiz/style.css — 2D 벽돌 성. 나머지는 shared/pick-quiz.css 에 있다 */
+.tq-flat { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; overflow: hidden; }
+.tq-wall { flex: none; display: grid; gap: 2px; width: min(180px, 80%); padding: 2px; background: #FFF6DC; }
+.tq-wall i { height: 14px; border-radius: 3px; }
+/* 낮은 성은 바닥에, 높은 성은 꼭대기가 보이게 */
+.tq-wall:first-child { margin-top: auto; }
