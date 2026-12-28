@@ -1,0 +1,13 @@
+{
+  "name": "시간 표현",
+  "description": "어제, 지금, 내일에 어울리는 말을 골라요",
+  "icon": "⏳",
+  "color": "#EF6C00",
+  "playTime": "2~4분",
+  "category": "korean",
+  "players": "2-4명",
+  "course": true,
+  "grade": ["5"],
+  "seconds": 20,
+  "how": "언제 일어난 일인지 생각하며<br>알맞은 답을 먼저 눌러요!"
+}

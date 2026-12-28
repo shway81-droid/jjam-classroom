@@ -149,7 +149,7 @@ for (const folder of courses) {
   } else {
     test(`${folder}: 문항이 30개 이상이고 겹치지 않는지`, () => {
       assert.ok(def.pool.length >= 30, `${def.pool.length}개뿐`);
-      assert.equal(new Set(def.pool.map((q) => q.q)).size, def.pool.length, '같은 문제가 있음');
+      assert.equal(new Set(def.pool.map((q) => [q.q, q.fig, q.a].join('|'))).size, def.pool.length, '같은 문제가 있음');
       def.pool.forEach((q) => shape(q, q.q));
     });
   }

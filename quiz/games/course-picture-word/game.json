@@ -1,0 +1,13 @@
+{
+  "name": "그림 보고 영어로",
+  "description": "그림에 알맞은 영어 낱말과 문장을 골라요",
+  "icon": "🖼️",
+  "color": "#F4511E",
+  "playTime": "2~3분",
+  "category": "korean",
+  "players": "2-4명",
+  "course": true,
+  "grade": ["3", "4"],
+  "seconds": 12,
+  "how": "그림을 잘 보고<br>알맞은 답을 먼저 눌러요!"
+}

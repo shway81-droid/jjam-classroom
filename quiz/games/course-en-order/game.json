@@ -1,0 +1,13 @@
+{
+  "name": "영어 글 속 일의 순서",
+  "description": "영어 글을 읽고 무엇이 먼저인지 찾아요",
+  "icon": "🔢",
+  "color": "#6D4C41",
+  "playTime": "4~6분",
+  "category": "korean",
+  "players": "2-4명",
+  "course": true,
+  "grade": ["5", "6"],
+  "seconds": 40,
+  "how": "First, Then, Last를 찾으며<br>알맞은 답을 먼저 눌러요!"
+}

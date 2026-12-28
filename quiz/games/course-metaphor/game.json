@@ -1,0 +1,13 @@
+{
+  "name": "비유하는 표현",
+  "description": "무엇을 무엇에 빗대었는지 찾아요",
+  "icon": "☁️",
+  "color": "#D81B60",
+  "playTime": "2~4분",
+  "category": "korean",
+  "players": "2-4명",
+  "course": true,
+  "grade": ["5"],
+  "seconds": 20,
+  "how": "두 대상의 비슷한 점을 떠올리며<br>알맞은 답을 먼저 눌러요!"
+}

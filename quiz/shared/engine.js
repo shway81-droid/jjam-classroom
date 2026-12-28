@@ -1201,6 +1201,21 @@ const _GAME_CATEGORY_MAP = {
   'course-moon': 'science',
   'course-ecosystem': 'science',
   'course-gas': 'science',
+  'course-abc': 'korean',
+  'course-spelling': 'korean',
+  'course-picture-word': 'korean',
+  'course-en-say34': 'korean',
+  'course-en-say56': 'korean',
+  'course-en-marks': 'korean',
+  'course-en-reading': 'korean',
+  'course-en-order': 'korean',
+  'course-en-sentence': 'korean',
+  'course-fact-opinion': 'korean',
+  'course-structure': 'korean',
+  'course-tense': 'korean',
+  'course-dialect': 'korean',
+  'course-metaphor': 'korean',
+  'course-story-parts': 'korean',
 };
 /* @end:category-map */
 

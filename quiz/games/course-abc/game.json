@@ -1,0 +1,13 @@
+{
+  "name": "알파벳 짝꿍",
+  "description": "알파벳 대문자와 소문자의 짝을 찾아요",
+  "icon": "🔠",
+  "color": "#1E88E5",
+  "playTime": "2~3분",
+  "category": "korean",
+  "players": "2-4명",
+  "course": true,
+  "grade": ["3", "4"],
+  "seconds": 12,
+  "how": "대문자와 소문자를 잘 살펴보고<br>알맞은 답을 먼저 눌러요!"
+}

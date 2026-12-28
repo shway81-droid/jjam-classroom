@@ -167,5 +167,20 @@
 {"folder":"course-microbe","name":"곰팡이와 세균","description":"균류, 원생생물, 세균의 특징과 쓰임새를 맞혀요","icon":"🍄","color":"#388E3C","playTime":"2~3분","category":"science","players":"2-4명","course":true,"grade":["4"]},
 {"folder":"course-moon","name":"달과 별","description":"달의 모양 변화와 북쪽 하늘의 별자리를 맞혀요","icon":"🌙","color":"#303F9F","playTime":"2~3분","category":"science","players":"2-4명","course":true,"grade":["4"]},
 {"folder":"course-ecosystem","name":"생태계","description":"생물과 환경, 먹고 먹히는 관계를 맞혀요","icon":"🌿","color":"#2E7D32","playTime":"2~3분","category":"science","players":"2-4명","course":true,"grade":["4"]},
-{"folder":"course-gas","name":"기체","description":"기체의 무게와 부피, 여러 가지 기체의 쓰임새를 맞혀요","icon":"🎈","color":"#D32F2F","playTime":"2~3분","category":"science","players":"2-4명","course":true,"grade":["4"]}
+{"folder":"course-gas","name":"기체","description":"기체의 무게와 부피, 여러 가지 기체의 쓰임새를 맞혀요","icon":"🎈","color":"#D32F2F","playTime":"2~3분","category":"science","players":"2-4명","course":true,"grade":["4"]},
+{"folder":"course-abc","name":"알파벳 짝꿍","description":"알파벳 대문자와 소문자의 짝을 찾아요","icon":"🔠","color":"#1E88E5","playTime":"2~3분","category":"korean","players":"2-4명","course":true,"grade":["3","4"]},
+{"folder":"course-spelling","name":"영어 빠진 글자","description":"그림을 보고 영어 낱말의 빠진 글자를 찾아요","icon":"🧷","color":"#00897B","playTime":"2~3분","category":"korean","players":"2-4명","course":true,"grade":["3","4"]},
+{"folder":"course-picture-word","name":"그림 보고 영어로","description":"그림에 알맞은 영어 낱말과 문장을 골라요","icon":"🖼️","color":"#F4511E","playTime":"2~3분","category":"korean","players":"2-4명","course":true,"grade":["3","4"]},
+{"folder":"course-en-say34","name":"이럴 땐 영어로","description":"소개하고 부탁하고 기분을 말하는 영어를 골라요","icon":"🗣️","color":"#8E24AA","playTime":"2~4분","category":"korean","players":"2-4명","course":true,"grade":["3","4"]},
+{"folder":"course-en-say56","name":"상황에 맞는 영어 문장","description":"위치, 길, 경험, 계획을 말하는 영어를 골라요","icon":"💬","color":"#3949AB","playTime":"2~4분","category":"korean","players":"2-4명","course":true,"grade":["5","6"]},
+{"folder":"course-en-marks","name":"대문자와 문장 부호","description":"영어 문장을 바르게 쓴 것을 찾아요","icon":"❗","color":"#C62828","playTime":"2~4분","category":"korean","players":"2-4명","course":true,"grade":["5","6"]},
+{"folder":"course-en-reading","name":"짧은 영어 글 읽기","description":"짧은 영어 글을 읽고 알맞은 답을 골라요","icon":"📖","color":"#00838F","playTime":"4~6분","category":"korean","players":"2-4명","course":true,"grade":["5","6"]},
+{"folder":"course-en-order","name":"영어 글 속 일의 순서","description":"영어 글을 읽고 무엇이 먼저인지 찾아요","icon":"🔢","color":"#6D4C41","playTime":"4~6분","category":"korean","players":"2-4명","course":true,"grade":["5","6"]},
+{"folder":"course-en-sentence","name":"영어 문장 순서","description":"낱말을 바르게 늘어놓은 영어 문장을 찾아요","icon":"🧱","color":"#2E7D32","playTime":"2~4분","category":"korean","players":"2-4명","course":true,"grade":["5","6"]},
+{"folder":"course-fact-opinion","name":"사실일까 의견일까","description":"사실과 의견을 구분하고 알맞은 자료를 골라요","icon":"⚖️","color":"#5E35B1","playTime":"2~4분","category":"korean","players":"2-4명","course":true,"grade":["3","4"]},
+{"folder":"course-structure","name":"글의 짜임과 요약","description":"글의 짜임을 알고 중심 내용을 간추려요","icon":"🗂️","color":"#0277BD","playTime":"4~6분","category":"korean","players":"2-4명","course":true,"grade":["5","6"]},
+{"folder":"course-tense","name":"시간 표현","description":"어제, 지금, 내일에 어울리는 말을 골라요","icon":"⏳","color":"#EF6C00","playTime":"2~4분","category":"korean","players":"2-4명","course":true,"grade":["5"]},
+{"folder":"course-dialect","name":"표준어와 방언","description":"지역마다 다른 우리말과 표준어를 알아봐요","icon":"🏝️","color":"#00796B","playTime":"2~3분","category":"korean","players":"2-4명","course":true,"grade":["5"]},
+{"folder":"course-metaphor","name":"비유하는 표현","description":"무엇을 무엇에 빗대었는지 찾아요","icon":"☁️","color":"#D81B60","playTime":"2~4분","category":"korean","players":"2-4명","course":true,"grade":["5"]},
+{"folder":"course-story-parts","name":"인물·사건·배경 찾기","description":"짧은 이야기를 읽고 인물, 사건, 배경을 찾아요","icon":"🎭","color":"#4527A0","playTime":"4~6분","category":"korean","players":"2-4명","course":true,"grade":["5"]}
 ]
