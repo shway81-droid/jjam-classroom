@@ -12,9 +12,7 @@
 .btn-play { margin: var(--space-md) auto var(--space-lg); }
 @media (max-width: 700px) { #introIllust, .k3d #introIllust { height: auto; } #introIllust img, #introIllust svg { width: 100%; height: auto; } .intro-text { font-size: 1.25rem; } }
 
-/* [🤖 혼자] 를 고르면 로봇 줄이 더 붙는다 — 남색 바탕에서 보이는 색, 낮은 화면에서는 그림을 줄여 PLAY 가 보이게 */
-.jjam-bot-hint { color: #fff; }
-.jjam-bot-level.active { background: #FFB300; color: #1C2333; }
+/* [🤖 혼자] 를 고르면 로봇 줄이 더 붙는다 — 낮은 화면에서는 그림을 줄여 PLAY 가 보이게 */
 @media (max-height: 860px) and (min-width: 701px) {
   .jjam-bot-on #introIllust, .k3d.jjam-bot-on #introIllust, .jjam-bot-on .k3d #introIllust { height: 15vh; }
   .jjam-bot-on .intro-body { padding-top: 6px; padding-bottom: 6px; gap: 4px; }
