@@ -95,7 +95,8 @@ try {
     url: 'https://xn--hu5b58ba.com/standards.html',
     name: fpick(/<h3>([^<]+)<\/h3>/, '이름'),
     line: fpick(/<p class="line">([^<]+)<\/p>/, '한 줄 소개'),
-    min: fpick(/<span class="min">([^<]+)<\/span>/, '학년'),
+    // 카드의 '1~6학년' 알약은 2026-12-28 뺐다 — 있으면 읽고 없으면 수업 주제가 있는 학년 범위를 적는다
+    min: finder[2].match(/<span class="min">([^<]+)<\/span>/)?.[1].trim() ?? '1~6학년',
     amt: `수업 주제 ${topics.toLocaleString('en-US')}`,
     home: false,
   });
