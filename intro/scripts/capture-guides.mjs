@@ -276,8 +276,13 @@ const FLOWS = {
     await g.must(o, '#gameScreen.active', '맞나 틀리나 화면', 20000);
     if (!(await o.evaluate(() => window.pickState.is3D))) throw new Error('[quiz3d] 맞나 틀리나가 3D 로 열리지 않았습니다(WebGL 확인).');
     await o.waitForTimeout(700);
-    await o.evaluate(() => window.pickState.people.forEach((r) => r.btns[window.pickState.question.a].click()));
-    await o.waitForTimeout(2500);
+    // 4K 로 느리게 그리는 컴퓨터에서도 다 기운 모습이 찍히게, 움직임을 끝까지 돌리고 다음 문제로 넘어가는 시계를 멈춘다
+    await o.evaluate(() => {
+      window.pickState.people.forEach((r) => r.btns[window.pickState.question.a].click());
+      for (let i = setTimeout(() => {}); i > 0; i--) clearTimeout(i);
+      for (let i = 0; i < 180; i++) window.game3Dslots[0].step(1 / 60);
+    });
+    await o.waitForTimeout(1500);
     await g.shot(o, 'other');
     await o.close();
 

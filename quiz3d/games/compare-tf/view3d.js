@@ -50,10 +50,10 @@
   const api = {
     begin: function (people) { pals.forEach(function (f, i) { f.g.visible = i < people.length; f.play('Idle'); }); b.count = people.length; b.wide = null; },
     show: function (q) {
-      const s = q.sides, from = b.angle; wipe(); badge('?', '#FFFFFF', '#1C2333');
+      const s = q.sides; b.s.tweens = []; tilt(0); wipe();   // 느린 기기에서 앞 문제의 움직임이 남아 다음 문제에 엉뚱한 힌트를 주지 않게 바로 수평으로
+      badge('?', '#FFFFFF', '#1C2333');
       [s.leftText, s.rightText].forEach(function (t, i) { b.pans[i].tag.add(K.label(t, { w: 1.9, h: 0.62, r: 0.2, bg: i ? ORANGE : BLUE, color: '#FFFFFF' })); });
       pals.forEach(function (f) { f.play('Idle'); });
-      b.s.tween(0.3, function (k) { tilt(from * (1 - k)); });
     },
     reveal: function (q, people) {
       const s = q.sides, d = s.L - s.R, late = s.left[1] < 0 ? 1.15 : 0.7;
