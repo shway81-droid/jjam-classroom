@@ -1,0 +1,13 @@
+{
+  "name": "인물·사건·배경 찾기",
+  "description": "짧은 이야기를 읽고 인물, 사건, 배경을 찾아요",
+  "icon": "🎭",
+  "color": "#4527A0",
+  "playTime": "4~6분",
+  "category": "korean",
+  "players": "2-4명",
+  "course": true,
+  "grade": ["5"],
+  "seconds": 40,
+  "how": "이야기를 끝까지 읽고<br>알맞은 답을 먼저 눌러요!"
+}

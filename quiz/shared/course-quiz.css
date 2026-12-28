@@ -56,6 +56,10 @@ body.cq:has(#gameScreen.active) .bgm-toggle-fab { top: 20px; bottom: auto; left:
 .cq-spin { height: 100%; max-height: 13vh; max-width: 100%; }
 .cq .cq-ans .cq-spin { height: 44px; vertical-align: middle; }
 
+/* 지문과 큰 그림 글자 (CK.reading) */
+.cq-p { max-width: 100%; padding: .5em 1em; border: 2px solid #C5CAE9; border-radius: 16px; background: #fff; font-weight: 600; font-size: clamp(1.1rem, min(2.8vw, 4.9vh), 3.2rem); line-height: 1.45; text-align: left; word-break: keep-all; }
+.cq-e { font-weight: 800; font-size: clamp(3.3rem, min(12vw, 20vh), 12rem); line-height: 1.2; white-space: nowrap; }
+
 /* 학생 칸 */
 .cq .zones-wrap { position: static; flex: 42 1 0; min-height: 0; height: auto; display: grid; gap: 4px; }
 .cq .zones-wrap.p2 { grid-template-columns: 1fr 1fr; }
@@ -97,7 +101,7 @@ body.cq:has(#gameScreen.active) .bgm-toggle-fab { top: 20px; bottom: auto; left:
 @media (max-width: 700px) {
   .cq-body { flex-direction: column; gap: 6px; }
   .has-fig .cq-body { grid-template-columns: 100%; grid-template-rows: auto minmax(0, 1fr) auto auto; }
-  .has-fig .cq-q { grid-area: 1 / 1; }
+  .has-fig .cq-q { grid-area: 1 / 1; padding-inline: 48px; }   /* 음악·닫기 단추에 가리지 않게 */
   .has-fig .cq-q br { display: inline; }
   .has-fig #problemFig { grid-area: 2 / 1; }
   .has-fig .cq-why { grid-area: 3 / 1; }

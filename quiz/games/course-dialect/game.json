@@ -1,0 +1,13 @@
+{
+  "name": "표준어와 방언",
+  "description": "지역마다 다른 우리말과 표준어를 알아봐요",
+  "icon": "🏝️",
+  "color": "#00796B",
+  "playTime": "2~3분",
+  "category": "korean",
+  "players": "2-4명",
+  "course": true,
+  "grade": ["5"],
+  "seconds": 15,
+  "how": "어느 지역의 말인지 떠올리며<br>알맞은 답을 먼저 눌러요!"
+}

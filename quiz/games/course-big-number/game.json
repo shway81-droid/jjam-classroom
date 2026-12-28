@@ -1,0 +1,13 @@
+{
+  "name": "큰 수",
+  "description": "만, 억이 들어간 큰 수를 읽고 쓰고 견주어요",
+  "icon": "🌌",
+  "color": "#283593",
+  "playTime": "3~5분",
+  "category": "math",
+  "players": "2-4명",
+  "course": true,
+  "grade": ["4"],
+  "seconds": 30,
+  "how": "네 자리씩 끊어 보고<br>알맞은 답을 먼저 눌러요!"
+}

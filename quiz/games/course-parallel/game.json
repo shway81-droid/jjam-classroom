@@ -1,0 +1,13 @@
+{
+  "name": "수직과 평행",
+  "description": "수직인 직선과 평행한 직선을 찾아요",
+  "icon": "🛤️",
+  "color": "#455A64",
+  "playTime": "2~4분",
+  "category": "math",
+  "players": "2-4명",
+  "course": true,
+  "grade": ["4"],
+  "seconds": 20,
+  "how": "직선이 만나는 모양을 살펴보고<br>알맞은 답을 먼저 눌러요!"
+}

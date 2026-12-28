@@ -1,0 +1,13 @@
+{
+  "name": "바다와 갯벌",
+  "description": "바닷물과 바닷가 지형, 갯벌을 알아봐요",
+  "icon": "🦀",
+  "color": "#1976D2",
+  "playTime": "2~3분",
+  "category": "science",
+  "players": "2-4명",
+  "course": true,
+  "grade": ["3"],
+  "seconds": 12,
+  "how": "바닷가의 모습을 떠올리며<br>알맞은 답을 먼저 눌러요!"
+}

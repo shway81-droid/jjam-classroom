@@ -1,0 +1,13 @@
+{
+  "name": "생태계",
+  "description": "생물과 환경, 먹고 먹히는 관계를 맞혀요",
+  "icon": "🌿",
+  "color": "#2E7D32",
+  "playTime": "2~3분",
+  "category": "science",
+  "players": "2-4명",
+  "course": true,
+  "grade": ["4"],
+  "seconds": 12,
+  "how": "생물의 관계를 떠올리며<br>알맞은 답을 먼저 눌러요!"
+}

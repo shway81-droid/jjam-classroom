@@ -1,0 +1,13 @@
+{
+  "name": "세 자리 수의 덧셈과 뺄셈",
+  "description": "받아올림과 받아내림이 있는 세 자리 수를 더하고 빼요",
+  "icon": "➕",
+  "color": "#3949AB",
+  "playTime": "3~5분",
+  "category": "math",
+  "players": "2-4명",
+  "course": true,
+  "grade": ["3"],
+  "seconds": 30,
+  "how": "자리를 맞추어 계산하고<br>알맞은 답을 먼저 눌러요!"
+}

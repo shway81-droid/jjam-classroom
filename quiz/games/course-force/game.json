@@ -1,0 +1,13 @@
+{
+  "name": "힘과 무게",
+  "description": "무게를 비교하고 지레와 빗면을 알아봐요",
+  "icon": "💪",
+  "color": "#8D6E63",
+  "playTime": "2~3분",
+  "category": "science",
+  "players": "2-4명",
+  "course": true,
+  "grade": ["3"],
+  "seconds": 12,
+  "how": "저울과 도구를 떠올리며<br>알맞은 답을 먼저 눌러요!"
+}

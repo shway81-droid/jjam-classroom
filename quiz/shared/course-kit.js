@@ -89,6 +89,14 @@ var CK = {
       return { q: c[0], a: c[1], o: c.slice(2, 5), why: c[5] };
     });
   },
+  /* 지문이나 그림 글자를 보고 푸는 글 문항. '> ' 로 시작하는 줄이 그 아래 문항들의 지문이다.
+     그림 글자(이모지)로 시작하면 크게 보여 준다. 지문 안의 / 는 줄바꿈. */
+  reading: function (text) {
+    return [].concat.apply([], ('\n' + text.trim()).split('\n> ').slice(1).map(function (b) {
+      var i = b.indexOf('\n'), p = b.slice(0, i).trim(), big = !/^[\x20-\x7e\uac00-\ud7a3\u2018-\u201d]/.test(p);
+      return CK.rows(b.slice(i + 1)).map(function (q) { q.fig = '<div class="' + (big ? 'cq-e' : 'cq-p') + '">' + p.replace(/ \/ /g, '<br>') + '</div>'; return q; });
+    }));
+  },
   // 계산 문제 사이에 섞는 글 문항
   facts: function (text) {
     var list = CK.rows(text), f = function (rnd) { return CK.pick(rnd, list); };

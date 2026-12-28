@@ -1,0 +1,13 @@
+{
+  "name": "영어 빠진 글자",
+  "description": "그림을 보고 영어 낱말의 빠진 글자를 찾아요",
+  "icon": "🧷",
+  "color": "#00897B",
+  "playTime": "2~3분",
+  "category": "korean",
+  "players": "2-4명",
+  "course": true,
+  "grade": ["3", "4"],
+  "seconds": 15,
+  "how": "낱말의 소리를 떠올리며<br>알맞은 답을 먼저 눌러요!"
+}

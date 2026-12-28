@@ -1,0 +1,13 @@
+{
+  "name": "초와 시간",
+  "description": "초 단위까지 시각을 읽고 시간을 더하고 빼요",
+  "icon": "⏱️",
+  "color": "#C62828",
+  "playTime": "3~5분",
+  "category": "math",
+  "players": "2-4명",
+  "course": true,
+  "grade": ["3"],
+  "seconds": 30,
+  "how": "1분은 60초! 시각과 시간을 계산하고<br>알맞은 답을 먼저 눌러요!"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "상황에 맞는 영어 문장",
+  "description": "위치, 길, 경험, 계획을 말하는 영어를 골라요",
+  "icon": "💬",
+  "color": "#3949AB",
+  "playTime": "2~4분",
+  "category": "korean",
+  "players": "2-4명",
+  "course": true,
+  "grade": ["5", "6"],
+  "seconds": 20,
+  "how": "어떤 상황인지 떠올리며<br>알맞은 답을 먼저 눌러요!"
+}

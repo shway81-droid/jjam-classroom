@@ -1,0 +1,13 @@
+{
+  "name": "두 자리 수로 나누기",
+  "description": "두 자리 수로 나누어 몫과 나머지를 구해요",
+  "icon": "🍎",
+  "color": "#D84315",
+  "playTime": "3~5분",
+  "category": "math",
+  "players": "2-4명",
+  "course": true,
+  "grade": ["4"],
+  "seconds": 40,
+  "how": "몫을 어림하여 계산하고<br>알맞은 답을 먼저 눌러요!"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "강과 화산이 만든 땅",
+  "description": "흐르는 물이 바꾼 땅과 화성암을 알아봐요",
+  "icon": "🌋",
+  "color": "#BF360C",
+  "playTime": "2~3분",
+  "category": "science",
+  "players": "2-4명",
+  "course": true,
+  "grade": ["4"],
+  "seconds": 12,
+  "how": "땅의 모습을 떠올리며<br>알맞은 답을 먼저 눌러요!"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "글의 짜임과 요약",
+  "description": "글의 짜임을 알고 중심 내용을 간추려요",
+  "icon": "🗂️",
+  "color": "#0277BD",
+  "playTime": "4~6분",
+  "category": "korean",
+  "players": "2-4명",
+  "course": true,
+  "grade": ["5", "6"],
+  "seconds": 40,
+  "how": "글을 끝까지 읽고<br>알맞은 답을 먼저 눌러요!"
+}

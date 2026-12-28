@@ -1,0 +1,13 @@
+{
+  "name": "삼각형",
+  "description": "변의 길이와 각의 크기로 삼각형을 나누어요",
+  "icon": "🔺",
+  "color": "#E65100",
+  "playTime": "2~4분",
+  "category": "math",
+  "players": "2-4명",
+  "course": true,
+  "grade": ["4"],
+  "seconds": 20,
+  "how": "변과 각을 잘 살펴보고<br>알맞은 답을 먼저 눌러요!"
+}

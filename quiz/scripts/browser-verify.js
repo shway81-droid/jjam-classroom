@@ -188,6 +188,17 @@ async function verifyGame(browser, folder) {
     process.exit(1);
   }
 
+  // --shard=2/3 : 폴더를 셋으로 나눈 것 가운데 둘째 몫만 (CI 가 여러 대로 나눠 돌린다)
+  const shardArg = args.find((a) => a.startsWith('--shard='));
+  if (shardArg) {
+    const [i, n] = shardArg.split('=')[1].split('/').map(Number);
+    if (!(n >= 1 && i >= 1 && i <= n)) { console.error('--shard 는 1/3 처럼 적습니다'); process.exit(1); }
+    const all = folders.length;
+    folders = folders.filter((_, k) => k % n === i - 1);
+    console.log(`${all}종 가운데 ${folders.length}종 (${i}/${n})`);
+    if (!folders.length) return;
+  }
+
   const exe = findChromium();
   const server = await startServer();
   const browser = await chromium.launch({ headless: true, executablePath: exe || undefined,
