@@ -53,6 +53,7 @@
 4국02-01||b:heungbu-nolbu b:magpie-bell|소리 내어 읽을 이야기입니다
 4국02-02||b:golden-goose b:salt-millstone|이야기의 중심 생각을 말해 봅니다
 4국02-03|s:next-story|b:emperor-clothes|다음 내용을 예측합니다
+4국02-04|q:course-fact-opinion||사실과 의견을 구별합니다
 4국02-05||v:yt-UFpg9PIMtK4|믿을 만한 정보인지 따져 봅니다
 4국03-01||r:day r:senses|문단으로 써 볼 글감을 줍니다
 4국03-03|r:opinion||의견과 이유를 쓰는 주제입니다
@@ -68,45 +69,76 @@
 4국05-03||q:fairytale-quiz q:folktale-quiz q:aesop-quiz|소개할 작품을 떠올립니다
 4국05-04|r:senses|w:mimetic q:what-sound q:sense-quiz|보고 듣고 느낀 것을 감각적으로 씁니다
 4국05-05|b:windy-bride b:lump-grandpa b:goblin-club|b:one-millet|재미있게 즐길 그림책입니다
+4국06-01||q:course-fact-opinion|목적에 알맞은 자료를 고르는 문항이 있습니다
 4국06-03|v:yt-PtGLuX225V0|v:yt-JX0Jeb8zdKY v:yt-Nqg1Bw3njWE v:yt-TMQEK5MAwFE|저작권과 사이버 예절을 다룹니다
-4수01-01||g:read-number g:place-value|네 자리 이하 수로 자릿값을 복습합니다
-4수01-02||g:big-number g:size-compare|더 작은 수로 크기 비교 방법을 복습합니다
+4수01-01|q:course-big-number|g:read-number g:place-value|만과 억이 들어간 큰 수를 읽고 씁니다
+4수01-02|q:course-big-number|g:big-number g:size-compare|큰 수의 크기를 비교합니다
+4수01-03|q:course-add3||세 자리 수의 덧셈과 뺄셈을 합니다
 4수01-04|g:multiply-quiz|q:times-quiz|(두 자리 수)×(한 자리 수)를 풀어 봅니다. 두 자리 수를 곱하는 문제는 없습니다
 4수01-05|g:share-equal g:divide-pair q:division-quiz|q:times-quiz|똑같이 나누기와 몫을 다룹니다
 4수01-06|g:remainder-quiz|q:division-quiz|나눗셈의 나머지를 구합니다
+4수01-07|q:course-div2||두 자리 수로 나누어 몫과 나머지를 구합니다
+4수01-08|q:course-estimate||몇십·몇백으로 어림하여 계산합니다
 4수01-09|g:fraction-build q:fraction-match||그림이 나타내는 분수를 찾고 만듭니다
-4수01-10||g:fraction-build q:fraction-match|단위분수·진분수를 그림으로 봅니다
-4수01-11||q:fraction-match|분수의 크기를 비교하는 문제가 섞여 있습니다
+4수01-10|q:course-frac-kind|g:fraction-build q:fraction-match|진분수·가분수·대분수를 구별합니다
+4수01-11|q:course-frac-kind|q:fraction-match|분모가 같은 분수와 단위분수의 크기를 비교합니다
+4수01-12|q:course-tenth||0.1과 소수 한 자리 수를 읽고 씁니다
+4수01-13|q:course-decimal-size||소수 두 자리 수와 세 자리 수를 읽습니다
+4수01-14|q:course-tenth q:course-decimal-size||소수의 크기를 비교합니다
+4수01-15|q:course-frac-same||분모가 같은 분수를 더하고 뺍니다
+4수01-16|q:course-decimal-add||소수의 덧셈과 뺄셈을 합니다
 4수02-01|g:num-rule|g:skip-count|수의 배열에서 규칙을 찾습니다
-4수02-03||g:math-sign q:compare-tf|등호와 부등호가 맞는지 판단합니다
+4수02-02|q:course-pattern||계산식의 배열에서 규칙을 찾습니다
+4수02-03|q:course-pattern|g:math-sign q:compare-tf|등호의 뜻을 알고 식이 맞는지 판단합니다
+4수03-01|q:course-line||직선·선분·반직선을 구별합니다
 4수03-02|g:angle-type||예각·직각·둔각을 구별합니다. 평각도 나옵니다
+4수03-03|q:course-parallel||수직인 직선과 평행한 직선을 찾습니다
 4수03-04|g:shape-rotate g:mirror-match|g:arrow-rotate|돌리고 뒤집은 모양을 찾습니다
 4수03-05||g:direction-relay g:dir-combo g:maze-run|방향으로 이동을 나타냅니다
+4수03-06|q:course-compass||원의 중심·반지름·지름을 찾습니다
+4수03-07||q:course-compass|컴퍼스로 원을 그리는 방법을 묻습니다. 직접 그리지는 않습니다
+4수03-08|q:course-triangle||이등변삼각형과 정삼각형을 찾습니다
+4수03-09|q:course-triangle||직각·예각·둔각삼각형을 구별합니다
+4수03-10|q:course-quad||여러 가지 사각형의 성질을 묻습니다
 4수03-11|g:vertex-quiz||다각형의 변과 꼭짓점 수를 묻습니다
 4수03-12|g:block-fit||조각으로 판을 빈틈없이 채웁니다
-4수03-14||g:time-add|분 단위 시간의 덧셈을 복습합니다
+4수03-13|q:course-seconds||초 단위까지 시각을 읽습니다
+4수03-14|q:course-seconds|g:time-add|초 단위까지 시간을 더하고 뺍니다
 4수03-15||q:measure-unit|길이 단위의 관계를 묻습니다
 4수03-16|g:unit-convert q:measure-unit||mm·cm·m·km를 바꾸어 나타냅니다
-4수03-17||q:measure-unit|알맞은 들이 단위를 고릅니다
+4수03-17||q:course-litre q:measure-unit|알맞은 들이 단위를 고릅니다
 4수03-18|q:measure-unit||L와 mL의 관계를 묻습니다
-4수03-19||q:measure-unit|mL를 합치는 문제가 있습니다
-4수03-20||q:measure-unit|무게 단위의 관계를 묻습니다
+4수03-19|q:course-litre|q:measure-unit|들이의 덧셈과 뺄셈을 합니다
+4수03-20||q:course-litre q:measure-unit|무게 단위의 관계와 알맞은 단위를 묻습니다
 4수03-21|q:measure-unit||kg과 g의 관계를 묻습니다
+4수03-22|q:course-litre||1t과 kg의 관계를 묻습니다
+4수03-23|q:course-litre||무게의 덧셈과 뺄셈을 합니다
+4수03-24|q:course-angle||각도기의 눈금을 읽어 각도를 구합니다
+4수03-25|q:course-angle||삼각형과 사각형의 각의 합을 이용합니다
+4수04-01|q:course-pictograph q:course-bar-line||그림그래프와 막대그래프를 읽습니다
+4수04-02|q:course-bar-line||꺾은선그래프의 눈금과 변화를 읽습니다
+4수04-03||q:course-pictograph q:course-bar-line|자료에 알맞은 그래프를 고르고 해석합니다
 6국01-01|s:why||드러나지 않은 까닭을 추론합니다
 6국01-02||s:choice v:yt-UFpg9PIMtK4|근거가 타당한지 따져 봅니다
 6국01-06|s:solve v:yt-gwKSG0DuIj0|s:choice|함께 의견을 모으고 해결 방법을 찾습니다
 6국01-07||r:opinion s:choice|찬반을 나눌 주제를 줍니다
+6국02-01|q:course-structure||글의 짜임을 알고 내용을 요약합니다
 6국02-02|s:why||글에서 생략된 까닭을 추론합니다
 6국02-03||v:yt-UFpg9PIMtK4|내용이 사실인지 확인합니다
 6국03-02|r:opinion||주장하는 글을 쓸 주제입니다. 출처 밝히기는 따로 다룹니다
 6국03-03||r:day|하루의 경험과 감상을 씁니다
 6국03-06||r:|쓰기에 적극적으로 참여하게 합니다
+6국04-02|q:course-dialect||표준어와 방언의 쓰임을 묻습니다
 6국04-03|w:urimal w:proverb w:idiom q:native-word q:idiom-expr q:proverb-quiz|q:idiom-quiz q:unit-noun|고유어·관용구·속담의 뜻과 쓰임을 다룹니다
 6국04-04||q:honorific-quiz q:sentence-type-quiz|높임말과 문장 종류만 닿습니다. 문장 성분·호응을 묻는 활동은 아직 없습니다
+6국04-05|q:course-tense||때에 맞는 시간 표현을 고릅니다
 6국04-06|q:spelling-quiz d:homophone|d:double-batchim-2|헷갈리는 맞춤법을 바로잡습니다
+6국05-02|q:course-metaphor||무엇을 무엇에 빗대었는지 찾습니다
+6국05-03|q:course-story-parts||짧은 이야기에서 인물·사건·배경을 찾습니다
 
 6국05-05|r:next r:imagine r:mix|r:senses|이야기를 스스로 지어 씁니다
 6국05-06||s:mind|이야기를 내 삶과 이어 봅니다
+6국06-01||q:course-structure|발표 목적에 알맞은 자료를 고르는 문항이 있습니다
 6국06-02|v:yt-r3IJah-uePU v:yt-UFpg9PIMtK4|v:yt-QLNewPMQcGc v:yt-0DsGfGfrFCk|가짜 뉴스를 가려내는 법을 다룹니다
 6국06-04||v:yt-Gi03F6crb8Q r:18 r:23|내 매체 사용을 돌아봅니다
 6수01-01|q:course-mixed-calc|g:math-sign g:calc-maze|괄호가 있는 식까지 순서에 맞게 계산합니다
@@ -193,20 +225,28 @@
 2즐04-01|f:plane f:boat||종이를 접어 놀잇감을 만듭니다
 2즐04-02||f: D:fantasy r:whatif|자유롭게 상상하며 놉니다
 2즐04-04||r:day|기억에 남는 일을 씁니다
-4과01-01||v:yt-Ga1Q5Q9OaiA|힘을 주고받는 실험입니다. 고학년 수준 설명이 섞일 수 있습니다
+4과01-01||q:course-force v:yt-Ga1Q5Q9OaiA|밀고 당기는 힘을 묻고, 힘을 주고받는 실험을 봅니다. 영상에는 고학년 수준 설명이 섞일 수 있습니다
+4과01-02|q:course-force||무게와 수평 잡기를 묻습니다
+4과01-03|q:course-force||저울로 무게를 비교하는 방법을 묻습니다
+4과01-04|q:course-force||지레와 빗면의 쓰임을 묻습니다
 4과02-01|q:animal-sort|q:animal-quiz q:insect-quiz q:bird-quiz|동물을 포유류·조류·어류·곤충으로 나눕니다
 4과02-02|q:habitat-quiz|q:sea-life|동물이 사는 곳을 묻습니다
+4과02-03||q:course-inspired|동물의 특징을 이용한 물건을 맞힙니다
 4과03-01||q:plant-quiz q:plant-part-quiz|식물의 특징을 듣고 이름을 맞힙니다
-4과03-02||q:plant-quiz|식물의 생김새를 떠올립니다
+4과03-02|q:course-inspired|q:plant-quiz|식물의 특징과 그 쓰임을 묻습니다
+4과03-03||q:course-inspired|식물의 특징을 이용한 물건을 맞힙니다
 4과04-01|q:science-life||올챙이·애벌레 등 동물의 한살이를 묻습니다
 4과04-02||q:science-quiz|씨앗이 싹트는 조건을 묻는 문항이 있습니다
 4과04-03|q:science-life|v:yt-pTATthlT47o|동식물의 여러 한살이를 묻습니다
-4과05-01||q:science-quiz v:yt-2vVyciQtemc|물질의 성질을 묻는 문항이 섞여 있습니다
-4과05-02||q:water-state-quiz v:yt-txp3dEtDD2Y|고체·액체·기체를 물로 살펴봅니다
-4과06-01||q:landform-quiz|육지와 바다의 모습을 묻습니다
-4과06-02||q:landform-quiz q:sea-life|바닷가와 여러 지형을 묻습니다
+4과05-01|q:course-matter|q:science-quiz v:yt-2vVyciQtemc|물질의 성질과 쓰임을 묻습니다
+4과05-02|q:course-matter|q:water-state-quiz v:yt-txp3dEtDD2Y|고체·액체·기체의 성질을 묻습니다
+4과05-03||q:course-matter|물질의 성질과 상태를 이용한 물건을 묻습니다
+4과06-01|q:course-sea|q:landform-quiz|바닷물과 육지의 물을 비교합니다
+4과06-02|q:course-sea|q:landform-quiz q:sea-life|파도가 만든 바닷가 지형을 묻습니다
+4과06-03||q:course-sea|갯벌에 사는 생물과 갯벌을 지키는 일을 묻습니다
 4과07-01|v:yt-_zMZNUTgaj4||소리의 떨림을 눈으로 봅니다
 4과07-02|g:pitch-compare||두 소리의 높낮이를 구별합니다. 세기는 다루지 않습니다
+4과07-03|q:course-sound||소리의 전달과 소음을 줄이는 방법을 묻습니다
 4과08-01|v:yt-B25vOZn4fd0|v:yt-_WL2azoep4E|감염병의 사례를 다룹니다
 4과08-02|v:yt-ws3bkVdcpk8|v:yt-bYfuzbziaBU|생활 습관과 감염의 관계를 다룹니다
 4과08-03|v:yt-2TWYEziVdJo v:yt-aE0MEPeaks4|q:health-habit v:yt-sa3YJCWqE3I|손 씻기와 예방 수칙을 다룹니다
@@ -214,16 +254,22 @@
 4과09-02|q:magnet-quiz||같은 극·다른 극의 성질을 묻습니다
 4과10-01|q:water-state-quiz|q:science-quiz|물의 세 가지 상태를 묻습니다
 4과10-02|q:water-state-quiz|q:weather-quiz|얼음·증발·응결의 변화를 묻습니다
-4과11-01||q:landform-quiz|강 주변 지형을 떠올립니다
+4과11-01|q:course-land|q:landform-quiz|흐르는 물이 바꾼 땅의 모습을 묻습니다
 4과11-02|v:yt-i91IzvhXyR8||화산 활동을 실험으로 봅니다
+4과11-03|q:course-land||화강암과 현무암의 특징을 묻습니다
 4과11-04|v:yt-BYS5daDjXC0|v:yt-kCR8AFoffCI v:yt-i91IzvhXyR8|지진이 났을 때의 대처를 다룹니다
-4과12-01||v:yt-BlatqBqvP70|효모를 관찰합니다
-4과12-02||v:yt-BlatqBqvP70 v:yt-dsuYJiYUSHE|미생물이 음식에 미치는 영향을 봅니다
-4과13-01||q:space-quiz|달에 관한 문항이 섞여 있습니다. 위상 변화는 없습니다
+4과12-01|q:course-microbe|v:yt-BlatqBqvP70|균류·원생생물·세균의 특징을 묻습니다
+4과12-02|q:course-microbe|v:yt-BlatqBqvP70 v:yt-dsuYJiYUSHE|작은 생물이 생활에 미치는 영향을 묻습니다
+4과12-03||q:course-microbe|작은 생물을 이용한 예를 묻습니다
+4과13-01|q:course-moon|q:space-quiz|달의 모양 변화를 묻습니다
 4과13-02|q:space-quiz v:yt-brsZjP79u58||태양계 행성을 묻습니다
-4과13-03||q:space-quiz|북두칠성을 묻는 문항이 있습니다
+4과13-03|q:course-moon|q:space-quiz|북두칠성과 북극성 찾기를 묻습니다
+4과14-01|q:course-ecosystem||생물 요소와 환경 요소를 구별합니다
+4과14-02|q:course-ecosystem||먹이 사슬과 먹이 그물을 묻습니다
 4과14-03|v:yt-EEvBV8mBG9o v:yt-Lumv-ioARP8|q:eco-save-quiz v:yt-3TcfQ9Lg_wY v:yt-saa3RwztcwQ|멸종위기와 생태계 보전을 다룹니다
-4과15-02||v:yt-SOZ5bO5LGlM v:yt-0Lswrqoszfc|공기의 힘을 실험으로 봅니다
+4과15-01|q:course-gas||공기에 무게가 있는지 묻습니다
+4과15-02|q:course-gas|v:yt-SOZ5bO5LGlM v:yt-0Lswrqoszfc|온도와 압력에 따른 기체의 부피를 묻습니다
+4과15-03|q:course-gas||산소·이산화 탄소 등 기체의 쓰임새를 묻습니다
 4과16-01|v:yt-Zj-Nm1HvNIA v:yt-a4xVRAIIZJA|v:yt-eLDHWRrDkoc|기후변화와 사람의 활동을 잇습니다
 4과16-02|v:yt-eLDHWRrDkoc|v:yt-Zj-Nm1HvNIA|기후변화가 미치는 영향을 다룹니다
 4과16-03|v:yt-KpC8LDpOb0Y q:eco-save-quiz|q:trash-sort v:yt-SP19UPKNBLE|생활 속 실천 방법을 묻습니다
@@ -361,11 +407,27 @@
 4미03-03||v:yt-Q60XIsHPJPg|어린이 미술관을 만납니다
 6미03-01||v:yt-l5BIsqlO1gw v:yt-BpOHY7_M4K0 w:person:예술가|화가가 살던 때와 작품을 만납니다
 6미03-02|v:yt-l5BIsqlO1gw|v:yt-NgbxBtkQA38 v:yt-rjhiIV4PuWQ|작품의 특징을 살펴봅니다
+4영01-02|q:course-abc||대문자와 소문자의 짝을 찾습니다
 4영01-05|q:english-word||쉬운 영어 단어의 뜻을 맞힙니다
 4영01-04||q:english-word|단어를 소리 내어 읽어 볼 수 있습니다
 4영01-10||q:greeting-quiz q:world-culture|여러 나라의 인사와 문화를 만납니다
+4영02-02||q:course-abc|대문자와 소문자를 구별합니다. 직접 쓰지는 않습니다
+4영02-03||q:course-spelling|낱말의 빠진 글자를 고릅니다. 직접 쓰지는 않습니다
+4영02-04||q:course-picture-word|그림에 알맞은 낱말과 문장을 고릅니다
+4영02-05||q:course-en-say34|자신과 주변을 소개하는 말을 고릅니다
+4영02-06||q:course-en-say34|부탁하거나 지시하는 말을 고릅니다
+4영02-07||q:course-en-say34|감정과 인사를 나타내는 말을 고릅니다
 6영01-03||q:english-word|기초 단어의 뜻을 복습합니다
+6영01-04|q:course-en-reading||짧은 글에서 알맞은 정보를 찾습니다
+6영01-05|q:course-en-reading||짧은 글의 중심 내용을 찾습니다
+6영01-06|q:course-en-order||글에 나온 일의 순서를 찾습니다
 6영01-10||q:greeting-quiz q:world-culture|여러 나라의 인사와 문화를 만납니다
+6영02-02||q:course-en-sentence|낱말의 순서가 바른 문장을 고릅니다
+6영02-03|q:course-en-marks||대문자와 문장 부호를 바르게 쓴 문장을 찾습니다
+6영02-04||q:course-en-say56|사람을 소개하고 묘사하는 문장을 고릅니다
+6영02-05||q:course-en-say56|위치·길·방법을 말하는 문장을 고릅니다
+6영02-06||q:course-en-say56|감정·경험·계획을 말하는 문장을 고릅니다
+6영02-07||q:course-en-reading|짧은 글을 읽고 묻는 말에 알맞은 답을 고릅니다
 4음01-01|v:yt-C_gCH31TCFE||리코더 연주법을 배웁니다
 4음01-02||v:yt-NPWQORFA_hE|셈여림표를 익힙니다. 노래나 연주에 살려 보는 활동은 따로 합니다
 4음01-03|v:yt-YngEwZdg9rk||노래에 맞추어 컵으로 리듬을 칩니다
