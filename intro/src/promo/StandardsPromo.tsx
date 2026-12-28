@@ -23,7 +23,10 @@ const RED = "#E5383B";
 const NAVY_BG = "radial-gradient(120% 90% at 50% 45%, #1C3A72 0%, #12285A 45%, #0C1C42 100%)";
 const T = 12;
 
-const LEN = { hook: 156, title: 120, step: 120, count: 132, outro: 162 };
+// 장면 길이는 소개 영상 배경음악(public/promo/promo-bgm.wav, 38.04초)의 마디에 맞췄다:
+//   0~8.0초 잔잔한 도입(고민·이름) → 8.0초 리듬 시작(화면 장면) → 27.7초 쉼(숫자) → 30.0초 강세(숫자가 멈춤)
+//   → 33.2초 마무리 → 36.0초 강세(알약 셋) → 38초 끝. 길이를 바꾸면 이 자리들이 어긋난다.
+const LEN = { hook: 150, title: 114, step: 130, count: 178, outro: 145 };
 const STEPS = ["grade", "topic", "fit", "open", "search"] as const;
 export const PROMO_STANDARDS_LEN = LEN.hook + LEN.title + LEN.step * STEPS.length + LEN.count + LEN.outro - T * (STEPS.length + 3);
 
@@ -193,11 +196,6 @@ const Hook: React.FC = () => {
       })() }}>
         짬짬이가 <span style={{ color: RED }}>너무 많아졌어요</span>
       </div>
-      {[18, 30, 42, 54].map((at) => (
-        <Sequence key={at} from={at} layout="none">
-          <Audio src={staticFile("sfx/mouse-click.wav")} volume={0.35} />
-        </Sequence>
-      ))}
     </AbsoluteFill>
   );
 };
@@ -225,9 +223,6 @@ const Title: React.FC = () => {
         </div>
         <div style={{ fontSize: 58, fontWeight: 800, color: BLUE, opacity: interpolate(f, [22, 36], [0, 1], clamp) }}>학년·과목을 고르면 딱 맞는 짬짬이가</div>
       </AbsoluteFill>
-      <Sequence from={4} layout="none">
-        <Audio src={staticFile("sfx/whoosh.wav")} volume={0.35} />
-      </Sequence>
     </AbsoluteFill>
   );
 };
@@ -262,13 +257,12 @@ const Step: React.FC<{ k: (typeof STEPS)[number] }> = ({ k }) => {
         ) : null}
       </div>
       <Caption pill={st.pill} text={st.text} hi={st.hi} dark={st.dark} />
-      <Audio src={staticFile("sfx/whoosh.wav")} volume={0.2} />
       <Sequence from={st.second ? 22 : 30} layout="none">
-        <Audio src={staticFile("sfx/mouse-click.wav")} volume={0.5} />
+        <Audio src={staticFile("sfx/mouse-click.wav")} volume={0.3} />
       </Sequence>
       {st.second ? (
         <Sequence from={half + 18} layout="none">
-          <Audio src={staticFile("sfx/mouse-click.wav")} volume={0.5} />
+          <Audio src={staticFile("sfx/mouse-click.wav")} volume={0.3} />
         </Sequence>
       ) : null}
     </AbsoluteFill>
@@ -277,7 +271,7 @@ const Step: React.FC<{ k: (typeof STEPS)[number] }> = ({ k }) => {
 
 const Count: React.FC = () => {
   const f = useCurrentFrame();
-  const n = Math.round(interpolate(f, [10, 70], [0, DATA.topics], { ...clamp, easing: (x) => 1 - Math.pow(1 - x, 3) }));
+  const n = Math.round(interpolate(f, [8, 72], [0, DATA.topics], { ...clamp, easing: (x) => 1 - Math.pow(1 - x, 3) }));
   const grid = Array.from({ length: 24 }, (_, i) => DATA.chips[i % DATA.chips.length]);
   return (
     <AbsoluteFill style={{ fontFamily: FONT, overflow: "hidden" }}>
@@ -307,13 +301,10 @@ const Count: React.FC = () => {
           <span style={{ fontSize: 300, fontWeight: 900, color: SKY, letterSpacing: "-0.04em", fontVariantNumeric: "tabular-nums", lineHeight: 1 }}>{n}</span>
           <span style={{ fontSize: 110, fontWeight: 900 }}>개</span>
         </div>
-        <div style={{ marginTop: 26, fontSize: 48, fontWeight: 700, color: "rgba(255,255,255,0.85)", opacity: interpolate(f, [70, 84], [0, 1], clamp) }}>
+        <div style={{ marginTop: 26, fontSize: 48, fontWeight: 700, color: "rgba(255,255,255,0.85)", opacity: interpolate(f, [76, 90], [0, 1], clamp) }}>
           짬짬이 {DATA.series}개 시리즈에서 딱 맞는 활동을 이어 두었어요
         </div>
       </AbsoluteFill>
-      <Sequence from={70} layout="none">
-        <Audio src={staticFile("sfx/ding.wav")} volume={0.4} />
-      </Sequence>
     </AbsoluteFill>
   );
 };
@@ -321,8 +312,8 @@ const Count: React.FC = () => {
 const Outro: React.FC = () => {
   const f = useCurrentFrame();
   const a = pop(f, 4, 30);
-  const b = pop(f, 26, 30);
-  const c = interpolate(f, [44, 58], [0, 1], clamp);
+  const b = pop(f, 30, 30);
+  const c = interpolate(f, [82, 94], [0, 1], clamp);
   return (
     <AbsoluteFill style={{ fontFamily: FONT, justifyContent: "center", alignItems: "center" }}>
       <DarkBg />
@@ -345,9 +336,6 @@ const Outro: React.FC = () => {
           ))}
         </div>
       </AbsoluteFill>
-      <Sequence from={24} layout="none">
-        <Audio src={staticFile("sfx/ding.wav")} volume={0.45} />
-      </Sequence>
     </AbsoluteFill>
   );
 };
@@ -382,10 +370,8 @@ export const StandardsPromo: React.FC = () => {
           return [seq, <TransitionSeries.Transition key={`${sc.name}-t`} presentation={fade()} timing={linearTiming({ durationInFrames: T })} />];
         })}
       </TransitionSeries>
-      <Audio
-        src={staticFile("bgm.wav")}
-        volume={(fr) => interpolate(fr, [0, 15, total - 45, total], [0, 0.9, 0.9, 0], clamp)}
-      />
+      {/* 배경음악: 다른 소개 영상들과 같은 곡(학급 대시보드 소개 영상 youtu.be/d3hjqBuilb4 의 소리). 처음·끝 페이드가 곡에 들어 있다 */}
+      <Audio src={staticFile("promo/promo-bgm.wav")} volume={(fr) => (fr > total - 3 ? 0 : 1)} />
     </AbsoluteFill>
   );
 };
