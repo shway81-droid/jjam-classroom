@@ -1,0 +1,13 @@
+{
+  "name": "소수 한 자리 수",
+  "description": "0.1을 알고 소수 한 자리 수의 크기를 견주어요",
+  "icon": "🔟",
+  "color": "#2E7D32",
+  "playTime": "2~4분",
+  "category": "math",
+  "players": "2-4명",
+  "course": true,
+  "grade": ["3"],
+  "seconds": 20,
+  "how": "0.1이 몇 개인지 생각하며<br>알맞은 답을 먼저 눌러요!"
+}

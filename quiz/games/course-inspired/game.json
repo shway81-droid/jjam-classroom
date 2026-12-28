@@ -1,0 +1,13 @@
+{
+  "name": "동식물을 닮은 발명",
+  "description": "동물과 식물의 특징을 이용한 물건을 맞혀요",
+  "icon": "🐙",
+  "color": "#7B1FA2",
+  "playTime": "2~3분",
+  "category": "science",
+  "players": "2-4명",
+  "course": true,
+  "grade": ["3"],
+  "seconds": 12,
+  "how": "생물의 특징을 떠올리며<br>알맞은 답을 먼저 눌러요!"
+}

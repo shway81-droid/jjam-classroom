@@ -1,0 +1,13 @@
+{
+  "name": "각도",
+  "description": "각도를 재고 삼각형과 사각형의 각의 합을 이용해요",
+  "icon": "📐",
+  "color": "#B71C1C",
+  "playTime": "3~5분",
+  "category": "math",
+  "players": "2-4명",
+  "course": true,
+  "grade": ["4"],
+  "seconds": 30,
+  "how": "각의 크기를 읽거나 계산하고<br>알맞은 답을 먼저 눌러요!"
+}

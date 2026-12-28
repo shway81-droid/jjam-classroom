@@ -1,0 +1,13 @@
+{
+  "name": "들이와 무게",
+  "description": "L와 mL, kg과 g, t을 알고 더하고 빼요",
+  "icon": "🥛",
+  "color": "#00838F",
+  "playTime": "3~5분",
+  "category": "math",
+  "players": "2-4명",
+  "course": true,
+  "grade": ["3"],
+  "seconds": 30,
+  "how": "단위를 맞추어 계산하고<br>알맞은 답을 먼저 눌러요!"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "분수의 종류와 크기",
+  "description": "진분수, 가분수, 대분수를 구별하고 크기를 견주어요",
+  "icon": "🍫",
+  "color": "#6D4C41",
+  "playTime": "2~4분",
+  "category": "math",
+  "players": "2-4명",
+  "course": true,
+  "grade": ["3"],
+  "seconds": 20,
+  "how": "분수의 분자와 분모를 잘 보고<br>알맞은 답을 먼저 눌러요!"
+}

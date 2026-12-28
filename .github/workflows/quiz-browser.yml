@@ -24,6 +24,11 @@ concurrency:
 
 jobs:
   play:
+    # 퀴즈가 169종이라 한 대로는 30분에 닿는다 — 세 대가 나눠 맡는다(2026-12-28).
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -68,13 +73,13 @@ jobs:
       - name: 자동 플레이 검증
         if: steps.scope.outputs.target != ''
         working-directory: quiz
-        run: node scripts/browser-verify.js ${{ steps.scope.outputs.target }} --jobs=4
+        run: node scripts/browser-verify.js ${{ steps.scope.outputs.target }} --jobs=4 --shard=${{ matrix.shard }}/3
 
       - name: 실패 시 스크린샷 업로드
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: quiz-screenshots
+          name: quiz-screenshots-${{ matrix.shard }}
           path: /tmp/game-shots
           retention-days: 7
           if-no-files-found: ignore

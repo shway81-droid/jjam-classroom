@@ -1,0 +1,13 @@
+{
+  "name": "원",
+  "description": "원의 중심, 반지름, 지름을 찾고 길이를 구해요",
+  "icon": "⚪",
+  "color": "#0277BD",
+  "playTime": "2~4분",
+  "category": "math",
+  "players": "2-4명",
+  "course": true,
+  "grade": ["3"],
+  "seconds": 20,
+  "how": "반지름과 지름의 관계를 떠올리며<br>알맞은 답을 먼저 눌러요!"
+}

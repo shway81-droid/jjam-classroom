@@ -1,0 +1,13 @@
+{
+  "name": "소리의 전달",
+  "description": "소리가 전달되는 방법과 소음을 줄이는 방법을 맞혀요",
+  "icon": "👂",
+  "color": "#F57F17",
+  "playTime": "2~3분",
+  "category": "science",
+  "players": "2-4명",
+  "course": true,
+  "grade": ["3"],
+  "seconds": 12,
+  "how": "소리의 성질을 떠올리며<br>알맞은 답을 먼저 눌러요!"
+}

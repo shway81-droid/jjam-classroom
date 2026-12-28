@@ -1,0 +1,13 @@
+{
+  "name": "소수의 크기",
+  "description": "소수 두 자리 수와 세 자리 수를 읽고 견주어요",
+  "icon": "🔎",
+  "color": "#00695C",
+  "playTime": "2~4분",
+  "category": "math",
+  "players": "2-4명",
+  "course": true,
+  "grade": ["4"],
+  "seconds": 20,
+  "how": "소수의 자릿값을 생각하며<br>알맞은 답을 먼저 눌러요!"
+}

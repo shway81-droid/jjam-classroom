@@ -1,0 +1,13 @@
+{
+  "name": "사각형",
+  "description": "사다리꼴, 평행사변형, 마름모의 성질을 알아요",
+  "icon": "🔷",
+  "color": "#0288D1",
+  "playTime": "2~4분",
+  "category": "math",
+  "players": "2-4명",
+  "course": true,
+  "grade": ["4"],
+  "seconds": 20,
+  "how": "변과 각의 성질을 떠올리며<br>알맞은 답을 먼저 눌러요!"
+}

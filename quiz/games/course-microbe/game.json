@@ -1,0 +1,13 @@
+{
+  "name": "곰팡이와 세균",
+  "description": "균류, 원생생물, 세균의 특징과 쓰임새를 맞혀요",
+  "icon": "🍄",
+  "color": "#388E3C",
+  "playTime": "2~3분",
+  "category": "science",
+  "players": "2-4명",
+  "course": true,
+  "grade": ["4"],
+  "seconds": 12,
+  "how": "작은 생물을 떠올리며<br>알맞은 답을 먼저 눌러요!"
+}

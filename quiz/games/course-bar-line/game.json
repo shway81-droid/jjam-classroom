@@ -1,0 +1,13 @@
+{
+  "name": "막대그래프와 꺾은선그래프",
+  "description": "눈금을 읽고 그래프를 해석해요",
+  "icon": "📈",
+  "color": "#EF6C00",
+  "playTime": "3~5분",
+  "category": "math",
+  "players": "2-4명",
+  "course": true,
+  "grade": ["4"],
+  "seconds": 30,
+  "how": "눈금 한 칸이 얼마인지 확인하고<br>알맞은 답을 먼저 눌러요!"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "계산식의 규칙",
+  "description": "계산식의 배열에서 규칙을 찾고 등호를 바르게 써요",
+  "icon": "🧩",
+  "color": "#7B1FA2",
+  "playTime": "3~5분",
+  "category": "math",
+  "players": "2-4명",
+  "course": true,
+  "grade": ["4"],
+  "seconds": 30,
+  "how": "수가 어떻게 변하는지 살펴보고<br>알맞은 답을 먼저 눌러요!"
+}

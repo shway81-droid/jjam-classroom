@@ -1,0 +1,13 @@
+{
+  "name": "직선, 선분, 반직선",
+  "description": "곧은 선의 이름을 알고 서로 구별해요",
+  "icon": "➖",
+  "color": "#5E35B1",
+  "playTime": "2~4분",
+  "category": "math",
+  "players": "2-4명",
+  "course": true,
+  "grade": ["3"],
+  "seconds": 20,
+  "how": "선의 양쪽 끝을 잘 살펴보고<br>알맞은 답을 먼저 눌러요!"
+}
