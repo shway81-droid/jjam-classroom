@@ -1236,7 +1236,8 @@ html {
 .jjam-bot-text { font-size: 0.85rem; }
 .jjam-bot-levels { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.5rem; margin-top: 0.8rem; }
 .jjam-bot-levels[hidden] { display: none; }
-.jjam-bot-hint { width: 100%; text-align: center; font-size: 0.95rem; font-weight: 700; color: inherit; opacity: 0.85; margin: 0; }
+/* 첫 화면 바탕이 남색이라 글은 흰색, 고른 로봇은 노랑(인원 단추와 같은 뜻) */
+.jjam-bot-hint { width: 100%; text-align: center; font-size: 0.95rem; font-weight: 700; color: #fff; margin: 0; }
 .jjam-bot-level {
   padding: 0.45rem 0.9rem;
   font: inherit;
@@ -1248,6 +1249,6 @@ html {
   color: #1C2333;
   cursor: pointer;
 }
-.jjam-bot-level.active { background: #1C2333; color: #fff; }
+.jjam-bot-level.active { background: #FFB300; color: #1C2333; }
 /* 컴퓨터 칸은 사람이 누르지 못하게 — 컴퓨터는 btn.click() 으로 누르므로 상관없다 */
 .jjam-bot-on .jjam-bot-zone { pointer-events: none; }
