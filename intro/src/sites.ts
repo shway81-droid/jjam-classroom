@@ -43,6 +43,8 @@ const LOOK: Record<string, Pick<Site, "color" | "on" | "shot"> & { deep?: string
   // 2026-12-24 모아보기 합류. 1분 사용법 영상에만 나온다. 색은 짝인 게임과 같다.
   game3d: { color: "#FFB703", on: "#152447", shot: "game3d" },
   quiz3d: { color: "#12A57C", on: "#FFFFFF", shot: "quiz3d" },
+  // 2026-12-28 모아보기 맨 앞 찾기 칸(사이트가 아니다). 1분 사용법 영상에만 나온다. 색은 그 화면 머리띠(--hero).
+  standards: { color: "#0E6573", on: "#FFFFFF", shot: "standards" },
 };
 
 export const SITES: Site[] = (raw as Omit<Site, "color" | "on" | "shot" | "deep">[]).map((s) => {
@@ -51,6 +53,6 @@ export const SITES: Site[] = (raw as Omit<Site, "color" | "on" | "shot" | "deep"
   return { ...s, ...look };
 });
 
-if (SITES.length !== 16) {
-  throw new Error(`열다섯 사이트가 와야 하는데 ${SITES.length}개입니다. npm run prep 을 다시 돌리세요.`);
+if (SITES.length !== 17) {
+  throw new Error(`열일곱(사이트 열여섯 + 수업 주제로 찾기)이 와야 하는데 ${SITES.length}개입니다. npm run prep 을 다시 돌리세요.`);
 }
