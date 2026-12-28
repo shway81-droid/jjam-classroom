@@ -23,6 +23,8 @@ const COMING = new Set(('ant-grasshopper emperor-clothes fox-crane fox-grapes go
 /* 활동 이름은 모두 각 사이트의 자료·코드에서 읽는다. 여기 손으로 적으면 이름이 바뀔 때 어긋난다. */
 const games = by(json('game/games/meta.json'), 'folder');
 const quizzes = by(json('quiz/games/meta.json'), 'folder');
+const games3d = by(json('game3d/games/meta.json'), 'folder');
+const quizzes3d = by(json('quiz3d/games/meta.json'), 'folder');
 const videos = by(json('video/data/videos.json'), 'id');
 const books = by(json('picturebook/data/books.json').books, 'id');
 const writing = json('writing/data/prompts.json');
@@ -45,6 +47,8 @@ const foldSource = text('fold/js/models.js');
 const MAKE = {
   g: (v) => games[v] && ['게임', games[v].name, `${site('jjam')}games/${v}/`, ''],
   q: (v) => quizzes[v] && ['퀴즈', quizzes[v].name, `${site('jjam-quiz')}games/${v}/`, ''],
+  G: (v) => games3d[v] && ['게임(3D)', games3d[v].name, `${site('jjam-game3d')}games/${v}/`, ''],
+  Q: (v) => quizzes3d[v] && ['퀴즈(3D)', quizzes3d[v].name, `${site('jjam-quiz3d')}games/${v}/`, ''],
   v: (v) => videos[v] && ['영상', videos[v].title, `https://www.youtube.com/watch?v=${videos[v].youtubeId}`, ''],
   b: (v) => books[v] && ['그림책', books[v].title, site('jjam-picturebook'), '서가에서 이 책을 고르세요'],
   s: (v) => storyTypes[v] && ['이야기', storyTypes[v], site('jjam-story'), `‘${storyTypes[v]}’를 고르세요`],
@@ -102,6 +106,14 @@ function gradeFits(token, band) {
   return true;
 }
 
+// 3D 사이트는 2D 와 폴더 이름·문제·규칙이 같다. links.txt 에 2D(g:·q:)만 적으면 3D 짝이 바로 뒤에 저절로 붙는다.
+// (똑같이 나누기·주사위 합·십 묶음 세기는 2D 는 게임, 3D 는 퀴즈에 있어서 두 곳을 다 본다.)
+function withTwin(token) {
+  const [, kind, id] = token.match(/^([gq]):(.+)$/) || [];
+  if (!kind) return [token];
+  return [token, ...(games3d[id] ? [`G:${id}`] : []), ...(quizzes3d[id] ? [`Q:${id}`] : [])];
+}
+
 const standards = json('docs/curriculum/standards.json');
 const known = by(standards, 'code');
 const links = {};
@@ -116,7 +128,7 @@ for (const line of text('docs/curriculum/links.txt').split('\n')) {
   if (!why) errors.push(`${code}: 설명이 없습니다`);
   for (const t of all) if (!gradeFits(t, known[code].g)) errors.push(`${code}: 학년이 맞지 않는 활동 ${t}`);
   // 받아쓰기는 여러 주제가 한 단계로 묶여 같은 줄이 될 수 있다 — 이름이 같으면 한 번만 보인다.
-  const pick = (s, seen) => list(s).map((t) => use(t, code)).filter((n) => n !== null
+  const pick = (s, seen) => list(s).flatMap(withTwin).map((t) => use(t, code)).filter((n) => n !== null
     && !seen.has(acts[n].slice(0, 2).join()) && seen.add(acts[n].slice(0, 2).join()));
   const seen = new Set();
   links[code] = [pick(a, seen), pick(b, seen), why];
