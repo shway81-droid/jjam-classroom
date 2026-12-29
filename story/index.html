@@ -51,6 +51,17 @@
         <p class="cta-copy"><b>수업 자투리 시간,</b> <b>100가지</b>의 재밌는 이야기로 학생들과 즐거운 시간 보내기</p>
       </div>
 
+      <!-- 바로 시작 — 유형·학년·시간을 고르지 않고 오늘의 이야기로 들어간다. 내용은 js 의 renderToday() 가 채운다. -->
+      <section class="today" id="today" aria-labelledby="today-title" hidden>
+        <span class="today-icon" id="today-icon"></span>
+        <div class="today-text">
+          <p class="today-label">오늘의 이야기 <span id="today-meta"></span></p>
+          <h2 class="today-title" id="today-title"></h2>
+          <p class="today-line" id="today-line"></p>
+        </div>
+        <button class="btn btn-primary btn-big" id="btn-today" type="button"><img class="ic" src="icons/button-play-circle.svg" alt="" aria-hidden="true">바로 시작</button>
+      </section>
+
       <div class="type-grid" id="type-grid" aria-label="이야기 유형 선택"></div>
 
       <section class="fav-section" id="fav-section" hidden>
