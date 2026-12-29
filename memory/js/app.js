@@ -9,7 +9,7 @@
    - 판을 버리면(처음으로) session 이 늘어, 그 판의 늦게 온 결과(소리 받기·타이머)는 버린다.
    - ?dev=1 이면(localhost·127.0.0.1·[::1] 에서만) 소리 없는 문장도 내고(삐 소리로 대신), 문제 화면 아래에 정답을 작게 보인다(시험용). */
 
-import { STAGES, BOARD_SIZE, NAME_MAX, CORRECT_SHOW_MS, rate } from './stages.js';
+import { STAGES, BOARD_SIZE, NAME_MAX, REPLAYS, CORRECT_SHOW_MS, SPECIALS, titleFor, rate } from './stages.js';
 import { createComposer } from './ime.js';
 import { diffMarks } from './judge.js';
 import { qualifies, insertEntry, checkName } from './board.js';
@@ -17,7 +17,8 @@ import { store } from './store.js';
 import { pickSentence } from './pick.js';
 import { createGame } from './game.js';
 import { LOAD_ERROR, clipUrl, loadClip, createPlayer, warmUp } from './audio.js';
-import { sfx, devTone } from './sfx.js';
+import { sfx, devTone, getCtx } from './sfx.js';
+import { applyFx, TAIL_MS } from './fx.js';
 import { mountKeyboard } from './keyboard.js';
 import { renderHearts, renderStageBar, renderBoard, renderDiff, confetti } from './view.js';
 import { bindTeacher, bindFullscreen, openModal } from './teacher.js';
@@ -31,6 +32,8 @@ const COUNT_MS = 800;
 // 카운트다운 삐 소리가 깨워 두지만, 다시 듣기에는 깨울 소리가 없어 문장 앞머리가 잘리거나 뭉개졌다(2026-12-21).
 // 그래서 문장을 틀 때마다 깨우는 무음(warmUp)을 먼저 틀고 이만큼 기다렸다가 튼다(받아쓰기는 깨운 뒤 1초에 1번이 울린다).
 const WAKE_MS = 600;
+const SPECIAL_MS = 1800; // 특별 문장은 '로봇 목소리로 들려요'를 읽고 나서 튼다
+const SPECIAL_SHOW_MS = 3500; // 칭호를 읽을 틈
 const RESULT_HOME_MS = 9000; // 순위표에 못 든 결과는 잠깐 보여 주고 첫 화면으로
 const HOME_ENTER_MS = 800; // 첫 화면으로 돌아온 직후의 Enter 는 새 판을 열지 않는다(이름 [제출]의 Enter 가 이어 눌리는 일)
 
@@ -44,6 +47,7 @@ let loadJob = null; // { id, done: Promise<boolean> } — 지금 문장의 소�
 let playToken = 0;
 let timers = [];
 let homeAt = 0;
+let practice = false; // 연습 한 문장 — 목숨·단계·순위표에 들어가지 않는다
 const player = createPlayer();
 
 /* —— 쓰는 글 — 두벌식 조합기 + 글자 수 제한 ——
@@ -119,6 +123,7 @@ function renderHome(highlight = -1) {
   renderBoard($('board'), $('board-best'), store.board(), highlight);
   const ok = canStart();
   $('btn-start').disabled = !ok;
+  $('btn-practice').disabled = !ok;
   $('home-error').hidden = ok;
   $('home-error').textContent = data.failed
     ? '문장을 불러오지 못했어요. 인터넷에 연결한 뒤 새로고침해 주세요.'
@@ -131,6 +136,7 @@ function goHome(highlight = -1) {
   timers = [];
   stopSound();
   game = null;
+  practice = false;
   loadJob = null;
   kbTarget = null;
   syncLock();
@@ -187,18 +193,29 @@ function setListening(text) {
   if (text) $('listening-text').textContent = text;
 }
 
+const specialNow = () => (game && !practice && SPECIALS[game.stage]) || null;
+
+// 특별 문장의 목소리 — 효과를 못 입히는 기기에서는 원래 소리로 들린다
+function dress(a, name) {
+  const stop = applyFx(getCtx(), a, name);
+  return stop && { stop, tail: TAIL_MS[name] || 0 };
+}
+
 // 늘 장치를 먼저 깨우고 WAKE_MS 뒤에 튼다 — 다시 듣기만이 아니라 틀린 뒤 [계속]·[다시 시도]도 한참 조용하던 뒤다.
 function playNow() {
   const s = game.sentence;
   syncLock();
-  setListening('잘 들어 보세요…');
+  const special = specialNow();
+  setListening(special ? `특별 문장! ${special.voice}로 들려요…` : '잘 들어 보세요…');
   const t = ++playToken;
   const url = urlOf(s);
   if (url) warmUp();
-  const ready = url ? new Promise((r) => setTimeout(r, WAKE_MS)) : Promise.resolve();
+  // 특별 문장을 처음 들려줄 때는 어떤 목소리인지 읽을 틈을 더 준다
+  const wait = special && game.replaysLeft === REPLAYS ? SPECIAL_MS : WAKE_MS;
+  const ready = url ? new Promise((r) => setTimeout(r, wait)) : Promise.resolve();
   ready.then(() => {
     if (t !== playToken || !game) return null; // 기다리는 동안 멈췄다(처음으로 등)
-    return (url ? player.play(url, rate(game.stage)) : devPlay(s)).then(() => true);
+    return (url ? player.play(url, rate(game.stage), special ? (a) => dress(a, special.fx) : null) : devPlay(s)).then(() => true);
   }).then((played) => {
     if (!played) return;
     if (t !== playToken || !game) return; // 멈췄거나 다른 소리로 바뀌었다
@@ -210,10 +227,16 @@ function playNow() {
 
 /* —— 한 판 —— */
 
-function start() {
+function startPractice() {
+  start(true);
+}
+
+function start(asPractice = false) {
   if (!canStart() || screen !== 'home' || anyDialog()) return;
   warmUp(); // 소리 출력 장치를 미리 깨워 첫 소리 앞이 잘리지 않게
   goHome();
+  practice = asPractice === true;
+  $('screen-play').classList.toggle('is-practice', practice);
   game = createGame({ pick: pickFor });
   if (game.state === 'over') { game = null; return; }
   prepare(); // 카운트다운 동안 첫 소리를 받는다
@@ -232,6 +255,13 @@ function start() {
     sfx.countdown();
   }, i * COUNT_MS));
   later(begin, 3 * COUNT_MS);
+}
+
+/* 연습이 끝났다 — 바로 진짜 게임으로 가거나 처음으로 돌아간다. 연습한 문장은 '최근에 낸 문장'이라 곧바로 또 나오지 않는다. */
+function startReal() {
+  if (!practice) return;
+  goHome();
+  start();
 }
 
 function renderHead(breaking = false) {
@@ -337,6 +367,18 @@ function submit() {
 
 function showCorrect({ sentence, stage }) {
   sfx.correct();
+  $('practice-next').hidden = !practice;
+  const special = !practice && SPECIALS[stage];
+  $('title-got').hidden = !special;
+  if (special) $('title-got').textContent = `칭호 획득 · ${special.title}`;
+  if (practice) {
+    $('pass-text').textContent = '맞았어요!';
+    $('correct-text').textContent = sentence.text;
+    $('correct-text').classList.remove('is-long');
+    showPanel('correct');
+    syncLock();
+    return;
+  }
   renderStageBar($('stage-bar'), game.cleared, null, true);
   $('pass-text').textContent = stage >= STAGES ? '15단계 완주!' : `${stage}단계 돌파!`;
   $('correct-text').textContent = sentence.text;
@@ -345,7 +387,7 @@ function showCorrect({ sentence, stage }) {
   game.next();
   syncLock();
   if (game.state === 'loading') prepare(); // 바른 문장을 보여 주는 동안 다음 소리를 받는다
-  later(() => (game.state === 'over' ? showResult() : begin()), CORRECT_SHOW_MS);
+  later(() => (game.state === 'over' ? showResult() : begin()), special ? SPECIAL_SHOW_MS : CORRECT_SHOW_MS);
 }
 
 function showWrong({ sentence, input }) {
@@ -354,6 +396,14 @@ function showWrong({ sentence, input }) {
   const marks = diffMarks(sentence.text, input);
   renderDiff($('wrong-answer'), sentence.text, marks.answer);
   renderDiff($('wrong-input'), input, marks.input);
+  $('btn-practice-home').hidden = !practice;
+  if (practice) {
+    $('wrong-title').textContent = '괜찮아요, 연습이에요! 색이 다른 곳만 달랐어요';
+    $('btn-continue').textContent = '진짜 시작';
+    showPanel('wrong');
+    syncLock();
+    return;
+  }
   game.next(); // 다음 문장을 고르거나 판을 끝낸다 — 제목·단추는 그 결과로 정한다
   const over = game.state === 'over';
   $('wrong-title').textContent = !over ? '아쉬워요! 같은 단계의 다른 문장으로 다시 해 봐요'
@@ -366,6 +416,7 @@ function showWrong({ sentence, input }) {
 
 function continueAfterWrong() {
   if (panel !== 'wrong' || !game) return;
+  if (practice) { startReal(); return; }
   if (game.state === 'over') showResult();
   else begin();
 }
@@ -385,6 +436,10 @@ function showResult() {
   $('result-title').textContent = game.finished
     ? '15단계를 모두 통과했어요!'
     : cleared > 0 ? `${cleared}단계까지 올라갔어요!` : '아쉬워요! 다음엔 1단계를 넘어 봐요';
+
+  const title = titleFor(cleared);
+  $('result-got').hidden = !title;
+  $('result-got').textContent = title && `칭호 · ${title}`;
 
   if (rank === 1) {
     badge.textContent = game.finished ? '완주 · 신기록!' : '신기록!';
@@ -508,7 +563,10 @@ function wire() {
   bindFullscreen($('btn-fs'));
   bindTeacher({ isHome: () => screen === 'home', onChange: () => renderHome(), onOpen: syncLock });
   $('brand-home').addEventListener('click', (e) => { e.preventDefault(); goHome(); });
-  $('btn-start').addEventListener('click', start);
+  $('btn-start').addEventListener('click', () => start());
+  $('btn-practice').addEventListener('click', startPractice);
+  $('btn-real').addEventListener('click', startReal);
+  for (const id of ['btn-practice-back', 'btn-practice-home']) $(id).addEventListener('click', () => goHome());
   $('btn-replay').addEventListener('click', replay);
   $('btn-continue').addEventListener('click', continueAfterWrong);
   $('btn-retry').addEventListener('click', retry);
@@ -529,7 +587,7 @@ function wire() {
     if (e.defaultPrevented || e.repeat || e.ctrlKey || e.metaKey || e.altKey || anyDialog()) return;
     if (e.code !== 'Enter' && e.code !== 'NumpadEnter') return;
     const act = screen === 'home' ? (canStart() && Date.now() - homeAt >= HOME_ENTER_MS ? start : null)
-      : screen === 'play' && panel === 'wrong' ? continueAfterWrong
+      : screen === 'play' && panel === 'wrong' && !practice ? continueAfterWrong
       : screen === 'play' && panel === 'error' ? retry
       : screen === 'result' && kbTarget !== 'name' ? () => goHome()
       : null;

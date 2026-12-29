@@ -58,7 +58,10 @@
           <li><span class="step-n">2</span>자판으로 써요</li>
           <li><span class="step-n">3</span>15단계까지!</li>
         </ol>
-        <button class="btn btn-primary btn-huge" id="btn-start" type="button">시작</button>
+        <div class="home-go">
+          <button class="btn btn-primary btn-huge" id="btn-start" type="button">시작</button>
+          <button class="btn btn-ghost btn-big" id="btn-practice" type="button">연습 한 문장</button>
+        </div>
         <p class="home-rules">
           <span class="rule"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.4C.9 8.2 3 4.5 6.6 4.5c2.2 0 3.6 1.2 5.4 3.2 1.8-2 3.2-3.2 5.4-3.2 3.6 0 5.7 3.7 4.2 7.1C19.5 16.4 12 21 12 21z"/></svg>목숨 둘</span>
           <span class="rule">다시 듣기는 문장마다 한 번</span>
@@ -83,7 +86,8 @@
     <section id="screen-play" class="screen play" hidden>
       <div class="play-head">
         <div class="hearts" id="hearts" aria-label="목숨"></div>
-        <p class="play-stage"><b id="play-stage">1</b>단계 <small>/ 15</small></p>
+        <p class="play-stage practice-label">연습이에요 <small>목숨이 줄지 않아요</small></p>
+        <p class="play-stage real-label"><b id="play-stage">1</b>단계 <small>/ 15</small></p>
         <button class="btn btn-soft btn-big replay" id="btn-replay" type="button">
           <svg class="spk-ic" viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9.5v5h3.2L12 19V5L7.2 9.5H4z"/><path class="spk-wave" d="M15.5 9c1.6 1.7 1.6 4.3 0 6M18 6.8c2.8 2.9 2.8 7.5 0 10.4"/></svg>
           <span>다시 듣기 (<span id="replay-n">1</span>)</span>
@@ -114,6 +118,11 @@
       <div class="panel correct" id="panel-correct" hidden>
         <p class="badge-pass" id="pass-text">1단계 돌파!</p>
         <p class="big-sentence" id="correct-text"></p>
+        <p class="title-got" id="title-got" hidden></p>
+        <div class="practice-next" id="practice-next" hidden>
+          <button class="btn btn-primary btn-big" id="btn-real" type="button">진짜 시작</button>
+          <button class="btn btn-ghost btn-big" id="btn-practice-back" type="button">처음으로</button>
+        </div>
       </div>
 
       <!-- 틀림 — 바른 문장과 쓴 것을 위아래로, 다른 곳만 색 -->
@@ -125,7 +134,10 @@
           <p class="compare-label">내가 쓴 것</p>
           <p class="compare-text is-input" id="wrong-input"></p>
         </div>
-        <button class="btn btn-primary btn-big" id="btn-continue" type="button">계속</button>
+        <div class="practice-next">
+          <button class="btn btn-primary btn-big" id="btn-continue" type="button">계속</button>
+          <button class="btn btn-ghost btn-big" id="btn-practice-home" type="button" hidden>처음으로</button>
+        </div>
       </div>
 
       <!-- 소리 오류 — 기기 음성으로 대신 읽지 않는다. 목숨은 그대로. -->
@@ -141,6 +153,7 @@
       <div class="confetti" id="confetti" aria-hidden="true"></div>
       <p class="result-badge" id="result-badge" hidden></p>
       <h1 class="result-title" id="result-title"></h1>
+      <p class="title-got" id="result-got" hidden></p>
       <p class="result-msg" id="result-msg"></p>
 
       <div class="name-entry" id="name-entry" hidden>
@@ -161,7 +174,8 @@
   <dialog class="info" id="info">
     <h2>짬짬이 기억력</h2>
     <p>5·6학년 교실에서 한 명씩 나와 하는 기억력 게임이에요. 엉뚱한 문장을 딱 한 번 듣고, 기억해서 화면 자판으로 써요. 단계가 오를수록 문장이 길어지고 조금 빨라져요.</p>
-    <p>맞춤법·띄어쓰기·문장부호와 자판 실수 하나는 봐줘요. 낱말·조사·숫자·순서가 다르면 틀려요. 목숨은 둘, 다시 듣기는 문장마다 한 번이에요.</p>
+    <p>맞춤법·띄어쓰기·문장부호와 자판 실수 하나는 봐줘요. 낱말·조사·숫자·순서가 다르면 틀려요. 목숨은 둘, 다시 듣기는 문장마다 한 번이에요. [연습 한 문장]은 목숨과 순위표에 들어가지 않아요.</p>
+    <p>5·10·15단계는 특별 문장이에요. 로봇·동굴·무전기 목소리로 들려주고, 통과하면 칭호를 줘요.</p>
     <p>순위표는 이 컴퓨터(브라우저)에만 남아요. 순위표 제목을 3초 동안 누르고 있으면 선생님 메뉴가 열려요.</p>
     <p class="info-credit" id="info-credit"></p>
     <p class="info-maker">만든 곳: 짬짬이 교실</p>
