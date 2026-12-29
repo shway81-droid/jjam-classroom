@@ -94,8 +94,17 @@ body[data-screen="write"] .jjam-switch { display: none; }
 /* ---------- 1. 처음 */
 #home { padding: 18px 40px 10px; display: flex; flex-direction: column; gap: 14px; overflow: auto; }
 #home[inert] { pointer-events: none; }
-#home[inert] .doors, #home[inert] .home-note { opacity: 0.45; }
+#home[inert] .taste, #home[inert] .doors, #home[inert] .home-note { opacity: 0.45; }
 .opts-wait { margin: 0; padding: 40px 0; text-align: center; font-size: clamp(1.2rem, 2.2vw, 1.7rem); font-weight: 900; color: var(--accent-deep); word-break: keep-all; }
+.taste {
+  flex: none; margin: 0; padding: 12px 28px; border: 0; border-radius: 22px; background: var(--accent); color: #fff;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; text-align: left; word-break: keep-all;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.taste:hover, .taste:focus-visible { transform: translateY(-3px); box-shadow: 0 12px 24px rgba(80,55,0,0.22); }
+.taste b { font-size: clamp(1.4rem, 2.5vw, 2rem); font-weight: 900; letter-spacing: -0.02em; }
+.taste span { flex: 1 1 14em; font-size: clamp(1rem, 1.7vw, 1.3rem); font-weight: 700; }
+.taste i { font-style: normal; font-size: clamp(1rem, 1.7vw, 1.3rem); font-weight: 900; padding: 6px 20px; border-radius: 999px; background: #fff; color: var(--accent-deep); }
 .doors { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; flex: none; }
 .door {
   background: var(--card); border: 3px solid var(--line); border-radius: 26px; padding: 18px 28px; margin: 0;
@@ -304,3 +313,4 @@ button.door:hover, button.door:focus-visible { transform: translateY(-4px); bord
   position: fixed; left: 50%; bottom: 110px; transform: translateX(-50%); z-index: 40; background: var(--ink); color: #fff;
   font-size: 1.3rem; font-weight: 900; padding: 12px 26px; border-radius: 999px; box-shadow: 0 10px 24px rgba(0,0,0,0.25);
 }
+#write-extra .word { margin-left: 0.6em; font-weight: 800; }
