@@ -46,7 +46,7 @@ test('activate 는 게임의 옛 캐시만 지우고 다른 사이트 캐시는 
 
 // ── 머리띠 바로가기는 인터넷 먼저(2026-12-12) ─────────────────────────
 // 캐시로 먼저 답하면 사이트가 늘어난 뒤 첫 방문에 옛 아이콘 줄이 나왔다. 새 파일을 받되, 늦거나 끊기면 받아 둔 것으로.
-function switcherHarness({ net, cached, fastTimer = false }) {
+function switcherHarness({ net, cached, fastTimer = false, url = 'https://x.test/jjam/shared/jjam-switcher.js' }) {
   const on = {};
   const put = [];
   const self = { location: new URL('https://x.test/jjam/sw.js'), addEventListener: (t, fn) => { on[t] = fn; } };
@@ -64,7 +64,7 @@ function switcherHarness({ net, cached, fastTimer = false }) {
     let answer;
     const waits = [];
     on.fetch({
-      request: { method: 'GET', mode: 'no-cors', url: 'https://x.test/jjam/shared/jjam-switcher.js' },
+      request: { method: 'GET', mode: 'no-cors', url },
       respondWith: (p) => { answer = p; },
       waitUntil: (p) => waits.push(p),
     });
@@ -94,3 +94,21 @@ test('바로가기: 늦으면 기다리지 않고 받아 둔 것으로 답하고
   await settle();
   assert.deepEqual(put, ['새']);
 });
+
+// ── 첫 화면과 게임 목록은 받아 둔 것 먼저(2026-12-29) ─────────────────────
+// 인터넷을 먼저 기다리면 느린 교실에서 다시 열 때마다 최대 6초가 막혔다.
+for (const path of ['', 'index.html', '?utm=1', 'games/registry.json', 'games/meta.json', 'manifest.json']) {
+  const url = 'https://x.test/jjam/' + path;
+  test(`첫 화면(${path || './'}): 받아 둔 것이 있으면 인터넷에 묻지 않고 바로 답한다`, async () => {
+    let asked = 0;
+    const { res } = await switcherHarness({ url, cached: swResp('받아 둔 것'), net: () => { asked++; return new Promise(() => {}); } })();
+    assert.equal(res.body, '받아 둔 것');
+    assert.equal(asked, 0);
+  });
+  test(`첫 화면(${path || './'}): 처음 온 기기는 인터넷에서 받아 넣어 둔다`, async () => {
+    const { res, put } = await switcherHarness({ url, cached: undefined, net: async () => swResp('인터넷') })();
+    assert.equal(res.body, '인터넷');
+    await new Promise((r) => setTimeout(r, 0));
+    assert.deepEqual(put, ['인터넷']);   // 비었던 저장본을 되채운다
+  });
+}
