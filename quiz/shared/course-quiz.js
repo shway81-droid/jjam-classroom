@@ -67,13 +67,13 @@ function courseQuiz(def) {
       var z = document.createElement('div');
       z.className = 'zone';
       z.dataset.player = i;
-      z.innerHTML = '<div class="zone-header"><span class="zone-label">' + P[i].label + '</span><span class="cq-streak" hidden></span><span class="zone-score-chip">0점</span></div><div class="answer-grid"></div>';
+      z.innerHTML = '<div class="zone-header"><span class="zone-label">' + P[i].label + '</span><span class="cq-streak" hidden></span><span class="zone-score-chip">0점</span></div><div class="answer-grid"></div><div class="cq-pop" aria-hidden="true"><b></b><span>연속 정답!</span></div>';
       for (var j = 0; j < 4; j++) (function (j) {
         var b = document.createElement('button');
         b.className = 'answer-btn';
         b.dataset.slot = j;
         onTap(b, function () { tap(i, j, b); });
-        z.lastChild.appendChild(b);
+        z.querySelector('.answer-grid').appendChild(b);
       })(j);
       wrap.appendChild(z);
     })(i);
@@ -88,6 +88,7 @@ function courseQuiz(def) {
     tag.hidden = !on;
     if (!on) return;
     tag.textContent = n + '연속';
+    z.querySelector('.cq-pop b').textContent = n;
     z.style.setProperty('--hot', Math.min(1, 0.55 + (n - STREAK_FROM) * 0.15));   // 이어질수록 조금씩 진해진다
     void z.offsetWidth;
     z.classList.add('cq-hot', 'cq-glow');
@@ -105,6 +106,7 @@ function courseQuiz(def) {
     $('problemExpr').innerHTML = q.q.replace(/<br>/g, ' <br>');   // 넓은 화면의 그림 문제는 한 줄로 잇는다
     $('problemWhy').innerHTML = '';
     $('nextBtn').hidden = true;
+    Array.prototype.forEach.call($('zonesWrap').children, function (z) { z.classList.remove('cq-glow'); });   // 큰 글씨가 새 문제를 가리지 않게
     $('gameScreen').classList.toggle('has-fig', !!q.fig);
     each(function (b) { b.className = 'answer-btn'; b.disabled = false; b.textContent = '?'; });
     tStart = setTimeout(function () {

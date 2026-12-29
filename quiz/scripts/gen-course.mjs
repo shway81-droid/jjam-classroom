@@ -17,7 +17,7 @@ const page = (g) => `<!DOCTYPE html>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
   <title>${g.name}</title>
   <link rel="stylesheet" href="../../shared/style.css?v=7">
-  <link rel="stylesheet" href="../../shared/course-quiz.css?v=3">
+  <link rel="stylesheet" href="../../shared/course-quiz.css?v=4">
 </head>
 <body class="cq" data-seconds="${g.seconds}">
   <section class="screen screen-intro active" id="introScreen">
@@ -75,7 +75,7 @@ const page = (g) => `<!DOCTYPE html>
 
   <script src="../../shared/engine.js?v=13"></script>
   <script src="../../shared/course-kit.js?v=2"></script>
-  <script src="../../shared/course-quiz.js?v=2"></script>
+  <script src="../../shared/course-quiz.js?v=3"></script>
   <script src="game.js"></script>
 </body>
 </html>

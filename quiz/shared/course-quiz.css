@@ -71,9 +71,18 @@ body.cq:has(#gameScreen.active) .bgm-toggle-fab { top: 20px; bottom: auto; left:
 .cq .zones-wrap .zone .zone-score-chip { padding: 2px 14px; white-space: nowrap; }
 .cq .zones-wrap .zone[data-player] .zone-header { padding: 0 4px 6px !important; }   /* ✕ 가 문제판에 있어 비켜 줄 자리가 필요 없다 */
 /* 연속 정답 — 점수 칸에서 호박색 빛이 한 번 번지고, 이어지는 동안 점수 칸에 은은하게 남는다 */
-.cq .cq-streak { margin-left: auto; margin-right: 8px; padding: 2px 12px; border-radius: 20px; background: #FFF3D0; color: #7A4B00; font-size: clamp(.85rem, 1.15vw, 1.2rem); font-weight: 900; white-space: nowrap; }
+.cq .cq-streak { margin-left: auto; margin-right: 8px; padding: 2px 14px; border: 2px solid #1C2333; border-radius: 20px; background: #FFC247; color: #1C2333; font-size: clamp(.95rem, 1.4vw, 1.4rem); font-weight: 900; white-space: nowrap; }
 .cq .cq-streak[hidden] { display: none; }
 .cq .zones-wrap .zone.cq-hot .zone-score-chip { box-shadow: 0 0 0 3px #FFD98A, 0 0 16px 5px rgba(255, 193, 71, var(--hot, .6)) !important; }
+/* 이어지는 동안 학생 칸 둘레에 굵은 금빛 테가 남는다 — 누가 달리고 있는지 멀리서도 보인다 */
+.cq .zones-wrap .zone.cq-hot { box-shadow: inset 0 0 0 6px #FFB930 !important; }
+/* 맞힌 순간 학생 칸 한가운데에 큰 숫자가 떴다가 사라진다(답은 이미 정해진 뒤라 가려도 된다) */
+.cq .cq-pop { position: absolute; inset: 0; z-index: 3; margin: auto; width: max-content; height: max-content; max-width: 94%; display: flex; flex-direction: column; align-items: center; padding: .7vh 2.4vw 1.6vh; border: 5px solid #FFB930; border-radius: 28px; background: #1C2333; color: #fff; box-shadow: 0 10px 34px rgba(28, 35, 51, .45); opacity: 0; pointer-events: none; }
+.cq .cq-pop b { font-size: clamp(3rem, min(9vw, 17vh), 11rem); font-weight: 900; line-height: 1.05; color: #FFC247; font-variant-numeric: tabular-nums; }
+.cq .cq-pop span { font-size: clamp(1rem, min(2.4vw, 4.6vh), 2.8rem); font-weight: 900; line-height: 1.2; white-space: nowrap; }
+.cq .zone.cq-glow .cq-pop { animation: cq-pop 2s both; }
+@keyframes cq-pop { from { opacity: 0; transform: scale(.55); animation-timing-function: cubic-bezier(.2, .8, .3, 1); } 11% { opacity: 1; transform: scale(1.07); } 18% { transform: scale(1); } 80% { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(.97); } }
+@keyframes cq-pop-still { from { opacity: 0; } 10%, 80% { opacity: 1; } to { opacity: 0; } }
 .cq .zone::after { content: ''; position: absolute; right: 48px; top: 26px; width: 170%; aspect-ratio: 1; border-radius: 50%; translate: 50% -50%; background: radial-gradient(closest-side, rgba(255, 244, 214, 1), rgba(255, 222, 150, .75) 45%, rgba(255, 222, 150, 0)); opacity: 0; pointer-events: none; }
 /* 빛은 답 단추 뒤로 지나간다 — 앞에 두면 답 글자가 흐려 보인다 */
 .cq .zone > .zone-header, .cq .zone > .answer-grid { position: relative; z-index: 1; }
@@ -120,5 +129,6 @@ body.cq:has(#gameScreen.active) .bgm-toggle-fab { top: 20px; bottom: auto; left:
   .cq .answer-btn.long, .cq .answer-btn.xlong { font-size: .84rem; padding: 4px 3px; }
   .cq .p3 .answer-grid, .cq .p4 .answer-grid { grid-template-columns: 1fr; gap: 5px; }
   .cq .p3 .zone, .cq .p4 .zone { padding: 6px 5px; }
+  .cq .p3 .cq-streak, .cq .p4 .cq-streak { display: none; }   /* 좁은 칸에서는 점수를 가린다 — 금빛 테와 큰 숫자로 충분하다 */
 }
-@media (prefers-reduced-motion: reduce) { .cq .answer-btn, .cq .zone.cq-glow::after { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .cq .answer-btn, .cq .zone.cq-glow::after { animation: none; } .cq .zone.cq-glow .cq-pop { animation-name: cq-pop-still; } }
