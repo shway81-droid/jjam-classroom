@@ -586,6 +586,66 @@ a.gold-btn { text-decoration: none; text-align: center; line-height: 1.2; }
 }
 .modal-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 
+/* ── 오늘의 상영표 ── */
+.lineup {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  max-width: 660px;
+  margin: 0 auto;
+  padding: 16px 18px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.lineup-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.lineup-head h2 { font-size: 1.2rem; font-weight: 900; color: var(--navy); }
+.lineup-list { list-style: none; display: flex; flex-direction: column; gap: 8px; flex: 1; justify-content: center; }
+.lineup-list li { display: flex; align-items: center; gap: 12px; }
+.lineup-list img { width: 84px; aspect-ratio: 16/9; object-fit: cover; border-radius: 8px; background: #EAF1F7; flex-shrink: 0; }
+.lineup-text { flex: 1; min-width: 0; }
+.lineup-text b { display: block; font-weight: 800; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lineup-text small { color: var(--sub); font-size: .85rem; font-weight: 700; }
+.lineup-swap {
+  min-height: 44px; padding: 0 14px;
+  font-family: inherit; font-size: .9rem; font-weight: 800; color: var(--navy);
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px; cursor: pointer;
+}
+.lineup-swap:hover { background: #F0F2F7; }
+.lineup .gold-btn:disabled { opacity: .5; cursor: default; }
+@media (min-width: 1000px) {
+  .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .hero .today-card, .hero .lineup { width: 100%; max-width: none; margin: 0; }
+  .hero .today-card .tc-inner { height: 100%; }
+  .hero .today-card .tc-thumb { aspect-ratio: auto; min-height: 100%; }
+}
+
+/* 상영 중인 편 — 재생기 바로 아래 */
+.show-strip { display: flex; align-items: center; gap: 8px; padding: 10px 16px; background: var(--navy); }
+.show-strip[hidden] { display: none; }
+.show-now { color: #fff; font-size: .9rem; font-weight: 800; white-space: nowrap; }
+.show-item {
+  flex: 1; min-width: 0; min-height: 44px; padding: 0 12px;
+  display: flex; align-items: center; gap: 8px;
+  font-family: inherit; font-size: .88rem; font-weight: 700; color: #fff; text-align: left;
+  background: var(--navy-2); border: 1px solid rgba(255,255,255,0.16); border-radius: 10px; cursor: pointer;
+}
+.show-item span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.show-item.active { background: var(--grad-amber); border-color: var(--amber); color: var(--navy); }
+
+/* 보고 바로 겨루기 — 내용이 맞는 퀴즈가 있는 영상에만 */
+.quiz-btn {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  margin-bottom: 18px; padding: 15px 20px;
+  background: var(--grad-navy); color: #fff; border-radius: 14px;
+  font-size: 1.15rem; font-weight: 900; text-decoration: none;
+}
+.quiz-btn[hidden] { display: none; }
+.quiz-btn span { font-size: .95rem; font-weight: 700; }
+.quiz-btn:hover { filter: brightness(1.18); }
+
 /* ── 전자칠판(대화면) 스케일업 ── */
 @media (min-width: 1280px) {
   .board { max-width: 1400px; }
@@ -628,5 +688,7 @@ a.gold-btn { text-decoration: none; text-align: center; line-height: 1.2; }
      칩이 있다는 걸 숨긴다 — "1초 만에 고르기"가 이 사이트의 목적이라
      다 보이는 쪽을 골랐다. `.chips.wrap` 이 이미 쓰던 방식과 같다. */
   .chips { flex-wrap: wrap; }
+  .show-strip { flex-direction: column; align-items: stretch; }
+  .show-item { flex: none; }
   .search-row .search-box { width: 100%; max-width: none; }
 }

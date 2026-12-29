@@ -159,6 +159,15 @@
       <div id="todayCard" class="today-card">
         <!-- 오늘의 추천 카드가 JS로 렌더링됨 -->
       </div>
+      <!-- 오늘의 상영표 — 시간에 맞춰 두세 편을 묶어 이어서 튼다 -->
+      <section class="lineup" aria-labelledby="lineupTitle">
+        <div class="lineup-head">
+          <h2 id="lineupTitle">오늘의 상영표</h2>
+          <div id="lineupTimes" class="chips" role="group" aria-label="상영 시간"></div>
+        </div>
+        <ol id="lineupList" class="lineup-list"></ol>
+        <button id="lineupBtn" class="gold-btn" type="button"><svg class="s3d s3d-18" aria-hidden="true"><use href="#i-play"/></svg><span>이어서 보기</span></button>
+      </section>
     </section>
 
     <!-- ── 필터 바 ── -->
@@ -211,6 +220,7 @@
     <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="mTitle">
       <button class="modal-close" data-close type="button" aria-label="닫기">✕</button>
       <div id="mPlayer" class="modal-player"></div>
+      <div id="mShow" class="show-strip" hidden></div>
       <div class="modal-body">
         <div class="modal-meta">
           <span id="mTopic" class="pill"></span>
@@ -219,6 +229,7 @@
         </div>
         <h3 id="mTitle" class="modal-title"></h3>
         <p id="mDesc" class="modal-desc"></p>
+        <a id="mQuizBtn" class="quiz-btn" target="_blank" rel="noopener" hidden></a>
         <div class="ideas">
           <h4 class="ideas-head"><svg class="s3d s3d-22" aria-hidden="true"><use href="#i-bulb"/></svg>이렇게 써보세요</h4>
           <ul id="mIdeas" class="ideas-list"></ul>

@@ -52,11 +52,33 @@ const SOURCE_ONLY_FIELDS = ['channel'];
 
 const videos = JSON.parse(fs.readFileSync(SOURCE, 'utf-8'));
 
+// '보고 바로 겨루기' — 내용이 맞는 짬짬이 퀴즈가 있는 영상에만 단추를 단다.
+// 사람이 고치는 곳은 data/quiz-links.json(퀴즈 폴더 → 유튜브 ID 목록) 하나다.
+// 없어진 퀴즈·영상을 가리키면 단추가 빈 쪽으로 가므로 여기서 멈춘다.
+const quizLinks = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'quiz-links.json'), 'utf-8'));
+const quizNames = new Map(JSON.parse(fs.readFileSync(path.join(ROOT, '..', 'quiz', 'games', 'meta.json'), 'utf-8'))
+  .map((g) => [g.folder, g.name]));
+const quizOf = new Map();
+const badLinks = [];
+for (const [folder, ids] of Object.entries(quizLinks)) {
+  if (!quizNames.has(folder)) badLinks.push(`퀴즈 '${folder}' 가 quiz/games/meta.json 에 없습니다`);
+  for (const id of ids) {
+    if (!videos.some((v) => v.youtubeId === id)) badLinks.push(`영상 '${id}'(${folder}) 이 videos.json 에 없습니다`);
+    if (quizOf.has(id)) badLinks.push(`영상 '${id}' 가 두 퀴즈에 걸려 있습니다`);
+    quizOf.set(id, { folder, name: quizNames.get(folder) });
+  }
+}
+if (badLinks.length) {
+  console.error('❌ data/quiz-links.json 을 고쳐 주세요.\n  ' + badLinks.join('\n  '));
+  process.exit(1);
+}
+
 const index = videos.map((v) => {
   const out = {};
   for (const [k, val] of Object.entries(v)) {
     if (!DETAIL_FIELDS.includes(k) && !SOURCE_ONLY_FIELDS.includes(k)) out[k] = val;
   }
+  if (quizOf.has(v.youtubeId)) out.quiz = quizOf.get(v.youtubeId);
   return out;
 });
 

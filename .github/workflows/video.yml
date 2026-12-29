@@ -2,10 +2,10 @@ name: 영상 검증
 
 on:
   pull_request:
-    paths: ['video/**', '.github/workflows/video.yml']
+    paths: ['video/**', 'quiz/games/meta.json', '.github/workflows/video.yml']
   push:
     branches: [main]
-    paths: ['video/**', '.github/workflows/video.yml']
+    paths: ['video/**', 'quiz/games/meta.json', '.github/workflows/video.yml']
   schedule:
     # 주 1회 전수 출처 점검. PR 에서는 바뀐 영상만 보므로, 한 번 들어온 뒤
     # 나중에 삭제·비공개로 바뀐 영상은 여기서 잡는다.
