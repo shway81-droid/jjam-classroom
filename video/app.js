@@ -249,6 +249,7 @@ function setFilter(key, val) {
   state[key] = val;
   state.savedOnly = false;
   state.occasionOn = false; activeOcc = null;   // 일반 필터를 만지면 계기교육 모드 해제
+  if (key === 'grade') makeLineup();            // 상영표도 고른 학년에 맞춘다
   renderChips();
   renderGrid();
 }
@@ -471,6 +472,174 @@ function roulette() {
   }, 90);
 }
 
+// ── 오늘의 상영표 ─────────────────────────────────────────
+// 10·15·20분에 맞춰 두세 편을 묶는다. 합은 고른 시간을 넘지 않고, 1분까지만 모자라게.
+// 주제는 서로 다르게 고른다. 아래 두 주제는 선생님이 미리 보고 고를 영상이라 저절로 뽑지 않는다.
+const LINEUP_COUNTS = { 10: [2], 15: [2, 3], 20: [3] };
+const LINEUP_SKIP_TOPICS = ['성폭력예방', '아동학대예방'];
+const LINEUP_SKIP_IDS = ['vy1nGI_jJcg'];   // 유튜브에서 내려간 영상(2026-12-29 확인)
+let lineupMin = 10;
+let lineup = [];
+
+function lineupPool() {
+  return VIDEOS.filter(v => v.youtubeId && v.youtubeId !== 'SAMPLE'
+    && !LINEUP_SKIP_TOPICS.includes(v.topic) && !LINEUP_SKIP_IDS.includes(v.youtubeId)
+    && (state.grade === 'all' || (v.grade || []).includes(state.grade)));
+}
+const sumMin = (list) => list.reduce((s, v) => s + v.minutes, 0);
+const fits = (total) => total <= lineupMin && total >= lineupMin - 1;
+
+function makeLineup() {
+  const pool = lineupPool();
+  lineup = [];
+  for (let t = 0; t < 400 && !lineup.length; t++) {
+    const n = pick(LINEUP_COUNTS[lineupMin]);
+    const list = [];
+    while (list.length < n) {
+      const last = list.length === n - 1;
+      const left = lineupMin - sumMin(list);
+      const next = pool.filter(v => !list.some(x => x.topic === v.topic)
+        && (last ? fits(sumMin(list) + v.minutes) : v.minutes <= left - 3));
+      if (!next.length) break;
+      list.push(pick(next));
+    }
+    if (list.length === n) lineup = list;
+  }
+  renderLineup();
+}
+
+// 한 편만 다른 영상으로 — 나머지 편과 전체 시간은 그대로 맞는 것 중에서
+function swapLineup(i) {
+  const rest = lineup.filter((_, k) => k !== i);
+  const next = lineupPool().filter(v => v !== lineup[i] && !rest.some(x => x.topic === v.topic)
+    && fits(sumMin(rest) + v.minutes));
+  if (next.length) lineup[i] = pick(next);
+  renderLineup();
+  const btn = $('lineupList').querySelectorAll('.lineup-swap')[i];
+  if (btn) btn.focus();
+}
+
+function renderLineup() {
+  const times = $('lineupTimes');
+  times.innerHTML = '';
+  [10, 15, 20].forEach(m => {
+    const chip = makeChip(`${m}분`, m === lineupMin, () => { lineupMin = m; makeLineup(); });
+    chip.setAttribute('aria-pressed', m === lineupMin ? 'true' : 'false');
+    times.appendChild(chip);
+  });
+  const list = $('lineupList');
+  list.innerHTML = '';
+  lineup.forEach((v, i) => {
+    const li = document.createElement('li');
+    li.innerHTML = `
+      <img src="${thumbUrl(v)}" alt="" loading="lazy">
+      <div class="lineup-text"><b>${escapeHtml(v.title)}</b><small>${escapeHtml(v.topic)} · ${v.minutes}분</small></div>
+      <button class="lineup-swap" type="button" aria-label="${escapeHtml(v.title)} 바꾸기">바꾸기</button>`;
+    li.querySelector('button').addEventListener('click', () => swapLineup(i));
+    list.appendChild(li);
+  });
+  const btn = $('lineupBtn');
+  btn.disabled = !lineup.length;
+  btn.querySelector('span').textContent = lineup.length ? `${lineup.length}편 이어서 보기 · 약 ${sumMin(lineup)}분` : '맞는 영상이 없어요';
+}
+
+// ── 이어서 재생(유튜브 IFrame API) ────────────────────────
+// 한 편이 끝난 것을 알아야 다음 편으로 넘어갈 수 있어 상영표에서만 API 를 받는다.
+// 못 받으면(학교 망 차단 등) 보통 재생으로 틀고, 다음 편은 눌러서 넘긴다.
+const show = { list: null, i: 0, yt: null, ready: false, loaded: '', api: 'none', over: false };
+
+function loadYtApi() {
+  if (show.api === 'ready' || show.api === 'loading') return;
+  show.api = 'loading';
+  const settle = (result) => {
+    if (show.api !== 'loading') return;
+    show.api = result;
+    if (show.list) { mountShow(); renderShow(); }
+  };
+  window.onYouTubeIframeAPIReady = () => settle('ready');
+  const s = document.createElement('script');
+  s.src = 'https://www.youtube.com/iframe_api';
+  s.onerror = () => settle('failed');
+  document.head.appendChild(s);
+  setTimeout(() => settle('failed'), 6000);
+}
+
+function mountShow() {
+  const v = show.list[show.i];
+  if (show.api === 'loading') {
+    $('mPlayer').innerHTML = '<div class="ph">영상을 불러오는 중이에요…</div>';
+    return;
+  }
+  if (show.api === 'failed') { $('mPlayer').innerHTML = embedHtml(v); return; }
+  if (show.yt) {
+    if (show.ready && show.loaded !== v.youtubeId) { show.loaded = v.youtubeId; show.yt.loadVideoById(v.youtubeId); }
+    return;   // 만드는 중이면 onReady 가 지금 편을 튼다
+  }
+  $('mPlayer').innerHTML = '<div id="ytHost"></div>';
+  show.ready = false;
+  show.loaded = v.youtubeId;
+  const player = new YT.Player('ytHost', {
+    host: `https://${embedHost()}`,
+    videoId: v.youtubeId,
+    playerVars: { autoplay: 1, rel: 0, playsinline: 1 },
+    events: {
+      onReady: () => { if (show.yt === player) { show.ready = true; mountShow(); } },
+      onStateChange: (e) => { if (show.yt === player && e.data === 0) nextShow(); },
+      onError: () => { if (show.yt === player) nextShow(); },   // 내려간 영상이면 건너뛴다
+    },
+  });
+  show.yt = player;
+}
+
+function stopShow() {
+  const yt = show.yt;
+  show.list = null; show.yt = null; show.ready = false; show.loaded = ''; show.over = false;
+  if (yt && yt.destroy) { try { yt.destroy(); } catch { /* 이미 사라졌다 */ } }
+}
+
+function nextShow() {
+  if (show.i < show.list.length - 1) { goShow(show.i + 1); return; }
+  show.over = true;
+  renderShow();
+}
+function goShow(i) {
+  if (show.over) show.loaded = '';   // 끝난 뒤 같은 편을 다시 누르면 처음부터
+  show.i = i;
+  show.over = false;
+  fillModal(show.list[i]);
+  mountShow();
+  renderShow();
+}
+
+function renderShow() {
+  const box = $('mShow');
+  box.hidden = !show.list;
+  if (!show.list) { box.innerHTML = ''; return; }
+  const head = show.over ? '상영이 끝났어요'
+    : show.api === 'failed' ? '다음 편을 눌러서 넘겨 주세요' : `${show.list.length}편 중 ${show.i + 1}번째`;
+  box.innerHTML = `<span class="show-now" role="status">${head}</span>`;
+  show.list.forEach((v, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'show-item' + (i === show.i ? ' active' : '');
+    if (i === show.i) b.setAttribute('aria-current', 'true');
+    b.innerHTML = `<b>${i + 1}</b><span>${escapeHtml(v.title)}</span>`;
+    b.addEventListener('click', () => goShow(i));
+    box.appendChild(b);
+  });
+}
+
+function openShow(list, i = 0) {
+  stopShow();
+  show.list = [...list];
+  show.i = i;
+  if (show.api === 'failed') show.api = 'none';   // 지난번에 못 받았으면 다시 받아 본다
+  loadYtApi();
+  fillModal(show.list[i]);
+  mountShow();
+  renderShow();
+}
+
 // ── 모달용 상세 데이터 (지연 로딩) ────────────────────────
 // 활용 아이디어는 모달을 열 때만 쓰므로 첫 화면 요청에서 빼 두었다.
 // 첫 화면을 그린 직후 배경에서 받아오고, 그전에 모달을 열면 도착하는 대로 채운다.
@@ -504,17 +673,24 @@ function renderIdeas(v) {
 
 // ── 모달 ──────────────────────────────────────────────────
 let modalVideo = null;
-function openModal(v) {
-  modalVideo = v;
-  const player = $('mPlayer');
-  if (v.youtubeId && v.youtubeId !== 'SAMPLE') {
-    player.innerHTML =
-      `<iframe src="https://${embedHost()}/embed/${v.youtubeId}?rel=0&autoplay=1"
+const embedHtml = (v) => `<iframe src="https://${embedHost()}/embed/${v.youtubeId}?rel=0&autoplay=1"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
         allowfullscreen title="${escapeHtml(v.title)}"></iframe>`;
+
+function openModal(v) {
+  stopShow();
+  renderShow();
+  $('mPlayer').innerHTML = v.youtubeId && v.youtubeId !== 'SAMPLE' ? embedHtml(v)
+    : `<div class="ph">예시 영상입니다.<br>data/videos.json의 youtubeId를<br>실제 유튜브 영상 ID로 교체하세요.</div>`;
+  fillModal(v);
+}
+
+// 재생기 아래 글과 단추 — 한 편 보기와 상영표가 함께 쓴다
+function fillModal(v) {
+  modalVideo = v;
+  if (v.youtubeId && v.youtubeId !== 'SAMPLE') {
     $('mYtBtn').href = `https://www.youtube.com/watch?v=${v.youtubeId}`;
   } else {
-    player.innerHTML = `<div class="ph">예시 영상입니다.<br>data/videos.json의 youtubeId를<br>실제 유튜브 영상 ID로 교체하세요.</div>`;
     $('mYtBtn').removeAttribute('href');
   }
   $('mTopic').textContent = v.topic;
@@ -522,6 +698,13 @@ function openModal(v) {
   $('mGrade').textContent = gradeLabel(v);
   $('mTitle').textContent = v.title;
   $('mDesc').textContent  = v.description || '';
+
+  const quiz = $('mQuizBtn');
+  quiz.hidden = !v.quiz;
+  if (v.quiz) {
+    quiz.href = `https://shway81-droid.github.io/jjam-quiz/games/${v.quiz.folder}/`;
+    quiz.innerHTML = `보고 바로 겨루기 <span>짬짬이 퀴즈 ‘${escapeHtml(v.quiz.name)}’</span>`;
+  }
 
   renderIdeas(v);
 
@@ -531,6 +714,8 @@ function openModal(v) {
 }
 function closeModal() {
   $('modal').hidden = true;
+  stopShow();
+  renderShow();
   $('mPlayer').innerHTML = '';   // iframe 제거 → 재생 정지
   document.body.style.overflow = '';
   modalVideo = null;
@@ -627,7 +812,7 @@ function bindEvents() {
         + '  영상 아래 "▶ 유튜브에서 보기"로 열면 확실히 광고 없이 볼 수 있어요.');
     }
     // 재생 중이면 새 설정으로 다시 로드
-    if (modalVideo && !$('modal').hidden) openModal(modalVideo);
+    if (modalVideo && !$('modal').hidden) { if (show.list) openShow(show.list, show.i); else openModal(modalVideo); }
   });
 
   $('mSaveBtn').addEventListener('click', () => {
@@ -637,6 +822,12 @@ function bindEvents() {
     renderGrid();
   });
   $('mShareBtn').addEventListener('click', shareVideo);
+  $('lineupBtn').addEventListener('click', () => { if (lineup.length) openShow(lineup); });
+  // 퀴즈는 새 창에서 열린다 — 뒤에서 영상 소리가 계속 나지 않게 멈춘다
+  $('mQuizBtn').addEventListener('click', () => {
+    if (show.list && show.ready) show.yt.pauseVideo();
+    else setTimeout(closeModal, 0);
+  });
 
   document.querySelectorAll('[data-close]').forEach(el =>
     el.addEventListener('click', closeModal));
@@ -749,6 +940,7 @@ async function init() {
   renderOccasionChip();
   renderGrid();
   reshuffleToday();
+  makeLineup();
 
   // 첫 화면을 그린 뒤, 모달에서만 쓰는 상세 데이터를 배경에서 미리 받아 둔다.
   loadDetail();
