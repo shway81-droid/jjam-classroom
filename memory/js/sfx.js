@@ -4,7 +4,8 @@
 
 let ctx = null;
 
-function getCtx() {
+/** 소리 장치 — 특별 문장의 효과(fx.js)도 같은 장치를 쓴다. 못 쓰는 환경이면 null. */
+export function getCtx() {
   if (ctx) {
     if (ctx.state === 'suspended' && typeof ctx.resume === 'function') ctx.resume().catch(() => {});
     return ctx;

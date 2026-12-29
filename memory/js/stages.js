@@ -16,6 +16,19 @@ export const SYLLABLES = [
   [33, 36], [36, 39], [39, 41], [41, 43], [43, 45],
 ];
 
+/** 특별 문장 — 5단계마다 녹음에 효과를 입혀 들려주고(js/fx.js), 통과하면 칭호를 준다. */
+export const SPECIALS = {
+  5: { fx: 'robot', voice: '로봇 목소리', title: '로봇 통역사' },
+  10: { fx: 'cave', voice: '동굴 목소리', title: '동굴 탐험가' },
+  15: { fx: 'radio', voice: '무전기 목소리', title: '무전 대장' },
+};
+
+/** 통과한 단계까지에서 가장 높은 칭호. 없으면 ''. */
+export function titleFor(cleared) {
+  const got = Object.keys(SPECIALS).map(Number).filter((s) => s <= cleared);
+  return got.length ? SPECIALS[Math.max(...got)].title : '';
+}
+
 /** 재생 속도: 1단계 1.00 → 15단계 1.15(소수 둘째 자리). 재생할 때 preservesPitch = true. */
 export function rate(stage) {
   return Math.round((1 + (0.15 * (stage - 1)) / (STAGES - 1)) * 100) / 100;

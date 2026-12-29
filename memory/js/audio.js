@@ -66,6 +66,8 @@ export function warmUp(make = playAudio) {
 /**
  * 재생기. 한 번에 소리 하나만 난다 — 새로 부르면 나던 소리를 멈추고(앞 약속도 풀린다) 이어 튼다.
  * play(url, rate) 는 소리가 끝나거나 오류가 나거나 멈추면 풀린다. 속도를 올려도 음높이는 그대로.
+ * play(url, rate, fx) — fx(a) 는 소리에 효과를 입히고 { stop, tail } 을 돌려준다(못 입히면 null, 그때는 원래 소리).
+ * tail 은 소리가 끝난 뒤 울림이 잦아들 때까지 기다리는 시간(ms).
  * make(url) 는 시험용 주입 — 기본은 Audio 요소.
  */
 export function createPlayer({ make = (url) => new Audio(url) } = {}) {
@@ -79,19 +81,26 @@ export function createPlayer({ make = (url) => new Audio(url) } = {}) {
     c.finish();
   }
 
-  function play(url, rate = 1) {
+  function play(url, rate = 1, fx = null) {
     stop();
     return new Promise((resolve) => {
       const a = make(url);
+      let effect = null;
       const c = { a, finish: () => {
         if (current === c) current = null;
+        if (effect) effect.stop();
+        effect = null;
         resolve();
       } };
       current = c;
       a.playbackRate = rate;
       a.preservesPitch = true;
-      a.addEventListener('ended', c.finish);
+      a.addEventListener('ended', () => {
+        if (effect && effect.tail) setTimeout(c.finish, effect.tail);
+        else c.finish();
+      });
       a.addEventListener('error', c.finish);
+      if (fx) effect = fx(a);
       let p;
       try { p = a.play(); } catch { c.finish(); return; }
       if (p && typeof p.catch === 'function') p.catch(c.finish);

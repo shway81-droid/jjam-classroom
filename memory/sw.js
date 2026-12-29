@@ -20,6 +20,7 @@ var ASSETS = [
   './js/audio.js',
   './js/banned.js',
   './js/board.js',
+  './js/fx.js',
   './js/game.js',
   './js/hangul.js',
   './js/ime.js',

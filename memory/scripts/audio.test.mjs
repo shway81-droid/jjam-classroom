@@ -47,6 +47,29 @@ test('createPlayer — 속도와 음높이 유지를 건다', async () => {
   await done;
 });
 
+test('createPlayer — 특별 문장의 효과: 끝나면 멈추고, 못 입혀도(null) 원래 소리로 끝까지 간다', async () => {
+  const f = fakeAudio();
+  const p = createPlayer({ make: f.make });
+  let stops = 0;
+  const seen = [];
+  const one = p.play('x.mp3', 1, (a) => { seen.push(a); return { stop: () => { stops++; }, tail: 0 }; });
+  assert.equal(seen[0], f.made[0]);
+  f.made[0].fire('ended');
+  await one;
+  assert.equal(stops, 1);
+  const two = p.play('y.mp3', 1, () => null);
+  assert.equal(f.made[1].played, true);
+  f.made[1].fire('ended');
+  await two;
+  // 울림이 잦아들기를 기다리는 사이에 멈춰도 한 번만 끝난다
+  const three = p.play('z.mp3', 1, () => ({ stop: () => { stops++; }, tail: 30 }));
+  f.made[2].fire('ended');
+  p.stop();
+  await three;
+  await new Promise((r) => setTimeout(r, 40));
+  assert.equal(stops, 2);
+});
+
 test('createPlayer — 새로 부르면 앞 소리를 멈추고 앞 약속도 풀린다', async () => {
   const f = fakeAudio();
   const p = createPlayer({ make: f.make });
