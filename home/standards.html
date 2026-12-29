@@ -333,8 +333,7 @@ h2 svg { width: .95em; height: .95em; fill: none; stroke: #fff; stroke-width: 2;
 (function () {
   try {
     if (location.hostname !== 'xn--hu5b58ba.com' || navigator.webdriver) return;
-    var ENDPOINT = 'https://whynmjgkdvdwqhztyojm.supabase.co/rest/v1/events';
-    var KEY = 'sb_publishable_uqDEP8KLALiIPfjYiiX9Eg_e1mcQD3s';
+    var ENDPOINT = 'https://ddalkkak-stats.ddalkkak-stats.workers.dev/e';
     var APP = 'standards';
     var uuid = function () {
       if (crypto.randomUUID) return crypto.randomUUID();
@@ -356,7 +355,7 @@ h2 svg { width: .95em; height: .95em; fill: none; stroke: #fff; stroke-width: 2;
         fetch(ENDPOINT, {
           method: 'POST',
           keepalive: true,
-          headers: { apikey: KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+          headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(row),
         }).catch(function () {});
       } catch (e) {}
