@@ -70,6 +70,6 @@ test('인터넷이 되면 새로 받아 캐시에 넣고, 끊기면 받아 둔 �
 
 test('다른 출처와 GET 아닌 요청은 건드리지 않는다', async () => {
   const env = boot();
-  assert.equal(await ask(env, 'https://whynmjgkdvdwqhztyojm.supabase.co/rest/v1/events', 'POST'), undefined);
+  assert.equal(await ask(env, 'https://ddalkkak-stats.ddalkkak-stats.workers.dev/e', 'POST'), undefined);
   assert.equal(await ask(env, 'https://other.test/x.js'), undefined);
 });

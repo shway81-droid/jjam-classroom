@@ -401,8 +401,8 @@ PNG 를 굽는 데는 크로미움이 필요하다(`cd game && npm ci`). `--chec
 ## 익명 사용 통계 (2026-12-13, 모아보기부터)
 
 만들기만 하고 얼마나 쓰이는지 몰랐다 — 그래서 **일일 방문 수·재방문 비율·머문 시간** 셋만 센다.
-받는 곳은 통계 전용 Supabase 프로젝트 **`jjam-analytics`**(ref `whynmjgkdvdwqhztyojm`, 서울)의 `events` 표다.
-공개 열쇠로는 **쓰기만** 되고(RLS·권한), 읽기는 대시보드에서 `select * from stats_daily;`(한국 시간 기준 하루 단위)로 본다.
+받는 곳은 통계 전용 Cloudflare 접수처 **`ddalkkak-stats`**(Workers + D1, `https://ddalkkak-stats.ddalkkak-stats.workers.dev/e`)의 `events` 표다(2026-12-29 Supabase `jjam-analytics` 에서 옮김).
+접수처는 **쓰기만** 받고 읽는 주소는 없다. 읽기는 Cloudflare 대시보드의 D1 에서 본다(`day` 열 = 한국 시간 날짜). 접수처에 적힌 앱 이름·주소(출처)만 받으니, **새 사이트를 더하면 접수처의 목록에도 더한다.**
 
 - 보내는 것: 앱 이름(`home`), 사건(`visit`·`leave`), 기기 무작위 번호(localStorage `jjam-device-id`), 방문 무작위 번호, 머문 초. **이름·계정·IP 는 저장하지 않는다.**
 - 코드는 `home/index.html` 맨 아래 인라인 스크립트 하나다. 실제 주소(짬짬이.com)에서만 보내고 로컬·자동 브라우저는 세지 않는다.
@@ -431,5 +431,5 @@ PNG 를 굽는 데는 크로미움이 필요하다(`cd game && npm ci`). `--chec
 - `home/data/standards.json` 은 **생성물이다. 손으로 고치지 마라.** `docs/curriculum/` 의 아래 파일을 고치고 `node docs/curriculum/build.mjs` 를 돌린다(`--check` 는 `home.yml` 이 돌린다 — 없어진 게임·영상을 가리키면 멈춘다).
   - `links.txt` 성취기준과 활동의 연결 · `topics.txt` 주제 이름과 그림 · `grades.txt` 3~6학년을 학년별로 나눈 근거 · `icons.json` 카드 그림(Tabler Icons, MIT) · `standards.json` 고시 원문.
 - 게임·퀴즈·영상을 지우거나 이름을 바꾸면 이 검사가 걸린다. `links.txt` 를 함께 고친다.
-- 통계는 `APP = 'standards'`, 펼친 성취기준 번호는 사건 `standard` 로 센다. 대시보드에서 `select * from stats_standards;`. 찾은 낱말은 보내지 않고 그 기기에만 둔다(`jjam-standards-recent`).
+- 통계는 `APP = 'standards'`, 펼친 성취기준 번호는 사건 `standard` 로 센다. D1 에서 `events` 의 `event = 'standard'` 를 본다(번호는 `detail`). 찾은 낱말은 보내지 않고 그 기기에만 둔다(`jjam-standards-recent`).
 - 설계와 바뀐 까닭: `docs/superpowers/specs/2026-12-23-standards-finder-design.md`.

@@ -1319,7 +1319,7 @@
   <script>
   /* 익명 사용 통계(2026-12-13) — 모아보기(home/index.html)와 같은 곳에 같은 모양으로 보낸다.
      일일 방문 수·재방문 비율·머문 시간만 센다. 이름·계정·IP 는 저장하지 않는다.
-     받는 곳은 통계 전용 Supabase(jjam-analytics)의 events 표이고, 이 열쇠로는 **쓰기만** 된다.
+     받는 곳은 통계 전용 Cloudflare 접수처(ddalkkak-stats)이고, **쓰기만** 된다.
      실제 주소(shway81-droid.github.io/jjam-quiz3d/)에서만 보낸다 — 로컬·PR 검사·자동 브라우저는 세지 않는다.
 
      게임과 같은 모양 — 퀴즈는 이 첫 화면과 퀴즈 페이지들이 서로 다른 페이지라 **탭 하나를 방문 하나**로 센다:
@@ -1330,8 +1330,7 @@
   (function () {
     try {
       if (location.hostname !== 'shway81-droid.github.io' || location.pathname.indexOf('/jjam-quiz3d/') !== 0 || navigator.webdriver) return;
-      var ENDPOINT = 'https://whynmjgkdvdwqhztyojm.supabase.co/rest/v1/events';
-      var KEY = 'sb_publishable_uqDEP8KLALiIPfjYiiX9Eg_e1mcQD3s';
+      var ENDPOINT = 'https://ddalkkak-stats.ddalkkak-stats.workers.dev/e';
       var APP = 'quiz3d';
       var VISIT_KEY = 'jjam-quiz3d-visit';   // 같은 주소의 다른 사이트와 겹치지 않는 이름
       var IDLE_MS = 30 * 60 * 1000;
@@ -1352,7 +1351,7 @@
           fetch(ENDPOINT, {
             method: 'POST',
             keepalive: true,
-            headers: { apikey: KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+            headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ app: APP, event: event, device_id: device, session_id: visit.id, duration_sec: sec }),
           }).catch(function () {});
         } catch (e) {}
