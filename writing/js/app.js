@@ -1,5 +1,6 @@
 /* 짬짬이 글쓰기 — 화면 전환과 이벤트 묶기 (DOM 은 여기와 claw.js 의 그리기 쪽에서만 만진다)
 
+   빠른 길: 처음 → [1분 맛보기] → 쓰기(목표 1분) → 지켜 낸 글
    흐름: 처음 → 뽑기 또는 주제 고르기 → 주제 카드 → 다 같이 쓰기(칠판) 또는 쓰기(사라지는 글) → 지켜 낸 글
    판정은 모두 순수 모듈이 한다 — flow.js(멈춤·흐려짐·사라짐), cut.js(지울 범위), count.js(쓰는 중·글자 수),
    prompts.js(주제 고르기), claw.js(뽑기 장면). 여기서는 그 결과를 화면에 옮길 뿐이다.
@@ -165,6 +166,7 @@ async function exit() {
 $('brand').addEventListener('click', (e) => { e.preventDefault(); exit(); });
 $('exit-btn').addEventListener('click', exit);
 $('sound-btn').addEventListener('click', () => { sound.unlock(); saveSettings({ sound: !settings.sound }); });
+$('go-taste').addEventListener('click', () => { sound.unlock(); enterTaste(); });
 $('go-claw').addEventListener('click', () => { sound.unlock(); enterClaw(); });
 $('go-list').addEventListener('click', () => { sound.unlock(); $('no-input').value = ''; noSay(); showList(); });
 $('open-mine').addEventListener('click', () => showMine());
@@ -480,15 +482,30 @@ let composing = false;
 let writeRaf = 0;
 let lost = 0;           // 실제로 사라진 횟수
 let saved = false;      // 서랍에 넣었는가
+let goalNow = null;     // 이번 글의 목표 — 보통은 설정값, 1분 맛보기면 TASTE_GOAL
+const TASTE_GOAL = { kind: 'time', value: 1 };
+const tasting = () => goalNow === TASTE_GOAL;
 let lastTick = 0;
 let painted = { text: null, from: -1 };
 
 function goalText(t) {
-  if (settings.goal.kind === 'time') return `${clockText(Math.max(0, settings.goal.value * 60000 - flow.elapsed(fl, t)))} 남음`;
-  return `${Math.min(chars(pad.value), settings.goal.value)}자 / ${settings.goal.value}자`;
+  if (goalNow.kind === 'time') return `${clockText(Math.max(0, goalNow.value * 60000 - flow.elapsed(fl, t)))} 남음`;
+  return `${Math.min(chars(pad.value), goalNow.value)}자 / ${goalNow.value}자`;
 }
 
-function enterWrite(p) {
+/* 1분 맛보기 — 처음 화면의 학년·서랍에서 주제를 하나 뽑아 바로 쓴다. 번호·카드·설정을 거치지 않는다. */
+function enterTaste() {
+  const month = new Date().getMonth() + 1;
+  const recent = st.recent();
+  const p = prompts.pick(data, { grade: settings.grade, drawers: settings.drawers, recent, month })
+    || prompts.pick(data, { drawers: settings.drawers, recent, month });
+  if (!p) { toast('이 서랍에는 아직 주제가 없어요'); return; }
+  st.saveRecent(prompts.remember(recent, p.no));
+  enterWrite(p, TASTE_GOAL);
+}
+
+function enterWrite(p, goal = settings.goal) {
+  goalNow = goal;
   stopClass();
   stopWrite();
   current = p;
@@ -549,7 +566,7 @@ function makeSafe() {
   $('write-strip').classList.add('safe');
   $('finish-btn').hidden = false;
   $('gauge').hidden = true;
-  say('글을 지켰어요! 이제 천천히 고쳐도 돼요.', 'safe');
+  say(tasting() ? '1분을 채웠어요! 더 써도 되고, 여기서 마쳐도 돼요.' : '글을 지켰어요! 이제 천천히 고쳐도 돼요.', 'safe');
 }
 
 function writeFrame() {
@@ -561,9 +578,9 @@ function writeFrame() {
   const gauge = $('gauge');
 
   if (r.phase !== 'SAFE') {
-    const reached = settings.goal.kind === 'time'
-      ? n > 0 && flow.elapsed(fl, t) >= settings.goal.value * 60000
-      : n >= settings.goal.value;
+    const reached = goalNow.kind === 'time'
+      ? n > 0 && flow.elapsed(fl, t) >= goalNow.value * 60000
+      : n >= goalNow.value;
     if (reached) makeSafe();
   }
 
@@ -654,7 +671,7 @@ $('finish-btn').addEventListener('click', () => {
   const kept = st.keep(piece);
   saved = true;
   stopWrite();
-  showDone(piece);
+  showDone(piece, tasting());
   if (!kept) toast('이 기기에 저장하지 못했어요. [파일로 받기]로 남겨 두세요', 7000);
 });
 
@@ -681,8 +698,12 @@ function minutes(ms) {
   return s < 60 ? `${s}초` : `${Math.floor(s / 60)}분${s % 60 ? ` ${s % 60}초` : ''}`;
 }
 
-function showDone(p) {
+let again = false;   // 1분 맛보기로 막 쓴 글이면 [새 주제]가 한 번 더 맛보기로 이어진다
+
+function showDone(p, taste = false) {
   piece = p;
+  again = taste;
+  $('new-btn').textContent = taste ? '1분 더 쓰기' : '새 주제';
   const d = drawerOf(p.drawer);
   $('done-tag').style.setProperty('--dot', d.color);
   $('done-tag').textContent = `${d.name} · ${p.no}`;
@@ -728,7 +749,7 @@ $('file-btn').addEventListener('click', () => {
 });
 $('big-btn').addEventListener('click', () => openBig(piece));
 $('mine-btn').addEventListener('click', () => showMine());
-$('new-btn').addEventListener('click', goHome);
+$('new-btn').addEventListener('click', () => { if (again) { sound.unlock(); enterTaste(); } else goHome(); });
 
 /* ------------------------------------------------------------------ 내 글 서랍 */
 

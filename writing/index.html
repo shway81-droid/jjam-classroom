@@ -63,6 +63,12 @@
   <!-- 1. 처음 -->
   <!-- 주제가 도착할 때까지 inert(누를 수 없음)로 둔다 — js/app.js 의 start() 가 푼다. 느린 인터넷에서 눌러도 반응 없는 단추로 보이지 않게. -->
   <main id="home" class="screen" inert>
+    <!-- 1분 맛보기 — 고르는 것 없이 주제가 뽑히고 바로 쓰기가 열린다. 목표는 1분으로 고정(설정의 목표는 그대로 둔다). -->
+    <button class="taste" id="go-taste" type="button">
+      <b>1분 맛보기</b>
+      <span>주제는 저절로 뽑혀요. 1분만 멈추지 말고 써 봐요!</span>
+      <i aria-hidden="true">바로 쓰기 ▶</i>
+    </button>
     <div class="doors">
       <button class="door" id="go-claw" type="button">
         <svg class="door-art" viewBox="0 0 100 100" aria-hidden="true">
