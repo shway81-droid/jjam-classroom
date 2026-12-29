@@ -49,6 +49,8 @@
 
   var S = {
     type: null,          // 선택한 유형
+    anyType: false,      // 바로 시작 — 유형을 가리지 않고 고른다
+    today: null,         // 첫 화면에 띄운 오늘의 이야기
     grade: store.grade || 'middle',
     duration: store.duration || 5,
     story: null,         // 현재 이야기 객체
@@ -120,7 +122,7 @@
   function candidates(excludeRecent) {
     return stories.filter(function (st) {
       if (st.sensitivity !== 'low') return false;
-      if (st.type !== S.type) return false;
+      if (!S.anyType && st.type !== S.type) return false;
       if (st.grades.indexOf(S.grade) === -1) return false;
       if (st.durationOptions.indexOf(S.duration) === -1) return false;
       if (excludeRecent && store.recent.indexOf(st.id) !== -1) return false;
@@ -143,7 +145,30 @@
   }
 
   // ── 홈 ───────────────────────────────────────────────
+  /* 오늘의 이야기 — 마지막에 고른 학년·시간에 맞고 최근에 쓰지 않은 것 가운데 하나.
+     첫 화면으로 돌아올 때마다 새로 고른다. 시작한 뒤의 [다른 이야기]도 유형을 가리지 않는다. */
+  function renderToday() {
+    S.anyType = true;
+    var st = recommend(null);
+    S.today = st;
+    $('today').hidden = !st;
+    if (!st) return;
+    $('today').style.setProperty('--type-color', TYPES[st.type].color);
+    $('today-icon').innerHTML = typeIcon(st.type);
+    $('today-meta').textContent = TYPES[st.type].name + ' · ' + GRADES[S.grade].name + ' · ' + S.duration + '분';
+    $('today-title').textContent = st.title;
+    $('today-line').textContent = st.story[0];
+  }
+
+  function startToday() {
+    if (!S.today) return;
+    S.anyType = true;
+    S.type = S.today.type;
+    startPlay(S.today);
+  }
+
   function renderHome() {
+    renderToday();
     var grid = $('type-grid');
     grid.innerHTML = '';
     Object.keys(TYPES).forEach(function (key) {
@@ -177,6 +202,7 @@
       chip.innerHTML = typeIcon(st.type) + esc(st.title);
       chip.addEventListener('click', function () {
         S.type = st.type;
+        S.anyType = false;
         startPlay(st);
       });
       row.appendChild(chip);
@@ -186,6 +212,7 @@
   // ── 조건 선택 ────────────────────────────────────────
   function openSetup(typeKey) {
     S.type = typeKey;
+    S.anyType = false;
     var t = TYPES[typeKey];
     $('setup-title').innerHTML = ic(t.icon) + esc(t.name);
     renderOptions('opt-grade', GRADES, S.grade, function (k) { S.grade = k; }, function (k, v) {
@@ -548,6 +575,7 @@
     $('brand-home').addEventListener('click', function (e) { e.preventDefault(); goHome(); });
     $('btn-home').addEventListener('click', goHome);
     $('btn-setup-back').addEventListener('click', goHome);
+    $('btn-today').addEventListener('click', startToday);
     $('btn-start').addEventListener('click', startFromSetup);
     $('btn-next').addEventListener('click', nextStage);
     $('btn-prev').addEventListener('click', prevStage);
