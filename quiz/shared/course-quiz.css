@@ -70,6 +70,15 @@ body.cq:has(#gameScreen.active) .bgm-toggle-fab { top: 20px; bottom: auto; left:
 .cq .zone-label, .cq .zone-score-chip { font-size: clamp(.95rem, 1.4vw, 1.4rem); font-weight: 900; }
 .cq .zones-wrap .zone .zone-score-chip { padding: 2px 14px; white-space: nowrap; }
 .cq .zones-wrap .zone[data-player] .zone-header { padding: 0 4px 6px !important; }   /* ✕ 가 문제판에 있어 비켜 줄 자리가 필요 없다 */
+/* 연속 정답 — 점수 칸에서 호박색 빛이 한 번 번지고, 이어지는 동안 점수 칸에 은은하게 남는다 */
+.cq .cq-streak { margin-left: auto; margin-right: 8px; padding: 2px 12px; border-radius: 20px; background: #FFF3D0; color: #7A4B00; font-size: clamp(.85rem, 1.15vw, 1.2rem); font-weight: 900; white-space: nowrap; }
+.cq .cq-streak[hidden] { display: none; }
+.cq .zones-wrap .zone.cq-hot .zone-score-chip { box-shadow: 0 0 0 3px #FFD98A, 0 0 16px 5px rgba(255, 193, 71, var(--hot, .6)) !important; }
+.cq .zone::after { content: ''; position: absolute; right: 48px; top: 26px; width: 170%; aspect-ratio: 1; border-radius: 50%; translate: 50% -50%; background: radial-gradient(closest-side, rgba(255, 244, 214, 1), rgba(255, 222, 150, .75) 45%, rgba(255, 222, 150, 0)); opacity: 0; pointer-events: none; }
+/* 빛은 답 단추 뒤로 지나간다 — 앞에 두면 답 글자가 흐려 보인다 */
+.cq .zone > .zone-header, .cq .zone > .answer-grid { position: relative; z-index: 1; }
+.cq .zone.cq-glow::after { animation: cq-glow 1.1s cubic-bezier(.2, .7, .3, 1); }
+@keyframes cq-glow { from { opacity: 0; transform: scale(.08); } 30% { opacity: var(--hot, .6); } to { opacity: 0; transform: scale(1); } }
 .cq .answer-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 8px; }
 .cq .answer-btn { min-width: 0; min-height: 0; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 14px; background: #fff; color: #1C2333; font: inherit; font-weight: 800; font-size: clamp(1.05rem, min(2.4vw, 4.6vh), 2.6rem); line-height: 1.2; padding: 4px 6px; text-align: center; word-break: keep-all; overflow-wrap: anywhere; cursor: pointer; box-shadow: 0 2px 5px rgba(0, 0, 0, .18); }
 .cq .answer-btn.long { font-size: clamp(.95rem, min(2vw, 3.8vh), 2.2rem); }
@@ -112,4 +121,4 @@ body.cq:has(#gameScreen.active) .bgm-toggle-fab { top: 20px; bottom: auto; left:
   .cq .p3 .answer-grid, .cq .p4 .answer-grid { grid-template-columns: 1fr; gap: 5px; }
   .cq .p3 .zone, .cq .p4 .zone { padding: 6px 5px; }
 }
-@media (prefers-reduced-motion: reduce) { .cq .answer-btn { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .cq .answer-btn, .cq .zone.cq-glow::after { animation: none; } }
