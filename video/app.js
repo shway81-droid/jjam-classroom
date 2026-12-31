@@ -477,7 +477,7 @@ function roulette() {
 // 주제는 서로 다르게 고른다. 아래 두 주제는 선생님이 미리 보고 고를 영상이라 저절로 뽑지 않는다.
 const LINEUP_COUNTS = { 10: [2], 15: [2, 3], 20: [3] };
 const LINEUP_SKIP_TOPICS = ['성폭력예방', '아동학대예방'];
-const LINEUP_SKIP_IDS = ['vy1nGI_jJcg'];   // 유튜브에서 내려간 영상(2026-12-29 확인)
+const LINEUP_SKIP_IDS = [];   // 유튜브에서 내려간 영상을 목록에서 빼기 전까지 상영표에서 건너뛸 때(2026-12-29 의 한 편은 목록에서 뺐다)
 let lineupMin = 10;
 let lineup = [];
 
